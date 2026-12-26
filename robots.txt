@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://history-chess.github.io/sitemap.xml
