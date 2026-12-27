@@ -1,5 +1,5 @@
 // Упражнения: каталог, эндшпили против движка, дебюты, видение доски.
-const EXG=['vision','mate','pawn','real','rook','queen','minor','great','op'];
+const EXG=['vision','mate','pawn','real','rook','queen','minor','great','hist','op'];
 const VIS={coord:'8/8/8/4N3/8/8/8/8',hang:'r1b1k2r/ppp2ppp/2n5/3qp3/1b6/2N2N2/PPPP1PPP/R1BQK2R',knight:'8/8/5p2/8/8/2N5/8/8',checks:'5rk1/5ppp/8/8/2B5/8/8/3Q1RK1',blind:'8/8/8/8/8/8/8/8'};
 const opDone=o=>o.m.filter((_,i)=>S.op[o.id+'-'+i]).length;
 const exDone=id=>{if(isNew(id))return !!S.ex[id];const o=OPENINGS.find(o=>o.id===id);return o?opDone(o)===o.m.length:!!S.ex[id]};
@@ -25,7 +25,7 @@ const Ex={
   msg(h,c){say($('#x-msg'),h,c)},
   cnt(h){$('#x-cnt').innerHTML=h},
   done(id,clean=true){const v=S.ex[id]||{n:0,clean:false};v.n++;v.clean=v.clean||clean;S.ex[id]=v;save()},
-  nextLink(id){const st=STAGES.find(s=>s.ex.includes(id)||s.op.includes(id)),L=st?[...st.ex,...st.op]:[],n=L.find(x=>x!==id&&!exDone(x));return n?`<a class="btn btn-gold" href="#${n}">${T.x.next(exTitle(n))}</a>`:`<a class="btn btn-gold" href="#exercises">${T.x.cat}</a>`},
+  nextLink(id){const cn=Camp.next(id);if(cn)return cn;const st=STAGES.find(s=>s.ex.includes(id)||s.op.includes(id)),L=st?[...st.ex,...st.op]:[],n=L.find(x=>x!==id&&!exDone(x));return n?`<a class="btn btn-gold" href="#${n}">${T.x.next(exTitle(n))}</a>`:`<a class="btn btn-gold" href="#exercises">${T.x.cat}</a>`},
 
   // Окончания против движка
   play(e){

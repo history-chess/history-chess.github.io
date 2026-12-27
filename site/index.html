@@ -14,12 +14,13 @@
 <link rel="stylesheet" href="css/banners.css">
 <link rel="stylesheet" href="css/hands.css">
 <link rel="stylesheet" href="css/ref.css">
+<link rel="stylesheet" href="css/camp.css">
 </head>
 <body>
 <a class="skip" href="#view" onclick="event.preventDefault();document.getElementById('view').focus()">К содержанию</a>
 <header class="site-head"><div class="head-in">
   <a class="brand" href="#" aria-label="History Chess"><span class="seal" aria-hidden="true">H</span><span class="brand-name">History Chess</span></a>
-  <nav class="nav" aria-label="Разделы"><a href="#trainer">Тренажёр</a><a href="#tasks">Задания</a><a href="#exercises">Упражнения</a><a href="#masters">Дуэли</a><a href="#history">История</a></nav>
+  <nav class="nav" aria-label="Разделы"><a href="#campaigns" data-s="camp">Кампании</a><a href="#masters" data-s="masters">Дуэли</a><a href="#trainer" data-s="trainer">Тренажёр</a><a href="#tasks" data-s="tasks">Задания</a><a href="#exercises" data-s="exercises">Упражнения</a><a href="#history" data-s="history">История</a></nav>
   <div class="lang" id="lang"><button type="button" class="lang-btn" id="lang-btn" aria-expanded="false" aria-controls="lang-list" aria-label="Language"><span id="lang-now"></span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><ul class="lang-list" id="lang-list" hidden><li><a href="#" data-lang="ru" lang="ru" hreflang="ru"><b>RU</b><span>Русский</span></a></li><li><a href="#" data-lang="en" lang="en" hreflang="en"><b>EN</b><span>English</span></a></li><li><a href="#" data-lang="de" lang="de" hreflang="de"><b>DE</b><span>Deutsch</span></a></li><li><a href="#" data-lang="it" lang="it" hreflang="it"><b>IT</b><span>Italiano</span></a></li><li><a href="#" data-lang="hi" lang="hi" hreflang="hi"><b>HI</b><span>हिन्दी</span></a></li><li><a href="#" data-lang="zh" lang="zh-Hans" hreflang="zh-Hans"><b>ZH</b><span>中文</span></a></li></ul></div>
 </div></header>
 <main id="view" tabindex="-1"></main>
@@ -41,6 +42,7 @@
 <script src="data/drills.js"></script>
 <script src="data/history.js"></script>
 <script src="data/hands.js"></script>
+<script src="data/campaigns.js"></script>
 <script src="data/slugs.js"></script>
 <script src="js/boards.js"></script>
 <script src="js/variants.js"></script>
@@ -59,6 +61,7 @@
 <script src="js/drills.js"></script>
 <script src="js/hands.js"></script>
 <script src="js/history.js"></script>
+<script src="js/camp.js"></script>
 <script src="js/nav.js"></script>
 <script src="js/ref.js"></script>
 <script src="js/home.js"></script>

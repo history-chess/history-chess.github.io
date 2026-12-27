@@ -1,0 +1,4 @@
+global.window={LANG:{}};const L=['ru','en','de','it','hi','zh'];for(const l of L)require('/home/claude/site/lang/'+l+'.js');const W=window.LANG,e=W.en;let bad=0;
+const cmp=(a,b,p)=>{if(typeof a!==typeof b)return bad++,console.log(p,typeof a,typeof b);if(a&&typeof a==='object'){if(Array.isArray(a)&&a.length!==b.length)bad++,console.log(p,'len',a.length,b.length);for(const k in a){if(!(k in b))bad++,console.log(p+'.'+k,'missing');else cmp(a[k],b[k],p+'.'+k)}}};
+for(const l of L){cmp(e.cp,W[l].cp,l+'.cp');for(const k in e.gm)if(W[l].gm[k].length<4)bad++,console.log(l,k);cmp(e.du.p.turk,W[l].du.p.turk,l+'.turk');for(const k of ['harsha','khosrow','adli','timur','lucena','lopez','greco','turk','staunton','anderssen'])cmp(e.du.p[k],W[l].du.p[k],l+'.'+k);cmp(e.ex['r-capa'],W[l].ex['r-capa'],l)}
+console.log('bad',bad)

@@ -2,10 +2,12 @@
 const Home={
   render(root){
     const nEx=EXERCISES.length,nOp=OPENINGS.reduce((n,o)=>n+o.lines.length,0);
-    root.innerHTML=`<section class="hero"><div class="hero-in"><div class="hero-t"><h1 class="masthead"><span>History</span> <span>Chess</span></h1><p class="hero-lede">${T.h.lede}</p><p class="hero-go"><a class="btn btn-gold" href="#trainer">${T.h.play}</a><a class="btn btn-night" href="#path">${T.h.course}</a></p><p class="hero-n0">${T.h.n0[0]} <a href="#${LV0().id}">${T.h.n0[doneN(LESSONS.map(l=>l.id))?3:2]}</a></p></div>
-      <div class="hero-b"><div class="gilt"><div class="bd"></div></div><div class="msg" id="h-msg" aria-live="polite"></div></div></div></section>
+    root.innerHTML=`<section class="hero"><div class="hero-in"><div class="hero-t"><p class="hero-n" aria-hidden="true">History Chess</p><h1 class="hero-h">${T.cp.h.t}</h1><p class="hero-lede">${T.cp.h.l}</p><p class="hero-go"><a class="btn btn-gold" id="h-go" href="#d-napoleon">${T.cp.h.go}</a><a class="btn btn-night" href="#campaigns">${T.cp.h.jour}</a></p><p class="hero-n0"><a href="#${LV0().id}">${T.cp.h.zero}</a> <a href="#trainer">${T.h.play}</a></p></div>
+      <div class="hero-b"><div class="foe" id="h-foe" aria-live="polite"></div><div class="gilt"><div class="bd"></div></div><div class="foes" id="h-foes" role="group" aria-label="${T.cp.h.pick}"></div></div></div></section>
       <div class="meander" aria-hidden="true"></div>${adBox('home')}
+      <section class="sec ep" id="camp"><h2 class="sec-title">${T.cp.t}</h2><p class="lede">${T.cp.l}</p><div class="cm-row">${Camp.picks().map(c=>Camp.card(c)).join('')}</div><p class="row"><a class="btn btn-gold" href="#campaigns">${T.cp.map}</a></p></section>
       <section class="sec trio"><a href="#trainer"><h2>${T.nav[0]}</h2><p>${T.h5[0]}</p></a><a href="#tasks"><h2>${T.nav[1]}</h2><p>${T.h.t2((28021).toLocaleString(T.loc),Object.keys(THEMES).length)}</p></a><a href="#exercises"><h2>${T.nav[2]}</h2><p>${T.h.t3(nEx,nOp)}</p></a><a href="#masters"><h2>${T.nav[3]}</h2><p>${T.h5[1]}</p></a><a href="#history"><h2>${T.nav[4]}</h2><p>${T.h5[2]}</p></a></section>
+      <section class="sec ep" id="h-day"><h2 class="sec-title">${T.h.day}</h2><div class="day"><div class="bd"></div><div class="msg" id="h-msg" aria-live="polite"></div></div></section>
       <section class="sec ep" id="odd"><h2 class="sec-title">${T.odd.t}</h2><p class="lede">${T.odd.l}</p>${oddCards(['rm','drop','last','old','why'])}<p class="row"><a class="btn btn-gold" href="#special">${T.odd.all}</a></p></section>
       <section class="sec ep" id="eras"><h2 class="sec-title">${T.h.ep[0]}</h2><p class="lede">${T.h.ep[1]}</p>${eraCards()}</section>
       <section class="sec ep duel-sec" id="duel"><h2 class="sec-title">${T.nav[3]}</h2><p class="lede">${T.ma.l}</p>${duelBand(MASTERS)}${duelStrip(MASTERS)}<h3 class="du-h">${T.ma.hist}</h3>${duelBand()}${duelStrip()}</section>
@@ -13,14 +15,19 @@ const Home={
         <form class="lvl" id="h-lvl"><label class="rng" for="h-r"><span>${T.h.lvl}</span><output id="h-o"></output></label><input type="range" id="h-r" min="300" max="2400" step="50"><button class="btn">${T.h.pick}</button></form>
         <div id="stages"></div></section>
       <section class="sec move"><h2>${T.h.pr}</h2><p>${T.h.prd}</p><div class="row">${btn('m-copy',T.h.copy,'btn-line')}</div><form class="paste" id="m-form"><label for="m-in" class="sr">${T.h.code}</label><input id="m-in" placeholder="${T.h.paste}" autocomplete="off"><button class="btn btn-line">${T.h.load}</button></form><p id="m-msg" aria-live="polite"></p></section>`;
-    this.daily(root);this.stages();
+    this.foe(root);this.daily(root);this.stages();
     const r=$('#h-r');r.value=clamp(Math.round((S.pr+S.tr)/100)*50,300,2400);const o=()=>$('#h-o').textContent=`${r.value} · ${rank(+r.value)}`;o();r.oninput=o;
     $('#h-lvl').onsubmit=e=>{e.preventDefault();S.pr=S.tr=+r.value;S.start=+r.value;save();this.stages(true)};
     $('#m-copy').onclick=async()=>{const {seen,game,...x}=S,c=btoa(unescape(encodeURIComponent(JSON.stringify(x))));const m=$('#m-msg');try{await navigator.clipboard.writeText(c);m.textContent=T.h.copied}catch{$('#m-in').value=c;$('#m-in').select();m.textContent=T.h.manual}};
     $('#m-form').onsubmit=e=>{e.preventDefault();const m=$('#m-msg');try{const x=JSON.parse(decodeURIComponent(escape(atob($('#m-in').value.trim()))));if(typeof x.pr!=='number'||typeof x.tr!=='number')throw 0;const lg=S.lang;Object.assign(S,x,{lang:lg});useSkin(S.set.skin);save();m.textContent=T.h.loaded;this.stages()}catch{m.textContent=T.h.bad}};
   },
   leave(){this.run&&this.run.stop();this.g&&this.g.stop();this.run=this.g=null;this.off=true},
-  async daily(root){this.off=false;const bl=a=>`<b>${a[0]}</b> ${a[1]} <a href="#tasks">${a[2]}</a>`;const b=new Board($('.bd',root)),m=(h,c)=>{const e=$('#h-msg');if(e)say(e,h,c)};b.set(START);m(T.h.day);
+  // Вызов с порога: доска ждёт первого хода, и партия с выбранной личностью начинается сразу
+  foe(root){const L=['napoleon','caesar','teresa','lopez','greco','philidor','tolstoy'].map(duOf),d0=new Date,day=Math.floor(Date.UTC(d0.getFullYear(),d0.getMonth(),d0.getDate())/864e5),b=new Board($('.hero .bd',root));let d;
+    const pick=x=>{d=x;const p=duP(d);$('#h-foe').innerHTML=`${face(d,'big-f')}<div><b>${p.n}</b><span>${p.r}</span><q>${p.hi}</q></div>`;$('#h-go').setAttribute('href','#d-'+d.id);linkify($('#h-go').parentNode);$$('#h-foes button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.f===d.id))};
+    $('#h-foes').innerHTML=L.map(x=>`<button type="button" data-f="${x.id}" aria-label="${duP(x).n}" title="${duP(x).n}">${face(x)}</button>`).join('');$('#h-foes').onclick=e=>{const x=e.target.closest('[data-f]');if(x)pick(duOf(x.dataset.f))};
+    const c=new Chess;b.set(START);b.movable='w';b.legal=legal(()=>c);b.paint();b.onMove=(f,t)=>{S.du.g[d.id]={md:S.du.md,me:'w',mv:[f+t],help:0};save();if(PATHS)nav.go('d-'+d.id);else location.hash='d-'+d.id};pick(Object.keys(S.du.n).length?L[day%L.length]:L[0])},
+  async daily(root){this.off=false;const bl=a=>`<b>${a[0]}</b> ${a[1]} <a href="#tasks">${a[2]}</a>`;const b=new Board($('#h-day .bd',root)),m=(h,c)=>{const e=$('#h-msg');if(e)say(e,h,c)};b.set(START);m(T.h.day);
     let L;try{L=await load('daily')}catch{m(T.h.dayFail);return}if(this.off)return;
     const d=new Date,row=L[Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%L.length];const mate=row.themes.includes('b')?2:3,done=()=>S.day===today();
     const run=this.run=new Run(b,row,{hold:true,turn:x=>{if(run.i===1)g.lead=`<b>${T.h.day}${dot()}</b> ${T.h.dayTurn(run.me==='w',mate)}`;g.turn(x)},right:(x,f)=>g.right(x,f),step:()=>m(g.good,'ok'),wrong:(s,n,x,f)=>g.wrong(x,f),
@@ -47,26 +54,27 @@ function route(){
   else if(isOdd(h)){active=Odd;sec='tasks';Odd.open(view,h)}
   else if(h==='exercises'){active=Ex;sec='exercises';Ex.catalog(view)}
   else if(isNew(h)){active=Era;sec='exercises';Era.open(view,h)}
+  else if(isCamp(h)){active=Camp;sec='camp';Camp.open_(view,h)}
   else if(isDuel(h)){active=Duel;sec='masters';Duel.open(view,h)}
   else if(isDrill(h)){active=Drill;sec='trainer';Drill.open(view,h)}
   else if(h==='history'||h.startsWith('hi-')){active=Hist;sec='history';Hist.open(view,h.slice(3)&&h!=='history'?h.slice(3):'')}
   else if(known){active=Ex;sec='exercises';Ex.open(view,h)}
   else{active=Home;view.className='is-home';Home.render(view)}
-  $$('.nav a').forEach(a=>a.dataset.k===sec&&sec?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  Seo.set(h);chromeLang();Ref.add(h);
+  $$('.nav a').forEach(a=>a.dataset.s===sec&&sec?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(h)Camp.strip(h);Seo.set(h);chromeLang();Ref.add(h);
   if(window.hit)hit(active===Home?'home':h,sec||'home');
   fillAds();if(spot&&!h)$('#'+spot).scrollIntoView();else scrollTo(0,0);
 }
 addEventListener('hashchange',()=>{if(!T)return;const h=location.hash.slice(1);if(/^(path|eras)$/.test(h)&&active===Home)return $('#'+h).scrollIntoView();if(h==='view')return;if(PATHS&&!isKey(h))return;route()});
 // Шапка и подвал на текущем языке
 const LINKS=['https://database.lichess.org/#puzzles','https://github.com/nmrugg/stockfish.js','https://github.com/jhlywa/chess.js','https://github.com/maurimo/chess-art','https://github.com/rozim/ChessData','https://github.com/lichess-org/chess-openings','https://www.naturalearthdata.com/'];
-function chrome(){$$('.nav a').forEach((a,i)=>a.textContent=T.nav[i]);$('.nav').setAttribute('aria-label',T.sections);$('.skip').textContent=T.skip;$$('.brand')[0].setAttribute('aria-label',T.home);
+function chrome(){$$('.nav a').forEach(a=>{const i=['trainer','tasks','exercises','masters','history'].indexOf(a.dataset.s);a.textContent=i<0?T.cp.nav:T.nav[i]});$('.nav').setAttribute('aria-label',T.sections);$('.skip').textContent=T.skip;$$('.brand')[0].setAttribute('aria-label',T.home);
   $('#foot').innerHTML=(T.foot+(T.loc==='zh'?'':' ')+T.foot3).replace(/\{(\d)\}/g,(_,n)=>`<a href="${LINKS[n-1]}">`).replace(/\{\/\}/g,'</a>');$('.ad-footer').setAttribute('aria-label',T.ad);footNav()}
 // Ссылки на эту же страницу на других языках: в меню и внизу
 function chromeLang(){if(PATHS)$$('a[data-k]').forEach(a=>{if(!a.dataset.lang)a.setAttribute('href',urlOf(a.dataset.k))});$$('#lang [data-lang],#foot-l [data-lang]').forEach(a=>a.setAttribute('href',PATHS?urlOf(nav.here||'',a.dataset.lang):'#'+(nav.here||'')));
   const own=$(`#lang [data-lang=${S.lang}]`);$('#lang-btn').setAttribute('aria-label',`${T.langs}: ${$('span',own).textContent}`);$('#lang-now').textContent=S.lang.toUpperCase();$$('#lang [data-lang],#foot-l [data-lang]').forEach(b=>b.dataset.lang===S.lang?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}
 // Карта сайта в подвале
-function footNav(){const G=[[0,['trainer','openings','middlegame','endgame','kpk']],[1,['tasks','special','theme-e','theme-f','theme-a']],[2,['exercises','l-rook','l-castle','l-mate','m-q']],[3,['masters','duels','d-tal','d-fischer','d-caesar']],[4,['history','hi-men','hi-champ','hi-grain','hi-elo']]];$('#foot-n').innerHTML=G.map(([i,L])=>`<ul>${L.map((k,j)=>`<li><a href="#${k}">${j?titleOf(k):`<b>${T.nav[i]}</b>`}</a></li>`).join('')}</ul>`).join('')}
+function footNav(){const G=[[0,['trainer','openings','middlegame','endgame','kpk']],[1,['tasks','special','theme-e','theme-f','theme-a']],[2,['exercises','l-rook','l-castle','l-mate','m-q']],[5,['campaigns','c-baghdad','c-renaissance','c-romantic','c-coldwar']],[3,['masters','duels','d-tal','d-napoleon','d-caesar']],[4,['history','hi-men','hi-champ','hi-grain','hi-elo']]];$('#foot-n').innerHTML=G.map(([i,L])=>`<ul>${L.map((k,j)=>`<li><a href="#${k}">${j?titleOf(k):`<b>${T.nav[i]||T.cp.t}</b>`}</a></li>`).join('')}</ul>`).join('')}
 // Выбор языка: своё меню, как на сайте Ehre und Treue
 {const box=$('#lang'),bt=$('#lang-btn'),ls=$('#lang-list'),it=$$('[data-lang]',ls);
   const open=(on,back)=>{ls.hidden=!on;box.classList.toggle('open',on);bt.setAttribute('aria-expanded',on);if(!on&&back)bt.focus({preventScroll:true})};

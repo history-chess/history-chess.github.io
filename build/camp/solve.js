@@ -1,0 +1,9 @@
+const fs=require('fs');eval(fs.readFileSync('/home/claude/site/js/variants.js','utf8')+';globalThis.VPos=VPos;globalThis.VARS=VARS');
+// мат шахами: минимальная глубина и все первые ходы
+function solve(p,n,chk=true,memo=new Map){const key=p.fen()+n;if(memo.has(key))return memo.get(key);let best=null,firsts=[];
+  for(const m of p.legal()){const q=p.copy();q.make(m);const c=q.check();if(chk&&!c)continue;const L=q.legal();let d;if(!L.length){d=c||p.V.stale===-1?1:0;if(!d)continue}else{if(n<=1)continue;d=0;for(const r of L){const z=q.copy();z.make(r);const s=solve(z,n-1,chk,memo);if(!s.d){d=0;break}d=Math.max(d,s.d+1)}if(!d)continue}
+    if(best==null||d<best){best=d;firsts=[m]}else if(d===best)firsts.push(m)}
+  const r={d:best,f:firsts.map(m=>p.mv(m).from+p.mv(m).to)};memo.set(key,r);return r}
+function line(p,n,chk){const o=[];while(1){const s=solve(p,n,chk);if(!s.d)break;const m=p.legal().find(m=>p.mv(m).from+p.mv(m).to===s.f[0]);o.push(s.f[0]+(s.f.length>1?'('+s.f.length+')':''));p=p.copy();p.make(m);const L=p.legal();if(!L.length)break;let b=null,bd=-1;for(const r of L){const z=p.copy();z.make(r);const x=solve(z,n-1,chk);if(x.d>bd){bd=x.d;b=r}}o.push(p.mv(b).from+p.mv(b).to);p=p.copy();p.make(b);n--}return o.join(' ')}
+module.exports={solve,line};
+if(require.main===module)for(const [k,f,n,chk] of [['bm10','5K2/7r/4k1rn/4p3/4P3/5N2/8/3R1R2 w',4,1],['bm10b','5K2/7r/4k1rn/4p3/4P3/5N2/8/3R1R2 w',3,0],['bm194','5K2/7r/4knr1/4p3/4P3/5N2/8/2BR1R2 w',4,1],['h55','5BK1/r6r/5kn1/5p2/5P2/6N1/8/4R1R1 w',4,1],['adli','6K1/3r3r/5kn1/5p2/5P2/6N1/8/4R1R1 w',4,1],['qatar','r4bk1/1r6/3p4/1B1NpP2/n1bq4/2qQB3/2KPR3/7R w',4,1],['dilaram','1r4k1/8/5PP1/8/K1n3NR/7B/1r6/7R w',6,1],['armies','rnb1kbnr/p2ppppp/1pp5/4NN2/2Q5/2K1B3/8/8 w',8,1],['wheel','2b1q3/3p3k/6pQ/p3nN2/np4PR/6PB/rr6/2R3K1 w',15,1]]){const p=new VPos('shatranj',f),t=Date.now(),s=solve(p,n,!!chk);console.log(k,s.d,s.f.join(','),Date.now()-t+'ms',s.d?line(p,s.d,!!chk):'')}

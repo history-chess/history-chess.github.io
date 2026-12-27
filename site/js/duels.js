@@ -1,4 +1,4 @@
-// Поединки: тринадцать исторических соперников, путь от Цезаря до Морфи.
+// Поединки: исторические соперники от Цезаря до Морфи.
 // c — глава, e — эпоха, r — правила (c — обычные шахматы), lv — сила: рейтинг или уровень 0–2 для старинных правил,
 // conv — сила условная, set — набор фигур на этом экране, st — манера, bk — любимые начала, tol — чем готов поступиться ради манеры, up — прибавка, которая возмещает эту уступку (подобрана матчами).
 const DUELS=[
@@ -6,14 +6,24 @@ const DUELS=[
   {id:'suntzu',c:0,e:'china',r:'china',lv:1,st:'wait'},
   {id:'alfonso',c:1,e:'europe',r:'europe',lv:1,st:'calm'},
   {id:'akbar',c:1,e:'india',r:'india',lv:1,st:'broad'},
+  {id:'harsha',c:1,e:'india',r:'india',lv:1,st:'broad'},
+  {id:'khosrow',c:1,e:'india',r:'shatranj',lv:1,st:'calm'},
+  {id:'adli',c:1,e:'india',r:'shatranj',lv:2,st:'hold'},
+  {id:'timur',c:1,e:'india',r:'shatranj',lv:1,st:'broad'},
   {id:'wen',c:1,e:'china',r:'china',lv:2,st:'hold'},
   {id:'suli',c:1,e:'india',r:'shatranj',lv:2,st:''},
   {id:'charles',c:2,e:'europe',r:'c',lv:900,conv:1,set:'medieval',st:{k:5,fwd:1,castle:-4},tol:170,bk:{w:['e4 e5 f4'],b:['e4 e5','d4 d5']}},
   {id:'teresa',c:2,e:'europe',r:'c',lv:1100,up:70,conv:1,set:'medieval',st:{q:2,chk:4},tol:90,bk:{w:['e4 e5 Qf3','e4 e5 Qh5'],b:['e4 e5','d4 d5']}},
+  {id:'lucena',c:2,e:'europe',r:'c',lv:1300,conv:1,set:'medieval',st:{dev:2,castle:3},bk:{w:['e4 e5 Nf3 Nc6 Bb5','e4 e5 Nf3 f6 Nxe5','e4 e5 Bc4'],b:['e4 e5 Nf3 Nc6','e4 e6 d4 d5','d4 d5']}},
+  {id:'lopez',c:2,e:'europe',r:'c',lv:1700,conv:1,set:'medieval',st:{cap:1,chk:1,fwd:1},up:30,bk:{w:['e4 e5 Nf3 Nc6 Bb5','e4 e5 f4 d6 Bc4','e4 e5 Nf3 d6 Bc4'],b:['e4 e5 Nf3 d6','e4 e5 Bc4 Nf6','d4 d5']}},
+  {id:'greco',c:2,e:'europe',r:'c',lv:1900,conv:1,set:'medieval',st:{sac:4,chk:2,fwd:1},tol:55,up:50,bk:{w:['e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3','e4 e5 f4 exf4 Bc4','e4 e6 d4 Nf6 Bd3'],b:['e4 e5 Nf3 Nc6 Bc4 Bc5','e4 e5 f4 exf4','e4 b6 d4 Bb7']}},
   {id:'napoleon',c:2,e:'europe',r:'c',lv:1200,up:160,conv:1,st:{q:2,n:1,fwd:1,castle:-4},tol:80,bk:{w:['e4 e5 Qf3 Nc6 Bc4','e4 c5 Qf3','e4 e6 Qf3','Nc3 e5 Nf3'],b:['e4 Nf6','e4 e5 Nf3 Qf6','d4 d5']}},
   {id:'franklin',c:2,e:'europe',r:'c',lv:1600,up:45,st:{castle:6,quiet:1,sac:-3},bk:{w:['e4 e5 Nf3 Nc6 Bc4','d4 d5 Nf3'],b:['e4 e5 Nf3 Nc6','e4 e5 Bc4 Nf6','d4 d5']}},
   {id:'philidor',c:2,e:'europe',r:'c',lv:2350,st:{p:3},tol:22,bk:{w:['e4 e5 Bc4 Nf6 d3','e4 e5 Bc4 Bc5 c3','e4 c5 f4'],b:['e4 e5 Nf3 d6','e4 e5 Bc4 Nf6','d4 d5']}},
+  {id:'turk',c:2,e:'europe',r:'c',lv:2100,set:'classic',st:{q:1,cap:1,chk:1},tol:22,bk:{w:['e4 e5 Bc4 Bc5 c3','e4 e5 Nf3 Nc6 Bc4'],b:['e4 e5 Qf3 Nc6 Bc4 Nf6','e4 e5 Nf3 Nc6','d4 d5']}},
   {id:'tolstoy',c:3,e:'europe',r:'c',lv:1600,st:{chk:2,fwd:2,sac:3,cap:1},tol:60,bk:{w:['e4 e5 f4 exf4 Nf3','e4 e5 f4 exf4 Bc4','e4 c5 f4'],b:['e4 e5 f4 exf4','e4 e5 Nf3 Nc6','d4 d5']}},
+  {id:'staunton',c:3,e:'europe',r:'c',lv:2300,st:{quiet:2,p:2},tol:20,bk:{w:['c4 e5 Nc3','c4 c5 Nc3 f5 e4','d4 e6 c4 f5'],b:['e4 c5 Nf3 e6','e4 c5 f4 e6','d4 e6 c4 f5']}},
+  {id:'anderssen',c:3,e:'europe',r:'c',lv:2400,st:{sac:5,chk:2,fwd:2},tol:38,up:40,bk:{w:['e4 e5 f4 exf4 Bc4 Qh4+ Kf1','e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3','a3 e5 c4'],b:['e4 e5 Nf3 Nc6 Bc4 Bc5','e4 e5 f4 exf4','e4 c5 Nf3 e6','d4 d5']}},
   {id:'morphy',c:3,e:'europe',r:'c',lv:2500,st:{dev:3,castle:3,fwd:1},tol:16,bk:{w:['e4 e5 Nf3 d6 d4','e4 e5 Nf3 Nc6 Bc4 Bc5 b4','e4 e5 f4 exf4 Nf3','e4 c5 d4 cxd4 Nf3'],b:['e4 e5 Nf3 Nc6 Bb5 a6','e4 e5 f4 d5','d4 f5']}}
 ];
 S.du=Object.assign({w:{},n:{},g:{},md:0},S.du);
@@ -118,7 +128,7 @@ const Duel={
     const fin=r=>{g.over=r;const won=r.w===g.me,D=S.du,i=D0.indexOf(d);draw();
       D.n[d.id]=(D.n[d.id]||0)+1;if(won)D.w[d.id]=Math.max(D.w[d.id]||0,g.md?1:2);keep();
       const x=won?p.lose:r.w?p.win:Q?p.f[0]:p.draw;g.kind='end';put([].concat(x));
-      const n=[...D0.slice(i+1),...D0.slice(0,i)].find(x=>!D.w[x.id]&&duOpen(x)),go=n&&(won||(!Q&&D.n[d.id]>1))?`<a class="btn btn-gold" href="#d-${n.id}">${T.x.next(duP(n).n)}</a>`:'';
+      const n=[...D0.slice(i+1),...D0.slice(0,i)].find(x=>!D.w[x.id]&&duOpen(x)),go=((won||(!Q&&D.n[d.id]>1))&&Camp.next('d-'+d.id))||(n&&(won||(!Q&&D.n[d.id]>1))?`<a class="btn btn-gold" href="#d-${n.id}">${T.x.next(duP(n).n)}</a>`:'');
       this.msg(`<p><b>${r.w?won?U.won:U.lost:U.draw}</b> ${r.k||''}${!won&&!D.w[d.id]&&D.n[d.id]===2&&go?' '+T.du.pass:''}${won&&!n&&duWon(D0)===D0.length?' '+(Q?T.ma:T.du).all:''}</p>${told()}<div class="row">${go}${btn('x-again',T.du.again,go?'btn-line':'btn-gold')}</div>`,won?'ok':r.w?'bad':'');$('#x-again').onclick=()=>start(g.md,g.me)};
     const wake=()=>{if(C){const G0=g;g.pre=Engine.search(line(START,g.ch),{go:'movetime 350',mpv:2,tag:'d'}).catch(()=>null)}};
     const turn=async cont=>{keep();const r=G.over();if(r)return fin(r);
