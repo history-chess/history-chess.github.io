@@ -9,9 +9,9 @@ const keyHere=()=>{const h=location.hash.slice(1);if(h&&isKey(h))return h;if(!PA
 // Ссылки #ключ получают настоящий адрес, чтобы их видели поисковики и можно было открыть в новой вкладке
 const linkify=r=>{if(r.nodeType!==1)return;const f=a=>{const k=a.getAttribute('href').slice(1);if(!isKey(k))return;a.dataset.k=k;if(PATHS&&LANGS.includes(S.lang))a.setAttribute('href',urlOf(k))};if(r.matches('a[href^="#"]'))f(r);r.querySelectorAll('a[href^="#"]').forEach(f)};
 const nav={here:null,
-  go(k){if(PATHS)history.pushState(null,'',urlOf(k));else return void(location.hash=k);route()},
+  go(k){if(PATHS)history.pushState(null,'',urlOf(k));else return void(location.hash=k);Flow.go(route)},
   // Тот же раздел на другом языке
   async lang(l,push=true){await getLang(l);if(push&&PATHS)history.pushState(null,'',urlOf(nav.here||'',l));save();chrome();route()}};
 new MutationObserver(M=>M.forEach(m=>m.addedNodes.forEach(linkify))).observe(document.body,{childList:true,subtree:true});linkify(document.body);
 if(PATHS){document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[data-k]');if(!a||a.dataset.lang)return;e.preventDefault();nav.go(a.dataset.k)});
-  addEventListener('popstate',()=>{if(!T||location.hash.length>1&&isKey(location.hash.slice(1)))return;const l=langHere();if(l&&l!==S.lang)nav.lang(l,false);else if(keyHere()!==nav.here)route()})}
+  addEventListener('popstate',()=>{if(!T||location.hash.length>1&&isKey(location.hash.slice(1)))return;const l=langHere();if(l&&l!==S.lang)nav.lang(l,false);else if(keyHere()!==nav.here)Flow.go(route)})}

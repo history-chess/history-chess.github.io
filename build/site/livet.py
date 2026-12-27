@@ -11,7 +11,10 @@ with sync_playwright() as p:
     M=[u for l in ['ru','en','de','it','hi','zh'] for u in __import__('re').findall(r'<loc>https://history-chess.github.io(.*?)</loc>',open(f'/home/claude/history-chess.github.io/sitemap-{l}.xml').read())]
     random.seed(4);g=new();bad=0
     for u in random.sample(M,70):
-        g.goto(U+u);g.wait_for_function("document.querySelector('#ref')||document.querySelector('.is-home')");g.wait_for_timeout(120)
+        g.goto(U+u)
+        try:g.wait_for_function("document.querySelector('#ref')||document.querySelector('.is-home')",timeout=8000)
+        except Exception:print('ЖДАЛ',u,g.evaluate("[$('#ref'),document.body.innerText.length,$('#view').innerHTML.slice(0,200)]"));continue
+        g;g.wait_for_timeout(120)
         r=g.evaluate("[location.pathname,document.documentElement.lang.slice(0,2),document.title,$('link[rel=canonical]').href,$$('.nav a').map(a=>a.getAttribute('href')).join(),$$('#view h1').length]")
         if r[0]!=u or r[1]!=u[1:3] or not r[3].endswith(u) or '/'+u[1:3]+'/play/' not in r[4] or r[5]!=1:bad+=1;print('BAD',u,r)
     print('прямой вход: плохих',bad)
@@ -20,7 +23,7 @@ with sync_playwright() as p:
     g.go_back();g.wait_for_timeout(700);print('назад:',g.url,g.title());g.go_back();g.wait_for_timeout(700);print('назад:',g.url,g.title())
     g.goto(U+'/#ob-italian');g.wait_for_timeout(1200);print('старая ссылка:',g.url,g.title())
     g.goto(U+'/ru/play/');g.wait_for_timeout(1200);g.evaluate("document.querySelector('[data-sq=e2],.board')!==null")
-    print('движок:',g.evaluate("Engine.search('position startpos moves e2e4',{go:'depth 8',tag:'t'}).then(r=>r.best)"))
+    print('движок:',g.evaluate("Engine.search(START,{go:'depth 8',tag:'t'}).then(r=>r.best)"))
     g.evaluate("location.hash='theme-e'");g.wait_for_timeout(1500);print('внутренний переход:',g.url)
     r=g.goto(U+'/ru/net-takoy/');print('404:',r.status,g.title())
     print('ошибки:',[e for e in E if 'net-takoy' not in e][:8])

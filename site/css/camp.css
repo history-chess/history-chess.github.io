@@ -12,9 +12,9 @@
 .cm.lock .face{filter:grayscale(1);opacity:.5}.cm.lock .cm-t em{color:var(--muted)}
 .cm-row{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));margin:1.2rem 0}
 /* ступени */
-.steps{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;gap:1.5rem;max-width:760px;position:relative}
-.steps::before{content:"";position:absolute;left:50%;top:1.5rem;bottom:1.5rem;width:2px;margin-left:-1px;background:var(--line)}
-.steps li,.steps li+li{position:relative;border:0;padding:0;margin:0}.steps li>div{display:grid;gap:.8rem;justify-items:center}.steps .fork>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.6rem}
+.stg{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;gap:1.5rem;max-width:760px;position:relative}
+.stg::before{content:"";position:absolute;left:50%;top:1.5rem;bottom:1.5rem;width:2px;margin-left:-1px;background:var(--line)}
+.stg li,.stg li+li{position:relative;border:0;padding:0;margin:0}.stg li>div{display:grid;gap:.8rem;justify-items:center}.stg .fork>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.6rem}
 .fk{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--bg);color:var(--gold-lo);font:italic 500 1.05rem/1 var(--display);padding:.5rem .2rem}
 .nd{position:relative;width:min(100%,430px);display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:.8rem;align-items:center;padding:.65rem .85rem;background:var(--paper);border:1px solid var(--line);text-decoration:none;color:inherit;transition:border-color .2s}
 .nd:hover{border-color:var(--gold)}.nd.here{border:2px solid var(--gold);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 16%,transparent)}.nd.lock{background:var(--bg);color:var(--muted)}.nd.lock .face{filter:grayscale(1);opacity:.45}.nd.lock .kd{opacity:.4}
@@ -22,7 +22,7 @@
 .nd-t{display:grid;gap:.05rem;min-width:0}.nd-t small{color:var(--gold-lo);font-size:.92rem}.nd.lock small{color:inherit}.nd-t b{font:700 1.22rem/1.15 var(--display);overflow-wrap:break-word}.nd-t>span{color:var(--muted);font-size:.93rem;line-height:1.25}
 .nd.boss{width:min(100%,500px);grid-template-columns:92px minmax(0,1fr) auto}.nd.boss .face{width:92px;height:92px}.nd.boss b{font-size:1.5rem}
 .stars{display:flex;gap:.05rem;line-height:1}.stars i{font-style:normal;color:var(--line);font-size:1.05rem}.stars i.on{color:var(--gold)}.stars.big{gap:.2rem;margin-bottom:.4rem}.stars.big i{font-size:1.9rem}
-@media (max-width:640px){.steps .fork>div{gap:1.9rem;grid-template-columns:minmax(0,1fr)}.fk{padding:.25rem .8rem}.road::before,.steps::before{left:44px}.nd,.nd.boss,.rd>.cm{width:100%}.nd.boss{grid-template-columns:76px minmax(0,1fr) auto}.nd.boss .face{width:76px;height:76px}}
+@media (max-width:640px){.stg .fork>div{gap:1.9rem;grid-template-columns:minmax(0,1fr)}.fk{padding:.25rem .8rem}.road::before,.stg::before{left:44px}.nd,.nd.boss,.rd>.cm{width:100%}.nd.boss{grid-template-columns:76px minmax(0,1fr) auto}.nd.boss .face{width:76px;height:76px}}
 /* первый экран: вызов */
 .hero-n{font:700 clamp(1.9rem,4vw,2.7rem)/1 var(--gothic);background:linear-gradient(100deg,#b8924f,#ecd8a2 45%,#b98f47);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.08em 0;width:max-content}
 .hero-h{font:700 clamp(2.15rem,5vw,3.7rem)/1.06 var(--display);margin-top:.7rem;text-wrap:balance}
@@ -32,6 +32,6 @@
 @media (min-width:800px){.day{grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:2rem;align-items:center}}
 /* шесть разделов в шапке телефона */
 @media (max-width:559px){.site-head .nav{gap:clamp(4px,1.7vw,10px);overflow-x:auto;scrollbar-width:none}.site-head .nav a{font-size:clamp(12.6px,3.65vw,17px);flex:0 0 auto}}
-@media (min-width:800px) and (max-width:1000px){.site-head .nav{gap:.85rem}.site-head .nav a{font-size:1.02rem}}
+@media (min-width:800px) and (max-width:1120px){.site-head .nav{gap:.85rem}.site-head .nav a{font-size:1.02rem}}
 @media (max-width:360px){.foes{gap:.12rem}.foes button,.foes .face{min-width:40px;width:40px;height:40px;min-height:44px}.foes .face{min-height:0}}
 @media (min-width:800px) and (max-width:1040px){.hero-in{grid-template-columns:minmax(0,1fr) minmax(0,430px)}.hero-h{font-size:2.35rem;hyphens:auto}}

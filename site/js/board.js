@@ -4,7 +4,7 @@ class Board{
   constructor(el,o={}){
     this.el=el;this.white=true;this.pcs=new Map();this.movable='';this.legal=()=>[];this.onMove=()=>{};this.onTap=null;this.sel=null;this.cur='e2';this.marks={};this.nc=8;this.nr=8;
     Object.assign(this,o);
-    el.classList.add('board');if(this.nc===9)el.classList.add('xq');el.tabIndex=0;el.setAttribute('role','application');
+    el.bd=this;el.classList.add('board');if(this.nc===9)el.classList.add('xq');el.tabIndex=0;el.setAttribute('role','application');
     el.setAttribute('aria-label',T.board);
     el.innerHTML=`<div class="co" aria-hidden="true"></div><div class="sqs"></div><div class="pcs"></div><svg class="arr" viewBox="0 0 ${this.nc} ${this.nr}" aria-hidden="true"></svg>`;
     [this.$co,this.$sq,this.$pc,this.$ar]=el.children;
@@ -23,17 +23,17 @@ class Board{
   // Ставит позицию; одинаковые фигуры переезжают с анимацией.
   set(fen,{last=null,anim=true,check=false}={}){
     const want={};fen.split(' ')[0].split('/').forEach((row,i)=>{let c=0;for(const ch of row){if(ch>='1'&&ch<='9')c+=+ch;else want[FL[c++]+(this.nr-i)]=(ch<'a'?'w':'b')+ch.toLowerCase()}});
-    this.pos=want;const free=[],next=new Map();
+    this.pos=want;const free=[],next=new Map(),fresh=!this.pcs.size;for(const [,n] of this.pcs)if(n._f){n._f.cancel();n._f=null}
     for(const [s,n] of this.pcs)if(want[s]===n.p)next.set(s,n);else free.push([s,n]);
     for(const s in want)if(!next.has(s)){
       let k=-1,d=99;free.forEach(([q,n],i)=>{if(n&&n.p===want[s]){const e=Math.abs(q.charCodeAt(0)-s.charCodeAt(0))+Math.abs(q.slice(1)-s.slice(1));if(e<d){d=e;k=i}}});
       let n;if(k>=0){n=free[k][1];free[k]=[0,null]}else{n=document.createElement('div');n.className='pc '+want[s];n.p=want[s];n.style.transition='none';this.$pc.append(n);requestAnimationFrame(()=>n.style.transition='')}
       if(!anim){n.style.transition='none';requestAnimationFrame(()=>n.style.transition='')}
       this.put(n,s);next.set(s,n)}
-    for(const [,n] of free)if(n)n.remove();
+    for(const [,n] of free)if(n)anim?Flow.gone(n):n.remove();
     this.pcs=next;this.sel=null;this.last=last;
     const t=fen.split(' ')[1];this.chk=check?Object.keys(want).find(s=>want[s]===t+'k'):null;
-    this.paint();this.arrows([]);
+    this.paint();this.arrows([]);if(fresh)Flow.deal(this);
   }
   mark(m){this.marks=m||{};this.paint()}
   paint(){
@@ -49,7 +49,7 @@ class Board{
   pick(s){this.sel=s;this.dest=this.legal(s);this.paint()}
   down(e){
     if(this.$pr)return;const s=this.at(e);if(!s||e.button)return;this.kb=false;
-    if(this.onTap){this.onTap(s);return}
+    if(this.onTap){this.mt=Date.now();this.onTap(s);return}
     if(!this.movable)return;
     const own=this.pos[s]&&this.pos[s][0]===this.movable;
     const cs=own&&this.castle(this.sel,s);if(cs){this.go(this.sel,cs);return}
@@ -63,7 +63,7 @@ class Board{
   // Рокировка и ходом короля на две клетки, и ходом на свою ладью: возвращает поле, куда встанет король
   castle(f,t){if(!f||!t||(this.pos[f]||'')[1]!=='k'||this.pos[t]!==this.pos[f][0]+'r')return null;const k=t>f;const m=this.legal(f).find(m=>/^O-O/.test(m.san||'')&&(m.to>f)===k);return m?m.to:null}
   go(f,t){
-    const m=this.legal(f).filter(m=>m.to===t);if(!m.length){this.sel=null;this.paint();return false}
+    const m=this.legal(f).filter(m=>m.to===t);if(!m.length){this.sel=null;this.paint();return false}this.mt=Date.now();
     this.sel=null;this.paint();const n=this.pcs.get(f);this.put(n,t);
     if(m[0].promotion){this.ask(t,p=>p?this.onMove(f,t,p):this.put(n,f));return true}
     this.onMove(f,t);return true}

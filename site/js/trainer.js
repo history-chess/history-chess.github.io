@@ -98,7 +98,7 @@ const Trainer={
     const std=g.fen0===START,old=S.tr;let r='';
     if(std&&!g.help){S.tr=Math.round(clamp(elo(S.tr,g.lvl,res,S.tn<15?48:24),200,2800));S.tn++;r=' '+T.t.rate(old,S.tr)}else if(std)r=' '+T.t.norate;
     if(won&&std&&!g.help)S.wins[g.lvl]=(S.wins[g.lvl]||0)+1;
-    this.keep();this.msg(`<p><b>${how}</b>${r}</p>`,won?'ok':lost?'bad':'');$('#t-lvl').value=clamp(Math.round(S.tr/50)*50,300,2500);$('#t-lvl').oninput();this.review()},
+    this.keep();this.msg(`<p><b>${how}</b>${r}</p>`,won?'ok':lost?'bad':'');$('#t-lvl').value=clamp(Math.round(S.tr/50)*50,300,2500);$('#t-lvl').oninput();if(won)Flow.win(this.b,3,{king:g.ch.turn()});this.review()},
   review(){const g=G,L=g.log;if(!L.length)return;const acc=L.reduce((s,l)=>s+clamp(103.1668*Math.exp(-.04354*l.loss)-3.1669,0,100),0)/L.length,E=L.filter(l=>l.k&&l.k!=='inac').sort((a,b)=>b.loss-a.loss).slice(0,8).sort((a,b)=>a.ply-b.ply);
     const no=l=>l.fen.split(' ')[5]+(l.fen.split(' ')[1]==='w'?'. ':'… ');
     $('#t-rev').innerHTML=`<h2>${T.t.rev}</h2><p class="acc"><b>${Math.round(acc)}%</b> ${T.t.acc}</p>${E.length?`<ul class="errs">${E.map((l,i)=>`<li><button type="button" data-i="${i}"><span class="${l.k}">${no(l)}${sanOf(l.fen,l.u)}</span><span>${T.t.better(sanOf(l.fen,l.best))}</span></button></li>`).join('')}</ul>${btn('t-fix',T.t.fix,'btn-gold')}`:`<p>${T.t.none}</p>`}`;

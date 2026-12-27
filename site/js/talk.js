@@ -10,6 +10,13 @@ function posV(p){const m={},t0={};p.b.forEach((q,i)=>{if(q)m[p.sq(i)]=[q>0?'w':'
 function shaky(ch){const v=x=>TV[x],M=ch.moves({verbose:true});if(M.some(m=>m.san.endsWith('#')))return true;
   if(M.some(m=>m.captured&&v(m.captured)-(ch.attackers(m.to,m.color==='w'?'b':'w').length?v(m.piece):0)>=1.5))return true;
   return M.filter(m=>m.san.endsWith('+')).some(m=>{const c=new Chess(ch.fen());c.move(m);const R=c.moves();return R.length<8&&R.every(r=>{const d=new Chess(c.fen());d.move(r);return d.moves().some(x=>x.endsWith('#'))})})}
+// Фразы с «&» в начале продолжают предложение о той же фигуре: «Конь выходит на f3» + «&нападает на пешку e5».
+// D.j: чем соединять, начало отдельного предложения, начало второго такого предложения; D.chkj — «с шахом» внутри предложения
+function glue(D,P,s1,out,simple){const END=/[.।。]$/,J=D.j.map(x=>typeof x==='function'?x(P):x),up=s=>/^[a-i]\d/.test(s)?s:s.charAt(0).toUpperCase()+s.slice(1),A=out.filter(x=>x[0]==='&').map(x=>x.slice(1)),B=out.filter(x=>x[0]!=='&'),L=[];let h=s1;
+  if(h&&simple&&D.chkj&&B[0]===D.chk){h=h.replace(END,(!A.length&&D.chkj2||D.chkj)+'$&');B.shift()}
+  if(h){if(simple&&A.length)h=h.replace(END,'')+J[0]+A.shift();L.push(h)}
+  else if(A.length){let x=up(J[1]+A.shift());if(A.length&&/^[^.:?।。：]*[.।。]$/.test(x))x=x.replace(END,'')+J[0]+A.shift();L.push(x)}
+  return[...[...L,...A.map(x=>up((J[2]||J[1])+x))].map(x=>D.fix?D.fix(P,x):x),...B].join(T.dot==='。'?'':' ')}
 // a — до хода, z — после; m: {from,to,piece,color,captured,castle,promo,check,mate,only,threat,prevTo,n}
 const CEN=['d4','e4','d5','e5'],bal=p=>{let s=0;for(const k in p.m){const [c,t]=p.m[k];if(t!=='k')s+=(c==='w'?1:-1)*p.v[t]}return s};
 function describe(a,z,m,set='c'){
@@ -22,7 +29,7 @@ function describe(a,z,m,set='c'){
   else if(m.captured)s1=m.prevTo===m.to?D.retake(pc,N[m.captured],m.to):D.take(pc,N[m.captured],m.to);
   else s1=(comes?D.out:n%3===2?D.go2:D.go)(pc,m.to);
   if(m.ep)s1+=' '+D.ep;
-  if(m.mate)return s1+' '+D.mate;
+  if(m.mate)return D.matej&&!m.castle&&!m.promo&&!m.ep?s1.replace(/[.।。]$/,D.matej+'$&'):s1+' '+D.mate;
   if(m.check){const L=fk?hit(z,fk,me):[];out.push(L.length>1?D.chk2:L.length&&L[0]!==m.to&&!m.castle?D.dchk(N[z.m[L[0]][1]]):D.chk)}
   if(m.threat)out.push(D.threat);
   // нападения
@@ -40,7 +47,7 @@ function describe(a,z,m,set='c'){
   const was=hit(a,m.from,foe);if(!m.captured&&!m.castle&&m.piece!=='k'&&was.length&&!back.length&&V>1&&(Math.min(...was.map(s=>v[a.m[s][1]]))<V||!hit(a,m.from,me).length))out.push(D.flee);
   let dq='';if(!m.castle&&out.length<2){let d=null;for(const s in z.m){const [c,p]=z.m[s];if(c!==me||s===m.to||p==='k')continue;if(hit(a,s,foe).length&&!hit(a,s,me).length&&hit(z,s,me).includes(m.to)&&(!d||v[p]>d[0]))d=[v[p],p,s]}if(d){dq=d[2];out.push(D.def(N[d[1]],dq))}}
   // цели хода (js/why.js)
-  for(const x of m.aims||[])if(out.length<2&&!(tg.length&&tg[0][2]===x[1])&&dq!==x[1]&&!(x[0]==='swap'&&pin))out.push(x[2]);
+  for(const x of m.aims||[])if(out.length<2&&!(tg.length&&tg[0][2]===x[1])&&dq!==x[1]&&!(pin&&(x[0]==='swap'||pin[1]===x[1])))out.push(x[2]);
   // устройство позиции
   if(out.length<2&&!m.captured&&!m.castle){const f=m.to[0],r=rk(m.to),home=me==='w'?1:a.nr,R=rel(m.to);
     if(m.piece==='p'&&!a.x){
@@ -61,13 +68,13 @@ function describe(a,z,m,set='c'){
       else if(L.length){const q=L.sort((x,y)=>y[0]-x[0]).slice(0,2).map(x=>x[1]).sort();out.push((m.piece==='p'?D.ctl:D.eye)(q.join(D.and)))}
       else if(m.dev&&!comes&&rk(m.from)===home&&'nbrq'.includes(m.piece))out.push(D.dev)}}
   if(m.only)out.unshift(D.only);
-  return (m.raw?out:[s1,...out.slice(0,2)]).slice(0,m.raw?2:3).join(T.dot==='。'?'':' ')}
+  return glue(D,pc,m.raw?'':s1,out.slice(0,2),!m.castle&&!m.promo&&!m.ep)}
 const chessThreat=ch=>{ // мат в один ход, если бы соперник пропустил свой
   if(ch.inCheck())return false;const f=ch.fen().split(' ');f[1]=f[1]==='w'?'b':'w';f[3]='-';try{const c=new Chess(f.join(' '));return c.moves().some(s=>s.endsWith('#'))}catch{return false}};
 // Ход chess.js: описание по позиции до хода. prev — предыдущий ход
-function tellC(fen,mv,prev,set,raw,hush){const c=new Chess(fen),a=posC(new Chess(fen)),n=c.moves().length,ic=c.inCheck(),m=c.move(mv),z=posC(c),men=Object.values(z.m).filter(x=>'nbrq'.includes(x[1])).length;
+function tellC(fen,mv,prev,set,raw,hush){VSEED=seedOf(fen.split(' ',2).join('')+(mv.from||mv)+(mv.to||''));const c=new Chess(fen),a=posC(new Chess(fen)),n=c.moves().length,ic=c.inCheck(),m=c.move(mv),z=posC(c),men=Object.values(z.m).filter(x=>'nbrq'.includes(x[1])).length;
   return describe(a,z,{from:m.from,to:m.to,piece:m.piece,color:m.color,captured:m.captured,promo:m.promotion,castle:m.san.startsWith('O-O-O')?'q':m.san.startsWith('O-O')?'k':'',check:c.inCheck(),mate:c.isCheckmate(),only:n===1,hush,threat:chessThreat(c),prevTo:prev&&prev.captured?prev.to:null,ep:m.isEnPassant&&m.isEnPassant(),n:2*+fen.split(' ')[5]+(m.color==='b'?1:0),dev:+fen.split(' ')[5]<16,end:men<=6,raw,aims:aimsC(a,z,{from:m.from,to:m.to,piece:m.piece,color:m.color,captured:m.captured,castle:m.san.startsWith('O-O'),inChk:ic,prevTo:prev&&prev.captured?prev.to:null},c.fen().split(' ')[2])},set)}
 // Ход по старинным правилам: x — код хода, p — позиция до него
-function tellV(p,x,prev,set,n=0){const a=posV(p),q=p.copy(),i=x>>7,g=x&127,t=p.t,was=p.b[i]*t,cap=p.b[g];const only=p.legal().length===1;q.make(x);const z=posV(q),chk=q.check(),mate=!q.legal().length&&chk,now=q.b[g]*t;
+function tellV(p,x,prev,set,n=0){VSEED=seedOf(p.b.join('')+x);const a=posV(p),q=p.copy(),i=x>>7,g=x&127,t=p.t,was=p.b[i]*t,cap=p.b[g];const only=p.legal().length===1;q.make(x);const z=posV(q),chk=q.check(),mate=!q.legal().length&&chk,now=q.b[g]*t;
   let threat=false;if(!chk){const w=q.copy();w.t=t;threat=w.legal().some(y=>{const u=w.copy();u.make(y);return u.check()&&!u.legal().length})}
   return describe(a,z,{from:p.sq(i),to:p.sq(g),piece:VT[was],color:t>0?'w':'b',captured:cap?VT[Math.abs(cap)]:null,promo:now!==was?VT[now]:null,check:chk,mate,only,threat,prevTo:prev,n,dev:n<30,long:was===1&&Math.abs(((i/p.V.c)|0)-((g/p.V.c)|0))===2,end:q.men(1)+q.men(-1)<8},set)}

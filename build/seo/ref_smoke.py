@@ -5,8 +5,8 @@ langs=sys.argv[1].split(',')
 with sync_playwright() as p:
     b=p.chromium.launch()
     for l in langs:
-        g=b.new_context(locale=l,viewport={'width':1200,'height':900}).new_page();E=[];g.on('pageerror',lambda e:E.append(str(e)[:160]));g.on('console',lambda m:m.type in('warning','error') and E.append(m.text[:200]))
-        g.goto('http://127.0.0.1:8123/');g.wait_for_timeout(1200)
+        g=b.new_context(reduced_motion='reduce',locale=l,viewport={'width':1200,'height':900}).new_page();E=[];g.on('pageerror',lambda e:E.append(str(e)[:160]));g.on('console',lambda m:m.type in('warning','error') and E.append(m.text[:200]))
+        g.add_init_script("localStorage['caissa-1']=localStorage['caissa-1']||JSON.stringify({rl:{india:1,shatranj:1,europe:1,china:1}})");g.goto('http://127.0.0.1:8123/');g.wait_for_timeout(1200)
         g.evaluate("l=>nav.lang(l)",l);g.wait_for_timeout(500)
         K=g.evaluate("['',...Object.keys(SLUG)]");seen={};n=0
         for k in K:

@@ -1,0 +1,26 @@
+/* правила на картинках */
+.ru-g{font-size:1.14rem;line-height:1.4}.ru-g b{color:var(--gold-lo)}
+.ru-m{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.85rem 1.2rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.rules .ru-m li,.ru-m li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:.85rem;align-items:center;margin:0;padding:0;border:0}
+.rules .ru-m li::before,.rules .ru-m li+li{border:0}
+.ru-m li>div:last-child{display:grid;gap:.1rem}.ru-m li b{font:700 1.24rem/1.15 var(--display)}.ru-m li em{justify-self:start;font-style:normal;font-size:.92rem;line-height:1.2;color:var(--gold-lo);border-bottom:1px solid var(--gold)}.ru-m li span{line-height:1.28}
+.mb{position:relative;width:112px;aspect-ratio:1;background:conic-gradient(var(--sq-l) 25%,var(--sq-d) 0 50%,var(--sq-l) 0 75%,var(--sq-d) 0) 0 0/40% 40%;outline:1px solid var(--gold);outline-offset:2px;overflow:hidden}
+.mb .pc{--n:5;--m:5;z-index:1;transition:none;pointer-events:none;background-repeat:no-repeat}
+.mb>b{position:absolute;width:20%;height:20%;display:grid;place-items:center}
+.mb>b.t::after{content:"";width:40%;height:40%;border-radius:50%;background:#A63D2A;box-shadow:0 0 0 1.5px #F7E9CF}
+.mb>b.o::after{content:"";width:86%;height:86%;border-radius:50%;border:2.5px solid #A63D2A;box-shadow:0 0 0 1px #F7E9CF,inset 0 0 0 1px #F7E9CF}
+.mb.xq{background-color:#ecd6a8;background-image:linear-gradient(#8a6532 1px,transparent 1px),linear-gradient(90deg,#8a6532 1px,transparent 1px);background-size:22.400px 22.400px;background-position:11.200px 11.200px}
+.ru-k{margin-top:.8rem}.ru-d{margin:.8rem 0 0;padding:0;list-style:none;display:grid;gap:.45rem}.ru-d li,.rules .ru-d li{margin:0;padding:0 0 0 1rem;border:0;border-left:2px solid var(--gold);line-height:1.35}
+.play-side .ru-m{grid-template-columns:minmax(0,1fr)}
+.ru-w{width:min(760px,calc(100vw - 24px));max-width:none;max-height:min(860px,calc(100dvh - 24px));margin:auto;padding:clamp(1.1rem,3vw,1.9rem);border:1px solid var(--gold);background:var(--paper);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+.ru-w::backdrop{background:rgba(24,18,10,.62)}.ru-w h2{font-size:clamp(1.6rem,5vw,2.1rem);margin-bottom:.7rem}
+.ru-go{position:sticky;bottom:calc(-1*clamp(1.1rem,3vw,1.9rem));margin:1.2rem calc(-1*clamp(1.1rem,3vw,1.9rem)) calc(-1*clamp(1.1rem,3vw,1.9rem));padding:.8rem clamp(1.1rem,3vw,1.9rem);background:var(--paper);border-top:1px solid var(--line)}.ru-go .btn{width:100%}
+/* как проходить кампанию */
+.cm-how{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;gap:1rem 2rem;max-width:1000px}
+.cm-how li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:.8rem;align-items:start;margin:0;padding:0;border:0}
+.cm-how svg{width:46px;height:46px;fill:var(--bg);stroke:var(--gold-lo);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}.cm-how .f{fill:var(--gold)}
+.cm-how b{display:block;font:700 1.24rem/1.2 var(--display)}.cm-how span{display:block;color:var(--muted);line-height:1.32;margin-top:.1rem}
+@media (min-width:860px){.cm-how{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.cm-how+.cm-sum{margin-top:1.4rem}
+.tk{color:var(--muted);font-size:1.02rem;line-height:1.35;margin-top:.5rem!important}

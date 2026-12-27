@@ -1,0 +1,38 @@
+MUSIC CREDITS — History Chess
+
+Every file in this folder was re-encoded to 96 kbit/s MP3 and brought to the same loudness; tracks longer than 3:35 were shortened and faded out (the Chopin recordings are complete).
+
+1. Kevin MacLeod (https://incompetech.com)
+   Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/
+
+   himalayan.mp3 — "Himalayan Atmosphere"
+   jalandhar.mp3 — "Jalandhar"
+   vadodara.mp3 — "Vadodara"
+   tabuk.mp3 — "Tabuk"
+   ibn-al-noor.mp3 — "Ibn Al-Noor"
+   desert-city.mp3 — "Desert City"
+   guzheng-city.mp3 — "Guzheng City"
+   eastern-thought.mp3 — "Eastern Thought"
+   liuto.mp3 — "Suonatore di Liuto"
+   pippin.mp3 — "Pippin the Hunchback"
+   angevin.mp3 — "Angevin"
+   minstrel.mp3 — "Minstrel Guild"
+   feast.mp3 — "Master of the Feast"
+   mozart-k131.mp3 — "Divertimento K131" (W. A. Mozart)
+   divertissement.mp3 — "Divertissement"
+   frost-waltz.mp3 — "Frost Waltz"
+   fairytale-waltz.mp3 — "Fairytale Waltz"
+   gymnopedie.mp3 — "Gymnopédie No. 1" (E. Satie)
+   sugar-plum.mp3 — "Dance of the Sugar Plum Fairies" (P. Tchaikovsky)
+   tchaikovsky-waltz.mp3 — "Waltz (Tschikovsky Op. 40)" (P. Tchaikovsky)
+   cipher.mp3 — "Cipher"
+   canon.mp3 — "Canon in D Major" (J. Pachelbel)
+   cello-suite.mp3 — "Cello Suite #1" (J. S. Bach)
+   jesu.mp3 — "Jesu, Joy of Man's Desiring" (J. S. Bach)
+   sheep.mp3 — "Sheep May Safely Graze" (J. S. Bach)
+
+2. Musopen (https://musopen.org) — CC0 1.0
+
+   chopin-9-2.mp3 — F. Chopin, Nocturne Op. 9 No. 2
+   chopin-55-2.mp3 — F. Chopin, Nocturne Op. 55 No. 2
+   chopin-72-1.mp3 — F. Chopin, Nocturne Op. 72 No. 1

@@ -14,7 +14,12 @@ const elo=(r,opp,res,k)=>r+k*(res-1/(1+10**((opp-r)/400)));
 // Язык: T — словарь текущего языка (lang/*.js). Названия курса подставляются в общие данные.
 let T;const dot=()=>T.dot||'.';
 const LANGS=['ru','en','de','it','hi','zh'],G_KEYS=['mate','hit','tech','king','end','phase'],THG={...THEMES};
-function useLang(l){T=LANG[l];S.lang=l;document.documentElement.lang=l==='zh'?'zh-Hans':l;
+// Одну мысль можно сказать по-разному: в T.mvd, T.co и T.why.g вместо фразы может лежать список вариантов.
+// Выбор зависит от позиции и хода, поэтому один и тот же ход всегда описан одинаково.
+let VSEED=0;const seedOf=s=>{let h=7;for(let i=0;i<s.length;i++)h=Math.imul(h,31)+s.charCodeAt(i)|0;return h>>>0};
+function vary(D){if(D.varied)return;D.varied=true;for(const o of [D.mvd,D.co,D.why.g])for(const k in o){const a=o[k];if(!Array.isArray(a)||k==='centre'||k==='j')continue;const c=seedOf(k)%97,at=()=>a[((VSEED>>>3)+c)%a.length];
+  if(typeof a[0]==='function')o[k]=(...x)=>at()(...x);else Object.defineProperty(o,k,{get:at,enumerable:true,configurable:true})}}
+function useLang(l){vary(LANG[l]);T=LANG[l];S.lang=l;document.documentElement.lang=l==='zh'?'zh-Hans':l;
   for(const c in THG)THEMES[c]=[...T.th[c],T.thg[THG[c]],THG[c]];
   for(const e of EXERCISES){[e.t,e.idea]=T.ex[e.id];e.g=T.exg[e.k]}
   for(const o of OPENINGS){const x=T.op[o.id];o.t=x[0];o.idea=x[1];o.lines=o.m.map((m,i)=>({m,n:x[2][i][0],c:x[2][i][1]}))}
@@ -118,4 +123,4 @@ document.addEventListener('change',e=>{const t=e.target;if(t.name!=='skin'&&t.na
 // Общая разметка экрана с доской
 const playView=(head,side,ad,extra='')=>`<section class="play"><div class="play-main">${head}<div class="bd"></div>${extra}</div><div class="play-side">${side}${skinBox()}${ad?adBox(ad):''}</div></section>`;
 const btn=(id,t,c='')=>`<button type="button" id="${id}" class="btn ${c}">${t}</button>`;
-const say=(el,h,c='')=>{el.className='msg '+c;el.innerHTML=h};
+const say=(el,h,c='')=>{el.className='msg '+c;el.innerHTML=h;Flow.said(el,c)};

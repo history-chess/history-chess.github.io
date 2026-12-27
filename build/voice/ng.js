@@ -1,0 +1,2 @@
+;{const N=['g-sultan','g-damiano','g-fool','g-bowdler','g-cochrane','g-kolisch','g-bird','g-mongredien','g-spiel','g-tarrasch','g-bogo','g-reti24','g-torre','g-geller','g-bond','g-byrne','g-larsen','g-korchnoi','g-db97','g-fritz'];
+for(const id of N){const g=GAMES.find(x=>x.id===id),c=new Chess();let pv=null,o=[];g.m.split(' ').forEach((m,i)=>{const f=c.fen();const t=tellC(f,m,pv,'c');pv=c.move(m);if(i>=g.mo[0]&&i<=g.mo[0]+2*g.mo[1]-2&&(i-g.mo[0])%2===0)o.push(nt(pv.san)+' '+t)});console.log('## '+T.gm[id][0]+'\n'+o.join('\n'))}}

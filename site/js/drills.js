@@ -70,9 +70,9 @@ const Drill={
     root.innerHTML=playView(`${subTabs(2)}<div class="bar-top"><h1>${title}</h1><p>${me==='w'?t.w:t.b}</p></div>`,`<div class="msg" id="x-msg" aria-live="polite"></div><div class="opts" id="m-o"></div><div class="tools" id="x-tools"></div><p class="crumb"><a href="#middlegame">${t.t}</a> / ${t.s[id]}</p>`,'trainer');
     const b=this.b=new Board($('.bd',root));b.flip(me==='w');b.set(fen,{anim:false});
     const n=MIDS.findIndex(m=>m[0]===id),nx=[...MIDS.slice(n+1),...MIDS.slice(0,n)].find(m=>!S.ex['mid-'+m[0]])||MIDS[(n+1)%MIDS.length];
-    const u=new Chess(fen).move(best).lan;
+    const u=new Chess(fen).move(best).lan;let seen=0;
     const solved=()=>{$('#m-o').innerHTML='';b.set(fen,{anim:false});b.arrows([[u.slice(0,2),u.slice(2,4)]]);this.msg(`<p><b>${t.ok}</b> ${opts[0]}.</p><p>${why}</p><div class="row">${btn('m-play',t.play,'btn-gold')}${btn('m-how',t.how,'btn-line')}<a class="btn btn-line" href="#mid-${nx[0]}">${t.next}</a></div>`,'ok');
-      $('#m-play').onclick=()=>{Trainer.pending={lvl:clamp(Math.round(S.tr/50)*50,300,2500),me,fen,note:`${opts[0]}. ${t.task}`};location.hash='trainer'};$('#m-how').onclick=how};
+      $('#m-play').onclick=()=>{Trainer.pending={lvl:clamp(Math.round(S.tr/50)*50,300,2500),me,fen,note:`${opts[0]}. ${t.task}`};location.hash='trainer'};$('#m-how').onclick=how;if(!seen){seen=1;Flow.win(b,2);Flow.next($('.row a.btn-line',$('#x-msg')),{len:$('#x-msg').textContent.length,show:true})}};
     const how=()=>{const ch=new Chess(fen),tx=[''];let pv=null;const sans=[''];for(const m of M){const f=ch.fen(),r=ch.move(m);tx.push(tellC(f,m,pv,'c'));sans.push(r.san);pv=r}let k=0;const n0=+fen.split(' ')[5],num=i=>{const p=(me==='w'?0:1)+i-1;return n0+Math.floor(p/2)+(p%2?'…':'. ')};
       const view=i=>{k=clamp(i,0,M.length);const c=new Chess(fen);let m=null;for(let j=0;j<k;j++)m=c.move(M[j]);showPos(b,c,m);this.msg(k?`<p><b>${num(k)}${nt(sans[k])}</b> ${tx[k]}</p>`:`<p>${t.s[id]}</p>`);$('#g-p').disabled=!k;$('#g-n').disabled=k===M.length};
       $('#x-tools').innerHTML=btn('g-p',T.lesUi.prev,'btn-line')+btn('g-n',T.x.more,'btn-gold')+btn('g-x',t.play,'btn-line');$('#g-p').onclick=()=>view(k-1);$('#g-n').onclick=()=>view(k+1);$('#g-x').onclick=()=>{$('#x-tools').innerHTML='';solved()};view(1)};
@@ -101,6 +101,6 @@ const Drill={
     const ans=w=>{const ok=w===q.win;if(ok){S.kq.n++;S.kq.best=Math.max(S.kq.best,S.kq.n)}else S.kq.n=0;save();$('#x-cnt').innerHTML=t.streak(S.kq.n,S.kq.best);
       const L=[...new Set(q.L.map(m=>nt(m.san)))],x=L.length?q.win?(L.length===1?t.only(L[0]):t.wins(L.join(', '))):(q.tn?L.length===1?t.saveo(L[0]):t.saves(L.join(', ')):''):'';
       b.arrows(q.L.slice(0,4).map(m=>[m.from,m.to]));this.msg(`<p><b>${ok?t.ok:t.no}</b> ${q.win?t.isw:t.isd} ${x}</p>${(w=>w?`<p class="wy">${w}</p>`:'')(kpkWhy(q.tn,no(q.sq[0]),no(q.sq[1]),no(q.sq[2]),q.win))}`,ok?'ok':'bad');
-      $('#x-tools').innerHTML=btn('k-n',t.next,'btn-gold')+btn('k-p',t.play,'btn-line');$('#k-n').onclick=ask;$('#k-n').focus({preventScroll:true});$('#k-p').onclick=()=>{Trainer.pending={lvl:2500,me:q.win?'w':'b',fen:q.fen,note:q.win?t.isw:t.isd};location.hash='trainer'}};
+      $('#x-tools').innerHTML=btn('k-n',t.next,'btn-gold')+btn('k-p',t.play,'btn-line');$('#k-n').onclick=ask;$('#k-n').focus({preventScroll:true});if(ok)Flow.next($('#k-n'),{len:$('#x-msg').textContent.length});$('#k-p').onclick=()=>{Trainer.pending={lvl:2500,me:q.win?'w':'b',fen:q.fen,note:q.win?t.isw:t.isd};location.hash='trainer'}};
     this.msg(T.thinking);this.loadKPK().then(w=>{if(dead.v)return;wins=w;ask()},()=>{if(!dead.v)this.msg(T.t.noeng,'bad')})}
 };

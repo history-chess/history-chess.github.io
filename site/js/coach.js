@@ -8,10 +8,10 @@ function capsOf(d){const t=d.turn(),S=new Map;d.board().forEach(r=>r.forEach(x=>
 function seeC(ch,m){let g=(m.captured?VAL[m.captured]:0)+(m.promotion?VAL[m.promotion]-1:0);const c=new Chess(ch.fen());c.move(m);const L=c.moves({verbose:true}).filter(x=>x.to===m.to&&x.captured);if(!L.length)return g;
   L.sort((x,y)=>(VAL[x.piece]||50)-(VAL[y.piece]||50));return g-Math.max(0,seeC(c,L[0]))}
 // Почему это мат: кто даёт шах, кто держит поля вокруг, что занято своими, почему нельзя взять или закрыться
-function mateWhy(ch){const C=T.co,N=T.mvd.n.c,m=posC(ch).m,t=ch.turn(),me=t==='w'?'b':'w',k=Object.keys(m).find(s=>m[s][0]===t&&m[s][1]==='k');
+function mateWhy(ch,to){const C=T.co,N=T.mvd.n.c,m=posC(ch).m,t=ch.turn(),me=t==='w'?'b':'w',k=Object.keys(m).find(s=>m[s][0]===t&&m[s][1]==='k');
   const chk=ch.attackers(k,me),n=new Chess(ch.fen());n.remove(k);const own=[],free=[];
   for(const x of [-1,0,1])for(const y of [-1,0,1]){if(!x&&!y)continue;const s=String.fromCharCode(k.charCodeAt(0)+x)+(+k[1]+y);if(!/^[a-h][1-8]$/.test(s))continue;m[s]&&m[s][0]===t?own.push(s):free.push(s)}
-  const o=[chk.length>1?C.m2:C.m1(N[m[chk[0]][1]],chk[0])];
+  const o=chk.length>1?[C.m2]:chk[0]===to?[]:[C.m1(N[m[chk[0]][1]],chk[0])];
   let left=free.filter(s=>s!==chk[0]||chk.length>1),by=s=>n.attackers(s,me),g=[];
   while(left.length&&g.length<6){const cnt={};for(const s of left)for(const p of by(s))(cnt[p]=cnt[p]||[]).push(s);const p=Object.keys(cnt).sort((x,y)=>cnt[y].length-cnt[x].length||(x===chk[0]?-1:0))[0];if(!p)break;g.push([p,cnt[p]]);left=left.filter(s=>!cnt[p].includes(s))}
   for(const [p,L] of g)o.push(C.hold(N[m[p][1]],p,L.sort()));
@@ -20,18 +20,18 @@ function mateWhy(ch){const C=T.co,N=T.mvd.n.c,m=posC(ch).m,t=ch.turn(),me=t==='w
   return o.join(T.co.sp)}
 // Что даёт верный ход: ответы соперника, безопасность взятия, двойной удар
 function rightWhy(fen,mv,prev=null){const C=T.co,N=T.mvd.n.c,c=new Chess(fen),m=c.move(mv),me=m.color,foe=me==='w'?'b':'w';
-  const base=tellC(fen,mv,prev,'c');if(c.isCheckmate())return base+C.sp+mateWhy(c);
+  const base=tellC(fen,mv,prev,'c');if(c.isCheckmate())return base+C.sp+mateWhy(c,m.to);
   const o=[],R=c.moves({verbose:true}),z=posC(c),chk=c.inCheck();
   if(chk){if(R.length===1){if(!base.includes(T.mvd.only))o.push(C.r1(nt(R[0].san)))}else if(R.length<4)o.push(C.rn(R.length,R.map(x=>nt(x.san)).join(', ')))}
   // цель, которую не спасти ни одним ответом
-  let tgt=null;const t0=performance.now();if(R.length&&R.length<45){let all=true,kind=null;for(const r of R){if(performance.now()-t0>150){all=false;break}const d=new Chess(c.fen());d.move(r.lan);const lost=r.captured?VAL[r.captured]:0;
+  let tgt=null,tk='',dq='';const t0=performance.now();if(R.length&&R.length<45){let all=true,kind=null;for(const r of R){if(performance.now()-t0>150){all=false;break}const d=new Chess(c.fen());d.move(r.lan);const lost=r.captured?VAL[r.captured]:0;
       const w=capsOf(d).filter(x=>x.captured!=='p'&&VAL[x.captured]-lost>=2).map(x=>[seeC(d,x)-lost,x]).filter(x=>x[0]>=2).sort((x,y)=>y[0]-x[0]).slice(0,3).find(([,x])=>{const e=new Chess(d.fen());e.move(x.lan);if(e.isCheckmate())return true;return VAL[x.captured]-lost-capsOf(e).reduce((s,y)=>Math.max(s,seeC(e,y)),0)>=2});
       if(w)kind=(kind===null||kind===w[1].to)?w[1].to:'';else if(!d.moves().some(x=>x.endsWith('#'))){all=false;break}}
-    if(all)tgt=kind&&z.m[kind]&&z.m[kind][0]===foe?C.anyT(N[z.m[kind][1]],kind):C.any}
+    if(all)tk=kind||'';if(all)tgt=kind&&z.m[kind]&&z.m[kind][0]===foe?C.anyT(N[z.m[kind][1]],kind):C.any}
   rightWhy.won=!!tgt;
   // шах и нападение одной фигурой
-  if(chk&&!(tgt&&tgt===C.any)){const kq=Object.keys(z.m).find(s=>z.m[s][0]===foe&&z.m[s][1]==='k');if(attk(z,kq,me).includes(m.to)){const q=Object.keys(z.m).filter(s=>z.m[s][0]===foe&&!'kp'.includes(z.m[s][1])&&attk(z,s,me).includes(m.to)&&(VAL[z.m[s][1]]>VAL[m.piece]||!attk(z,s,foe).length)).sort((x,y)=>VAL[z.m[y][1]]-VAL[z.m[x][1]])[0];if(q)o.push(C.dbl(N[z.m[q][1]],q))}}
-  if(tgt)o.push(tgt);
+  if(chk&&!(tgt&&tgt===C.any)){const kq=Object.keys(z.m).find(s=>z.m[s][0]===foe&&z.m[s][1]==='k');if(attk(z,kq,me).includes(m.to)){const q=Object.keys(z.m).filter(s=>z.m[s][0]===foe&&!'kp'.includes(z.m[s][1])&&attk(z,s,me).includes(m.to)&&(VAL[z.m[s][1]]>VAL[m.piece]||!attk(z,s,foe).length)).sort((x,y)=>VAL[z.m[y][1]]-VAL[z.m[x][1]])[0];if(q){dq=q;o.push(C.dbl(N[z.m[q][1]],q))}}}
+  if(tgt&&!(dq&&dq===tk))o.push(tgt);
   if(m.captured&&o.length<2){const A=attk(z,m.to,foe),L=R.filter(x=>x.to===m.to&&x.captured);
     if(!A.length)o.push(C.free);else if(!L.length){const kq=Object.keys(z.m).find(s=>z.m[s][0]===foe&&z.m[s][1]==='k'),x=A.find(s=>z.m[s][1]!=='k'),other=chk&&attk(z,kq,me).some(s=>s!==m.to);o.push(x?other?C.busyK:C.pin(N[z.m[x][1]],x):C.kingNo)}
     else if(VAL[m.captured]-VAL[m.piece]>=2)o.push(C.prof)}
@@ -43,7 +43,7 @@ function outcome(fen,u,r,won,alt){const C=T.co,b=r.lines.find(l=>l.pv[0]===u),x=
   if(x&&b.mate==null){if(sb>=150&&sx<60){if(!alt)o.push(C.onlyW)}else if(sb>-90&&sx<-170)o.push(C.onlyH)}
   return o.join(C.sp)}
 // Чем плох ход: fen — до него, l — лучший ответ соперника (после хода), sol — верный ход
-function wrongWhy(fen,mv,l,sol,row){const C=T.co,N=T.mvd.n.c,c0=new Chess(fen),a=posC(c0),c=new Chess(fen),m=c.move(mv),z=posC(c),me=m.color,foe=me==='w'?'b':'w';
+function wrongWhy(fen,mv,l,sol,row){VSEED=seedOf(fen.split(' ',2).join('')+(mv.from||mv)+(mv.to||''));const C=T.co,N=T.mvd.n.c,c0=new Chess(fen),a=posC(c0),c=new Chess(fen),m=c.move(mv),z=posC(c),me=m.color,foe=me==='w'?'b':'w';
   if(c.isStalemate())return{t:C.stale,ar:null};if(!l||!l.pv||!l.pv[0])return{t:'',ar:null};
   const f1=c.fen(),r=new Chess(f1).move(uci(l.pv[0])),y=nt(r.san),ar=[r.from,r.to,'r'],out=(...x)=>({t:x.filter(Boolean).join(C.sp),ar}),s=Engine.score(l);
   const flip=()=>{const f=fen.split(' ');f[1]=foe;f[3]='-';try{const d=new Chess(f.join(' '));return d.inCheck()?null:d}catch{return null}},had=san=>{const d=flip();if(!d)return false;try{const x=d.move({from:r.from,to:r.to,promotion:r.promotion});return san==='#'?d.isCheckmate():!!x.captured}catch{return false}};

@@ -18,7 +18,7 @@ const Odd={
     this.load().then(()=>{if(!dead.v)this.next()},()=>{if(!dead.v)this.msg(T.z.fail,'bad')})},
   frame(root,k,xq=false){const t=T.odd.k[k];
     root.innerHTML=playView(`${taskTabs(1)}<div class="bar-top"><h1>${t.n}</h1><p id="x-cnt"></p></div>`,`<div class="msg" id="x-msg" aria-live="polite"></div><div class="opts" id="o-o"></div><div id="o-s"></div><div class="tools" id="x-tools"></div><p class="idea">${t.d}</p><p class="crumb"><a href="#special">${T.odd.t}</a></p>`,'tasks');
-    this.b=new Board($('.bd',root),xq?{nc:9,nr:10}:{});this.xq=xq;if(this.framed)fillAds(root);this.framed=true},
+    this.b=new Board($('.bd',root),xq?{nc:9,nr:10}:{});this.xq=xq;if(this.framed){fillAds(root);Ref.add('u-'+k)}this.framed=true},
   st(){return S.u[this.k]||(S.u[this.k]={i:0,n:0,ok:0})},
   cnt(){const s=this.st();$('#x-cnt').textContent=T.odd.of(s.i%this.D[this.k].length+1,this.D[this.k].length)},
   // Следующее задание вида; итог засчитывается один раз
@@ -32,7 +32,7 @@ const Odd={
   finish(html){if(this.fin)return;this.fin=true;clearTimeout(this.tm);const s=this.st(),L=this.D[this.k],clean=!this.gave&&!this.bad&&!this.hinted;s.n++;if(!this.gave)s.ok=Math.min(L.length,s.ok+(s.i<L.length?1:0));s.i++;save();
     this.b.movable='';this.b.onTap=()=>{};this.b.paint();$('#o-o').innerHTML='';const last=s.i%L.length===0;
     this.msg(`<p><b>${this.gave?T.odd.ans:T.odd.right}</b> ${html}</p>${last?`<p>${T.odd.done}</p>`:''}`,this.gave?'':clean?'ok':'ok');
-    this.tools([['u-next',T.odd.more,'btn-gold']]);$('#u-next').onclick=()=>{if(this.mix){let k;do k=rnd(ODD_K);while(k===this.k);location.hash='u-'+k}else{if(this.k==='old')this.next();else this.next()}};$('#u-next').focus({preventScroll:true})},
+    this.tools([['u-next',T.odd.more,'btn-gold']]);$('#u-next').onclick=()=>{if(this.mix){let k;do k=rnd(ODD_K);while(k===this.k);location.hash='u-'+k}else{if(this.k==='old')this.next();else this.next()}};$('#u-next').focus({preventScroll:true});if(!this.gave){Flow.win(this.b,1);Flow.next($('#u-next'),{len:html.replace(/<[^>]+>/g,'').length})}},
   // Поля вокруг короля, куда он не может уйти: видно, из чего сложен мат
   net(ch){const m=posC(ch).m,t=ch.turn(),k=Object.keys(m).find(s=>m[s][0]===t&&m[s][1]==='k'),o={};for(const x of [-1,0,1])for(const y of [-1,0,1]){const s=String.fromCharCode(k.charCodeAt(0)+x)+(+k[1]+y);if((x||y)&&/^[a-h][1-8]$/.test(s)&&!(m[s]&&m[s][0]===t))o[s]='goal'}this.b.mark(o)},
   steps(fen,L,head){stepList($('#o-s'),this.b,fen,L,{head:head?`<h3>${head}</h3>`:''})},

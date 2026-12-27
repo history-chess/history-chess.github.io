@@ -1,8 +1,8 @@
 // Поединки: исторические соперники от Цезаря до Морфи.
 // c — глава, e — эпоха, r — правила (c — обычные шахматы), lv — сила: рейтинг или уровень 0–2 для старинных правил,
-// conv — сила условная, set — набор фигур на этом экране, st — манера, bk — любимые начала, tol — чем готов поступиться ради манеры, up — прибавка, которая возмещает эту уступку (подобрана матчами).
+// set — набор фигур на этом экране, st — манера, bk — любимые начала, tol — чем готов поступиться ради манеры, up — прибавка, которая возмещает эту уступку (подобрана матчами).
 const DUELS=[
-  {id:'caesar',c:0,e:'europe',r:'c',lv:800,up:60,conv:1,set:'arena',st:{chk:3,fwd:2,cap:1},bk:{w:['e4 e5 Bc4','e4 c5 Bc4','d4 d5 c4'],b:['e4 e5','d4 d5']}},
+  {id:'caesar',c:0,e:'europe',r:'c',lv:800,up:60,set:'arena',st:{chk:3,fwd:2,cap:1},bk:{w:['e4 e5 Bc4','e4 c5 Bc4','d4 d5 c4'],b:['e4 e5','d4 d5']}},
   {id:'suntzu',c:0,e:'china',r:'china',lv:1,st:'wait'},
   {id:'alfonso',c:1,e:'europe',r:'europe',lv:1,st:'calm'},
   {id:'akbar',c:1,e:'india',r:'india',lv:1,st:'broad'},
@@ -12,12 +12,12 @@ const DUELS=[
   {id:'timur',c:1,e:'india',r:'shatranj',lv:1,st:'broad'},
   {id:'wen',c:1,e:'china',r:'china',lv:2,st:'hold'},
   {id:'suli',c:1,e:'india',r:'shatranj',lv:2,st:''},
-  {id:'charles',c:2,e:'europe',r:'c',lv:900,conv:1,set:'medieval',st:{k:5,fwd:1,castle:-4},tol:170,bk:{w:['e4 e5 f4'],b:['e4 e5','d4 d5']}},
-  {id:'teresa',c:2,e:'europe',r:'c',lv:1100,up:70,conv:1,set:'medieval',st:{q:2,chk:4},tol:90,bk:{w:['e4 e5 Qf3','e4 e5 Qh5'],b:['e4 e5','d4 d5']}},
-  {id:'lucena',c:2,e:'europe',r:'c',lv:1300,conv:1,set:'medieval',st:{dev:2,castle:3},bk:{w:['e4 e5 Nf3 Nc6 Bb5','e4 e5 Nf3 f6 Nxe5','e4 e5 Bc4'],b:['e4 e5 Nf3 Nc6','e4 e6 d4 d5','d4 d5']}},
-  {id:'lopez',c:2,e:'europe',r:'c',lv:1700,conv:1,set:'medieval',st:{cap:1,chk:1,fwd:1},up:30,bk:{w:['e4 e5 Nf3 Nc6 Bb5','e4 e5 f4 d6 Bc4','e4 e5 Nf3 d6 Bc4'],b:['e4 e5 Nf3 d6','e4 e5 Bc4 Nf6','d4 d5']}},
-  {id:'greco',c:2,e:'europe',r:'c',lv:1900,conv:1,set:'medieval',st:{sac:4,chk:2,fwd:1},tol:55,up:50,bk:{w:['e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3','e4 e5 f4 exf4 Bc4','e4 e6 d4 Nf6 Bd3'],b:['e4 e5 Nf3 Nc6 Bc4 Bc5','e4 e5 f4 exf4','e4 b6 d4 Bb7']}},
-  {id:'napoleon',c:2,e:'europe',r:'c',lv:1200,up:160,conv:1,st:{q:2,n:1,fwd:1,castle:-4},tol:80,bk:{w:['e4 e5 Qf3 Nc6 Bc4','e4 c5 Qf3','e4 e6 Qf3','Nc3 e5 Nf3'],b:['e4 Nf6','e4 e5 Nf3 Qf6','d4 d5']}},
+  {id:'charles',c:2,e:'europe',r:'c',lv:900,set:'medieval',st:{k:5,fwd:1,castle:-4},tol:170,bk:{w:['e4 e5 f4'],b:['e4 e5','d4 d5']}},
+  {id:'teresa',c:2,e:'europe',r:'c',lv:1100,up:70,set:'medieval',st:{q:2,chk:4},tol:90,bk:{w:['e4 e5 Qf3','e4 e5 Qh5'],b:['e4 e5','d4 d5']}},
+  {id:'lucena',c:2,e:'europe',r:'c',lv:1300,set:'medieval',st:{dev:2,castle:3},bk:{w:['e4 e5 Nf3 Nc6 Bb5','e4 e5 Nf3 f6 Nxe5','e4 e5 Bc4'],b:['e4 e5 Nf3 Nc6','e4 e6 d4 d5','d4 d5']}},
+  {id:'lopez',c:2,e:'europe',r:'c',lv:1700,set:'medieval',st:{cap:1,chk:1,fwd:1},up:30,bk:{w:['e4 e5 Nf3 Nc6 Bb5','e4 e5 f4 d6 Bc4','e4 e5 Nf3 d6 Bc4'],b:['e4 e5 Nf3 d6','e4 e5 Bc4 Nf6','d4 d5']}},
+  {id:'greco',c:2,e:'europe',r:'c',lv:1900,set:'medieval',st:{sac:4,chk:2,fwd:1},tol:55,up:50,bk:{w:['e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3','e4 e5 f4 exf4 Bc4','e4 e6 d4 Nf6 Bd3'],b:['e4 e5 Nf3 Nc6 Bc4 Bc5','e4 e5 f4 exf4','e4 b6 d4 Bb7']}},
+  {id:'napoleon',c:2,e:'europe',r:'c',lv:1200,up:160,st:{q:2,n:1,fwd:1,castle:-4},tol:80,bk:{w:['e4 e5 Qf3 Nc6 Bc4','e4 c5 Qf3','e4 e6 Qf3','Nc3 e5 Nf3'],b:['e4 Nf6','e4 e5 Nf3 Qf6','d4 d5']}},
   {id:'franklin',c:2,e:'europe',r:'c',lv:1600,up:45,st:{castle:6,quiet:1,sac:-3},bk:{w:['e4 e5 Nf3 Nc6 Bc4','d4 d5 Nf3'],b:['e4 e5 Nf3 Nc6','e4 e5 Bc4 Nf6','d4 d5']}},
   {id:'philidor',c:2,e:'europe',r:'c',lv:2350,st:{p:3},tol:22,bk:{w:['e4 e5 Bc4 Nf6 d3','e4 e5 Bc4 Bc5 c3','e4 c5 f4'],b:['e4 e5 Nf3 d6','e4 e5 Bc4 Nf6','d4 d5']}},
   {id:'turk',c:2,e:'europe',r:'c',lv:2100,set:'classic',st:{q:1,cap:1,chk:1},tol:22,bk:{w:['e4 e5 Bc4 Bc5 c3','e4 e5 Nf3 Nc6 Bc4'],b:['e4 e5 Qf3 Nc6 Bc4 Nf6','e4 e5 Nf3 Nc6','d4 d5']}},
@@ -32,7 +32,7 @@ const ALLD=[...DUELS,...MASTERS],duOf=id=>ALLD.find(d=>d.id===id),duP=d=>(d.m?T.
 const duOpen=d=>{const i=DUELS.indexOf(d);return i<1||!!S.du.w[d.id]||!!S.du.n[d.id]||DUELS.slice(0,i).every(x=>S.du.w[x.id]||(S.du.n[x.id]||0)>1)};
 const duNext=(D=DUELS)=>{const L=D.filter(d=>!S.du.w[d.id]&&duOpen(d));return (D===DUELS&&L.find(d=>(S.du.n[d.id]||0)<2))||L[0]},duWon=(D=DUELS)=>D.filter(d=>S.du.w[d.id]).length;
 const duLock=d=>{const i=DUELS.indexOf(d);return DUELS.slice(0,i).find(x=>!S.du.w[x.id]&&(S.du.n[x.id]||0)<2)||DUELS[i-1]};
-const duStr=(d,mine)=>d.m?String(mine?myLv():d.lv):d.r==='c'?mine?String(myLv()):(d.conv?T.du.conv:T.du.est)(d.lv):T.old.lv[mine?d.lv-1:d.lv].toLowerCase();
+const duStr=(d,mine)=>d.m?String(mine?myLv():d.lv):d.r==='c'?String(mine?myLv():d.lv):T.old.lv[mine?d.lv-1:d.lv].toLowerCase();
 const myLv=()=>clamp(Math.round(S.tr/50)*50,300,2500);
 const face=(d,c='')=>`<img class="face ${c}" src="${ROOT}img/${d.id}.svg" alt="" width="96" height="96" loading="lazy">`;
 const duelCard=d=>{const p=duP(d),o=duOpen(d),w=S.du.w[d.id];
@@ -83,17 +83,17 @@ const Duel={
 
   play(root,d){
     const p=duP(d),dead=this.dead,Q=!!d.m,D0=Q?MASTERS:DUELS,xq=d.r==='china',C=d.r==='c',U=T.old,E=T.era[d.r]||T.era.europe,set=d.r==='india'?'india':xq?'china':'c';
-    const R=d.r==='shatranj'?[E.r[0],...T.du.shr,E.r[3]]:E.r,mv0=d.r==='shatranj'?{...E.mv,p:T.era.india.mv.p}:E.mv;
+    const mv0=d.r==='shatranj'?{...E.mv,p:T.era.india.mv.p}:E.mv;
     root.innerHTML=playView(`<div class="bar-top"><h1>${p.n}</h1><p id="x-cnt"></p></div>`,
       `<div class="sp">${face(d)}<div id="d-say" aria-live="polite"></div></div>
        <div class="msg" id="x-msg" aria-live="polite"></div><div class="tools">${btn('x-hint',T.hint,'btn-line')}${btn('x-back',T.back,'btn-line')}${btn('x-res',T.t.resign,'btn-line')}</div>
-       <details class="rules who-is" open><summary><h2>${T.du.who}</h2></summary><p class="who-r">${p.y}${S.lang==='zh'?'，':', '}${p.r}${dot()}</p><p>${p.b}</p><dl><dt>${T.du.str}</dt><dd>${Q?`${d.lv}. ${T.ma.rec(d.rec[0].toLocaleString(T.loc),...d.rec.slice(1))}`:p.l}</dd><dt>${T.du.man}</dt><dd>${p.s}</dd>${Q?`<dt>${T.ma.first}</dt><dd class="fm">${d.f.map(([m,x])=>`<span>${nt(m)}</span><i style="--w:${x}%"></i><span>${x} %</span>`).join('')}</dd><dt>${T.ma.game}</dt><dd><a href="#mg-${d.id}">${T.gm['mg-'+d.id][0]}</a>, ${T.gm['mg-'+d.id][1]}</dd>`:''}</dl><p class="note">${Q?T.ma.note:T.du.note}</p></details>
-       ${C?'':`<details class="rules"><summary><h2>${U.rules}</h2></summary><ul>${R.map(x=>`<li>${x}</li>`).join('')}</ul></details>`}
+       <details class="rules who-is" open><summary><h2>${T.du.who}</h2></summary><p class="who-r">${p.y}${S.lang==='zh'?'，':', '}${p.r}${dot()}</p><p>${p.b}</p><dl><dt>${T.du.str}</dt><dd>${Q?`${d.lv}. ${T.ma.rec(d.rec[0].toLocaleString(T.loc),...d.rec.slice(1))}`:p.l}</dd><dt>${T.du.man}</dt><dd>${p.s}</dd>${Q?`<dt>${T.ma.first}</dt><dd class="fm">${d.f.map(([m,x])=>`<span>${nt(m)}</span><i style="--w:${x}%"></i><span>${x} %</span>`).join('')}</dd><dt>${T.ma.game}</dt><dd><a href="#mg-${d.id}">${T.gm['mg-'+d.id][0]}</a>, ${T.gm['mg-'+d.id][1]}</dd>`:''}</dl></details>
+       ${Rules.box(d.r)}
        <form class="setup" id="d-set"><h2>${T.t.nu}</h2><fieldset class="seg"><legend>${T.du.mode}</legend>${T.du.md.map((x,i)=>`<label><input type="radio" name="md" value="${i}"><span>${x}<small>${duStr(d,i)}</small></span></label>`).join('')}</fieldset>
        <fieldset class="seg"><legend>${T.t.col}</legend>${['w','b'].map((c,i)=>`<label><input type="radio" name="me" value="${c}"><span>${(xq?U.red:U.white)[i]}</span></label>`).join('')}</fieldset><button class="btn btn-gold">${T.t.go}</button></form>
        <p class="crumb"><a href="#${Q?'masters':'duels'}">${T.du.map}</a></p>`,'exercises');
     if(xq)this.signs(root);else if(!C)this.dress(root,d.r==='india'?ERAS[0]:ERAS[2]);else if(d.set)this.dress(root,{set:d.set});
-    const b=this.b=new Board($('.bd',root),xq?{nc:9,nr:10}:{}),form=$('#d-set');let g;
+    const b=this.b=new Board($('.bd',root),xq?{nc:9,nr:10}:{}),form=$('#d-set');let g;Rules.first(d.r);
 
     // Одна и та же обёртка над двумя наборами правил
     const G=C?{turn:()=>g.ch.turn(),n:()=>g.ch.history().length,
@@ -129,7 +129,7 @@ const Duel={
       D.n[d.id]=(D.n[d.id]||0)+1;if(won)D.w[d.id]=Math.max(D.w[d.id]||0,g.md?1:2);keep();
       const x=won?p.lose:r.w?p.win:Q?p.f[0]:p.draw;g.kind='end';put([].concat(x));
       const n=[...D0.slice(i+1),...D0.slice(0,i)].find(x=>!D.w[x.id]&&duOpen(x)),go=((won||(!Q&&D.n[d.id]>1))&&Camp.next('d-'+d.id))||(n&&(won||(!Q&&D.n[d.id]>1))?`<a class="btn btn-gold" href="#d-${n.id}">${T.x.next(duP(n).n)}</a>`:'');
-      this.msg(`<p><b>${r.w?won?U.won:U.lost:U.draw}</b> ${r.k||''}${!won&&!D.w[d.id]&&D.n[d.id]===2&&go?' '+T.du.pass:''}${won&&!n&&duWon(D0)===D0.length?' '+(Q?T.ma:T.du).all:''}</p>${told()}<div class="row">${go}${btn('x-again',T.du.again,go?'btn-line':'btn-gold')}</div>`,won?'ok':r.w?'bad':'');$('#x-again').onclick=()=>start(g.md,g.me)};
+      this.msg(`<p><b>${r.w?won?U.won:U.lost:U.draw}</b> ${r.k||''}${!won&&!D.w[d.id]&&D.n[d.id]===2&&go?' '+T.du.pass:''}${won&&!n&&duWon(D0)===D0.length?' '+(Q?T.ma:T.du).all:''}</p>${told()}<div class="row">${go}${btn('x-again',T.du.again,go?'btn-line':'btn-gold')}</div>`,won?'ok':r.w?'bad':'');$('#x-again').onclick=()=>start(g.md,g.me);if(won)Flow.win(b,3,{king:g.me==='w'?'b':'w',t:Camp.boss('d-'+d.id)?T.fl.camp:''})};
     const wake=()=>{if(C){const G0=g;g.pre=Engine.search(line(START,g.ch),{go:'movetime 350',mpv:2,tag:'d'}).catch(()=>null)}};
     const turn=async cont=>{keep();const r=G.over();if(r)return fin(r);
       if(G.turn()===g.me){wake();const l=g.h[g.h.length-1];

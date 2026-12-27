@@ -8,7 +8,9 @@ const Camp={
   past(k){return this.st(k)>0||(k.startsWith('d-')&&(S.du.n[k.slice(2)]||0)>1)},
   over(c){return c.rows[c.rows.length-1].some(k=>this.past(k))},
   open(c){return !c.need.length||c.need.some(id=>this.over(campOf(id)))||c.rows.flat().some(k=>S.cp.d[k])},
-  row(c,i){return this.open(c)&&(i===0||c.rows[i-1].some(k=>this.past(k)))},
+  row(c,i){return this.open(c)&&(i===0||c.rows.slice(i-1).some(r=>r.some(k=>this.past(k))))},
+  // последняя ступень кампании, по которой идут
+  boss(k){const c=campOf(S.cp.at);return !!c&&c.rows[c.rows.length-1].includes(k)},
   sum(c){const L=c.rows.flat();return[L.reduce((n,k)=>n+this.st(k),0),L.length*3]},
   // кампания, к которой относится страница: та, по которой идут, иначе первая подходящая
   home(k){const a=campOf(S.cp.at);return a&&campHas(a,k)?a:CAMPS.find(c=>campHas(c,k))},
@@ -34,14 +36,14 @@ const Camp={
   // рисунок ступени: портрет соперника или знак вида
   pic(k){if(k.startsWith('d-'))return face(duOf(k.slice(2)));const g={l:'<path d="M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v13"/>',p:'<path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"/>',m:'<path d="M13 2L5 14h6l-1 8 9-13h-6z"/>',r:'<path d="M12 3a9 9 0 1 1-8.500 6M3 3v6h6M12 7v5l4 2"/>'}[this.kind(k)];return `<svg class="kd" viewBox="0 0 24 24" aria-hidden="true">${g}</svg>`},
   world(root){const t=T.cp,G=[['india'],['baghdad','china'],['spain'],['renaissance'],['enlight'],['romantic'],['vienna','golden'],['coldwar'],['machines']];const all=CAMPS.map(c=>this.sum(c)).reduce((s,x)=>[s[0]+x[0],s[1]+x[1]],[0,0]);
-    root.innerHTML=`<article class="cat camp"><h1>${t.t}</h1><p class="lede">${t.l}</p><p class="cm-sum">${t.stars(...all)}</p><div class="road">${G.map(r=>`<div class="rd${r.length>1?' two':''}">${r.map(id=>this.card(campOf(id))).join('')}</div>`).join('')}</div></article>`},
+    root.innerHTML=`<article class="cat camp"><h1>${t.t}</h1><p class="lede">${t.l}</p>${campHow()}<p class="cm-sum">${t.stars(...all)}</p><div class="road">${G.map(r=>`<div class="rd${r.length>1?' two':''}">${r.map(id=>this.card(campOf(id))).join('')}</div>`).join('')}</div></article>`},
 
   page(root,c){S.cp.at=c.id;save();const t=T.cp,n=t.n[c.id],o=this.open(c),[a,b]=this.sum(c),go=this.goal(c),any=c.rows.flat().some(k=>this.past(k)),e=this.over(c);
     const node=(k,i,on)=>{const s=this.st(k),ds=s||this.past(k),last=i===c.rows.length-1;return `<a class="nd${on?'':' lock'}${ds?' did':''}${k===go?' here':''}${last?' boss':''}" href="#${k}"><span class="nd-p">${this.pic(k)}</span><span class="nd-t"><small>${last&&k.startsWith('d-')?t.boss:t.k[this.kind(k)]}</small><b>${titleOf(k)}</b><span>${this.sub(k)}</span></span>${on||s?this.stars(s,false):''}</a>`};
     root.innerHTML=`<article class="cat camp"><p class="crumb"><a href="#campaigns">${t.t}</a></p><h1>${n[0]}</h1><p class="cm-y">${n[1]}</p><p class="lede">${n[2]}</p>
       ${o?`<div class="row cm-go">${go?`<a class="btn btn-gold" href="#${go}">${any?t.cont:t.go}</a>`:''}<span class="cm-sum">${t.stars(a,b)}</span></div>`:`<p class="cm-lock">${t.lock(c.need.map(id=>`<a href="#c-${id}">${t.n[id][0]}</a>`))}</p>`}
-      ${e?`<p class="cm-end">${n[3]}</p>`:''}
-      <ol class="steps">${c.rows.map((r,i)=>{const on=this.row(c,i);return `<li class="${on?'on':''}${r.length>1?' fork':''}">${r.length>1?`<p class="fk">${t.or}</p>`:''}<div>${r.map(k=>node(k,i,on)).join('')}</div></li>`}).join('')}</ol>
+      ${e?`<p class="cm-end">${n[3]}</p>`:any?'':campHow()}
+      <ol class="stg">${c.rows.map((r,i)=>{const on=this.row(c,i);return `<li class="${on?'on':''}${r.length>1?' fork':''}">${r.length>1?`<p class="fk">${t.or}</p>`:''}<div>${r.map(k=>node(k,i,on)).join('')}</div></li>`}).join('')}</ol>
       ${CAMPS.some(x=>x.need.includes(c.id))?`<h2>${t.after}</h2><div class="road">${`<div class="rd two">${CAMPS.filter(x=>x.need.includes(c.id)).map(x=>this.card(x)).join('')}</div>`}</div>`:''}</article>`},
 
   // Строка «Кампания …, ступень …» на странице любой ступени
@@ -58,12 +60,12 @@ const Camp={
   // Старинная задача: мат по правилам своего времени, ходы соперника вынуждены или лучшие
   old(root,k){const D=OLDP[k],t=T.cp.p[k],xq=D.v==='china',e=ERAS[xq?1:D.v==='europe'?2:0],M=D.s.split(' '),need=(M.length+1)/2,dead=this.dead,set=D.v==='india'?'india':xq?'china':'c';let p,i,slips,shown,prev;
     root.innerHTML=playView(`<div class="bar-top"><h1>${t[0]}</h1><p id="x-cnt"></p></div>`,`<p class="idea"><b>${t[1]}.</b> ${t[2]}</p><div class="msg" id="x-msg" aria-live="polite"></div><div class="tools">${btn('x-hint',T.hint,'btn-line')}${btn('x-new',T.restart,'btn-line')}</div>
-      <details class="rules"><summary><h2>${T.old.rules}</h2></summary><ul>${(D.v==='shatranj'?[T.era.india.r[0],...T.du.shr,T.era.india.r[3]]:T.era[D.v].r).map(x=>`<li>${x}</li>`).join('')}</ul></details>`,'exercises');
+      ${Rules.box(D.v)}`,'exercises');Rules.first(D.v);
     if(xq)Era.signs.call(this,root);else Era.dress.call(this,root,e);const b=this.b=new Board($('.bd',root),xq?{nc:9,nr:10}:{}),find=u=>p.legal().find(z=>{const m=p.mv(z);return m.from+m.to===u}),me0=D.f.split(' ')[1],nm=T.era[D.v==='shatranj'?'india':D.v].nm;
     const draw=(l,a=true)=>{b.set(p.fen(),{last:l,check:p.check(),anim:a});$('#x-cnt').textContent=T.cp.mv(Math.min(Math.floor(i/2)+1,need),need)};
     const push=u=>{const x=find(u),tx=tellV(p,x,prev,set,i);const m=p.mv(x);p.make(x);prev=m.cap?m.to:null;i++;return tx};
-    const ask=(h='')=>{b.movable=me0;b.paint();this.msg(h+`<p><b>${T.cp.mate(xq?me0==='w'?T.old.red[0]:T.old.red[1]:T.old.white[me0==='w'?0:1],Math.ceil((M.length-i)/2))}</b></p>`)};
-    const end=tx=>{b.movable='';b.paint();const n=this.win(k,slips?slips<3?2:1:3);this.msg(`${this.stars(n)}<p>${tx}</p><p>${t[3]}</p><div class="row">${this.next(k)||`<a class="btn btn-gold" href="#c-${this.home(k).id}">${T.cp.n[this.home(k).id][0]}</a>`}${btn('x-again',T.again,'btn-line')}</div>`,'ok');$('#x-again').onclick=start};
+    const ask=(h='')=>{b.movable=me0;b.paint();this.msg(h+`<p><b>${T.cp.mate(xq?me0==='w'?T.old.red[0]:T.old.red[1]:T.old.white[me0==='w'?0:1],Math.ceil((M.length-i)/2))}</b></p>`+(h?'':`<p class="tk">${T.rl.task}</p>`))};
+    const end=tx=>{b.movable='';b.paint();const n=this.win(k,slips?slips<3?2:1:3);this.msg(`${this.stars(n)}<p>${tx}</p><p>${t[3]}</p><div class="row">${this.next(k)||`<a class="btn btn-gold" href="#c-${this.home(k).id}">${T.cp.n[this.home(k).id][0]}</a>`}${btn('x-again',T.again,'btn-line')}</div>`,'ok');$('#x-again').onclick=start;Flow.win(b,3,{stars:n,king:p.t>0?'w':'b'})};
     const start=()=>{clearTimeout(this.tm);p=new VPos(D.v,D.f);i=0;slips=0;shown=0;prev=null;b.mark();b.arrows([]);b.flip(me0==='w');draw(null,false);ask()};
     b.legal=s=>p.legal().map(m=>p.mv(m)).filter(m=>m.from===s);
     const base=b.pick.bind(b);b.pick=s=>{base(s);const x=b.pos[s];if(x&&b.movable){const mv=D.v==='shatranj'?{...T.era.india.mv}:T.era[D.v].mv;const el=$('#x-pc')||(()=>{const q=document.createElement('p');q.id='x-pc';q.className='note';$('#x-msg').after(q);return q})();el.innerHTML=`<b>${nm[x[1]]}</b> ${mv[x[1]]}`}};

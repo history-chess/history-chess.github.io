@@ -1,0 +1,2 @@
+global.window={LANG:{}};const [,,l,...K]=process.argv;require('/home/claude/site/lang/'+l+'.js');const T=window.LANG[l];const f=(o,p)=>{for(const k in o){const v=o[k];if(typeof v==='function')console.log(p+k+' = '+v.toString());else if(v&&typeof v==='object'&&!Array.isArray(v))f(v,p+k+'.');else console.log(p+k+' = '+JSON.stringify(v))}};
+for(const k of K){let o=T;for(const x of k.split('.'))o=o[x];typeof o==='object'&&!Array.isArray(o)?f(o,k+'.'):console.log(k+' = '+(typeof o==='function'?o.toString():JSON.stringify(o)))}

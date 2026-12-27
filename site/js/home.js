@@ -21,17 +21,19 @@ const Home={
     $('#m-copy').onclick=async()=>{const {seen,game,...x}=S,c=btoa(unescape(encodeURIComponent(JSON.stringify(x))));const m=$('#m-msg');try{await navigator.clipboard.writeText(c);m.textContent=T.h.copied}catch{$('#m-in').value=c;$('#m-in').select();m.textContent=T.h.manual}};
     $('#m-form').onsubmit=e=>{e.preventDefault();const m=$('#m-msg');try{const x=JSON.parse(decodeURIComponent(escape(atob($('#m-in').value.trim()))));if(typeof x.pr!=='number'||typeof x.tr!=='number')throw 0;const lg=S.lang;Object.assign(S,x,{lang:lg});useSkin(S.set.skin);save();m.textContent=T.h.loaded;this.stages()}catch{m.textContent=T.h.bad}};
   },
-  leave(){this.run&&this.run.stop();this.g&&this.g.stop();this.run=this.g=null;this.off=true},
+  leave(){clearInterval(this.cy);this.run&&this.run.stop();this.g&&this.g.stop();this.run=this.g=null;this.off=true},
   // Вызов с порога: доска ждёт первого хода, и партия с выбранной личностью начинается сразу
   foe(root){const L=['napoleon','caesar','teresa','lopez','greco','philidor','tolstoy'].map(duOf),d0=new Date,day=Math.floor(Date.UTC(d0.getFullYear(),d0.getMonth(),d0.getDate())/864e5),b=new Board($('.hero .bd',root));let d;
-    const pick=x=>{d=x;const p=duP(d);$('#h-foe').innerHTML=`${face(d,'big-f')}<div><b>${p.n}</b><span>${p.r}</span><q>${p.hi}</q></div>`;$('#h-go').setAttribute('href','#d-'+d.id);linkify($('#h-go').parentNode);$$('#h-foes button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.f===d.id))};
+    const pick=(x,auto)=>{d=x;const p=duP(d);$('#h-foe').setAttribute('aria-live',auto?'off':'polite');$('#h-foe').innerHTML=`${face(d,'big-f')}<div><b>${p.n}</b><span>${p.r}</span><q>${p.hi}</q></div>`;$('#h-go').setAttribute('href','#d-'+d.id);linkify($('#h-go').parentNode);$$('#h-foes button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.f===d.id));if(!Flow.calm())[...$('#h-foe').children].forEach((e,i)=>e.animate([{opacity:0,transform:i?'translateX(14px)':'scale(.8)'},{opacity:1,transform:'none'}],{duration:420,easing:Flow.EZ}))};
     $('#h-foes').innerHTML=L.map(x=>`<button type="button" data-f="${x.id}" aria-label="${duP(x).n}" title="${duP(x).n}">${face(x)}</button>`).join('');$('#h-foes').onclick=e=>{const x=e.target.closest('[data-f]');if(x)pick(duOf(x.dataset.f))};
-    const c=new Chess;b.set(START);b.movable='w';b.legal=legal(()=>c);b.paint();b.onMove=(f,t)=>{S.du.g[d.id]={md:S.du.md,me:'w',mv:[f+t],help:0};save();if(PATHS)nav.go('d-'+d.id);else location.hash='d-'+d.id};pick(Object.keys(S.du.n).length?L[day%L.length]:L[0])},
+    const c=new Chess;b.set(START);b.movable='w';b.legal=legal(()=>c);b.paint();b.onMove=(f,t)=>{S.du.g[d.id]={md:S.du.md,me:'w',mv:[f+t],help:0};save();if(PATHS)nav.go('d-'+d.id);else location.hash='d-'+d.id};pick(Object.keys(S.du.n).length?L[day%L.length]:L[0]);
+    // соперники сменяются сами, пока посетитель не тронул первый экран; один круг
+    clearInterval(this.cy);const hero=$('.hero',root),off=()=>clearInterval(this.cy);if(!Flow.calm()){let n=0;this.cy=setInterval(()=>{if(document.hidden)return;if(++n>L.length||!hero.isConnected)return off();pick(L[(L.indexOf(d)+1)%L.length],true)},5200);['pointerdown','pointermove','focusin','keydown'].forEach(e=>hero.addEventListener(e,off))}},
   async daily(root){this.off=false;const bl=a=>`<b>${a[0]}</b> ${a[1]} <a href="#tasks">${a[2]}</a>`;const b=new Board($('#h-day .bd',root)),m=(h,c)=>{const e=$('#h-msg');if(e)say(e,h,c)};b.set(START);m(T.h.day);
     let L;try{L=await load('daily')}catch{m(T.h.dayFail);return}if(this.off)return;
     const d=new Date,row=L[Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%L.length];const mate=row.themes.includes('b')?2:3,done=()=>S.day===today();
     const run=this.run=new Run(b,row,{hold:true,turn:x=>{if(run.i===1)g.lead=`<b>${T.h.day}${dot()}</b> ${T.h.dayTurn(run.me==='w',mate)}`;g.turn(x)},right:(x,f)=>g.right(x,f),step:()=>m(g.good,'ok'),wrong:(s,n,x,f)=>g.wrong(x,f),
-      end:()=>{S.day=today();save();g.ended=true;m(`${run.gave?'':g.good}<p>${bl(T.h.dayEnd)}</p>`,'ok')}});
+      end:()=>{S.day=today();save();g.ended=true;m(`${run.gave?'':g.good}<p>${bl(T.h.dayEnd)}</p>`,'ok');if(!run.gave)Flow.win(b,2)}});
     const g=this.g=new Guide({run,b,say:m,tag:'h'});g.box=()=>$('#h-msg');
     if(done()){run.i=0;b.set(row.fen,{anim:false});run.go(300).then(()=>{if(!this.off)m(bl(T.h.dayDone),'ok')})}else run.go(900)},
   prog(s){const all=[...s.ex,...s.op],n=all.filter(exDone).length,w=Object.entries(S.wins).some(([l,c])=>+l>=s.bot&&c);
@@ -46,6 +48,7 @@ const Home={
 };
 const view=$('#view');let active=null;
 function route(){
+  $$('.ru-w').forEach(d=>d.remove());
   const spot=/^#(path|eras)$/.test(location.hash)?location.hash.slice(1):'',h=keyHere(),known=EXERCISES.some(e=>e.id===h)||OPENINGS.some(o=>o.id===h);if(PATHS&&h&&location.hash)history.replaceState(null,'',urlOf(h));nav.here=h;
   if(active&&active.leave)active.leave();view.className='';
   let sec='';
@@ -53,23 +56,23 @@ function route(){
   else if(h==='tasks'||(h.startsWith('theme-')&&THEMES[h.slice(6)])){active=Tasks;sec='tasks';Tasks.render(view,h.slice(6)&&h!=='tasks'?h.slice(6):'')}
   else if(isOdd(h)){active=Odd;sec='tasks';Odd.open(view,h)}
   else if(h==='exercises'){active=Ex;sec='exercises';Ex.catalog(view)}
-  else if(isNew(h)){active=Era;sec='exercises';Era.open(view,h)}
+  else if(isNew(h)){active=Era;sec=Camp.at(h)||(GAMES.find(g=>g.id===h)||{}).cp?'camp':'exercises';Era.open(view,h)}
   else if(isCamp(h)){active=Camp;sec='camp';Camp.open_(view,h)}
-  else if(isDuel(h)){active=Duel;sec='masters';Duel.open(view,h)}
+  else if(isDuel(h)){active=Duel;sec=Camp.at(h)?'camp':'masters';Duel.open(view,h)}
   else if(isDrill(h)){active=Drill;sec='trainer';Drill.open(view,h)}
   else if(h==='history'||h.startsWith('hi-')){active=Hist;sec='history';Hist.open(view,h.slice(3)&&h!=='history'?h.slice(3):'')}
   else if(known){active=Ex;sec='exercises';Ex.open(view,h)}
   else{active=Home;view.className='is-home';Home.render(view)}
   $$('.nav a').forEach(a=>a.dataset.s===sec&&sec?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  if(h)Camp.strip(h);Seo.set(h);chromeLang();Ref.add(h);
+  if(h)Camp.strip(h);Seo.set(h);chromeLang();Ref.add(h);Music.page(h);
   if(window.hit)hit(active===Home?'home':h,sec||'home');
   fillAds();if(spot&&!h)$('#'+spot).scrollIntoView();else scrollTo(0,0);
 }
-addEventListener('hashchange',()=>{if(!T)return;const h=location.hash.slice(1);if(/^(path|eras)$/.test(h)&&active===Home)return $('#'+h).scrollIntoView();if(h==='view')return;if(PATHS&&!isKey(h))return;route()});
+addEventListener('hashchange',()=>{if(!T)return;const h=location.hash.slice(1);if(/^(path|eras)$/.test(h)&&active===Home)return $('#'+h).scrollIntoView();if(h==='view')return;if(PATHS&&!isKey(h))return;Flow.go(route)});
 // Шапка и подвал на текущем языке
 const LINKS=['https://database.lichess.org/#puzzles','https://github.com/nmrugg/stockfish.js','https://github.com/jhlywa/chess.js','https://github.com/maurimo/chess-art','https://github.com/rozim/ChessData','https://github.com/lichess-org/chess-openings','https://www.naturalearthdata.com/'];
 function chrome(){$$('.nav a').forEach(a=>{const i=['trainer','tasks','exercises','masters','history'].indexOf(a.dataset.s);a.textContent=i<0?T.cp.nav:T.nav[i]});$('.nav').setAttribute('aria-label',T.sections);$('.skip').textContent=T.skip;$$('.brand')[0].setAttribute('aria-label',T.home);
-  $('#foot').innerHTML=(T.foot+(T.loc==='zh'?'':' ')+T.foot3).replace(/\{(\d)\}/g,(_,n)=>`<a href="${LINKS[n-1]}">`).replace(/\{\/\}/g,'</a>');$('.ad-footer').setAttribute('aria-label',T.ad);footNav()}
+  $('#foot').innerHTML=(T.foot+(T.loc==='zh'?'':' ')+T.foot3).replace(/\{(\d)\}/g,(_,n)=>`<a href="${LINKS[n-1]}">`).replace(/\{\/\}/g,'</a>');$('.ad-footer').setAttribute('aria-label',T.ad);footNav();Music.show();$('#mus-btn').setAttribute('aria-label',T.mu.btn);let m=$('#foot-m');if(!m){m=document.createElement('p');m.id='foot-m';$('#foot').after(m)}m.innerHTML=T.mu.foot}
 // Ссылки на эту же страницу на других языках: в меню и внизу
 function chromeLang(){if(PATHS)$$('a[data-k]').forEach(a=>{if(!a.dataset.lang)a.setAttribute('href',urlOf(a.dataset.k))});$$('#lang [data-lang],#foot-l [data-lang]').forEach(a=>a.setAttribute('href',PATHS?urlOf(nav.here||'',a.dataset.lang):'#'+(nav.here||'')));
   const own=$(`#lang [data-lang=${S.lang}]`);$('#lang-btn').setAttribute('aria-label',`${T.langs}: ${$('span',own).textContent}`);$('#lang-now').textContent=S.lang.toUpperCase();$$('#lang [data-lang],#foot-l [data-lang]').forEach(b=>b.dataset.lang===S.lang?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}
@@ -88,4 +91,4 @@ function footNav(){const G=[[0,['trainer','openings','middlegame','endgame','kpk
 // Язык при первом входе берётся из браузера
 const guess=()=>{for(const x of navigator.languages||[]){const l=x.slice(0,2).toLowerCase();if(LANGS.includes(l))return l;if(['uk','be','kk'].includes(l))return 'ru'}return 'en'};
 window.LANG=window.LANG||{};useSkin(S.set.skin);
-getLang(langHere()||(LANGS.includes(S.lang)?S.lang:guess())).then(()=>{chrome();route();document.documentElement.classList.remove('wait-lang')},()=>{document.documentElement.classList.remove('wait-lang');view.innerHTML='<p class="msg" style="padding:2rem 16px">History Chess could not load. Check your connection and reload the page.</p>'});
+getLang(langHere()||(LANGS.includes(S.lang)?S.lang:guess())).then(()=>{chrome();route();Flow.enter();Music.init();document.documentElement.classList.remove('wait-lang')},()=>{document.documentElement.classList.remove('wait-lang');view.innerHTML='<p class="msg" style="padding:2rem 16px">History Chess could not load. Check your connection and reload the page.</p>'});

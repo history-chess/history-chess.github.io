@@ -5,7 +5,7 @@ $$('.nd,.cm,.foe,.hero-t,.stars,.nd b,.cm b').forEach(e=>{if(e.scrollWidth>e.cli
 with sync_playwright() as p:
     b=p.chromium.launch();n=bad=0
     for l in ['ru','en','de','it','hi','zh']:
-        g=b.new_context(locale=l).new_page();g.goto('http://127.0.0.1:8123/');g.wait_for_timeout(900)
+        g=b.new_context(reduced_motion='reduce',locale=l).new_page();g.add_init_script("localStorage['caissa-1']=localStorage['caissa-1']||JSON.stringify({rl:{india:1,shatranj:1,europe:1,china:1}})");g.goto('http://127.0.0.1:8123/');g.wait_for_timeout(900)
         for k in ['','campaigns','c-baghdad','c-renaissance','c-golden','c-machines','cl-wheel','cl-chi2','g-lopez','r-kasparov','d-harsha','duels']:
             g.evaluate("k=>{history.replaceState(null,'',k?'#'+k:location.pathname);nav.here=null;route()}",k);g.wait_for_timeout(200)
             for w in [320,360,393,430,560,768,820,960,1024,1280]:
