@@ -77,10 +77,14 @@ class Run{
 const SIZE={home:['970×250','320×100'],trainer:['300×250','300×250'],tasks:['300×250','300×250'],exercises:['970×90','320×100'],footer:['728×90','320×50']};
 const adBox=k=>`<aside class="ad ad-${k}" data-ad="${k}" aria-label="${esc((window.ADS||{}).label||T.ad)}"></aside>`;
 function fillAds(root=document){const A=window.ADS||{slots:{}};$$('[data-ad]',root).forEach(el=>{
-  const k=el.dataset.ad;let v=A.slots[k];if(Array.isArray(v))v=rnd(v);el.replaceChildren();
+  const k=el.dataset.ad;let v=A.slots[k];el.replaceChildren();
+  // на одной странице один и тот же баннер дважды не ставим
+  if(Array.isArray(v)){const on=$$('[data-ad]').filter(x=>x!==el&&x.isConnected&&x.children.length).map(x=>x.dataset.now),f=v.filter(x=>!on.includes(String(x)));v=rnd(f.length?f:v)}
+  el.dataset.now=typeof v==='string'?v:'';el.hidden=false;
   if(!v){el.hidden=!A.showEmpty;const p=document.createElement('p');p.className='ad-free';p.innerHTML=`<b>${T.adFree}</b><span class="wide">${SIZE[k][0]}</span><span class="slim">${SIZE[k][1]}</span>`;el.append(p);return}
   const l=document.createElement('small');l.textContent=A.label||T.ad;el.append(l);
-  if(v.html){const d=document.createElement('div');d.innerHTML=v.html;$$('script',d).forEach(o=>{const n=document.createElement('script');for(const a of o.attributes)n.setAttribute(a.name,a.value);n.textContent=o.textContent;o.replaceWith(n)});el.append(d)}
+  if(typeof v==='string')el.append(HOUSE.make(v,k));
+  else if(v.html){const d=document.createElement('div');d.innerHTML=v.html;$$('script',d).forEach(o=>{const n=document.createElement('script');for(const a of o.attributes)n.setAttribute(a.name,a.value);n.textContent=o.textContent;o.replaceWith(n)});el.append(d)}
   else{const a=document.createElement('a');a.href=v.href;a.target='_blank';a.rel='sponsored noopener';const i=new Image;i.src=v.img;i.alt=v.alt||'';a.append(i);el.append(a)}})}
 
 // Наборы фигур (css/set-*.css) и доски к ним (js/boards.js). Выбор спрятан в свёрнутой подвкладке под доской.
