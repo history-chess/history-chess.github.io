@@ -43,7 +43,7 @@ const trait=(m,ch)=>{const f={},me=m.color,rel=s=>me==='w'?+s[1]:9-s[1],big=m.pi
   return f};
 const traitSum=(st,m,ch)=>{const f=trait(m,ch);let s=0;for(const k in f)s+=st[k]||0;return s};
 // Дебютные книги великих шахматистов собраны из их партий: ход:число(ответы)
-const MBook={p:null,load(){return this.p||(this.p=fetch('data/books.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(()=>{this.p=null;return {}}))},
+const MBook={p:null,load(){return this.p||(this.p=fetch(ver('data/books.json')).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(()=>{this.p=null;return {}}))},
   parse(s){let i=0;const rec=()=>{const o={};while(i<s.length&&s[i]!==')'){if(s[i]===' '){i++;continue}let k='';while(i<s.length&&!' :()'.includes(s[i]))k+=s[i++];let n=1;if(s[i]===':'){i++;let d='';while(s[i]>='0'&&s[i]<='9')d+=s[i++];n=+d}let c=null;if(s[i]==='('){i++;c=rec();i++}o[k]=[n,c]}return o};return rec()},
   async pick(d,ch){const B=await this.load(),e=B[d.id];if(!e)return null;const side=ch.turn()==='w'?0:1;if(typeof e[side]==='string')e[side]=this.parse(e[side]);let o=e[side];for(const m of ch.history()){o=o&&o[m]&&o[m][1];if(!o)return null}
     const L=Object.entries(o),N=L.reduce((s,x)=>s+x[1][0],0);if(!L.length)return null;let r=Math.random()*N;for(const [m,v] of L){r-=v[0];if(r<=0)return{m,n:v[0]}}return null}};

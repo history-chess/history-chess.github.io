@@ -106,7 +106,7 @@ const Era={
   // Ход соперника считает отдельный поток; если его нет — сама страница
   ask(v,g,lv,st=''){const seen={};g.h.forEach(h=>seen[h.key]=(seen[h.key]||0)+1);const fen=g.p.fen(),t0=Date.now();
     const calc=()=>new Promise(r=>setTimeout(()=>r(vbest(v,fen,lv,seen,st)),30));
-    const run=()=>new Promise(ok=>{if(this.w===undefined||this.w===null)try{this.w=new Worker('js/variants.js')}catch{this.w=false}
+    const run=()=>new Promise(ok=>{if(this.w===undefined||this.w===null)try{this.w=new Worker(ver('js/variants.js'))}catch{this.w=false}
       if(!this.w)return calc().then(ok);const id=Math.random(),w=this.w,bad=()=>{clearTimeout(tm);w.removeEventListener('message',on);calc().then(ok)},on=x=>{if(x.data.id!==id)return;clearTimeout(tm);w.removeEventListener('message',on);ok(x.data.m)},tm=setTimeout(bad,6000);w.addEventListener('message',on);w.onerror=()=>{if(this.w===w)this.w=false;bad()};w.postMessage({id,v,fen,lv,seen,st})});
     return run().then(m=>wait(Math.max(0,450-(Date.now()-t0))).then(()=>m))},
 

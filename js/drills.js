@@ -6,7 +6,7 @@ S.od=S.od||{};S.kq=S.kq||{n:0,best:0};
 
 // Книга дебютов: позиция → ходы мастеров. Ключ — хеш первых трёх полей FEN.
 const Book={p:null,
-  load(){return this.p||(this.p=fetch('data/openbook.txt').then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).then(t=>{const M=new Map;for(const l of t.split('\n')){const i=l.indexOf(' '),[h,e]=l.slice(0,i).split('=');M.set(h,[e||'',l.slice(i+1)])}return M}).catch(e=>{this.p=null;throw e}))},
+  load(){return this.p||(this.p=fetch(ver('data/openbook.txt')).then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).then(t=>{const M=new Map;for(const l of t.split('\n')){const i=l.indexOf(' '),[h,e]=l.slice(0,i).split('=');M.set(h,[e||'',l.slice(i+1)])}return M}).catch(e=>{this.p=null;throw e}))},
   key(fen){let x=0x811c9dc5;const s=fen.split(' ').slice(0,3).join(' ');for(let i=0;i<s.length;i++)x=Math.imul(x^s.charCodeAt(i),0x01000193)>>>0;return x.toString(36)},
   at(M,fen){const e=M.get(this.key(fen));if(!e)return{eco:'',m:[]};let N=0;const m=e[1].split(' ').map(z=>{const k=z.match(/^([a-h][1-8][a-h][1-8])(\w+),(\d+),(\d+)$/),n=parseInt(k[2],36);N+=n;return{u:k[1],n,w:+k[3],d:+k[4]}});m.forEach(x=>x.p=100*x.n/N);return{eco:e[0],n:N,m}}};
 // Превращений в книге нет, поэтому ход всегда из четырёх знаков
@@ -89,7 +89,7 @@ const Drill={
       <h2>${t.gr}</h2><ul class="cards">${EXERCISES.filter(e=>e.k==='great').map(card).join('')}</ul>${adBox('exercises')}
       <h2>${t.th}</h2><p class="lede">${t.of(n,all.length)}${nx?`. <a href="#${nx.id}">${t.cont(nx.t)}</a>`:''}</p>${G.map(k=>`<h3>${T.exg[k]}</h3><ul class="cards">${EXERCISES.filter(e=>e.k===k).map(card).join('')}</ul>`).join('')}</article>`},
   // Король и пешка против короля: готовый итог полного перебора (вертикали a–d, остальное зеркально)
-  loadKPK(){return this.kt||(this.kt=fetch('data/kpk.txt').then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).then(t=>{const s=atob(t.trim()),B=Uint8Array.from(s,c=>c.charCodeAt(0)),wins=(tn,k,b,p)=>{if((p&7)>3){k^=7;b^=7;p^=7}const i=(((tn*64+k)*64+b)*24+((p>>3)-1)*4+(p&7));return !!(B[i>>3]>>(i&7)&1)};return wins}).catch(e=>{this.kt=null;throw e}))},
+  loadKPK(){return this.kt||(this.kt=fetch(ver('data/kpk.txt')).then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).then(t=>{const s=atob(t.trim()),B=Uint8Array.from(s,c=>c.charCodeAt(0)),wins=(tn,k,b,p)=>{if((p&7)>3){k^=7;b^=7;p^=7}const i=(((tn*64+k)*64+b)*24+((p>>3)-1)*4+(p&7));return !!(B[i>>3]>>(i&7)&1)};return wins}).catch(e=>{this.kt=null;throw e}))},
   kpk(root){const t=T.en,dead=this.dead,sq=i=>'abcdefgh'[i&7]+((i>>3)+1),no=s=>s.charCodeAt(0)-97+(+s[1]-1)*8;let q=null,wins;
     root.innerHTML=playView(`${subTabs(3)}<div class="bar-top"><h1>${t.qt}</h1><p id="x-cnt"></p></div>`,`<div class="msg" id="x-msg" aria-live="polite"></div><div class="tools" id="x-tools"></div><p class="idea">${t.ql}</p><p class="crumb"><a href="#endgame">${t.t}</a></p>`,'trainer');
     const b=this.b=new Board($('.bd',root));b.flip(true);

@@ -19,7 +19,9 @@ function useLang(l){T=LANG[l];S.lang=l;document.documentElement.lang=l==='zh'?'z
   for(const e of EXERCISES){[e.t,e.idea]=T.ex[e.id];e.g=T.exg[e.k]}
   for(const o of OPENINGS){const x=T.op[o.id];o.t=x[0];o.idea=x[1];o.lines=o.m.map((m,i)=>({m,n:x[2][i][0],c:x[2][i][1]}))}
   STAGES.forEach((s,i)=>[s.n,s.f]=T.st[i])}
-const loadScript=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.body.append(s)});
+// Номер версии файла (window.FV в index.html): после обновления браузер сразу берёт новый файл, а не старый из памяти
+const ver=p=>{const v=(window.FV||{})[p];return v?p+'?v='+v:p};
+const loadScript=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=ver(src);s.onload=ok;s.onerror=no;document.body.append(s)});
 const getLang=async l=>{if(!LANG[l])await loadScript('lang/'+l+'.js');useLang(l)};
 // Запись ходов на языке посетителя
 const nt=san=>{const s=san.replace(/[KQRBNO]/g,c=>c==='O'?(T.zero?'0':'O'):T.pc[c]);return T.eq?s:s.replace('=','')};
@@ -46,7 +48,7 @@ const gainText=({gain:g,top:t,pr})=>{const q=t==='q'||pr;if(g>=8&&(q||!t))return
 // Задачи: файлы по 100 пунктов рейтинга
 const bands={};
 const parse=t=>t.trim().split('\n').slice(1).map(l=>{const [id,fen,moves,rating,themes]=l.split(',');return{id,fen,moves:moves.split(' '),rating:+rating,themes:themes||''}});
-const load=f=>bands[f]||(bands[f]=fetch('data/'+f+'.csv').then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).then(parse).catch(e=>{delete bands[f];throw e}));
+const load=f=>bands[f]||(bands[f]=fetch(ver('data/'+f+'.csv')).then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).then(parse).catch(e=>{delete bands[f];throw e}));
 const band=r=>load('p'+clamp(Math.floor(r/100)*100,600,2600));
 
 // Доступные ходы для доски
@@ -89,7 +91,7 @@ function fillAds(root=document){const A=window.ADS||{slots:{}};$$('[data-ad]',ro
 
 // Наборы фигур (css/set-*.css) и доски к ним (js/boards.js). Выбор спрятан в свёрнутой подвкладке под доской.
 const SKINS=SET_GROUPS.flat();
-const skinCss=k=>{if(k!=='classic'&&!$('#set-'+k)){const l=document.createElement('link');l.id='set-'+k;l.rel='stylesheet';l.href=`css/set-${k}.css`;document.head.append(l)}};
+const skinCss=k=>{if(k!=='classic'&&!$('#set-'+k)){const l=document.createElement('link');l.id='set-'+k;l.rel='stylesheet';l.href=ver(`css/set-${k}.css`);document.head.append(l)}};
 const boardNo=k=>clamp((S.set.bd||{})[k]|0,0,BOARDS[k].length-1);
 const BVARS=['--sq-l','--sq-d','--co-l','--co-d','--hl','--tex'];
 const boardVars=b=>b?{'--sq-l':b.l,'--sq-d':b.d,'--co-l':shade(b.d),'--co-d':b.l,'--hl':b.h||'','--tex':b.t?TEX[b.t]:''}:{};

@@ -6,7 +6,7 @@ const taskTabs=k=>`<nav class="subs" aria-label="${T.nav[1]}">${['tasks','specia
 const isOdd=h=>h==='special'||(h.startsWith('u-')&&ODD_K.includes(h.slice(2)));
 const oddCards=(L=ODD_K)=>`<ul class="cards odd">${L.map(k=>{const v=S.u[k],n=(window.ODDN||{})[k];return `<li><a href="#u-${k}">${diagram(...oddCard[k])}<b>${T.odd.k[k].n}</b><span>${T.odd.k[k].d}</span>${v&&v.ok?`<em>${n?T.odd.of(v.ok,n):v.ok}</em>`:''}</a></li>`}).join('')}</ul>`;
 const Odd={
-  load(){return this.p||(this.p=fetch('data/odd.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(D=>{window.ODDN=Object.fromEntries(ODD_K.map(k=>[k,D[k].length]));return this.D=D}).catch(e=>{this.p=null;throw e}))},
+  load(){return this.p||(this.p=fetch(ver('data/odd.json')).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(D=>{window.ODDN=Object.fromEntries(ODD_K.map(k=>[k,D[k].length]));return this.D=D}).catch(e=>{this.p=null;throw e}))},
   open(root,h){this.root=root;this.dead={v:false};if(h==='special'){this.mix=false;return this.list(root)}this.show(h.slice(2))},
   leave(){if(this.dead)this.dead.v=true;clearTimeout(this.tm);Engine.cancel('u')},
   list(root){const draw=()=>{root.innerHTML=`<article class="cat">${taskTabs(1)}<h1 class="big-h">${T.odd.t}</h1><p class="lede">${T.odd.l}</p><p class="row odd-mix">${btn('u-mix',T.odd.mix,'btn-gold')}<span>${T.odd.mixL}</span></p>${oddCards(ODD_K.slice(0,5))}${adBox('exercises')}${oddCards(ODD_K.slice(5))}</article>`;$('#u-mix').onclick=()=>{this.mix=true;location.hash='u-'+rnd(ODD_K)}};
