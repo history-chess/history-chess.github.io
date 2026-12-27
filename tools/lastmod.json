@@ -1,0 +1,6246 @@
+{
+"/": [
+"43cba2388bde",
+"2026-12-27"
+],
+"/de/": [
+"6abbe0a59c1f",
+"2026-12-27"
+],
+"/de/board-vision/blindfold-calculation/": [
+"9ef097af539f",
+"2026-12-27"
+],
+"/de/board-vision/coordinates/": [
+"420d73cb12c4",
+"2026-12-27"
+],
+"/de/board-vision/every-check/": [
+"0cf1c6da2bc8",
+"2026-12-27"
+],
+"/de/board-vision/knights-route/": [
+"9b4d536c4ebe",
+"2026-12-27"
+],
+"/de/board-vision/what-is-hanging/": [
+"1982c4b42b41",
+"2026-12-27"
+],
+"/de/checkmates/bishop-and-knight-mate/": [
+"a9a0fc0155c8",
+"2026-12-27"
+],
+"/de/checkmates/queen-mate/": [
+"c451786c3585",
+"2026-12-27"
+],
+"/de/checkmates/rook-mate/": [
+"2a5973b903bb",
+"2026-12-27"
+],
+"/de/checkmates/two-bishop-mate/": [
+"508ef1af22a3",
+"2026-12-27"
+],
+"/de/checkmates/two-rook-ladder/": [
+"55350cd59553",
+"2026-12-27"
+],
+"/de/elo-calculator/": [
+"67ce7f096214",
+"2026-12-27"
+],
+"/de/endgame/": [
+"8a76c497b7c3",
+"2026-12-27"
+],
+"/de/endgame/alekhine-the-outside-passed-pawn/": [
+"10a48bf48272",
+"2026-12-27"
+],
+"/de/endgame/an-extra-bishop/": [
+"7d3d1c25961a",
+"2026-12-27"
+],
+"/de/endgame/an-extra-exchange/": [
+"1b9492b6a25e",
+"2026-12-27"
+],
+"/de/endgame/an-extra-pawn-in-a-knight-endgame/": [
+"66dbece96604",
+"2026-12-27"
+],
+"/de/endgame/an-extra-rook/": [
+"43e832053ecf",
+"2026-12-27"
+],
+"/de/endgame/bishop-against-rook/": [
+"c3ecfe9dc5ef",
+"2026-12-27"
+],
+"/de/endgame/botvinnik-the-rescue/": [
+"759d0c89fae4",
+"2026-12-27"
+],
+"/de/endgame/breakthrough/": [
+"602dbc8d4ec3",
+"2026-12-27"
+],
+"/de/endgame/capablanca-the-king-advances/": [
+"d6cb765c1990",
+"2026-12-27"
+],
+"/de/endgame/drawing-against-a-rooks-pawn/": [
+"ef69d7f491b0",
+"2026-12-27"
+],
+"/de/endgame/fischer-bishop-beats-knight/": [
+"28c4015c5865",
+"2026-12-27"
+],
+"/de/endgame/fischer-the-seventh-rank/": [
+"f8da4269e2b3",
+"2026-12-27"
+],
+"/de/endgame/holding-the-opposition/": [
+"bdf279ed7d1e",
+"2026-12-27"
+],
+"/de/endgame/key-squares/": [
+"24011baa06db",
+"2026-12-27"
+],
+"/de/endgame/king-and-pawn-win-or-draw/": [
+"a2a465d9acbc",
+"2026-12-27"
+],
+"/de/endgame/king-in-front-of-the-pawn/": [
+"d2cbd4727a63",
+"2026-12-27"
+],
+"/de/endgame/king-to-the-short-side/": [
+"7ea1d57a9732",
+"2026-12-27"
+],
+"/de/endgame/lucena-position-the-bridge/": [
+"df57d8ec40fc",
+"2026-12-27"
+],
+"/de/endgame/opponent-without-a-knight/": [
+"be91795d454f",
+"2026-12-27"
+],
+"/de/endgame/opponent-without-a-queen/": [
+"2bd94bde9516",
+"2026-12-27"
+],
+"/de/endgame/opponent-without-a-rook/": [
+"0d7f58c48734",
+"2026-12-27"
+],
+"/de/endgame/opposite-coloured-bishops-a-fortress/": [
+"6e70d6cd943d",
+"2026-12-27"
+],
+"/de/endgame/outside-passed-pawn/": [
+"d64a528f4b74",
+"2026-12-27"
+],
+"/de/endgame/philidor-position/": [
+"30c0d9d6ace0",
+"2026-12-27"
+],
+"/de/endgame/queen-against-a-pawn-on-the-seventh/": [
+"0e402ac25133",
+"2026-12-27"
+],
+"/de/endgame/queen-against-rook/": [
+"a750be13722d",
+"2026-12-27"
+],
+"/de/endgame/retis-study/": [
+"d17bb6e038df",
+"2026-12-27"
+],
+"/de/endgame/rook-against-pawn-cut-off-the-king/": [
+"13202a901bfd",
+"2026-12-27"
+],
+"/de/endgame/rook-against-rook-and-bishop/": [
+"291041fc7396",
+"2026-12-27"
+],
+"/de/endgame/rook-and-bishop-philidors-win/": [
+"98e4c3a238d0",
+"2026-12-27"
+],
+"/de/endgame/rook-behind-the-passed-pawn/": [
+"545c892e6cd9",
+"2026-12-27"
+],
+"/de/endgame/rubinstein-a-pawn-ending/": [
+"4f2b4abd3982",
+"2026-12-27"
+],
+"/de/endgame/saved-by-the-bishops-pawn/": [
+"cf543ea89635",
+"2026-12-27"
+],
+"/de/endgame/smyslov-a-rook-ending/": [
+"2f2ed1e404c3",
+"2026-12-27"
+],
+"/de/endgame/the-rule-of-the-square/": [
+"69ad76db4387",
+"2026-12-27"
+],
+"/de/endgame/the-saavedra-study/": [
+"1e313beccc54",
+"2026-12-27"
+],
+"/de/endgame/the-wrong-bishop/": [
+"ece8fbfc408b",
+"2026-12-27"
+],
+"/de/endgame/three-pawns-against-four/": [
+"fcee0ebddb51",
+"2026-12-27"
+],
+"/de/endgame/triangulation/": [
+"dd523d0e2037",
+"2026-12-27"
+],
+"/de/endgame/vancura-position/": [
+"10bc9daa028a",
+"2026-12-27"
+],
+"/de/exercises/": [
+"0f9a87c53a30",
+"2026-12-27"
+],
+"/de/figures/": [
+"97eab027bca4",
+"2026-12-27"
+],
+"/de/figures/akbar-the-great/": [
+"be58a2de088c",
+"2026-12-27"
+],
+"/de/figures/alfonso-x-the-wise/": [
+"8198ac3b29bc",
+"2026-12-27"
+],
+"/de/figures/as-suli/": [
+"3f46b2b375a1",
+"2026-12-27"
+],
+"/de/figures/benjamin-franklin/": [
+"f5cbc03cb5f3",
+"2026-12-27"
+],
+"/de/figures/charles-xii/": [
+"bed4838aad14",
+"2026-12-27"
+],
+"/de/figures/julius-caesar/": [
+"596ae4aaf8aa",
+"2026-12-27"
+],
+"/de/figures/leo-tolstoy/": [
+"22230f3ba30e",
+"2026-12-27"
+],
+"/de/figures/napoleon/": [
+"89c25c648db6",
+"2026-12-27"
+],
+"/de/figures/paul-morphy/": [
+"cdfc9577f593",
+"2026-12-27"
+],
+"/de/figures/philidor/": [
+"3e4871e3b79e",
+"2026-12-27"
+],
+"/de/figures/sun-tzu/": [
+"5a04b8e22ea0",
+"2026-12-27"
+],
+"/de/figures/teresa-of-avila/": [
+"64449aac518b",
+"2026-12-27"
+],
+"/de/figures/wen-tianxiang/": [
+"520585650124",
+"2026-12-27"
+],
+"/de/games/alekhine-reti-alekhine/": [
+"45eb0229329d",
+"2026-12-27"
+],
+"/de/games/anands-immortal/": [
+"24ba01492820",
+"2026-12-27"
+],
+"/de/games/botvinnik-bishop-to-a3/": [
+"9729f8791993",
+"2026-12-27"
+],
+"/de/games/capablanca-the-marshall-attack/": [
+"8be3c2c70a90",
+"2026-12-27"
+],
+"/de/games/chess-of-love/": [
+"7d11ba528e33",
+"2026-12-27"
+],
+"/de/games/chigorin-an-evans-gambit-in-havana/": [
+"5412c3386665",
+"2026-12-27"
+],
+"/de/games/euwe-the-pearl-of-zandvoort/": [
+"e9a68830338d",
+"2026-12-27"
+],
+"/de/games/fischer-the-game-of-the-century/": [
+"634a093b66c0",
+"2026-12-27"
+],
+"/de/games/grecos-attack/": [
+"8122e3e9e5b0",
+"2026-12-27"
+],
+"/de/games/lasker-two-bishop-sacrifices/": [
+"9bf02810ffea",
+"2026-12-27"
+],
+"/de/games/menchik-a-new-club-member/": [
+"aecd018a9e8c",
+"2026-12-27"
+],
+"/de/games/nimzowitsch-the-immortal-zugzwang/": [
+"caecc0dfdc81",
+"2026-12-27"
+],
+"/de/games/petrosian-queen-to-h8/": [
+"93912a285c7d",
+"2026-12-27"
+],
+"/de/games/smyslov-a-passed-pawn-instead-of-a-rook/": [
+"1412bdaf0b27",
+"2026-12-27"
+],
+"/de/games/steinitz-the-move-that-was-never-made/": [
+"caf65cdf1bdb",
+"2026-12-27"
+],
+"/de/games/tal-knight-to-f4/": [
+"05f49cc9a8d0",
+"2026-12-27"
+],
+"/de/games/the-chinese-immortal/": [
+"ea6a63166c50",
+"2026-12-27"
+],
+"/de/games/the-immortal-game/": [
+"1c63fb063f3d",
+"2026-12-27"
+],
+"/de/games/the-indian-defence/": [
+"fe9e888f0079",
+"2026-12-27"
+],
+"/de/games/the-king-hunt/": [
+"717e59fe3797",
+"2026-12-27"
+],
+"/de/games/the-opera-game/": [
+"f94da5fecf67",
+"2026-12-27"
+],
+"/de/history/": [
+"95e1702fbb45",
+"2026-12-27"
+],
+"/de/history/chess-in-paintings/": [
+"8dcb0ceb2140",
+"2026-12-27"
+],
+"/de/history/chess-piece-names/": [
+"ee5ee395db37",
+"2026-12-27"
+],
+"/de/history/chess-pieces/": [
+"ad9bbfaef15b",
+"2026-12-27"
+],
+"/de/history/china/": [
+"75d3f09d123a",
+"2026-12-27"
+],
+"/de/history/europe/": [
+"2bc10cbb1648",
+"2026-12-27"
+],
+"/de/history/guess-the-century/": [
+"16fa694fe1f0",
+"2026-12-27"
+],
+"/de/history/how-pieces-moved/": [
+"f245051444ce",
+"2026-12-27"
+],
+"/de/history/how-the-rules-changed/": [
+"00114f05efa8",
+"2026-12-27"
+],
+"/de/history/india/": [
+"ed587e0df103",
+"2026-12-27"
+],
+"/de/history/opening-statistics/": [
+"b39bd689f222",
+"2026-12-27"
+],
+"/de/history/spread-of-chess/": [
+"94bb94579619",
+"2026-12-27"
+],
+"/de/history/timeline/": [
+"3e943095f323",
+"2026-12-27"
+],
+"/de/history/wheat-and-chessboard/": [
+"da3a4b238b5d",
+"2026-12-27"
+],
+"/de/history/world-chess-champions/": [
+"d7f6109b05c1",
+"2026-12-27"
+],
+"/de/lessons/before-and-after-1475/": [
+"e2dff602631b",
+"2026-12-27"
+],
+"/de/lessons/castling/": [
+"e9eeedcae0bf",
+"2026-12-27"
+],
+"/de/lessons/check/": [
+"6dd845eebe09",
+"2026-12-27"
+],
+"/de/lessons/checkmate/": [
+"cc15f058e05e",
+"2026-12-27"
+],
+"/de/lessons/en-passant/": [
+"e49a867254c2",
+"2026-12-27"
+],
+"/de/lessons/minister-and-elephant/": [
+"5132ade6738e",
+"2026-12-27"
+],
+"/de/lessons/the-bishop/": [
+"b0278a8439b4",
+"2026-12-27"
+],
+"/de/lessons/the-first-moves/": [
+"659b891f1657",
+"2026-12-27"
+],
+"/de/lessons/the-king/": [
+"4afa3032afe4",
+"2026-12-27"
+],
+"/de/lessons/the-knight/": [
+"0478399f55e0",
+"2026-12-27"
+],
+"/de/lessons/the-pawn/": [
+"508d94cb3068",
+"2026-12-27"
+],
+"/de/lessons/the-pieces-of-xiangqi/": [
+"603a93cecdf6",
+"2026-12-27"
+],
+"/de/lessons/the-queen/": [
+"0fe7ecab10d7",
+"2026-12-27"
+],
+"/de/lessons/the-rook/": [
+"9a368b75d8e6",
+"2026-12-27"
+],
+"/de/lessons/what-pieces-are-worth/": [
+"9b7196ec982c",
+"2026-12-27"
+],
+"/de/middlegame/": [
+"f28e32a88211",
+"2026-12-27"
+],
+"/de/middlegame/a-break-in-the-centre/": [
+"d9def6aba1cf",
+"2026-12-27"
+],
+"/de/middlegame/a-piece-out-of-play/": [
+"27a3785d2ab3",
+"2026-12-27"
+],
+"/de/middlegame/a-square-for-the-knight/": [
+"b16ecb96488e",
+"2026-12-27"
+],
+"/de/middlegame/breaking-through-to-the-king/": [
+"649f756aedf8",
+"2026-12-27"
+],
+"/de/middlegame/castling-on-opposite-sides/": [
+"aef3401e972b",
+"2026-12-27"
+],
+"/de/middlegame/hanging-pawns/": [
+"f0b3c90680c3",
+"2026-12-27"
+],
+"/de/middlegame/space/": [
+"72937efc297e",
+"2026-12-27"
+],
+"/de/middlegame/the-blockade/": [
+"a5bf3552cb39",
+"2026-12-27"
+],
+"/de/middlegame/the-exchange-sacrifice/": [
+"80e4def6819e",
+"2026-12-27"
+],
+"/de/middlegame/the-isolated-pawn/": [
+"f04f35bd7fbf",
+"2026-12-27"
+],
+"/de/middlegame/the-minority-attack/": [
+"23455ae57233",
+"2026-12-27"
+],
+"/de/middlegame/the-open-file/": [
+"90b85704717c",
+"2026-12-27"
+],
+"/de/middlegame/the-two-bishops/": [
+"8baeab0b7466",
+"2026-12-27"
+],
+"/de/openings/": [
+"6acc8d701b1b",
+"2026-12-27"
+],
+"/de/openings/alapin-variation/": [
+"6b2fd922f1cd",
+"2026-12-27"
+],
+"/de/openings/alekhine-defence/": [
+"4de28b991bdc",
+"2026-12-27"
+],
+"/de/openings/benko-gambit/": [
+"60777fdc1c32",
+"2026-12-27"
+],
+"/de/openings/berlin-defence/": [
+"5cae9eb585b1",
+"2026-12-27"
+],
+"/de/openings/caro-kann-defence/": [
+"e0c88cd6cbd6",
+"2026-12-27"
+],
+"/de/openings/catalan-opening/": [
+"0123fd2531f7",
+"2026-12-27"
+],
+"/de/openings/closed-sicilian/": [
+"e265f2c979e7",
+"2026-12-27"
+],
+"/de/openings/dragon-variation/": [
+"40681d6d78b1",
+"2026-12-27"
+],
+"/de/openings/dutch-defence/": [
+"c5d85ecf96e5",
+"2026-12-27"
+],
+"/de/openings/english-opening/": [
+"bf3273089606",
+"2026-12-27"
+],
+"/de/openings/evans-gambit/": [
+"56fc7a11313e",
+"2026-12-27"
+],
+"/de/openings/four-knights-game/": [
+"f2d2b256c112",
+"2026-12-27"
+],
+"/de/openings/french-defence/": [
+"b74f0827d501",
+"2026-12-27"
+],
+"/de/openings/grunfeld-defence/": [
+"2042557ac1be",
+"2026-12-27"
+],
+"/de/openings/italian-game/": [
+"5f13802b5d39",
+"2026-12-27"
+],
+"/de/openings/kings-gambit/": [
+"7d5ba4c2e2d0",
+"2026-12-27"
+],
+"/de/openings/kings-indian-defence/": [
+"4ee8775cc5f0",
+"2026-12-27"
+],
+"/de/openings/lines/alapin-variation-against-the-sicilian/": [
+"9df11939a499",
+"2026-12-27"
+],
+"/de/openings/lines/caro-kann-defence/": [
+"4e7b240b2bea",
+"2026-12-27"
+],
+"/de/openings/lines/catalan-opening/": [
+"9f25cbaeb17f",
+"2026-12-27"
+],
+"/de/openings/lines/defending-against-scholars-mate/": [
+"ac9a4fcd2f7d",
+"2026-12-27"
+],
+"/de/openings/lines/french-defence/": [
+"e03edcf22401",
+"2026-12-27"
+],
+"/de/openings/lines/grunfeld-defence/": [
+"7723d6bc7b6f",
+"2026-12-27"
+],
+"/de/openings/lines/italian-game/": [
+"1f1aa55392c6",
+"2026-12-27"
+],
+"/de/openings/lines/kings-indian-defence/": [
+"57f77123a3a5",
+"2026-12-27"
+],
+"/de/openings/lines/london-system/": [
+"eec3d5576fd2",
+"2026-12-27"
+],
+"/de/openings/lines/nimzo-indian-defence/": [
+"9dd600e0c39d",
+"2026-12-27"
+],
+"/de/openings/lines/queens-gambit/": [
+"364f0f7745a4",
+"2026-12-27"
+],
+"/de/openings/lines/ruy-lopez/": [
+"f3961a53a78d",
+"2026-12-27"
+],
+"/de/openings/lines/scotch-game/": [
+"27cf92781799",
+"2026-12-27"
+],
+"/de/openings/lines/sicilian-najdorf-variation/": [
+"04179278ac62",
+"2026-12-27"
+],
+"/de/openings/lines/slav-defence/": [
+"d9977770033d",
+"2026-12-27"
+],
+"/de/openings/lines/two-knights-defence-meeting-ng5/": [
+"eb430fba0d6d",
+"2026-12-27"
+],
+"/de/openings/london-system/": [
+"766c0a522ec3",
+"2026-12-27"
+],
+"/de/openings/marshall-attack/": [
+"e36fdde096db",
+"2026-12-27"
+],
+"/de/openings/modern-benoni/": [
+"4e56d61b9355",
+"2026-12-27"
+],
+"/de/openings/najdorf-variation/": [
+"15732a3c2459",
+"2026-12-27"
+],
+"/de/openings/nimzo-indian-defence/": [
+"92484fed4e2f",
+"2026-12-27"
+],
+"/de/openings/petrovs-defence/": [
+"1b562ea3d767",
+"2026-12-27"
+],
+"/de/openings/philidor-defence/": [
+"aaed17eae2fd",
+"2026-12-27"
+],
+"/de/openings/pirc-defence/": [
+"030696a8a70a",
+"2026-12-27"
+],
+"/de/openings/queens-gambit-accepted/": [
+"9acd68c52da4",
+"2026-12-27"
+],
+"/de/openings/queens-gambit-declined/": [
+"7d05b994a2cf",
+"2026-12-27"
+],
+"/de/openings/queens-indian-defence/": [
+"960afd88d203",
+"2026-12-27"
+],
+"/de/openings/reti-opening/": [
+"3fca8eb17936",
+"2026-12-27"
+],
+"/de/openings/ruy-lopez/": [
+"3f8313df58f9",
+"2026-12-27"
+],
+"/de/openings/scandinavian-defence/": [
+"730672856caf",
+"2026-12-27"
+],
+"/de/openings/scheveningen-variation/": [
+"20d059678c10",
+"2026-12-27"
+],
+"/de/openings/scotch-game/": [
+"ba1f247bb951",
+"2026-12-27"
+],
+"/de/openings/semi-slav-defence/": [
+"ae58f45ef310",
+"2026-12-27"
+],
+"/de/openings/slav-defence/": [
+"fa8fe79eecde",
+"2026-12-27"
+],
+"/de/openings/sveshnikov-variation/": [
+"ad979c5b1cb2",
+"2026-12-27"
+],
+"/de/openings/taimanov-variation/": [
+"cbb40ffc1ba3",
+"2026-12-27"
+],
+"/de/openings/tarrasch-defence/": [
+"eac443a70139",
+"2026-12-27"
+],
+"/de/openings/two-knights-defence/": [
+"427d16dfc476",
+"2026-12-27"
+],
+"/de/openings/vienna-game/": [
+"3ca01c8e95d1",
+"2026-12-27"
+],
+"/de/play/": [
+"fdb73c8db269",
+"2026-12-27"
+],
+"/de/players/": [
+"f653327fee87",
+"2026-12-27"
+],
+"/de/players/alexander-alekhine/": [
+"635a09cfcb01",
+"2026-12-27"
+],
+"/de/players/aron-nimzowitsch/": [
+"a56d86ca1f33",
+"2026-12-27"
+],
+"/de/players/bobby-fischer/": [
+"3886203244ab",
+"2026-12-27"
+],
+"/de/players/emanuel-lasker/": [
+"11294819f8b0",
+"2026-12-27"
+],
+"/de/players/jose-raul-capablanca/": [
+"d2bc827a6fe8",
+"2026-12-27"
+],
+"/de/players/max-euwe/": [
+"6d5c7f4bb4dd",
+"2026-12-27"
+],
+"/de/players/mikhail-botvinnik/": [
+"f2d2b9cee5bc",
+"2026-12-27"
+],
+"/de/players/mikhail-chigorin/": [
+"0cc33da9c227",
+"2026-12-27"
+],
+"/de/players/mikhail-tal/": [
+"78ebaac7ed4a",
+"2026-12-27"
+],
+"/de/players/tigran-petrosian/": [
+"98d2a6a87e87",
+"2026-12-27"
+],
+"/de/players/vasily-smyslov/": [
+"48446e60595a",
+"2026-12-27"
+],
+"/de/players/vera-menchik/": [
+"696df868f6b3",
+"2026-12-27"
+],
+"/de/players/wilhelm-steinitz/": [
+"be0342351f2a",
+"2026-12-27"
+],
+"/de/puzzles/": [
+"e521049e30cb",
+"2026-12-27"
+],
+"/de/puzzles/advanced-pawn/": [
+"b4dab99775e2",
+"2026-12-27"
+],
+"/de/puzzles/attack-on-f2-and-f7/": [
+"a5e9aa48ff82",
+"2026-12-27"
+],
+"/de/puzzles/attraction/": [
+"85ff16f43f46",
+"2026-12-27"
+],
+"/de/puzzles/back-rank-mate/": [
+"0441f1202f84",
+"2026-12-27"
+],
+"/de/puzzles/bishop-endgame/": [
+"b08e8d320b51",
+"2026-12-27"
+],
+"/de/puzzles/clearance/": [
+"42089cdebcfb",
+"2026-12-27"
+],
+"/de/puzzles/deflection/": [
+"745c1ee651e6",
+"2026-12-27"
+],
+"/de/puzzles/discovered-attack/": [
+"1741d1fd5528",
+"2026-12-27"
+],
+"/de/puzzles/double-check/": [
+"80d2a272f1ef",
+"2026-12-27"
+],
+"/de/puzzles/en-passant/": [
+"c8b34b570dd7",
+"2026-12-27"
+],
+"/de/puzzles/endgame/": [
+"9fbbdbba4099",
+"2026-12-27"
+],
+"/de/puzzles/exposed-king/": [
+"865b454e525c",
+"2026-12-27"
+],
+"/de/puzzles/fork/": [
+"b5c417ffff5e",
+"2026-12-27"
+],
+"/de/puzzles/hanging-piece/": [
+"edb2191e1d65",
+"2026-12-27"
+],
+"/de/puzzles/in-between-move/": [
+"24babee024f2",
+"2026-12-27"
+],
+"/de/puzzles/interference/": [
+"3104238bc5a6",
+"2026-12-27"
+],
+"/de/puzzles/kingside-attack/": [
+"bb5f2a9c2d67",
+"2026-12-27"
+],
+"/de/puzzles/knight-endgame/": [
+"89466adba893",
+"2026-12-27"
+],
+"/de/puzzles/mate-in-1/": [
+"997a99e4df04",
+"2026-12-27"
+],
+"/de/puzzles/mate-in-2/": [
+"90c2cf07e2ca",
+"2026-12-27"
+],
+"/de/puzzles/mate-in-3/": [
+"a6c6d75a9b01",
+"2026-12-27"
+],
+"/de/puzzles/mate-in-4-or-more/": [
+"53e703993ba7",
+"2026-12-27"
+],
+"/de/puzzles/middlegame/": [
+"6c2ba1cab871",
+"2026-12-27"
+],
+"/de/puzzles/only-defence/": [
+"67fa47a1804e",
+"2026-12-27"
+],
+"/de/puzzles/opening-tactics/": [
+"319e0bbdfc9d",
+"2026-12-27"
+],
+"/de/puzzles/pawn-endgame/": [
+"0ab3a93fc395",
+"2026-12-27"
+],
+"/de/puzzles/pin/": [
+"40df8c786fdb",
+"2026-12-27"
+],
+"/de/puzzles/promotion/": [
+"c838754a5b30",
+"2026-12-27"
+],
+"/de/puzzles/queen-endgame/": [
+"983952beb454",
+"2026-12-27"
+],
+"/de/puzzles/queens-and-rooks/": [
+"aab5bf704f7e",
+"2026-12-27"
+],
+"/de/puzzles/quiet-move/": [
+"c65ea5450d74",
+"2026-12-27"
+],
+"/de/puzzles/removing-the-defender/": [
+"78df8353cc1d",
+"2026-12-27"
+],
+"/de/puzzles/rook-endgame/": [
+"afcea6ef7fcc",
+"2026-12-27"
+],
+"/de/puzzles/sacrifice/": [
+"67af97774244",
+"2026-12-27"
+],
+"/de/puzzles/skewer/": [
+"24458c6c3ba7",
+"2026-12-27"
+],
+"/de/puzzles/smothered-mate/": [
+"72579eec0650",
+"2026-12-27"
+],
+"/de/puzzles/special/": [
+"f2c3a0519617",
+"2026-12-27"
+],
+"/de/puzzles/special/count-the-exchange/": [
+"c6ec8f839b11",
+"2026-12-27"
+],
+"/de/puzzles/special/mate-by-old-rules/": [
+"58d66b0cc99d",
+"2026-12-27"
+],
+"/de/puzzles/special/place-the-piece/": [
+"c983da53fcdc",
+"2026-12-27"
+],
+"/de/puzzles/special/take-it-or-leave-it/": [
+"37c7ee89db7e",
+"2026-12-27"
+],
+"/de/puzzles/special/the-last-move/": [
+"d8d0132e2c06",
+"2026-12-27"
+],
+"/de/puzzles/special/what-is-the-threat/": [
+"5007232204e1",
+"2026-12-27"
+],
+"/de/puzzles/special/where-is-the-mistake/": [
+"b7c18717f450",
+"2026-12-27"
+],
+"/de/puzzles/special/who-has-to-go/": [
+"dba30cc2702a",
+"2026-12-27"
+],
+"/de/puzzles/special/why-this-move/": [
+"e65b934b8e8f",
+"2026-12-27"
+],
+"/de/puzzles/special/your-opponent-helps/": [
+"45934d8ed27c",
+"2026-12-27"
+],
+"/de/puzzles/trapped-piece/": [
+"623919bfb3e3",
+"2026-12-27"
+],
+"/de/puzzles/typical-mating-patterns/": [
+"661881fa1aa9",
+"2026-12-27"
+],
+"/de/puzzles/x-ray/": [
+"91f1366e5c7d",
+"2026-12-27"
+],
+"/de/puzzles/zugzwang/": [
+"2177e39234e6",
+"2026-12-27"
+],
+"/de/variants/chaturanga/": [
+"abde3cdb2cbb",
+"2026-12-27"
+],
+"/de/variants/chess-before-1475/": [
+"fb55ae90052c",
+"2026-12-27"
+],
+"/de/variants/xiangqi/": [
+"16040b693ffa",
+"2026-12-27"
+],
+"/en/": [
+"43cba2388bde",
+"2026-12-27"
+],
+"/en/board-vision/blindfold-calculation/": [
+"af89ff7f5d1b",
+"2026-12-27"
+],
+"/en/board-vision/coordinates/": [
+"40a883e77fbe",
+"2026-12-27"
+],
+"/en/board-vision/every-check/": [
+"78d72c5ee12c",
+"2026-12-27"
+],
+"/en/board-vision/knights-route/": [
+"58e6cc0a3d9f",
+"2026-12-27"
+],
+"/en/board-vision/what-is-hanging/": [
+"56ce80173eed",
+"2026-12-27"
+],
+"/en/checkmates/bishop-and-knight-mate/": [
+"c90fccd4e41a",
+"2026-12-27"
+],
+"/en/checkmates/queen-mate/": [
+"1ccdd1115d3c",
+"2026-12-27"
+],
+"/en/checkmates/rook-mate/": [
+"241d3bd8ccd8",
+"2026-12-27"
+],
+"/en/checkmates/two-bishop-mate/": [
+"a478e2d8fce7",
+"2026-12-27"
+],
+"/en/checkmates/two-rook-ladder/": [
+"cb88688408c3",
+"2026-12-27"
+],
+"/en/elo-calculator/": [
+"02fabdeb30e1",
+"2026-12-27"
+],
+"/en/endgame/": [
+"e5eeb31cee85",
+"2026-12-27"
+],
+"/en/endgame/alekhine-the-outside-passed-pawn/": [
+"9e2505cfa9c1",
+"2026-12-27"
+],
+"/en/endgame/an-extra-bishop/": [
+"81d0bb281d37",
+"2026-12-27"
+],
+"/en/endgame/an-extra-exchange/": [
+"0fbb31076117",
+"2026-12-27"
+],
+"/en/endgame/an-extra-pawn-in-a-knight-endgame/": [
+"f90ed38f8fd1",
+"2026-12-27"
+],
+"/en/endgame/an-extra-rook/": [
+"85897a9ae071",
+"2026-12-27"
+],
+"/en/endgame/bishop-against-rook/": [
+"e205382780ea",
+"2026-12-27"
+],
+"/en/endgame/botvinnik-the-rescue/": [
+"0eb89916f339",
+"2026-12-27"
+],
+"/en/endgame/breakthrough/": [
+"2650674c74e6",
+"2026-12-27"
+],
+"/en/endgame/capablanca-the-king-advances/": [
+"9e3a78aaed60",
+"2026-12-27"
+],
+"/en/endgame/drawing-against-a-rooks-pawn/": [
+"63c4c1eb1318",
+"2026-12-27"
+],
+"/en/endgame/fischer-bishop-beats-knight/": [
+"39de2a2ad8ba",
+"2026-12-27"
+],
+"/en/endgame/fischer-the-seventh-rank/": [
+"c4e0643cd2a2",
+"2026-12-27"
+],
+"/en/endgame/holding-the-opposition/": [
+"7107b1803fce",
+"2026-12-27"
+],
+"/en/endgame/key-squares/": [
+"b03af81b088a",
+"2026-12-27"
+],
+"/en/endgame/king-and-pawn-win-or-draw/": [
+"69f5b282f80c",
+"2026-12-27"
+],
+"/en/endgame/king-in-front-of-the-pawn/": [
+"86de4c05bdec",
+"2026-12-27"
+],
+"/en/endgame/king-to-the-short-side/": [
+"2be42d1a2521",
+"2026-12-27"
+],
+"/en/endgame/lucena-position-the-bridge/": [
+"1e47441569c8",
+"2026-12-27"
+],
+"/en/endgame/opponent-without-a-knight/": [
+"1206672b06a6",
+"2026-12-27"
+],
+"/en/endgame/opponent-without-a-queen/": [
+"501158f3cdd5",
+"2026-12-27"
+],
+"/en/endgame/opponent-without-a-rook/": [
+"32885611da4c",
+"2026-12-27"
+],
+"/en/endgame/opposite-coloured-bishops-a-fortress/": [
+"89ac251e3195",
+"2026-12-27"
+],
+"/en/endgame/outside-passed-pawn/": [
+"d58e4c856351",
+"2026-12-27"
+],
+"/en/endgame/philidor-position/": [
+"c56a76114c38",
+"2026-12-27"
+],
+"/en/endgame/queen-against-a-pawn-on-the-seventh/": [
+"083fe4560423",
+"2026-12-27"
+],
+"/en/endgame/queen-against-rook/": [
+"745fdab0425c",
+"2026-12-27"
+],
+"/en/endgame/retis-study/": [
+"16bcd5b79923",
+"2026-12-27"
+],
+"/en/endgame/rook-against-pawn-cut-off-the-king/": [
+"d5b592ccfe75",
+"2026-12-27"
+],
+"/en/endgame/rook-against-rook-and-bishop/": [
+"1f03fdf52caa",
+"2026-12-27"
+],
+"/en/endgame/rook-and-bishop-philidors-win/": [
+"4349cf31e328",
+"2026-12-27"
+],
+"/en/endgame/rook-behind-the-passed-pawn/": [
+"5d0a68703567",
+"2026-12-27"
+],
+"/en/endgame/rubinstein-a-pawn-ending/": [
+"7c4f4412a5ea",
+"2026-12-27"
+],
+"/en/endgame/saved-by-the-bishops-pawn/": [
+"148cc770a89d",
+"2026-12-27"
+],
+"/en/endgame/smyslov-a-rook-ending/": [
+"1c923ec67a51",
+"2026-12-27"
+],
+"/en/endgame/the-rule-of-the-square/": [
+"4d615c0e3151",
+"2026-12-27"
+],
+"/en/endgame/the-saavedra-study/": [
+"3f6e3b089395",
+"2026-12-27"
+],
+"/en/endgame/the-wrong-bishop/": [
+"29eab059bccf",
+"2026-12-27"
+],
+"/en/endgame/three-pawns-against-four/": [
+"0dc4551daab1",
+"2026-12-27"
+],
+"/en/endgame/triangulation/": [
+"96dd8732e68f",
+"2026-12-27"
+],
+"/en/endgame/vancura-position/": [
+"03a3b0ea2fe2",
+"2026-12-27"
+],
+"/en/exercises/": [
+"1e1d58fe6e85",
+"2026-12-27"
+],
+"/en/figures/": [
+"a86629a70bd2",
+"2026-12-27"
+],
+"/en/figures/akbar-the-great/": [
+"e172980e45e6",
+"2026-12-27"
+],
+"/en/figures/alfonso-x-the-wise/": [
+"383bb0428270",
+"2026-12-27"
+],
+"/en/figures/as-suli/": [
+"c85eda601201",
+"2026-12-27"
+],
+"/en/figures/benjamin-franklin/": [
+"9155abcd779d",
+"2026-12-27"
+],
+"/en/figures/charles-xii/": [
+"2325a744e8cb",
+"2026-12-27"
+],
+"/en/figures/julius-caesar/": [
+"c24834128daf",
+"2026-12-27"
+],
+"/en/figures/leo-tolstoy/": [
+"c81da8adafc3",
+"2026-12-27"
+],
+"/en/figures/napoleon/": [
+"c3c1db047b2a",
+"2026-12-27"
+],
+"/en/figures/paul-morphy/": [
+"42cbb4e226d3",
+"2026-12-27"
+],
+"/en/figures/philidor/": [
+"062168215f8e",
+"2026-12-27"
+],
+"/en/figures/sun-tzu/": [
+"5f1deba1719b",
+"2026-12-27"
+],
+"/en/figures/teresa-of-avila/": [
+"86290b642603",
+"2026-12-27"
+],
+"/en/figures/wen-tianxiang/": [
+"6ab89b520215",
+"2026-12-27"
+],
+"/en/games/alekhine-reti-alekhine/": [
+"91556b6db5eb",
+"2026-12-27"
+],
+"/en/games/anands-immortal/": [
+"980a8386bd1c",
+"2026-12-27"
+],
+"/en/games/botvinnik-bishop-to-a3/": [
+"b92ecf1d20fb",
+"2026-12-27"
+],
+"/en/games/capablanca-the-marshall-attack/": [
+"3ac30d0a4ae2",
+"2026-12-27"
+],
+"/en/games/chess-of-love/": [
+"e02ecb9f68b3",
+"2026-12-27"
+],
+"/en/games/chigorin-an-evans-gambit-in-havana/": [
+"8d9216263cf1",
+"2026-12-27"
+],
+"/en/games/euwe-the-pearl-of-zandvoort/": [
+"c8b0ff4b9332",
+"2026-12-27"
+],
+"/en/games/fischer-the-game-of-the-century/": [
+"b26f1118ae9a",
+"2026-12-27"
+],
+"/en/games/grecos-attack/": [
+"ec66e3ff7c94",
+"2026-12-27"
+],
+"/en/games/lasker-two-bishop-sacrifices/": [
+"b6ab9ed16248",
+"2026-12-27"
+],
+"/en/games/menchik-a-new-club-member/": [
+"56cc91f4d014",
+"2026-12-27"
+],
+"/en/games/nimzowitsch-the-immortal-zugzwang/": [
+"b1060bcd1661",
+"2026-12-27"
+],
+"/en/games/petrosian-queen-to-h8/": [
+"050d60068fb0",
+"2026-12-27"
+],
+"/en/games/smyslov-a-passed-pawn-instead-of-a-rook/": [
+"33b24557016a",
+"2026-12-27"
+],
+"/en/games/steinitz-the-move-that-was-never-made/": [
+"1c4d3913c6f1",
+"2026-12-27"
+],
+"/en/games/tal-knight-to-f4/": [
+"f00af523debf",
+"2026-12-27"
+],
+"/en/games/the-chinese-immortal/": [
+"e3c411fe36e3",
+"2026-12-27"
+],
+"/en/games/the-immortal-game/": [
+"8359de3ca4dd",
+"2026-12-27"
+],
+"/en/games/the-indian-defence/": [
+"313d8fa24a87",
+"2026-12-27"
+],
+"/en/games/the-king-hunt/": [
+"00d22f49bea8",
+"2026-12-27"
+],
+"/en/games/the-opera-game/": [
+"4989454dc15d",
+"2026-12-27"
+],
+"/en/history/": [
+"9e37308ec5a5",
+"2026-12-27"
+],
+"/en/history/chess-in-paintings/": [
+"175137314bae",
+"2026-12-27"
+],
+"/en/history/chess-piece-names/": [
+"b86007cf1fb6",
+"2026-12-27"
+],
+"/en/history/chess-pieces/": [
+"2b896d779946",
+"2026-12-27"
+],
+"/en/history/china/": [
+"3cbd731a2bd6",
+"2026-12-27"
+],
+"/en/history/europe/": [
+"963f6c11fb52",
+"2026-12-27"
+],
+"/en/history/guess-the-century/": [
+"fd69aaa14bff",
+"2026-12-27"
+],
+"/en/history/how-pieces-moved/": [
+"5fbbd47fbe98",
+"2026-12-27"
+],
+"/en/history/how-the-rules-changed/": [
+"bef86d02400a",
+"2026-12-27"
+],
+"/en/history/india/": [
+"1d9e673dd8ca",
+"2026-12-27"
+],
+"/en/history/opening-statistics/": [
+"cd578afd4b12",
+"2026-12-27"
+],
+"/en/history/spread-of-chess/": [
+"77cb3142cd6c",
+"2026-12-27"
+],
+"/en/history/timeline/": [
+"dada05d8544e",
+"2026-12-27"
+],
+"/en/history/wheat-and-chessboard/": [
+"d024977db338",
+"2026-12-27"
+],
+"/en/history/world-chess-champions/": [
+"e3b5ec1dea59",
+"2026-12-27"
+],
+"/en/lessons/before-and-after-1475/": [
+"434639dfc2db",
+"2026-12-27"
+],
+"/en/lessons/castling/": [
+"2e306196004c",
+"2026-12-27"
+],
+"/en/lessons/check/": [
+"b09de515bad3",
+"2026-12-27"
+],
+"/en/lessons/checkmate/": [
+"0c77ee3db7a8",
+"2026-12-27"
+],
+"/en/lessons/en-passant/": [
+"44ab66033f57",
+"2026-12-27"
+],
+"/en/lessons/minister-and-elephant/": [
+"ee04103d51a9",
+"2026-12-27"
+],
+"/en/lessons/the-bishop/": [
+"b15fae061352",
+"2026-12-27"
+],
+"/en/lessons/the-first-moves/": [
+"b5e2a830b245",
+"2026-12-27"
+],
+"/en/lessons/the-king/": [
+"749d1fb3587b",
+"2026-12-27"
+],
+"/en/lessons/the-knight/": [
+"e0afe9557b5f",
+"2026-12-27"
+],
+"/en/lessons/the-pawn/": [
+"5708fe3b8d95",
+"2026-12-27"
+],
+"/en/lessons/the-pieces-of-xiangqi/": [
+"841e5a6abc4a",
+"2026-12-27"
+],
+"/en/lessons/the-queen/": [
+"ba631ba25456",
+"2026-12-27"
+],
+"/en/lessons/the-rook/": [
+"f2828cf63559",
+"2026-12-27"
+],
+"/en/lessons/what-pieces-are-worth/": [
+"de274fde699b",
+"2026-12-27"
+],
+"/en/middlegame/": [
+"10d0c689ceec",
+"2026-12-27"
+],
+"/en/middlegame/a-break-in-the-centre/": [
+"0de9d5f95821",
+"2026-12-27"
+],
+"/en/middlegame/a-piece-out-of-play/": [
+"6af92ef7e5e5",
+"2026-12-27"
+],
+"/en/middlegame/a-square-for-the-knight/": [
+"f2893aefebc5",
+"2026-12-27"
+],
+"/en/middlegame/breaking-through-to-the-king/": [
+"8bcad325c3ac",
+"2026-12-27"
+],
+"/en/middlegame/castling-on-opposite-sides/": [
+"4cd9dcf93e21",
+"2026-12-27"
+],
+"/en/middlegame/hanging-pawns/": [
+"dfa880b02b8b",
+"2026-12-27"
+],
+"/en/middlegame/space/": [
+"582649e6f62d",
+"2026-12-27"
+],
+"/en/middlegame/the-blockade/": [
+"adb01ae6903b",
+"2026-12-27"
+],
+"/en/middlegame/the-exchange-sacrifice/": [
+"442a623a08ba",
+"2026-12-27"
+],
+"/en/middlegame/the-isolated-pawn/": [
+"2a6e592a1f86",
+"2026-12-27"
+],
+"/en/middlegame/the-minority-attack/": [
+"71cc66b136db",
+"2026-12-27"
+],
+"/en/middlegame/the-open-file/": [
+"e82c71a3d061",
+"2026-12-27"
+],
+"/en/middlegame/the-two-bishops/": [
+"5ef88ad57394",
+"2026-12-27"
+],
+"/en/openings/": [
+"c235b2d2f321",
+"2026-12-27"
+],
+"/en/openings/alapin-variation/": [
+"b39156ea5f11",
+"2026-12-27"
+],
+"/en/openings/alekhine-defence/": [
+"590b4fb888c4",
+"2026-12-27"
+],
+"/en/openings/benko-gambit/": [
+"c96365f6febf",
+"2026-12-27"
+],
+"/en/openings/berlin-defence/": [
+"b76d40e1ce48",
+"2026-12-27"
+],
+"/en/openings/caro-kann-defence/": [
+"04849d73868c",
+"2026-12-27"
+],
+"/en/openings/catalan-opening/": [
+"6efa8071a7a5",
+"2026-12-27"
+],
+"/en/openings/closed-sicilian/": [
+"607aa8a626d9",
+"2026-12-27"
+],
+"/en/openings/dragon-variation/": [
+"df8a891699cc",
+"2026-12-27"
+],
+"/en/openings/dutch-defence/": [
+"7127def6c69d",
+"2026-12-27"
+],
+"/en/openings/english-opening/": [
+"e790f176789a",
+"2026-12-27"
+],
+"/en/openings/evans-gambit/": [
+"005caf2fa45c",
+"2026-12-27"
+],
+"/en/openings/four-knights-game/": [
+"b1913674c1ef",
+"2026-12-27"
+],
+"/en/openings/french-defence/": [
+"0baf158fefa6",
+"2026-12-27"
+],
+"/en/openings/grunfeld-defence/": [
+"e3e904a671fc",
+"2026-12-27"
+],
+"/en/openings/italian-game/": [
+"6c8b8ed7f248",
+"2026-12-27"
+],
+"/en/openings/kings-gambit/": [
+"f3a0e123e0b3",
+"2026-12-27"
+],
+"/en/openings/kings-indian-defence/": [
+"ae8d11076fd0",
+"2026-12-27"
+],
+"/en/openings/lines/alapin-variation-against-the-sicilian/": [
+"4db58f276792",
+"2026-12-27"
+],
+"/en/openings/lines/caro-kann-defence/": [
+"b18a426b84d7",
+"2026-12-27"
+],
+"/en/openings/lines/catalan-opening/": [
+"53addde6c180",
+"2026-12-27"
+],
+"/en/openings/lines/defending-against-scholars-mate/": [
+"a88a48a603eb",
+"2026-12-27"
+],
+"/en/openings/lines/french-defence/": [
+"7886e56d146d",
+"2026-12-27"
+],
+"/en/openings/lines/grunfeld-defence/": [
+"66ac79c467fb",
+"2026-12-27"
+],
+"/en/openings/lines/italian-game/": [
+"3d1a7a5f9dbd",
+"2026-12-27"
+],
+"/en/openings/lines/kings-indian-defence/": [
+"1cdaddaa44f9",
+"2026-12-27"
+],
+"/en/openings/lines/london-system/": [
+"d54e229a5ed6",
+"2026-12-27"
+],
+"/en/openings/lines/nimzo-indian-defence/": [
+"ca8ab7241a78",
+"2026-12-27"
+],
+"/en/openings/lines/queens-gambit/": [
+"1c2859aa4f41",
+"2026-12-27"
+],
+"/en/openings/lines/ruy-lopez/": [
+"4e88d3e6fe9f",
+"2026-12-27"
+],
+"/en/openings/lines/scotch-game/": [
+"2938e50ccc91",
+"2026-12-27"
+],
+"/en/openings/lines/sicilian-najdorf-variation/": [
+"3332caefda46",
+"2026-12-27"
+],
+"/en/openings/lines/slav-defence/": [
+"8b5cebc4ff52",
+"2026-12-27"
+],
+"/en/openings/lines/two-knights-defence-meeting-ng5/": [
+"d076a4fe0361",
+"2026-12-27"
+],
+"/en/openings/london-system/": [
+"bda047379860",
+"2026-12-27"
+],
+"/en/openings/marshall-attack/": [
+"0558ec8ae818",
+"2026-12-27"
+],
+"/en/openings/modern-benoni/": [
+"da9276858b48",
+"2026-12-27"
+],
+"/en/openings/najdorf-variation/": [
+"23e1dfa9a24e",
+"2026-12-27"
+],
+"/en/openings/nimzo-indian-defence/": [
+"4d33f4202d61",
+"2026-12-27"
+],
+"/en/openings/petrovs-defence/": [
+"63c54f32bbd8",
+"2026-12-27"
+],
+"/en/openings/philidor-defence/": [
+"807d66a2262c",
+"2026-12-27"
+],
+"/en/openings/pirc-defence/": [
+"8416b905b375",
+"2026-12-27"
+],
+"/en/openings/queens-gambit-accepted/": [
+"6c46babc1b39",
+"2026-12-27"
+],
+"/en/openings/queens-gambit-declined/": [
+"2dcb7a1a5ed6",
+"2026-12-27"
+],
+"/en/openings/queens-indian-defence/": [
+"d6cbbb5d95fa",
+"2026-12-27"
+],
+"/en/openings/reti-opening/": [
+"0ca06d36d0ad",
+"2026-12-27"
+],
+"/en/openings/ruy-lopez/": [
+"6be796528f4f",
+"2026-12-27"
+],
+"/en/openings/scandinavian-defence/": [
+"3d833f2b3b16",
+"2026-12-27"
+],
+"/en/openings/scheveningen-variation/": [
+"2a62d4d0fd04",
+"2026-12-27"
+],
+"/en/openings/scotch-game/": [
+"1fb40878566d",
+"2026-12-27"
+],
+"/en/openings/semi-slav-defence/": [
+"20176a64442a",
+"2026-12-27"
+],
+"/en/openings/slav-defence/": [
+"859ff53237b6",
+"2026-12-27"
+],
+"/en/openings/sveshnikov-variation/": [
+"10665fa7f960",
+"2026-12-27"
+],
+"/en/openings/taimanov-variation/": [
+"769348fb709d",
+"2026-12-27"
+],
+"/en/openings/tarrasch-defence/": [
+"0d3618acb9bd",
+"2026-12-27"
+],
+"/en/openings/two-knights-defence/": [
+"ff4f89a3ff3d",
+"2026-12-27"
+],
+"/en/openings/vienna-game/": [
+"ede68de1a8fa",
+"2026-12-27"
+],
+"/en/play/": [
+"9bdd6b53acbb",
+"2026-12-27"
+],
+"/en/players/": [
+"4556f54910e1",
+"2026-12-27"
+],
+"/en/players/alexander-alekhine/": [
+"c8c79c9c8e00",
+"2026-12-27"
+],
+"/en/players/aron-nimzowitsch/": [
+"c98ab89b6462",
+"2026-12-27"
+],
+"/en/players/bobby-fischer/": [
+"30e008670fef",
+"2026-12-27"
+],
+"/en/players/emanuel-lasker/": [
+"341db50dcd01",
+"2026-12-27"
+],
+"/en/players/jose-raul-capablanca/": [
+"e17d38c21e92",
+"2026-12-27"
+],
+"/en/players/max-euwe/": [
+"5d727ef2f304",
+"2026-12-27"
+],
+"/en/players/mikhail-botvinnik/": [
+"3f0f747a354a",
+"2026-12-27"
+],
+"/en/players/mikhail-chigorin/": [
+"33e92db770ee",
+"2026-12-27"
+],
+"/en/players/mikhail-tal/": [
+"711b60b361a8",
+"2026-12-27"
+],
+"/en/players/tigran-petrosian/": [
+"79ddaef4af72",
+"2026-12-27"
+],
+"/en/players/vasily-smyslov/": [
+"3fe66ceebebf",
+"2026-12-27"
+],
+"/en/players/vera-menchik/": [
+"4e32b5956a06",
+"2026-12-27"
+],
+"/en/players/wilhelm-steinitz/": [
+"6e2e582aeb91",
+"2026-12-27"
+],
+"/en/puzzles/": [
+"fa566d7e188a",
+"2026-12-27"
+],
+"/en/puzzles/advanced-pawn/": [
+"29adcd4f35a9",
+"2026-12-27"
+],
+"/en/puzzles/attack-on-f2-and-f7/": [
+"f27562fa4da8",
+"2026-12-27"
+],
+"/en/puzzles/attraction/": [
+"64a7abc1dd4a",
+"2026-12-27"
+],
+"/en/puzzles/back-rank-mate/": [
+"2d4080171af1",
+"2026-12-27"
+],
+"/en/puzzles/bishop-endgame/": [
+"670d76ca8447",
+"2026-12-27"
+],
+"/en/puzzles/clearance/": [
+"36c73e3f13e1",
+"2026-12-27"
+],
+"/en/puzzles/deflection/": [
+"bc57704a3037",
+"2026-12-27"
+],
+"/en/puzzles/discovered-attack/": [
+"a0e858c612d3",
+"2026-12-27"
+],
+"/en/puzzles/double-check/": [
+"1bb867d5d814",
+"2026-12-27"
+],
+"/en/puzzles/en-passant/": [
+"80811bc6e77d",
+"2026-12-27"
+],
+"/en/puzzles/endgame/": [
+"524891c969be",
+"2026-12-27"
+],
+"/en/puzzles/exposed-king/": [
+"b251f1a1a156",
+"2026-12-27"
+],
+"/en/puzzles/fork/": [
+"15591f99c27f",
+"2026-12-27"
+],
+"/en/puzzles/hanging-piece/": [
+"3d748e4e4f40",
+"2026-12-27"
+],
+"/en/puzzles/in-between-move/": [
+"029fafbc5cf3",
+"2026-12-27"
+],
+"/en/puzzles/interference/": [
+"6c753c10e2f6",
+"2026-12-27"
+],
+"/en/puzzles/kingside-attack/": [
+"0a5f2a722eca",
+"2026-12-27"
+],
+"/en/puzzles/knight-endgame/": [
+"f6e55f373ff3",
+"2026-12-27"
+],
+"/en/puzzles/mate-in-1/": [
+"f486635d71aa",
+"2026-12-27"
+],
+"/en/puzzles/mate-in-2/": [
+"e4ece511f0da",
+"2026-12-27"
+],
+"/en/puzzles/mate-in-3/": [
+"a72afdb54d64",
+"2026-12-27"
+],
+"/en/puzzles/mate-in-4-or-more/": [
+"6dece000d67e",
+"2026-12-27"
+],
+"/en/puzzles/middlegame/": [
+"5b5cba58f6f8",
+"2026-12-27"
+],
+"/en/puzzles/only-defence/": [
+"19e9bb76feeb",
+"2026-12-27"
+],
+"/en/puzzles/opening-tactics/": [
+"46729168dccd",
+"2026-12-27"
+],
+"/en/puzzles/pawn-endgame/": [
+"d0e5a9be3fda",
+"2026-12-27"
+],
+"/en/puzzles/pin/": [
+"4a50e20900f6",
+"2026-12-27"
+],
+"/en/puzzles/promotion/": [
+"85c7182e64e1",
+"2026-12-27"
+],
+"/en/puzzles/queen-endgame/": [
+"78df6ddfc5bc",
+"2026-12-27"
+],
+"/en/puzzles/queens-and-rooks/": [
+"09be37ec9f14",
+"2026-12-27"
+],
+"/en/puzzles/quiet-move/": [
+"866d086b4a9d",
+"2026-12-27"
+],
+"/en/puzzles/removing-the-defender/": [
+"65065343d18f",
+"2026-12-27"
+],
+"/en/puzzles/rook-endgame/": [
+"9f5281da1ade",
+"2026-12-27"
+],
+"/en/puzzles/sacrifice/": [
+"c2eb931a1aa2",
+"2026-12-27"
+],
+"/en/puzzles/skewer/": [
+"3bc68c355f48",
+"2026-12-27"
+],
+"/en/puzzles/smothered-mate/": [
+"f837e9b1eaa7",
+"2026-12-27"
+],
+"/en/puzzles/special/": [
+"104188edb155",
+"2026-12-27"
+],
+"/en/puzzles/special/count-the-exchange/": [
+"fd097cf66186",
+"2026-12-27"
+],
+"/en/puzzles/special/mate-by-old-rules/": [
+"881c20db38f5",
+"2026-12-27"
+],
+"/en/puzzles/special/place-the-piece/": [
+"e0a1b8734c66",
+"2026-12-27"
+],
+"/en/puzzles/special/take-it-or-leave-it/": [
+"9fd96f23674d",
+"2026-12-27"
+],
+"/en/puzzles/special/the-last-move/": [
+"2d4693d58b89",
+"2026-12-27"
+],
+"/en/puzzles/special/what-is-the-threat/": [
+"339e4a5bcce5",
+"2026-12-27"
+],
+"/en/puzzles/special/where-is-the-mistake/": [
+"1da890a5045d",
+"2026-12-27"
+],
+"/en/puzzles/special/who-has-to-go/": [
+"2f3e318551d1",
+"2026-12-27"
+],
+"/en/puzzles/special/why-this-move/": [
+"b71d5506d488",
+"2026-12-27"
+],
+"/en/puzzles/special/your-opponent-helps/": [
+"be62da425204",
+"2026-12-27"
+],
+"/en/puzzles/trapped-piece/": [
+"8443129db726",
+"2026-12-27"
+],
+"/en/puzzles/typical-mating-patterns/": [
+"d53b0e5fb1fa",
+"2026-12-27"
+],
+"/en/puzzles/x-ray/": [
+"b9045a016951",
+"2026-12-27"
+],
+"/en/puzzles/zugzwang/": [
+"0aab29325b8b",
+"2026-12-27"
+],
+"/en/variants/chaturanga/": [
+"0467df4c2ef7",
+"2026-12-27"
+],
+"/en/variants/chess-before-1475/": [
+"30c64cb87345",
+"2026-12-27"
+],
+"/en/variants/xiangqi/": [
+"f93c7c004dff",
+"2026-12-27"
+],
+"/hi/": [
+"f4346fc79280",
+"2026-12-27"
+],
+"/hi/board-vision/blindfold-calculation/": [
+"16df116fce61",
+"2026-12-27"
+],
+"/hi/board-vision/coordinates/": [
+"1bb25fc9af53",
+"2026-12-27"
+],
+"/hi/board-vision/every-check/": [
+"ab8712cea36b",
+"2026-12-27"
+],
+"/hi/board-vision/knights-route/": [
+"3626a7d4eb4b",
+"2026-12-27"
+],
+"/hi/board-vision/what-is-hanging/": [
+"96577fbe4d3b",
+"2026-12-27"
+],
+"/hi/checkmates/bishop-and-knight-mate/": [
+"2cfcef7bab73",
+"2026-12-27"
+],
+"/hi/checkmates/queen-mate/": [
+"27b0b56cdc7b",
+"2026-12-27"
+],
+"/hi/checkmates/rook-mate/": [
+"3e8beccdd705",
+"2026-12-27"
+],
+"/hi/checkmates/two-bishop-mate/": [
+"10e1a4f53a81",
+"2026-12-27"
+],
+"/hi/checkmates/two-rook-ladder/": [
+"4b3aa260c3be",
+"2026-12-27"
+],
+"/hi/elo-calculator/": [
+"4e50a9df4447",
+"2026-12-27"
+],
+"/hi/endgame/": [
+"3488b533ffc7",
+"2026-12-27"
+],
+"/hi/endgame/alekhine-the-outside-passed-pawn/": [
+"27d050ed4ae9",
+"2026-12-27"
+],
+"/hi/endgame/an-extra-bishop/": [
+"c7fb3314a457",
+"2026-12-27"
+],
+"/hi/endgame/an-extra-exchange/": [
+"b7efa54c3e52",
+"2026-12-27"
+],
+"/hi/endgame/an-extra-pawn-in-a-knight-endgame/": [
+"9a831ee1acb7",
+"2026-12-27"
+],
+"/hi/endgame/an-extra-rook/": [
+"c4c37808725e",
+"2026-12-27"
+],
+"/hi/endgame/bishop-against-rook/": [
+"c9d18b36aef0",
+"2026-12-27"
+],
+"/hi/endgame/botvinnik-the-rescue/": [
+"7aeccb3ca61e",
+"2026-12-27"
+],
+"/hi/endgame/breakthrough/": [
+"b5dd89687251",
+"2026-12-27"
+],
+"/hi/endgame/capablanca-the-king-advances/": [
+"2b9d1b0bc274",
+"2026-12-27"
+],
+"/hi/endgame/drawing-against-a-rooks-pawn/": [
+"cf6164befadc",
+"2026-12-27"
+],
+"/hi/endgame/fischer-bishop-beats-knight/": [
+"680ebff87ca1",
+"2026-12-27"
+],
+"/hi/endgame/fischer-the-seventh-rank/": [
+"2ff044e95be0",
+"2026-12-27"
+],
+"/hi/endgame/holding-the-opposition/": [
+"64e8fa4960a9",
+"2026-12-27"
+],
+"/hi/endgame/key-squares/": [
+"3654a488fc99",
+"2026-12-27"
+],
+"/hi/endgame/king-and-pawn-win-or-draw/": [
+"88fc38bf5ff5",
+"2026-12-27"
+],
+"/hi/endgame/king-in-front-of-the-pawn/": [
+"9575873ec536",
+"2026-12-27"
+],
+"/hi/endgame/king-to-the-short-side/": [
+"5dcbe316888b",
+"2026-12-27"
+],
+"/hi/endgame/lucena-position-the-bridge/": [
+"edc8d3fa41c6",
+"2026-12-27"
+],
+"/hi/endgame/opponent-without-a-knight/": [
+"ad35b37f424e",
+"2026-12-27"
+],
+"/hi/endgame/opponent-without-a-queen/": [
+"6a2d0cbae0b0",
+"2026-12-27"
+],
+"/hi/endgame/opponent-without-a-rook/": [
+"b69bfc31f47f",
+"2026-12-27"
+],
+"/hi/endgame/opposite-coloured-bishops-a-fortress/": [
+"bdaf81f217fe",
+"2026-12-27"
+],
+"/hi/endgame/outside-passed-pawn/": [
+"497c140ff272",
+"2026-12-27"
+],
+"/hi/endgame/philidor-position/": [
+"ef9588812af0",
+"2026-12-27"
+],
+"/hi/endgame/queen-against-a-pawn-on-the-seventh/": [
+"5a83c1f9ad81",
+"2026-12-27"
+],
+"/hi/endgame/queen-against-rook/": [
+"6fcf32d06f2e",
+"2026-12-27"
+],
+"/hi/endgame/retis-study/": [
+"8eb628e8ab91",
+"2026-12-27"
+],
+"/hi/endgame/rook-against-pawn-cut-off-the-king/": [
+"78b57ac903fc",
+"2026-12-27"
+],
+"/hi/endgame/rook-against-rook-and-bishop/": [
+"c996dbaa9087",
+"2026-12-27"
+],
+"/hi/endgame/rook-and-bishop-philidors-win/": [
+"0191086003b7",
+"2026-12-27"
+],
+"/hi/endgame/rook-behind-the-passed-pawn/": [
+"8071b53c676b",
+"2026-12-27"
+],
+"/hi/endgame/rubinstein-a-pawn-ending/": [
+"97b114155080",
+"2026-12-27"
+],
+"/hi/endgame/saved-by-the-bishops-pawn/": [
+"6144c8356976",
+"2026-12-27"
+],
+"/hi/endgame/smyslov-a-rook-ending/": [
+"53834858ca8c",
+"2026-12-27"
+],
+"/hi/endgame/the-rule-of-the-square/": [
+"10c56a4acfbf",
+"2026-12-27"
+],
+"/hi/endgame/the-saavedra-study/": [
+"fca4d513c064",
+"2026-12-27"
+],
+"/hi/endgame/the-wrong-bishop/": [
+"f03e70c9c36f",
+"2026-12-27"
+],
+"/hi/endgame/three-pawns-against-four/": [
+"e78641979074",
+"2026-12-27"
+],
+"/hi/endgame/triangulation/": [
+"dfd6a03e184a",
+"2026-12-27"
+],
+"/hi/endgame/vancura-position/": [
+"cfad410d50ce",
+"2026-12-27"
+],
+"/hi/exercises/": [
+"6c5a0910f931",
+"2026-12-27"
+],
+"/hi/figures/": [
+"ab7adfbdafae",
+"2026-12-27"
+],
+"/hi/figures/akbar-the-great/": [
+"c0255177587d",
+"2026-12-27"
+],
+"/hi/figures/alfonso-x-the-wise/": [
+"8866c240b701",
+"2026-12-27"
+],
+"/hi/figures/as-suli/": [
+"dbbb0c676f24",
+"2026-12-27"
+],
+"/hi/figures/benjamin-franklin/": [
+"a51c5904b4f7",
+"2026-12-27"
+],
+"/hi/figures/charles-xii/": [
+"e96f883b5602",
+"2026-12-27"
+],
+"/hi/figures/julius-caesar/": [
+"334cc2999519",
+"2026-12-27"
+],
+"/hi/figures/leo-tolstoy/": [
+"b45756e2f039",
+"2026-12-27"
+],
+"/hi/figures/napoleon/": [
+"4263fa11988d",
+"2026-12-27"
+],
+"/hi/figures/paul-morphy/": [
+"1b381a29c359",
+"2026-12-27"
+],
+"/hi/figures/philidor/": [
+"c4592182c809",
+"2026-12-27"
+],
+"/hi/figures/sun-tzu/": [
+"f39bde5e84b3",
+"2026-12-27"
+],
+"/hi/figures/teresa-of-avila/": [
+"2ad405abf0b1",
+"2026-12-27"
+],
+"/hi/figures/wen-tianxiang/": [
+"9cb76bb01bb1",
+"2026-12-27"
+],
+"/hi/games/alekhine-reti-alekhine/": [
+"b1e03586d9f6",
+"2026-12-27"
+],
+"/hi/games/anands-immortal/": [
+"34f0a5bff829",
+"2026-12-27"
+],
+"/hi/games/botvinnik-bishop-to-a3/": [
+"909759dbe8d4",
+"2026-12-27"
+],
+"/hi/games/capablanca-the-marshall-attack/": [
+"3ad192869e89",
+"2026-12-27"
+],
+"/hi/games/chess-of-love/": [
+"c9832342cf3c",
+"2026-12-27"
+],
+"/hi/games/chigorin-an-evans-gambit-in-havana/": [
+"7d5288ebff87",
+"2026-12-27"
+],
+"/hi/games/euwe-the-pearl-of-zandvoort/": [
+"ecd65d2cf962",
+"2026-12-27"
+],
+"/hi/games/fischer-the-game-of-the-century/": [
+"e160f294d796",
+"2026-12-27"
+],
+"/hi/games/grecos-attack/": [
+"c0ca2ab8ed52",
+"2026-12-27"
+],
+"/hi/games/lasker-two-bishop-sacrifices/": [
+"a2a6705f20d4",
+"2026-12-27"
+],
+"/hi/games/menchik-a-new-club-member/": [
+"45b73ba3d3a6",
+"2026-12-27"
+],
+"/hi/games/nimzowitsch-the-immortal-zugzwang/": [
+"5adae826ea0f",
+"2026-12-27"
+],
+"/hi/games/petrosian-queen-to-h8/": [
+"f721431a0a11",
+"2026-12-27"
+],
+"/hi/games/smyslov-a-passed-pawn-instead-of-a-rook/": [
+"4d620f989697",
+"2026-12-27"
+],
+"/hi/games/steinitz-the-move-that-was-never-made/": [
+"b46fbbaa3391",
+"2026-12-27"
+],
+"/hi/games/tal-knight-to-f4/": [
+"250c7aa0e45f",
+"2026-12-27"
+],
+"/hi/games/the-chinese-immortal/": [
+"7041624cfbb8",
+"2026-12-27"
+],
+"/hi/games/the-immortal-game/": [
+"68ef20a2e995",
+"2026-12-27"
+],
+"/hi/games/the-indian-defence/": [
+"856899a077fb",
+"2026-12-27"
+],
+"/hi/games/the-king-hunt/": [
+"8328ed729e7f",
+"2026-12-27"
+],
+"/hi/games/the-opera-game/": [
+"cb3017ccb715",
+"2026-12-27"
+],
+"/hi/history/": [
+"de99563792b5",
+"2026-12-27"
+],
+"/hi/history/chess-in-paintings/": [
+"bb1b6746495d",
+"2026-12-27"
+],
+"/hi/history/chess-piece-names/": [
+"5851aa1f94aa",
+"2026-12-27"
+],
+"/hi/history/chess-pieces/": [
+"36f757637a42",
+"2026-12-27"
+],
+"/hi/history/china/": [
+"7111d2ebb2e6",
+"2026-12-27"
+],
+"/hi/history/europe/": [
+"ff5d6f1505f3",
+"2026-12-27"
+],
+"/hi/history/guess-the-century/": [
+"bd5b5802e029",
+"2026-12-27"
+],
+"/hi/history/how-pieces-moved/": [
+"70b54073a14f",
+"2026-12-27"
+],
+"/hi/history/how-the-rules-changed/": [
+"c9e4522e8193",
+"2026-12-27"
+],
+"/hi/history/india/": [
+"f684fc6ab91a",
+"2026-12-27"
+],
+"/hi/history/opening-statistics/": [
+"582ce07d4347",
+"2026-12-27"
+],
+"/hi/history/spread-of-chess/": [
+"a42117484047",
+"2026-12-27"
+],
+"/hi/history/timeline/": [
+"cfdc76d8304b",
+"2026-12-27"
+],
+"/hi/history/wheat-and-chessboard/": [
+"f6461c799284",
+"2026-12-27"
+],
+"/hi/history/world-chess-champions/": [
+"8ab598bb17ed",
+"2026-12-27"
+],
+"/hi/lessons/before-and-after-1475/": [
+"f19a7299999a",
+"2026-12-27"
+],
+"/hi/lessons/castling/": [
+"ed3be2da4cbb",
+"2026-12-27"
+],
+"/hi/lessons/check/": [
+"5b086d877909",
+"2026-12-27"
+],
+"/hi/lessons/checkmate/": [
+"b270daa8af6d",
+"2026-12-27"
+],
+"/hi/lessons/en-passant/": [
+"ede15a090c47",
+"2026-12-27"
+],
+"/hi/lessons/minister-and-elephant/": [
+"cb35cc271973",
+"2026-12-27"
+],
+"/hi/lessons/the-bishop/": [
+"aa9e457e716d",
+"2026-12-27"
+],
+"/hi/lessons/the-first-moves/": [
+"2ff0ee6ec77e",
+"2026-12-27"
+],
+"/hi/lessons/the-king/": [
+"1492c94a49d6",
+"2026-12-27"
+],
+"/hi/lessons/the-knight/": [
+"ba35fca099e6",
+"2026-12-27"
+],
+"/hi/lessons/the-pawn/": [
+"73552d5872e2",
+"2026-12-27"
+],
+"/hi/lessons/the-pieces-of-xiangqi/": [
+"d4f991226943",
+"2026-12-27"
+],
+"/hi/lessons/the-queen/": [
+"3ec1318434c2",
+"2026-12-27"
+],
+"/hi/lessons/the-rook/": [
+"aca40021627d",
+"2026-12-27"
+],
+"/hi/lessons/what-pieces-are-worth/": [
+"300fcc7d0b00",
+"2026-12-27"
+],
+"/hi/middlegame/": [
+"b569e7030d35",
+"2026-12-27"
+],
+"/hi/middlegame/a-break-in-the-centre/": [
+"a873d537c87c",
+"2026-12-27"
+],
+"/hi/middlegame/a-piece-out-of-play/": [
+"dfe8085fc337",
+"2026-12-27"
+],
+"/hi/middlegame/a-square-for-the-knight/": [
+"c1c5c1f41157",
+"2026-12-27"
+],
+"/hi/middlegame/breaking-through-to-the-king/": [
+"e0bf9f8e3c17",
+"2026-12-27"
+],
+"/hi/middlegame/castling-on-opposite-sides/": [
+"434f7e393995",
+"2026-12-27"
+],
+"/hi/middlegame/hanging-pawns/": [
+"3638ab5e5512",
+"2026-12-27"
+],
+"/hi/middlegame/space/": [
+"9ba2c7fc9a8a",
+"2026-12-27"
+],
+"/hi/middlegame/the-blockade/": [
+"666e1b01b890",
+"2026-12-27"
+],
+"/hi/middlegame/the-exchange-sacrifice/": [
+"680549b4da65",
+"2026-12-27"
+],
+"/hi/middlegame/the-isolated-pawn/": [
+"1d3a3bc0b3c8",
+"2026-12-27"
+],
+"/hi/middlegame/the-minority-attack/": [
+"9c17c62a097a",
+"2026-12-27"
+],
+"/hi/middlegame/the-open-file/": [
+"f173783198a2",
+"2026-12-27"
+],
+"/hi/middlegame/the-two-bishops/": [
+"e466025e0cd4",
+"2026-12-27"
+],
+"/hi/openings/": [
+"8c1732fb4587",
+"2026-12-27"
+],
+"/hi/openings/alapin-variation/": [
+"ff9f9bc73b96",
+"2026-12-27"
+],
+"/hi/openings/alekhine-defence/": [
+"55a64af3fd5e",
+"2026-12-27"
+],
+"/hi/openings/benko-gambit/": [
+"e0d91a1e06f2",
+"2026-12-27"
+],
+"/hi/openings/berlin-defence/": [
+"4d9746755f7e",
+"2026-12-27"
+],
+"/hi/openings/caro-kann-defence/": [
+"0822ca56546c",
+"2026-12-27"
+],
+"/hi/openings/catalan-opening/": [
+"ab117a39f20c",
+"2026-12-27"
+],
+"/hi/openings/closed-sicilian/": [
+"08a07e68931c",
+"2026-12-27"
+],
+"/hi/openings/dragon-variation/": [
+"65e861e38a7a",
+"2026-12-27"
+],
+"/hi/openings/dutch-defence/": [
+"d1b4b4abff05",
+"2026-12-27"
+],
+"/hi/openings/english-opening/": [
+"1f545ef77987",
+"2026-12-27"
+],
+"/hi/openings/evans-gambit/": [
+"e16e095653b1",
+"2026-12-27"
+],
+"/hi/openings/four-knights-game/": [
+"97e1eeb1ce43",
+"2026-12-27"
+],
+"/hi/openings/french-defence/": [
+"10a5d87c7fef",
+"2026-12-27"
+],
+"/hi/openings/grunfeld-defence/": [
+"2ac7231e8e8e",
+"2026-12-27"
+],
+"/hi/openings/italian-game/": [
+"9b175fff7e97",
+"2026-12-27"
+],
+"/hi/openings/kings-gambit/": [
+"698570d872f8",
+"2026-12-27"
+],
+"/hi/openings/kings-indian-defence/": [
+"7ab6b1a1d5d3",
+"2026-12-27"
+],
+"/hi/openings/lines/alapin-variation-against-the-sicilian/": [
+"f884be70dc4e",
+"2026-12-27"
+],
+"/hi/openings/lines/caro-kann-defence/": [
+"586d139537ae",
+"2026-12-27"
+],
+"/hi/openings/lines/catalan-opening/": [
+"f4360d9bf652",
+"2026-12-27"
+],
+"/hi/openings/lines/defending-against-scholars-mate/": [
+"963873f6d9cf",
+"2026-12-27"
+],
+"/hi/openings/lines/french-defence/": [
+"2092c037d012",
+"2026-12-27"
+],
+"/hi/openings/lines/grunfeld-defence/": [
+"80b284177976",
+"2026-12-27"
+],
+"/hi/openings/lines/italian-game/": [
+"b96d5fcaed75",
+"2026-12-27"
+],
+"/hi/openings/lines/kings-indian-defence/": [
+"576618010a89",
+"2026-12-27"
+],
+"/hi/openings/lines/london-system/": [
+"0f868baa5fd3",
+"2026-12-27"
+],
+"/hi/openings/lines/nimzo-indian-defence/": [
+"490a42af60d7",
+"2026-12-27"
+],
+"/hi/openings/lines/queens-gambit/": [
+"0522dba7d8d0",
+"2026-12-27"
+],
+"/hi/openings/lines/ruy-lopez/": [
+"1c449144532a",
+"2026-12-27"
+],
+"/hi/openings/lines/scotch-game/": [
+"4eef0363360b",
+"2026-12-27"
+],
+"/hi/openings/lines/sicilian-najdorf-variation/": [
+"7e599fe631db",
+"2026-12-27"
+],
+"/hi/openings/lines/slav-defence/": [
+"68b9cb9410a7",
+"2026-12-27"
+],
+"/hi/openings/lines/two-knights-defence-meeting-ng5/": [
+"8d52510e5748",
+"2026-12-27"
+],
+"/hi/openings/london-system/": [
+"ff21a8dced1c",
+"2026-12-27"
+],
+"/hi/openings/marshall-attack/": [
+"d20ae1ff3364",
+"2026-12-27"
+],
+"/hi/openings/modern-benoni/": [
+"0e9dcf5b7218",
+"2026-12-27"
+],
+"/hi/openings/najdorf-variation/": [
+"cebb21505ce8",
+"2026-12-27"
+],
+"/hi/openings/nimzo-indian-defence/": [
+"e7b339316811",
+"2026-12-27"
+],
+"/hi/openings/petrovs-defence/": [
+"3228e6316500",
+"2026-12-27"
+],
+"/hi/openings/philidor-defence/": [
+"8940aab616d5",
+"2026-12-27"
+],
+"/hi/openings/pirc-defence/": [
+"9f7a62f9440e",
+"2026-12-27"
+],
+"/hi/openings/queens-gambit-accepted/": [
+"fd59240172e9",
+"2026-12-27"
+],
+"/hi/openings/queens-gambit-declined/": [
+"f9bdef1b0374",
+"2026-12-27"
+],
+"/hi/openings/queens-indian-defence/": [
+"8ab5b90825dd",
+"2026-12-27"
+],
+"/hi/openings/reti-opening/": [
+"9a869fae33f5",
+"2026-12-27"
+],
+"/hi/openings/ruy-lopez/": [
+"f74a357f4676",
+"2026-12-27"
+],
+"/hi/openings/scandinavian-defence/": [
+"bd9aee5da25e",
+"2026-12-27"
+],
+"/hi/openings/scheveningen-variation/": [
+"7cf85d8a3b01",
+"2026-12-27"
+],
+"/hi/openings/scotch-game/": [
+"d703f35c2137",
+"2026-12-27"
+],
+"/hi/openings/semi-slav-defence/": [
+"7a77ef2fe330",
+"2026-12-27"
+],
+"/hi/openings/slav-defence/": [
+"5f41e93f4f12",
+"2026-12-27"
+],
+"/hi/openings/sveshnikov-variation/": [
+"c13834db07aa",
+"2026-12-27"
+],
+"/hi/openings/taimanov-variation/": [
+"82c166426327",
+"2026-12-27"
+],
+"/hi/openings/tarrasch-defence/": [
+"f8c1ee53a56d",
+"2026-12-27"
+],
+"/hi/openings/two-knights-defence/": [
+"74610735e53e",
+"2026-12-27"
+],
+"/hi/openings/vienna-game/": [
+"bdb5868fa651",
+"2026-12-27"
+],
+"/hi/play/": [
+"ecbb0f4c1f65",
+"2026-12-27"
+],
+"/hi/players/": [
+"8e7bbb6059ae",
+"2026-12-27"
+],
+"/hi/players/alexander-alekhine/": [
+"87b2fb863b51",
+"2026-12-27"
+],
+"/hi/players/aron-nimzowitsch/": [
+"760ffb86c316",
+"2026-12-27"
+],
+"/hi/players/bobby-fischer/": [
+"2ca2e684139c",
+"2026-12-27"
+],
+"/hi/players/emanuel-lasker/": [
+"2cfda466815c",
+"2026-12-27"
+],
+"/hi/players/jose-raul-capablanca/": [
+"75e08a89d50c",
+"2026-12-27"
+],
+"/hi/players/max-euwe/": [
+"de1806e1ac7c",
+"2026-12-27"
+],
+"/hi/players/mikhail-botvinnik/": [
+"9bdee709b02c",
+"2026-12-27"
+],
+"/hi/players/mikhail-chigorin/": [
+"4216ca138b6e",
+"2026-12-27"
+],
+"/hi/players/mikhail-tal/": [
+"4ab90c8753d5",
+"2026-12-27"
+],
+"/hi/players/tigran-petrosian/": [
+"65629cd0304c",
+"2026-12-27"
+],
+"/hi/players/vasily-smyslov/": [
+"7a19cfc6b3cc",
+"2026-12-27"
+],
+"/hi/players/vera-menchik/": [
+"9dca09dc0c8f",
+"2026-12-27"
+],
+"/hi/players/wilhelm-steinitz/": [
+"11cf663b22ae",
+"2026-12-27"
+],
+"/hi/puzzles/": [
+"33a3baebd0c5",
+"2026-12-27"
+],
+"/hi/puzzles/advanced-pawn/": [
+"cca2db5ed78b",
+"2026-12-27"
+],
+"/hi/puzzles/attack-on-f2-and-f7/": [
+"75411ac22c55",
+"2026-12-27"
+],
+"/hi/puzzles/attraction/": [
+"32123a0512ed",
+"2026-12-27"
+],
+"/hi/puzzles/back-rank-mate/": [
+"2070510e147e",
+"2026-12-27"
+],
+"/hi/puzzles/bishop-endgame/": [
+"c99f23bd5818",
+"2026-12-27"
+],
+"/hi/puzzles/clearance/": [
+"6df59c5eb21d",
+"2026-12-27"
+],
+"/hi/puzzles/deflection/": [
+"9e47a446aac5",
+"2026-12-27"
+],
+"/hi/puzzles/discovered-attack/": [
+"7aed7d4058e2",
+"2026-12-27"
+],
+"/hi/puzzles/double-check/": [
+"e24743f1bec0",
+"2026-12-27"
+],
+"/hi/puzzles/en-passant/": [
+"1251425dda2d",
+"2026-12-27"
+],
+"/hi/puzzles/endgame/": [
+"8aa0443b9e35",
+"2026-12-27"
+],
+"/hi/puzzles/exposed-king/": [
+"b8e176d9004a",
+"2026-12-27"
+],
+"/hi/puzzles/fork/": [
+"98eaaf488a6a",
+"2026-12-27"
+],
+"/hi/puzzles/hanging-piece/": [
+"fb5f2ca3a3a0",
+"2026-12-27"
+],
+"/hi/puzzles/in-between-move/": [
+"bde0aafc4bd1",
+"2026-12-27"
+],
+"/hi/puzzles/interference/": [
+"269d3f3c563c",
+"2026-12-27"
+],
+"/hi/puzzles/kingside-attack/": [
+"51c9e47d5bd0",
+"2026-12-27"
+],
+"/hi/puzzles/knight-endgame/": [
+"3d955d3ea506",
+"2026-12-27"
+],
+"/hi/puzzles/mate-in-1/": [
+"35600aea00d1",
+"2026-12-27"
+],
+"/hi/puzzles/mate-in-2/": [
+"c2942c621045",
+"2026-12-27"
+],
+"/hi/puzzles/mate-in-3/": [
+"1a13e412958e",
+"2026-12-27"
+],
+"/hi/puzzles/mate-in-4-or-more/": [
+"a18d1855d9c3",
+"2026-12-27"
+],
+"/hi/puzzles/middlegame/": [
+"10e20038ac7b",
+"2026-12-27"
+],
+"/hi/puzzles/only-defence/": [
+"b402e015edbd",
+"2026-12-27"
+],
+"/hi/puzzles/opening-tactics/": [
+"230dbd62a472",
+"2026-12-27"
+],
+"/hi/puzzles/pawn-endgame/": [
+"580a2a8cd271",
+"2026-12-27"
+],
+"/hi/puzzles/pin/": [
+"eb52548e706d",
+"2026-12-27"
+],
+"/hi/puzzles/promotion/": [
+"e69d31181226",
+"2026-12-27"
+],
+"/hi/puzzles/queen-endgame/": [
+"8033c67f9d8f",
+"2026-12-27"
+],
+"/hi/puzzles/queens-and-rooks/": [
+"b757f556fbc6",
+"2026-12-27"
+],
+"/hi/puzzles/quiet-move/": [
+"976d1e237620",
+"2026-12-27"
+],
+"/hi/puzzles/removing-the-defender/": [
+"7fb942c435bb",
+"2026-12-27"
+],
+"/hi/puzzles/rook-endgame/": [
+"03549611446e",
+"2026-12-27"
+],
+"/hi/puzzles/sacrifice/": [
+"b31e35b417fe",
+"2026-12-27"
+],
+"/hi/puzzles/skewer/": [
+"3fb6f3a731f9",
+"2026-12-27"
+],
+"/hi/puzzles/smothered-mate/": [
+"81a8240361eb",
+"2026-12-27"
+],
+"/hi/puzzles/special/": [
+"713ab63b0dbe",
+"2026-12-27"
+],
+"/hi/puzzles/special/count-the-exchange/": [
+"ed7b014eb984",
+"2026-12-27"
+],
+"/hi/puzzles/special/mate-by-old-rules/": [
+"3732e84abd38",
+"2026-12-27"
+],
+"/hi/puzzles/special/place-the-piece/": [
+"8c339191c3a1",
+"2026-12-27"
+],
+"/hi/puzzles/special/take-it-or-leave-it/": [
+"2f2475320a6c",
+"2026-12-27"
+],
+"/hi/puzzles/special/the-last-move/": [
+"c0b29acbd7c7",
+"2026-12-27"
+],
+"/hi/puzzles/special/what-is-the-threat/": [
+"fef3443bcee2",
+"2026-12-27"
+],
+"/hi/puzzles/special/where-is-the-mistake/": [
+"3e695276f062",
+"2026-12-27"
+],
+"/hi/puzzles/special/who-has-to-go/": [
+"3b7f654316ba",
+"2026-12-27"
+],
+"/hi/puzzles/special/why-this-move/": [
+"db694aa2e656",
+"2026-12-27"
+],
+"/hi/puzzles/special/your-opponent-helps/": [
+"4a8e66a04120",
+"2026-12-27"
+],
+"/hi/puzzles/trapped-piece/": [
+"f022ca60f2d1",
+"2026-12-27"
+],
+"/hi/puzzles/typical-mating-patterns/": [
+"3d90ec06d254",
+"2026-12-27"
+],
+"/hi/puzzles/x-ray/": [
+"299e1334f1a6",
+"2026-12-27"
+],
+"/hi/puzzles/zugzwang/": [
+"42e4437b7210",
+"2026-12-27"
+],
+"/hi/variants/chaturanga/": [
+"be38491325f8",
+"2026-12-27"
+],
+"/hi/variants/chess-before-1475/": [
+"eaaa3e8c0bea",
+"2026-12-27"
+],
+"/hi/variants/xiangqi/": [
+"28c335c62d30",
+"2026-12-27"
+],
+"/it/": [
+"dfcf8e51aa69",
+"2026-12-27"
+],
+"/it/board-vision/blindfold-calculation/": [
+"3205b069efdb",
+"2026-12-27"
+],
+"/it/board-vision/coordinates/": [
+"c73c1aa7cabd",
+"2026-12-27"
+],
+"/it/board-vision/every-check/": [
+"f03beff86070",
+"2026-12-27"
+],
+"/it/board-vision/knights-route/": [
+"8dce70ee7baf",
+"2026-12-27"
+],
+"/it/board-vision/what-is-hanging/": [
+"f8dc9ae71849",
+"2026-12-27"
+],
+"/it/checkmates/bishop-and-knight-mate/": [
+"dbfcc23d5fad",
+"2026-12-27"
+],
+"/it/checkmates/queen-mate/": [
+"ff29fc546cb9",
+"2026-12-27"
+],
+"/it/checkmates/rook-mate/": [
+"85c811f2c375",
+"2026-12-27"
+],
+"/it/checkmates/two-bishop-mate/": [
+"9edea4073503",
+"2026-12-27"
+],
+"/it/checkmates/two-rook-ladder/": [
+"dea40b946ba3",
+"2026-12-27"
+],
+"/it/elo-calculator/": [
+"a6ebe1691102",
+"2026-12-27"
+],
+"/it/endgame/": [
+"7b9ba039ffd2",
+"2026-12-27"
+],
+"/it/endgame/alekhine-the-outside-passed-pawn/": [
+"03ca90271452",
+"2026-12-27"
+],
+"/it/endgame/an-extra-bishop/": [
+"5151915bae87",
+"2026-12-27"
+],
+"/it/endgame/an-extra-exchange/": [
+"1075bafbd912",
+"2026-12-27"
+],
+"/it/endgame/an-extra-pawn-in-a-knight-endgame/": [
+"15f3d54a1dcd",
+"2026-12-27"
+],
+"/it/endgame/an-extra-rook/": [
+"6ad38ad708ae",
+"2026-12-27"
+],
+"/it/endgame/bishop-against-rook/": [
+"49a70226a0a3",
+"2026-12-27"
+],
+"/it/endgame/botvinnik-the-rescue/": [
+"4c882963e88f",
+"2026-12-27"
+],
+"/it/endgame/breakthrough/": [
+"c502a40b1703",
+"2026-12-27"
+],
+"/it/endgame/capablanca-the-king-advances/": [
+"49408ca11c29",
+"2026-12-27"
+],
+"/it/endgame/drawing-against-a-rooks-pawn/": [
+"a4f5b9a9143a",
+"2026-12-27"
+],
+"/it/endgame/fischer-bishop-beats-knight/": [
+"2f6ed7a04884",
+"2026-12-27"
+],
+"/it/endgame/fischer-the-seventh-rank/": [
+"7a16a7dc78e1",
+"2026-12-27"
+],
+"/it/endgame/holding-the-opposition/": [
+"53a0cbabe486",
+"2026-12-27"
+],
+"/it/endgame/key-squares/": [
+"5bd5c2a4b428",
+"2026-12-27"
+],
+"/it/endgame/king-and-pawn-win-or-draw/": [
+"d9abc46e232e",
+"2026-12-27"
+],
+"/it/endgame/king-in-front-of-the-pawn/": [
+"ca279d84eadc",
+"2026-12-27"
+],
+"/it/endgame/king-to-the-short-side/": [
+"314fdb73f7e6",
+"2026-12-27"
+],
+"/it/endgame/lucena-position-the-bridge/": [
+"72968270fa1f",
+"2026-12-27"
+],
+"/it/endgame/opponent-without-a-knight/": [
+"2662dc9bc095",
+"2026-12-27"
+],
+"/it/endgame/opponent-without-a-queen/": [
+"9f93f5f5231e",
+"2026-12-27"
+],
+"/it/endgame/opponent-without-a-rook/": [
+"172169985470",
+"2026-12-27"
+],
+"/it/endgame/opposite-coloured-bishops-a-fortress/": [
+"f3b59eaee746",
+"2026-12-27"
+],
+"/it/endgame/outside-passed-pawn/": [
+"30303302c2d7",
+"2026-12-27"
+],
+"/it/endgame/philidor-position/": [
+"adcbda01cda3",
+"2026-12-27"
+],
+"/it/endgame/queen-against-a-pawn-on-the-seventh/": [
+"39e08309a449",
+"2026-12-27"
+],
+"/it/endgame/queen-against-rook/": [
+"32a6b44b47df",
+"2026-12-27"
+],
+"/it/endgame/retis-study/": [
+"25972ca911f7",
+"2026-12-27"
+],
+"/it/endgame/rook-against-pawn-cut-off-the-king/": [
+"d22e8ddefd61",
+"2026-12-27"
+],
+"/it/endgame/rook-against-rook-and-bishop/": [
+"1a473314bde5",
+"2026-12-27"
+],
+"/it/endgame/rook-and-bishop-philidors-win/": [
+"dadb8fe82801",
+"2026-12-27"
+],
+"/it/endgame/rook-behind-the-passed-pawn/": [
+"8a2ea264e49a",
+"2026-12-27"
+],
+"/it/endgame/rubinstein-a-pawn-ending/": [
+"99fc8270a272",
+"2026-12-27"
+],
+"/it/endgame/saved-by-the-bishops-pawn/": [
+"c300764d2e14",
+"2026-12-27"
+],
+"/it/endgame/smyslov-a-rook-ending/": [
+"890c9bed51db",
+"2026-12-27"
+],
+"/it/endgame/the-rule-of-the-square/": [
+"f2c9f6d9e3e5",
+"2026-12-27"
+],
+"/it/endgame/the-saavedra-study/": [
+"b4d1cb7c9a55",
+"2026-12-27"
+],
+"/it/endgame/the-wrong-bishop/": [
+"8f8c1ccb429c",
+"2026-12-27"
+],
+"/it/endgame/three-pawns-against-four/": [
+"b4a2e019d90f",
+"2026-12-27"
+],
+"/it/endgame/triangulation/": [
+"c4027e2bf63c",
+"2026-12-27"
+],
+"/it/endgame/vancura-position/": [
+"a6f23720d740",
+"2026-12-27"
+],
+"/it/exercises/": [
+"20bbf2995ed4",
+"2026-12-27"
+],
+"/it/figures/": [
+"74ee76243386",
+"2026-12-27"
+],
+"/it/figures/akbar-the-great/": [
+"76277b8f855e",
+"2026-12-27"
+],
+"/it/figures/alfonso-x-the-wise/": [
+"768d228ecff7",
+"2026-12-27"
+],
+"/it/figures/as-suli/": [
+"40af7ece3bf0",
+"2026-12-27"
+],
+"/it/figures/benjamin-franklin/": [
+"6a61678e9880",
+"2026-12-27"
+],
+"/it/figures/charles-xii/": [
+"de7294d58e87",
+"2026-12-27"
+],
+"/it/figures/julius-caesar/": [
+"e0cf70825132",
+"2026-12-27"
+],
+"/it/figures/leo-tolstoy/": [
+"e754eb7f585f",
+"2026-12-27"
+],
+"/it/figures/napoleon/": [
+"7f4f1be519e2",
+"2026-12-27"
+],
+"/it/figures/paul-morphy/": [
+"4304b9e5e30f",
+"2026-12-27"
+],
+"/it/figures/philidor/": [
+"ae67d4f2bd19",
+"2026-12-27"
+],
+"/it/figures/sun-tzu/": [
+"d717df032c95",
+"2026-12-27"
+],
+"/it/figures/teresa-of-avila/": [
+"63c099a4a868",
+"2026-12-27"
+],
+"/it/figures/wen-tianxiang/": [
+"fee81d7712d7",
+"2026-12-27"
+],
+"/it/games/alekhine-reti-alekhine/": [
+"39d74020a0b8",
+"2026-12-27"
+],
+"/it/games/anands-immortal/": [
+"6fa5da6f34c9",
+"2026-12-27"
+],
+"/it/games/botvinnik-bishop-to-a3/": [
+"69212d3f2075",
+"2026-12-27"
+],
+"/it/games/capablanca-the-marshall-attack/": [
+"60b401019186",
+"2026-12-27"
+],
+"/it/games/chess-of-love/": [
+"456be55b4786",
+"2026-12-27"
+],
+"/it/games/chigorin-an-evans-gambit-in-havana/": [
+"5f8a44bd907d",
+"2026-12-27"
+],
+"/it/games/euwe-the-pearl-of-zandvoort/": [
+"7267b423320e",
+"2026-12-27"
+],
+"/it/games/fischer-the-game-of-the-century/": [
+"d19a49d63ff1",
+"2026-12-27"
+],
+"/it/games/grecos-attack/": [
+"2c662114ef34",
+"2026-12-27"
+],
+"/it/games/lasker-two-bishop-sacrifices/": [
+"f4224714ba82",
+"2026-12-27"
+],
+"/it/games/menchik-a-new-club-member/": [
+"1f3934100bc2",
+"2026-12-27"
+],
+"/it/games/nimzowitsch-the-immortal-zugzwang/": [
+"cbe66b84c7d4",
+"2026-12-27"
+],
+"/it/games/petrosian-queen-to-h8/": [
+"f0c4a00a880d",
+"2026-12-27"
+],
+"/it/games/smyslov-a-passed-pawn-instead-of-a-rook/": [
+"5b39974afd12",
+"2026-12-27"
+],
+"/it/games/steinitz-the-move-that-was-never-made/": [
+"ab6a48c898df",
+"2026-12-27"
+],
+"/it/games/tal-knight-to-f4/": [
+"f212ecc10dfb",
+"2026-12-27"
+],
+"/it/games/the-chinese-immortal/": [
+"f978846be567",
+"2026-12-27"
+],
+"/it/games/the-immortal-game/": [
+"16e633ef7239",
+"2026-12-27"
+],
+"/it/games/the-indian-defence/": [
+"babd3307417a",
+"2026-12-27"
+],
+"/it/games/the-king-hunt/": [
+"548117a54d69",
+"2026-12-27"
+],
+"/it/games/the-opera-game/": [
+"5ebc82ad7bf6",
+"2026-12-27"
+],
+"/it/history/": [
+"e5a492feceac",
+"2026-12-27"
+],
+"/it/history/chess-in-paintings/": [
+"ccbb5f219191",
+"2026-12-27"
+],
+"/it/history/chess-piece-names/": [
+"4915714af5f3",
+"2026-12-27"
+],
+"/it/history/chess-pieces/": [
+"c5a1fb8381b7",
+"2026-12-27"
+],
+"/it/history/china/": [
+"560a5ff44ba7",
+"2026-12-27"
+],
+"/it/history/europe/": [
+"1131d7b53bb7",
+"2026-12-27"
+],
+"/it/history/guess-the-century/": [
+"07ba464d020d",
+"2026-12-27"
+],
+"/it/history/how-pieces-moved/": [
+"736e698e9104",
+"2026-12-27"
+],
+"/it/history/how-the-rules-changed/": [
+"abf64e8353df",
+"2026-12-27"
+],
+"/it/history/india/": [
+"f437dca1bebc",
+"2026-12-27"
+],
+"/it/history/opening-statistics/": [
+"9325049edfe9",
+"2026-12-27"
+],
+"/it/history/spread-of-chess/": [
+"01c8e5a3578a",
+"2026-12-27"
+],
+"/it/history/timeline/": [
+"5978ac91c1a0",
+"2026-12-27"
+],
+"/it/history/wheat-and-chessboard/": [
+"6c43df6eb0dc",
+"2026-12-27"
+],
+"/it/history/world-chess-champions/": [
+"baf3a7401386",
+"2026-12-27"
+],
+"/it/lessons/before-and-after-1475/": [
+"5b5d2867220c",
+"2026-12-27"
+],
+"/it/lessons/castling/": [
+"b4fa6286e3e2",
+"2026-12-27"
+],
+"/it/lessons/check/": [
+"c8a5071a353a",
+"2026-12-27"
+],
+"/it/lessons/checkmate/": [
+"497809c1e004",
+"2026-12-27"
+],
+"/it/lessons/en-passant/": [
+"84e5ddeda9aa",
+"2026-12-27"
+],
+"/it/lessons/minister-and-elephant/": [
+"cb96f42470a4",
+"2026-12-27"
+],
+"/it/lessons/the-bishop/": [
+"00c870e6cc8e",
+"2026-12-27"
+],
+"/it/lessons/the-first-moves/": [
+"1b9830da6528",
+"2026-12-27"
+],
+"/it/lessons/the-king/": [
+"2ba63a6c705d",
+"2026-12-27"
+],
+"/it/lessons/the-knight/": [
+"0f27d290edfa",
+"2026-12-27"
+],
+"/it/lessons/the-pawn/": [
+"bf5c02abdb16",
+"2026-12-27"
+],
+"/it/lessons/the-pieces-of-xiangqi/": [
+"3ce3b24d5579",
+"2026-12-27"
+],
+"/it/lessons/the-queen/": [
+"add4f2f1fd7e",
+"2026-12-27"
+],
+"/it/lessons/the-rook/": [
+"005e8a860635",
+"2026-12-27"
+],
+"/it/lessons/what-pieces-are-worth/": [
+"4ab2e760b417",
+"2026-12-27"
+],
+"/it/middlegame/": [
+"9dbdf2966b97",
+"2026-12-27"
+],
+"/it/middlegame/a-break-in-the-centre/": [
+"bafd01e64efc",
+"2026-12-27"
+],
+"/it/middlegame/a-piece-out-of-play/": [
+"7e20ec9c1e3b",
+"2026-12-27"
+],
+"/it/middlegame/a-square-for-the-knight/": [
+"27a942d5b499",
+"2026-12-27"
+],
+"/it/middlegame/breaking-through-to-the-king/": [
+"132c2ae98139",
+"2026-12-27"
+],
+"/it/middlegame/castling-on-opposite-sides/": [
+"9d19746802ca",
+"2026-12-27"
+],
+"/it/middlegame/hanging-pawns/": [
+"c4e1565fbc2d",
+"2026-12-27"
+],
+"/it/middlegame/space/": [
+"18782b101d62",
+"2026-12-27"
+],
+"/it/middlegame/the-blockade/": [
+"c955237c6d38",
+"2026-12-27"
+],
+"/it/middlegame/the-exchange-sacrifice/": [
+"69f2a61ff31a",
+"2026-12-27"
+],
+"/it/middlegame/the-isolated-pawn/": [
+"ff26f1a2ddaa",
+"2026-12-27"
+],
+"/it/middlegame/the-minority-attack/": [
+"c63be1c17cac",
+"2026-12-27"
+],
+"/it/middlegame/the-open-file/": [
+"074fa444259d",
+"2026-12-27"
+],
+"/it/middlegame/the-two-bishops/": [
+"9e5384878e11",
+"2026-12-27"
+],
+"/it/openings/": [
+"ccf7f373ef62",
+"2026-12-27"
+],
+"/it/openings/alapin-variation/": [
+"4eebca951186",
+"2026-12-27"
+],
+"/it/openings/alekhine-defence/": [
+"81238cb361bb",
+"2026-12-27"
+],
+"/it/openings/benko-gambit/": [
+"95bf81a92369",
+"2026-12-27"
+],
+"/it/openings/berlin-defence/": [
+"ea3f9539666b",
+"2026-12-27"
+],
+"/it/openings/caro-kann-defence/": [
+"8312f7fe4625",
+"2026-12-27"
+],
+"/it/openings/catalan-opening/": [
+"932302647ebd",
+"2026-12-27"
+],
+"/it/openings/closed-sicilian/": [
+"c204c110d4ae",
+"2026-12-27"
+],
+"/it/openings/dragon-variation/": [
+"904db7d407c9",
+"2026-12-27"
+],
+"/it/openings/dutch-defence/": [
+"53d3ef84014b",
+"2026-12-27"
+],
+"/it/openings/english-opening/": [
+"02013e0ff8f0",
+"2026-12-27"
+],
+"/it/openings/evans-gambit/": [
+"5eab57616589",
+"2026-12-27"
+],
+"/it/openings/four-knights-game/": [
+"dab1753896fc",
+"2026-12-27"
+],
+"/it/openings/french-defence/": [
+"672d313c3de7",
+"2026-12-27"
+],
+"/it/openings/grunfeld-defence/": [
+"da83fd00470a",
+"2026-12-27"
+],
+"/it/openings/italian-game/": [
+"4a9fa802eacf",
+"2026-12-27"
+],
+"/it/openings/kings-gambit/": [
+"5e968e9d4949",
+"2026-12-27"
+],
+"/it/openings/kings-indian-defence/": [
+"4cd39cb98477",
+"2026-12-27"
+],
+"/it/openings/lines/alapin-variation-against-the-sicilian/": [
+"874cc3ab96c4",
+"2026-12-27"
+],
+"/it/openings/lines/caro-kann-defence/": [
+"cf6f0228e161",
+"2026-12-27"
+],
+"/it/openings/lines/catalan-opening/": [
+"fdd993f06c49",
+"2026-12-27"
+],
+"/it/openings/lines/defending-against-scholars-mate/": [
+"e8dd5eba21c4",
+"2026-12-27"
+],
+"/it/openings/lines/french-defence/": [
+"1833f8cf5174",
+"2026-12-27"
+],
+"/it/openings/lines/grunfeld-defence/": [
+"d66ce873fdc6",
+"2026-12-27"
+],
+"/it/openings/lines/italian-game/": [
+"eff57a2126cf",
+"2026-12-27"
+],
+"/it/openings/lines/kings-indian-defence/": [
+"a319130d6a74",
+"2026-12-27"
+],
+"/it/openings/lines/london-system/": [
+"1698cf52eaa5",
+"2026-12-27"
+],
+"/it/openings/lines/nimzo-indian-defence/": [
+"5ae85fa3c32d",
+"2026-12-27"
+],
+"/it/openings/lines/queens-gambit/": [
+"59d8f694ee0e",
+"2026-12-27"
+],
+"/it/openings/lines/ruy-lopez/": [
+"fc3c172e5e47",
+"2026-12-27"
+],
+"/it/openings/lines/scotch-game/": [
+"c83aa4005dcb",
+"2026-12-27"
+],
+"/it/openings/lines/sicilian-najdorf-variation/": [
+"1d6805763ea5",
+"2026-12-27"
+],
+"/it/openings/lines/slav-defence/": [
+"5474f3070508",
+"2026-12-27"
+],
+"/it/openings/lines/two-knights-defence-meeting-ng5/": [
+"0b522413a5a3",
+"2026-12-27"
+],
+"/it/openings/london-system/": [
+"021e30c260c6",
+"2026-12-27"
+],
+"/it/openings/marshall-attack/": [
+"8359b963f05f",
+"2026-12-27"
+],
+"/it/openings/modern-benoni/": [
+"f95ed07f6c05",
+"2026-12-27"
+],
+"/it/openings/najdorf-variation/": [
+"c970d6ebccdd",
+"2026-12-27"
+],
+"/it/openings/nimzo-indian-defence/": [
+"0e931a6eaf03",
+"2026-12-27"
+],
+"/it/openings/petrovs-defence/": [
+"01ac40b947b3",
+"2026-12-27"
+],
+"/it/openings/philidor-defence/": [
+"3b32970b3792",
+"2026-12-27"
+],
+"/it/openings/pirc-defence/": [
+"621165756983",
+"2026-12-27"
+],
+"/it/openings/queens-gambit-accepted/": [
+"92ed9f151bd8",
+"2026-12-27"
+],
+"/it/openings/queens-gambit-declined/": [
+"c6f239a3e1e3",
+"2026-12-27"
+],
+"/it/openings/queens-indian-defence/": [
+"2cd658f100b6",
+"2026-12-27"
+],
+"/it/openings/reti-opening/": [
+"71aa09429241",
+"2026-12-27"
+],
+"/it/openings/ruy-lopez/": [
+"47ac1ae3b715",
+"2026-12-27"
+],
+"/it/openings/scandinavian-defence/": [
+"a591fca29f4c",
+"2026-12-27"
+],
+"/it/openings/scheveningen-variation/": [
+"9d0f2d3e84b1",
+"2026-12-27"
+],
+"/it/openings/scotch-game/": [
+"eb07f5cbab17",
+"2026-12-27"
+],
+"/it/openings/semi-slav-defence/": [
+"caf2954e1abb",
+"2026-12-27"
+],
+"/it/openings/slav-defence/": [
+"d207f84a9cb6",
+"2026-12-27"
+],
+"/it/openings/sveshnikov-variation/": [
+"7eeb145f4098",
+"2026-12-27"
+],
+"/it/openings/taimanov-variation/": [
+"d54d23b0871c",
+"2026-12-27"
+],
+"/it/openings/tarrasch-defence/": [
+"d8b7f1cef089",
+"2026-12-27"
+],
+"/it/openings/two-knights-defence/": [
+"75b8a5a46a9a",
+"2026-12-27"
+],
+"/it/openings/vienna-game/": [
+"391a93fb1422",
+"2026-12-27"
+],
+"/it/play/": [
+"fa3f1317e517",
+"2026-12-27"
+],
+"/it/players/": [
+"862e4ea880aa",
+"2026-12-27"
+],
+"/it/players/alexander-alekhine/": [
+"86ad9b3c222b",
+"2026-12-27"
+],
+"/it/players/aron-nimzowitsch/": [
+"0141654fec74",
+"2026-12-27"
+],
+"/it/players/bobby-fischer/": [
+"31b24f92b46c",
+"2026-12-27"
+],
+"/it/players/emanuel-lasker/": [
+"5b26651bf165",
+"2026-12-27"
+],
+"/it/players/jose-raul-capablanca/": [
+"55dce57bfc04",
+"2026-12-27"
+],
+"/it/players/max-euwe/": [
+"745219bb9b97",
+"2026-12-27"
+],
+"/it/players/mikhail-botvinnik/": [
+"cce5cb762758",
+"2026-12-27"
+],
+"/it/players/mikhail-chigorin/": [
+"782a7e54f587",
+"2026-12-27"
+],
+"/it/players/mikhail-tal/": [
+"31e04d7f0373",
+"2026-12-27"
+],
+"/it/players/tigran-petrosian/": [
+"1aa481379298",
+"2026-12-27"
+],
+"/it/players/vasily-smyslov/": [
+"5d7fe7426030",
+"2026-12-27"
+],
+"/it/players/vera-menchik/": [
+"288e2538d547",
+"2026-12-27"
+],
+"/it/players/wilhelm-steinitz/": [
+"82f32e8e49d2",
+"2026-12-27"
+],
+"/it/puzzles/": [
+"5ebea53f99ec",
+"2026-12-27"
+],
+"/it/puzzles/advanced-pawn/": [
+"9294eaa8ac15",
+"2026-12-27"
+],
+"/it/puzzles/attack-on-f2-and-f7/": [
+"655450f9db7a",
+"2026-12-27"
+],
+"/it/puzzles/attraction/": [
+"eda541667416",
+"2026-12-27"
+],
+"/it/puzzles/back-rank-mate/": [
+"d75d066dfbd0",
+"2026-12-27"
+],
+"/it/puzzles/bishop-endgame/": [
+"f6fd7c2857a2",
+"2026-12-27"
+],
+"/it/puzzles/clearance/": [
+"84a28f859e98",
+"2026-12-27"
+],
+"/it/puzzles/deflection/": [
+"58616ae845fd",
+"2026-12-27"
+],
+"/it/puzzles/discovered-attack/": [
+"53789887e9d5",
+"2026-12-27"
+],
+"/it/puzzles/double-check/": [
+"a8b24947a75a",
+"2026-12-27"
+],
+"/it/puzzles/en-passant/": [
+"bc54eead9c8a",
+"2026-12-27"
+],
+"/it/puzzles/endgame/": [
+"cc1887fc7382",
+"2026-12-27"
+],
+"/it/puzzles/exposed-king/": [
+"96cc0ef3be2a",
+"2026-12-27"
+],
+"/it/puzzles/fork/": [
+"3b6a7526c5e7",
+"2026-12-27"
+],
+"/it/puzzles/hanging-piece/": [
+"fe51f51e6a6e",
+"2026-12-27"
+],
+"/it/puzzles/in-between-move/": [
+"658cd7447b2e",
+"2026-12-27"
+],
+"/it/puzzles/interference/": [
+"0e73fef38efe",
+"2026-12-27"
+],
+"/it/puzzles/kingside-attack/": [
+"46c5b8d9ba58",
+"2026-12-27"
+],
+"/it/puzzles/knight-endgame/": [
+"6d00a4fb8167",
+"2026-12-27"
+],
+"/it/puzzles/mate-in-1/": [
+"d2597a1863a0",
+"2026-12-27"
+],
+"/it/puzzles/mate-in-2/": [
+"8f39e52ca199",
+"2026-12-27"
+],
+"/it/puzzles/mate-in-3/": [
+"2cfc2f3bad9d",
+"2026-12-27"
+],
+"/it/puzzles/mate-in-4-or-more/": [
+"6c55dcd95920",
+"2026-12-27"
+],
+"/it/puzzles/middlegame/": [
+"ca1bc2babaf1",
+"2026-12-27"
+],
+"/it/puzzles/only-defence/": [
+"2dd8c286d9eb",
+"2026-12-27"
+],
+"/it/puzzles/opening-tactics/": [
+"38cd860a1880",
+"2026-12-27"
+],
+"/it/puzzles/pawn-endgame/": [
+"9c59b4f27311",
+"2026-12-27"
+],
+"/it/puzzles/pin/": [
+"2eedacaf3225",
+"2026-12-27"
+],
+"/it/puzzles/promotion/": [
+"9be683c0eacd",
+"2026-12-27"
+],
+"/it/puzzles/queen-endgame/": [
+"b05481c0d0c9",
+"2026-12-27"
+],
+"/it/puzzles/queens-and-rooks/": [
+"6d2adc3a9b18",
+"2026-12-27"
+],
+"/it/puzzles/quiet-move/": [
+"068fb3d7ad78",
+"2026-12-27"
+],
+"/it/puzzles/removing-the-defender/": [
+"aa57617601e5",
+"2026-12-27"
+],
+"/it/puzzles/rook-endgame/": [
+"fd12c8a6e806",
+"2026-12-27"
+],
+"/it/puzzles/sacrifice/": [
+"dc4ba5f2b531",
+"2026-12-27"
+],
+"/it/puzzles/skewer/": [
+"5f7ff125b2ad",
+"2026-12-27"
+],
+"/it/puzzles/smothered-mate/": [
+"ec9beea11ac1",
+"2026-12-27"
+],
+"/it/puzzles/special/": [
+"6a7c7c4eb857",
+"2026-12-27"
+],
+"/it/puzzles/special/count-the-exchange/": [
+"e5d3ee96f4af",
+"2026-12-27"
+],
+"/it/puzzles/special/mate-by-old-rules/": [
+"f4e0f691cd4c",
+"2026-12-27"
+],
+"/it/puzzles/special/place-the-piece/": [
+"c89522e671d4",
+"2026-12-27"
+],
+"/it/puzzles/special/take-it-or-leave-it/": [
+"74f05086bcc7",
+"2026-12-27"
+],
+"/it/puzzles/special/the-last-move/": [
+"e19c9130e40f",
+"2026-12-27"
+],
+"/it/puzzles/special/what-is-the-threat/": [
+"ec338b057a8e",
+"2026-12-27"
+],
+"/it/puzzles/special/where-is-the-mistake/": [
+"bba8e55a3f71",
+"2026-12-27"
+],
+"/it/puzzles/special/who-has-to-go/": [
+"cde9392ebe10",
+"2026-12-27"
+],
+"/it/puzzles/special/why-this-move/": [
+"570f161983ab",
+"2026-12-27"
+],
+"/it/puzzles/special/your-opponent-helps/": [
+"d6f07ef12539",
+"2026-12-27"
+],
+"/it/puzzles/trapped-piece/": [
+"c987dceb5871",
+"2026-12-27"
+],
+"/it/puzzles/typical-mating-patterns/": [
+"cc442dddb6f1",
+"2026-12-27"
+],
+"/it/puzzles/x-ray/": [
+"da2db5f1d897",
+"2026-12-27"
+],
+"/it/puzzles/zugzwang/": [
+"5b32c680e164",
+"2026-12-27"
+],
+"/it/variants/chaturanga/": [
+"72740c45caca",
+"2026-12-27"
+],
+"/it/variants/chess-before-1475/": [
+"8537bed134fa",
+"2026-12-27"
+],
+"/it/variants/xiangqi/": [
+"d2966e0d8be7",
+"2026-12-27"
+],
+"/ru/": [
+"5a1c316dd74f",
+"2026-12-27"
+],
+"/ru/board-vision/blindfold-calculation/": [
+"163690652630",
+"2026-12-27"
+],
+"/ru/board-vision/coordinates/": [
+"db7ef1bbaa0f",
+"2026-12-27"
+],
+"/ru/board-vision/every-check/": [
+"f6fbfc9d58d2",
+"2026-12-27"
+],
+"/ru/board-vision/knights-route/": [
+"dae5fa8d6fa0",
+"2026-12-27"
+],
+"/ru/board-vision/what-is-hanging/": [
+"6dc5fed82846",
+"2026-12-27"
+],
+"/ru/checkmates/bishop-and-knight-mate/": [
+"386b1bcbe849",
+"2026-12-27"
+],
+"/ru/checkmates/queen-mate/": [
+"fab97d3ee656",
+"2026-12-27"
+],
+"/ru/checkmates/rook-mate/": [
+"6a0a220615dc",
+"2026-12-27"
+],
+"/ru/checkmates/two-bishop-mate/": [
+"57a93031e594",
+"2026-12-27"
+],
+"/ru/checkmates/two-rook-ladder/": [
+"440fe8541313",
+"2026-12-27"
+],
+"/ru/elo-calculator/": [
+"b977e9b616f2",
+"2026-12-27"
+],
+"/ru/endgame/": [
+"0fad84e41d07",
+"2026-12-27"
+],
+"/ru/endgame/alekhine-the-outside-passed-pawn/": [
+"fb4262192b61",
+"2026-12-27"
+],
+"/ru/endgame/an-extra-bishop/": [
+"8e26252cf74a",
+"2026-12-27"
+],
+"/ru/endgame/an-extra-exchange/": [
+"a3f92095e9d5",
+"2026-12-27"
+],
+"/ru/endgame/an-extra-pawn-in-a-knight-endgame/": [
+"1125dd780c81",
+"2026-12-27"
+],
+"/ru/endgame/an-extra-rook/": [
+"48555ef90f23",
+"2026-12-27"
+],
+"/ru/endgame/bishop-against-rook/": [
+"7f66a829657c",
+"2026-12-27"
+],
+"/ru/endgame/botvinnik-the-rescue/": [
+"c962fe81370f",
+"2026-12-27"
+],
+"/ru/endgame/breakthrough/": [
+"56b15f07bf19",
+"2026-12-27"
+],
+"/ru/endgame/capablanca-the-king-advances/": [
+"6af5d67e88ad",
+"2026-12-27"
+],
+"/ru/endgame/drawing-against-a-rooks-pawn/": [
+"32bfb5f87774",
+"2026-12-27"
+],
+"/ru/endgame/fischer-bishop-beats-knight/": [
+"23f8b02be584",
+"2026-12-27"
+],
+"/ru/endgame/fischer-the-seventh-rank/": [
+"f02aeb616f03",
+"2026-12-27"
+],
+"/ru/endgame/holding-the-opposition/": [
+"ba7ea6a3a4cd",
+"2026-12-27"
+],
+"/ru/endgame/key-squares/": [
+"8635f34a9944",
+"2026-12-27"
+],
+"/ru/endgame/king-and-pawn-win-or-draw/": [
+"2052e2375a07",
+"2026-12-27"
+],
+"/ru/endgame/king-in-front-of-the-pawn/": [
+"74975edefd2e",
+"2026-12-27"
+],
+"/ru/endgame/king-to-the-short-side/": [
+"c2b2af2ac8c1",
+"2026-12-27"
+],
+"/ru/endgame/lucena-position-the-bridge/": [
+"f292f4bd74eb",
+"2026-12-27"
+],
+"/ru/endgame/opponent-without-a-knight/": [
+"841065c55266",
+"2026-12-27"
+],
+"/ru/endgame/opponent-without-a-queen/": [
+"4a86d3c3533e",
+"2026-12-27"
+],
+"/ru/endgame/opponent-without-a-rook/": [
+"5d26ec8013b2",
+"2026-12-27"
+],
+"/ru/endgame/opposite-coloured-bishops-a-fortress/": [
+"21cbe92a1b5c",
+"2026-12-27"
+],
+"/ru/endgame/outside-passed-pawn/": [
+"61b2c1b8d044",
+"2026-12-27"
+],
+"/ru/endgame/philidor-position/": [
+"009c48d24d43",
+"2026-12-27"
+],
+"/ru/endgame/queen-against-a-pawn-on-the-seventh/": [
+"b20cd4d18b56",
+"2026-12-27"
+],
+"/ru/endgame/queen-against-rook/": [
+"4e123f5b1e2e",
+"2026-12-27"
+],
+"/ru/endgame/retis-study/": [
+"41d19f4f668c",
+"2026-12-27"
+],
+"/ru/endgame/rook-against-pawn-cut-off-the-king/": [
+"7bd7567fa045",
+"2026-12-27"
+],
+"/ru/endgame/rook-against-rook-and-bishop/": [
+"5a573b5d20a8",
+"2026-12-27"
+],
+"/ru/endgame/rook-and-bishop-philidors-win/": [
+"c9797bdcfea5",
+"2026-12-27"
+],
+"/ru/endgame/rook-behind-the-passed-pawn/": [
+"0e8ba3164aef",
+"2026-12-27"
+],
+"/ru/endgame/rubinstein-a-pawn-ending/": [
+"98a926695b36",
+"2026-12-27"
+],
+"/ru/endgame/saved-by-the-bishops-pawn/": [
+"38d42276dfa9",
+"2026-12-27"
+],
+"/ru/endgame/smyslov-a-rook-ending/": [
+"db8b547cba3f",
+"2026-12-27"
+],
+"/ru/endgame/the-rule-of-the-square/": [
+"42e016390c03",
+"2026-12-27"
+],
+"/ru/endgame/the-saavedra-study/": [
+"0905a7d29a54",
+"2026-12-27"
+],
+"/ru/endgame/the-wrong-bishop/": [
+"830e795a2553",
+"2026-12-27"
+],
+"/ru/endgame/three-pawns-against-four/": [
+"075a3c23d68f",
+"2026-12-27"
+],
+"/ru/endgame/triangulation/": [
+"6c5ab931c1ad",
+"2026-12-27"
+],
+"/ru/endgame/vancura-position/": [
+"f0c6d1835d2c",
+"2026-12-27"
+],
+"/ru/exercises/": [
+"4734b96866bf",
+"2026-12-27"
+],
+"/ru/figures/": [
+"344373621fc8",
+"2026-12-27"
+],
+"/ru/figures/akbar-the-great/": [
+"4bee0c208d6a",
+"2026-12-27"
+],
+"/ru/figures/alfonso-x-the-wise/": [
+"5cc9bfb4b901",
+"2026-12-27"
+],
+"/ru/figures/as-suli/": [
+"1869ca043b1c",
+"2026-12-27"
+],
+"/ru/figures/benjamin-franklin/": [
+"392e20ef5d0a",
+"2026-12-27"
+],
+"/ru/figures/charles-xii/": [
+"ac7ca517391d",
+"2026-12-27"
+],
+"/ru/figures/julius-caesar/": [
+"35b06221cd26",
+"2026-12-27"
+],
+"/ru/figures/leo-tolstoy/": [
+"2083783c4c01",
+"2026-12-27"
+],
+"/ru/figures/napoleon/": [
+"7b8f9d9f6e1f",
+"2026-12-27"
+],
+"/ru/figures/paul-morphy/": [
+"c10bca678537",
+"2026-12-27"
+],
+"/ru/figures/philidor/": [
+"45998152a1b1",
+"2026-12-27"
+],
+"/ru/figures/sun-tzu/": [
+"12093a993186",
+"2026-12-27"
+],
+"/ru/figures/teresa-of-avila/": [
+"aa809501b314",
+"2026-12-27"
+],
+"/ru/figures/wen-tianxiang/": [
+"1663ee6da37f",
+"2026-12-27"
+],
+"/ru/games/alekhine-reti-alekhine/": [
+"1d79f7892e1f",
+"2026-12-27"
+],
+"/ru/games/anands-immortal/": [
+"6f838b5e9063",
+"2026-12-27"
+],
+"/ru/games/botvinnik-bishop-to-a3/": [
+"796899c74bdf",
+"2026-12-27"
+],
+"/ru/games/capablanca-the-marshall-attack/": [
+"0576daa137c2",
+"2026-12-27"
+],
+"/ru/games/chess-of-love/": [
+"4c5ac7c8ae4d",
+"2026-12-27"
+],
+"/ru/games/chigorin-an-evans-gambit-in-havana/": [
+"45559ecb47cc",
+"2026-12-27"
+],
+"/ru/games/euwe-the-pearl-of-zandvoort/": [
+"c3608b5abe42",
+"2026-12-27"
+],
+"/ru/games/fischer-the-game-of-the-century/": [
+"bd077b7f23ed",
+"2026-12-27"
+],
+"/ru/games/grecos-attack/": [
+"3d75d79e231e",
+"2026-12-27"
+],
+"/ru/games/lasker-two-bishop-sacrifices/": [
+"c1697c50f6c6",
+"2026-12-27"
+],
+"/ru/games/menchik-a-new-club-member/": [
+"32c063569220",
+"2026-12-27"
+],
+"/ru/games/nimzowitsch-the-immortal-zugzwang/": [
+"77e5f70ab90b",
+"2026-12-27"
+],
+"/ru/games/petrosian-queen-to-h8/": [
+"781beeac72dd",
+"2026-12-27"
+],
+"/ru/games/smyslov-a-passed-pawn-instead-of-a-rook/": [
+"f4c67cbc8582",
+"2026-12-27"
+],
+"/ru/games/steinitz-the-move-that-was-never-made/": [
+"e01969e7767d",
+"2026-12-27"
+],
+"/ru/games/tal-knight-to-f4/": [
+"01b22cfe4863",
+"2026-12-27"
+],
+"/ru/games/the-chinese-immortal/": [
+"eba1b8bf38b3",
+"2026-12-27"
+],
+"/ru/games/the-immortal-game/": [
+"7f7b35d21a0c",
+"2026-12-27"
+],
+"/ru/games/the-indian-defence/": [
+"3817d1f38a30",
+"2026-12-27"
+],
+"/ru/games/the-king-hunt/": [
+"15e5621647fe",
+"2026-12-27"
+],
+"/ru/games/the-opera-game/": [
+"bbccff20d671",
+"2026-12-27"
+],
+"/ru/history/": [
+"27449e875b05",
+"2026-12-27"
+],
+"/ru/history/chess-in-paintings/": [
+"0f15713f41a2",
+"2026-12-27"
+],
+"/ru/history/chess-piece-names/": [
+"738b89ccbf76",
+"2026-12-27"
+],
+"/ru/history/chess-pieces/": [
+"3e6f58672963",
+"2026-12-27"
+],
+"/ru/history/china/": [
+"442c8d9d6d38",
+"2026-12-27"
+],
+"/ru/history/europe/": [
+"d73fcf580586",
+"2026-12-27"
+],
+"/ru/history/guess-the-century/": [
+"73cc098702f0",
+"2026-12-27"
+],
+"/ru/history/how-pieces-moved/": [
+"802acdb9e732",
+"2026-12-27"
+],
+"/ru/history/how-the-rules-changed/": [
+"5aec4f3f17cf",
+"2026-12-27"
+],
+"/ru/history/india/": [
+"a3d2bbe73316",
+"2026-12-27"
+],
+"/ru/history/opening-statistics/": [
+"246fc1e27261",
+"2026-12-27"
+],
+"/ru/history/spread-of-chess/": [
+"7095f9e04b37",
+"2026-12-27"
+],
+"/ru/history/timeline/": [
+"26630c808dd4",
+"2026-12-27"
+],
+"/ru/history/wheat-and-chessboard/": [
+"dbd1c5988ea0",
+"2026-12-27"
+],
+"/ru/history/world-chess-champions/": [
+"fd9a87794354",
+"2026-12-27"
+],
+"/ru/lessons/before-and-after-1475/": [
+"2389789e5d96",
+"2026-12-27"
+],
+"/ru/lessons/castling/": [
+"1c0e3e0708fa",
+"2026-12-27"
+],
+"/ru/lessons/check/": [
+"119105dbfe44",
+"2026-12-27"
+],
+"/ru/lessons/checkmate/": [
+"e75fe7c52f79",
+"2026-12-27"
+],
+"/ru/lessons/en-passant/": [
+"f941638f4d73",
+"2026-12-27"
+],
+"/ru/lessons/minister-and-elephant/": [
+"93c14865e419",
+"2026-12-27"
+],
+"/ru/lessons/the-bishop/": [
+"5e4da0d36c24",
+"2026-12-27"
+],
+"/ru/lessons/the-first-moves/": [
+"92346181ab78",
+"2026-12-27"
+],
+"/ru/lessons/the-king/": [
+"e7b1a562ed5c",
+"2026-12-27"
+],
+"/ru/lessons/the-knight/": [
+"80ff49cec9e5",
+"2026-12-27"
+],
+"/ru/lessons/the-pawn/": [
+"2b9bca12cac6",
+"2026-12-27"
+],
+"/ru/lessons/the-pieces-of-xiangqi/": [
+"37fee63ff601",
+"2026-12-27"
+],
+"/ru/lessons/the-queen/": [
+"d050a726f65d",
+"2026-12-27"
+],
+"/ru/lessons/the-rook/": [
+"5b558455655c",
+"2026-12-27"
+],
+"/ru/lessons/what-pieces-are-worth/": [
+"bcc1219d2995",
+"2026-12-27"
+],
+"/ru/middlegame/": [
+"db6ea7cf0715",
+"2026-12-27"
+],
+"/ru/middlegame/a-break-in-the-centre/": [
+"f8f14062579e",
+"2026-12-27"
+],
+"/ru/middlegame/a-piece-out-of-play/": [
+"fa80a0acd78b",
+"2026-12-27"
+],
+"/ru/middlegame/a-square-for-the-knight/": [
+"0e391889ba3b",
+"2026-12-27"
+],
+"/ru/middlegame/breaking-through-to-the-king/": [
+"9dbdc239ef45",
+"2026-12-27"
+],
+"/ru/middlegame/castling-on-opposite-sides/": [
+"ac33d0b658d8",
+"2026-12-27"
+],
+"/ru/middlegame/hanging-pawns/": [
+"56c8815b5ce4",
+"2026-12-27"
+],
+"/ru/middlegame/space/": [
+"00c5531cad84",
+"2026-12-27"
+],
+"/ru/middlegame/the-blockade/": [
+"c2a9abc40b1a",
+"2026-12-27"
+],
+"/ru/middlegame/the-exchange-sacrifice/": [
+"eb05cbb6fc62",
+"2026-12-27"
+],
+"/ru/middlegame/the-isolated-pawn/": [
+"d140cfcb88f5",
+"2026-12-27"
+],
+"/ru/middlegame/the-minority-attack/": [
+"08a246c76b7b",
+"2026-12-27"
+],
+"/ru/middlegame/the-open-file/": [
+"9c2a37a13d79",
+"2026-12-27"
+],
+"/ru/middlegame/the-two-bishops/": [
+"c3c7b736d973",
+"2026-12-27"
+],
+"/ru/openings/": [
+"09ec37a28856",
+"2026-12-27"
+],
+"/ru/openings/alapin-variation/": [
+"bb191e52278b",
+"2026-12-27"
+],
+"/ru/openings/alekhine-defence/": [
+"730ab26705d0",
+"2026-12-27"
+],
+"/ru/openings/benko-gambit/": [
+"8064cf96b7aa",
+"2026-12-27"
+],
+"/ru/openings/berlin-defence/": [
+"a75f150e3935",
+"2026-12-27"
+],
+"/ru/openings/caro-kann-defence/": [
+"6a82c28ae43c",
+"2026-12-27"
+],
+"/ru/openings/catalan-opening/": [
+"d544c95d5642",
+"2026-12-27"
+],
+"/ru/openings/closed-sicilian/": [
+"f08724602c07",
+"2026-12-27"
+],
+"/ru/openings/dragon-variation/": [
+"887d41a833a4",
+"2026-12-27"
+],
+"/ru/openings/dutch-defence/": [
+"ae907760fdb5",
+"2026-12-27"
+],
+"/ru/openings/english-opening/": [
+"6473488ba5a2",
+"2026-12-27"
+],
+"/ru/openings/evans-gambit/": [
+"86a7313edf54",
+"2026-12-27"
+],
+"/ru/openings/four-knights-game/": [
+"5d60cf4af479",
+"2026-12-27"
+],
+"/ru/openings/french-defence/": [
+"03f288511b3b",
+"2026-12-27"
+],
+"/ru/openings/grunfeld-defence/": [
+"8084a23c530a",
+"2026-12-27"
+],
+"/ru/openings/italian-game/": [
+"11f0255fb454",
+"2026-12-27"
+],
+"/ru/openings/kings-gambit/": [
+"0186f3fc5851",
+"2026-12-27"
+],
+"/ru/openings/kings-indian-defence/": [
+"62b53c0ad40f",
+"2026-12-27"
+],
+"/ru/openings/lines/alapin-variation-against-the-sicilian/": [
+"1bf42e565fde",
+"2026-12-27"
+],
+"/ru/openings/lines/caro-kann-defence/": [
+"68ab541a1bea",
+"2026-12-27"
+],
+"/ru/openings/lines/catalan-opening/": [
+"005370d553be",
+"2026-12-27"
+],
+"/ru/openings/lines/defending-against-scholars-mate/": [
+"6ee08334486c",
+"2026-12-27"
+],
+"/ru/openings/lines/french-defence/": [
+"bf437a2f501c",
+"2026-12-27"
+],
+"/ru/openings/lines/grunfeld-defence/": [
+"c66a45e4121c",
+"2026-12-27"
+],
+"/ru/openings/lines/italian-game/": [
+"bd44a0d1b192",
+"2026-12-27"
+],
+"/ru/openings/lines/kings-indian-defence/": [
+"5af009951ea6",
+"2026-12-27"
+],
+"/ru/openings/lines/london-system/": [
+"64d81c4a5b26",
+"2026-12-27"
+],
+"/ru/openings/lines/nimzo-indian-defence/": [
+"715200a71da0",
+"2026-12-27"
+],
+"/ru/openings/lines/queens-gambit/": [
+"a05928bc7e04",
+"2026-12-27"
+],
+"/ru/openings/lines/ruy-lopez/": [
+"1a1ee930907e",
+"2026-12-27"
+],
+"/ru/openings/lines/scotch-game/": [
+"9562817af0fe",
+"2026-12-27"
+],
+"/ru/openings/lines/sicilian-najdorf-variation/": [
+"380acde287ab",
+"2026-12-27"
+],
+"/ru/openings/lines/slav-defence/": [
+"29845e3da69d",
+"2026-12-27"
+],
+"/ru/openings/lines/two-knights-defence-meeting-ng5/": [
+"edd1497df1aa",
+"2026-12-27"
+],
+"/ru/openings/london-system/": [
+"3ed11dddc648",
+"2026-12-27"
+],
+"/ru/openings/marshall-attack/": [
+"9388c3d5b023",
+"2026-12-27"
+],
+"/ru/openings/modern-benoni/": [
+"0c0c0d707c21",
+"2026-12-27"
+],
+"/ru/openings/najdorf-variation/": [
+"36aa650017ab",
+"2026-12-27"
+],
+"/ru/openings/nimzo-indian-defence/": [
+"16e3349d7bc1",
+"2026-12-27"
+],
+"/ru/openings/petrovs-defence/": [
+"3b33ba14633b",
+"2026-12-27"
+],
+"/ru/openings/philidor-defence/": [
+"67ebd0b2f6a5",
+"2026-12-27"
+],
+"/ru/openings/pirc-defence/": [
+"40bf1acf16fd",
+"2026-12-27"
+],
+"/ru/openings/queens-gambit-accepted/": [
+"e7325ac6cb70",
+"2026-12-27"
+],
+"/ru/openings/queens-gambit-declined/": [
+"ce0975c4b81a",
+"2026-12-27"
+],
+"/ru/openings/queens-indian-defence/": [
+"890c0104b530",
+"2026-12-27"
+],
+"/ru/openings/reti-opening/": [
+"c28fe33d82b8",
+"2026-12-27"
+],
+"/ru/openings/ruy-lopez/": [
+"c1a380b3b260",
+"2026-12-27"
+],
+"/ru/openings/scandinavian-defence/": [
+"50863e4880fa",
+"2026-12-27"
+],
+"/ru/openings/scheveningen-variation/": [
+"1c59cba5de0f",
+"2026-12-27"
+],
+"/ru/openings/scotch-game/": [
+"28718a333344",
+"2026-12-27"
+],
+"/ru/openings/semi-slav-defence/": [
+"e8f72accc9c4",
+"2026-12-27"
+],
+"/ru/openings/slav-defence/": [
+"8536f59033b1",
+"2026-12-27"
+],
+"/ru/openings/sveshnikov-variation/": [
+"c12215354880",
+"2026-12-27"
+],
+"/ru/openings/taimanov-variation/": [
+"a5de700b4bc9",
+"2026-12-27"
+],
+"/ru/openings/tarrasch-defence/": [
+"1f08ff4e3492",
+"2026-12-27"
+],
+"/ru/openings/two-knights-defence/": [
+"25a32ec6f7d8",
+"2026-12-27"
+],
+"/ru/openings/vienna-game/": [
+"2d32d4f7b456",
+"2026-12-27"
+],
+"/ru/play/": [
+"3a9037481ee7",
+"2026-12-27"
+],
+"/ru/players/": [
+"fa74aaa19897",
+"2026-12-27"
+],
+"/ru/players/alexander-alekhine/": [
+"73f8baece0e5",
+"2026-12-27"
+],
+"/ru/players/aron-nimzowitsch/": [
+"abb3dc935af7",
+"2026-12-27"
+],
+"/ru/players/bobby-fischer/": [
+"f9f043bb281e",
+"2026-12-27"
+],
+"/ru/players/emanuel-lasker/": [
+"3115fb54ade3",
+"2026-12-27"
+],
+"/ru/players/jose-raul-capablanca/": [
+"52175f5d3fe3",
+"2026-12-27"
+],
+"/ru/players/max-euwe/": [
+"4a0dbfd8d2f1",
+"2026-12-27"
+],
+"/ru/players/mikhail-botvinnik/": [
+"7f2a274e3ac6",
+"2026-12-27"
+],
+"/ru/players/mikhail-chigorin/": [
+"9eb5cb02bce4",
+"2026-12-27"
+],
+"/ru/players/mikhail-tal/": [
+"1fe1b422c8b4",
+"2026-12-27"
+],
+"/ru/players/tigran-petrosian/": [
+"eeaeba0501e7",
+"2026-12-27"
+],
+"/ru/players/vasily-smyslov/": [
+"efc531208054",
+"2026-12-27"
+],
+"/ru/players/vera-menchik/": [
+"77a96dd37a42",
+"2026-12-27"
+],
+"/ru/players/wilhelm-steinitz/": [
+"c1ce98b4788b",
+"2026-12-27"
+],
+"/ru/puzzles/": [
+"5001e0584d89",
+"2026-12-27"
+],
+"/ru/puzzles/advanced-pawn/": [
+"cc1477db8fe5",
+"2026-12-27"
+],
+"/ru/puzzles/attack-on-f2-and-f7/": [
+"5d63e9fd9b2b",
+"2026-12-27"
+],
+"/ru/puzzles/attraction/": [
+"ccc6c5b619a8",
+"2026-12-27"
+],
+"/ru/puzzles/back-rank-mate/": [
+"e00e1c4d6b62",
+"2026-12-27"
+],
+"/ru/puzzles/bishop-endgame/": [
+"fac7e5d86843",
+"2026-12-27"
+],
+"/ru/puzzles/clearance/": [
+"a9d3ca907972",
+"2026-12-27"
+],
+"/ru/puzzles/deflection/": [
+"94533a6ebd7e",
+"2026-12-27"
+],
+"/ru/puzzles/discovered-attack/": [
+"0c4d1782898e",
+"2026-12-27"
+],
+"/ru/puzzles/double-check/": [
+"16ad997c4627",
+"2026-12-27"
+],
+"/ru/puzzles/en-passant/": [
+"8cdd4a3bfedb",
+"2026-12-27"
+],
+"/ru/puzzles/endgame/": [
+"ba2d87c94e58",
+"2026-12-27"
+],
+"/ru/puzzles/exposed-king/": [
+"8715a4df0de2",
+"2026-12-27"
+],
+"/ru/puzzles/fork/": [
+"22e5f1b6ddfd",
+"2026-12-27"
+],
+"/ru/puzzles/hanging-piece/": [
+"63fc9881266b",
+"2026-12-27"
+],
+"/ru/puzzles/in-between-move/": [
+"1bacf4040ac4",
+"2026-12-27"
+],
+"/ru/puzzles/interference/": [
+"82c2c0231033",
+"2026-12-27"
+],
+"/ru/puzzles/kingside-attack/": [
+"7070812b8265",
+"2026-12-27"
+],
+"/ru/puzzles/knight-endgame/": [
+"2da9d0439a1f",
+"2026-12-27"
+],
+"/ru/puzzles/mate-in-1/": [
+"ffec7e2988bb",
+"2026-12-27"
+],
+"/ru/puzzles/mate-in-2/": [
+"f9d16be6bc5b",
+"2026-12-27"
+],
+"/ru/puzzles/mate-in-3/": [
+"1ab8dec2ba7d",
+"2026-12-27"
+],
+"/ru/puzzles/mate-in-4-or-more/": [
+"7d85a7673415",
+"2026-12-27"
+],
+"/ru/puzzles/middlegame/": [
+"731a9fe58153",
+"2026-12-27"
+],
+"/ru/puzzles/only-defence/": [
+"aaa4e4e90c6f",
+"2026-12-27"
+],
+"/ru/puzzles/opening-tactics/": [
+"e9850b4c3e21",
+"2026-12-27"
+],
+"/ru/puzzles/pawn-endgame/": [
+"64d11ead04ac",
+"2026-12-27"
+],
+"/ru/puzzles/pin/": [
+"765fc1051a71",
+"2026-12-27"
+],
+"/ru/puzzles/promotion/": [
+"47b784fda76c",
+"2026-12-27"
+],
+"/ru/puzzles/queen-endgame/": [
+"65bc5bd402f5",
+"2026-12-27"
+],
+"/ru/puzzles/queens-and-rooks/": [
+"6efe76cb6729",
+"2026-12-27"
+],
+"/ru/puzzles/quiet-move/": [
+"a620df754281",
+"2026-12-27"
+],
+"/ru/puzzles/removing-the-defender/": [
+"8304e958c850",
+"2026-12-27"
+],
+"/ru/puzzles/rook-endgame/": [
+"43d7c0da6f44",
+"2026-12-27"
+],
+"/ru/puzzles/sacrifice/": [
+"267d7ddb5859",
+"2026-12-27"
+],
+"/ru/puzzles/skewer/": [
+"caa924dd98ca",
+"2026-12-27"
+],
+"/ru/puzzles/smothered-mate/": [
+"de9661ff90b2",
+"2026-12-27"
+],
+"/ru/puzzles/special/": [
+"580dbd219e75",
+"2026-12-27"
+],
+"/ru/puzzles/special/count-the-exchange/": [
+"dc9ddb45eb8f",
+"2026-12-27"
+],
+"/ru/puzzles/special/mate-by-old-rules/": [
+"fed0cb00295d",
+"2026-12-27"
+],
+"/ru/puzzles/special/place-the-piece/": [
+"da967a0b917c",
+"2026-12-27"
+],
+"/ru/puzzles/special/take-it-or-leave-it/": [
+"1e53256adce4",
+"2026-12-27"
+],
+"/ru/puzzles/special/the-last-move/": [
+"0fc64970a81d",
+"2026-12-27"
+],
+"/ru/puzzles/special/what-is-the-threat/": [
+"64279698297f",
+"2026-12-27"
+],
+"/ru/puzzles/special/where-is-the-mistake/": [
+"6d500aaf038c",
+"2026-12-27"
+],
+"/ru/puzzles/special/who-has-to-go/": [
+"a5ba26a2c417",
+"2026-12-27"
+],
+"/ru/puzzles/special/why-this-move/": [
+"a02e77e3d37c",
+"2026-12-27"
+],
+"/ru/puzzles/special/your-opponent-helps/": [
+"9be1b02eb8f0",
+"2026-12-27"
+],
+"/ru/puzzles/trapped-piece/": [
+"9ccb56763449",
+"2026-12-27"
+],
+"/ru/puzzles/typical-mating-patterns/": [
+"41c58b53d42a",
+"2026-12-27"
+],
+"/ru/puzzles/x-ray/": [
+"386cbddad7de",
+"2026-12-27"
+],
+"/ru/puzzles/zugzwang/": [
+"83e9b6988f8f",
+"2026-12-27"
+],
+"/ru/variants/chaturanga/": [
+"d1928bd9eca4",
+"2026-12-27"
+],
+"/ru/variants/chess-before-1475/": [
+"2bc088d3850c",
+"2026-12-27"
+],
+"/ru/variants/xiangqi/": [
+"612af8298210",
+"2026-12-27"
+],
+"/zh/": [
+"1caa4c0c99dc",
+"2026-12-27"
+],
+"/zh/board-vision/blindfold-calculation/": [
+"a82c8d1bc30a",
+"2026-12-27"
+],
+"/zh/board-vision/coordinates/": [
+"2970aaad1cb3",
+"2026-12-27"
+],
+"/zh/board-vision/every-check/": [
+"63651f3debf2",
+"2026-12-27"
+],
+"/zh/board-vision/knights-route/": [
+"e6fd1e1e1330",
+"2026-12-27"
+],
+"/zh/board-vision/what-is-hanging/": [
+"94852686a1d7",
+"2026-12-27"
+],
+"/zh/checkmates/bishop-and-knight-mate/": [
+"a5bc9dfef1bd",
+"2026-12-27"
+],
+"/zh/checkmates/queen-mate/": [
+"36d0e3dac3f1",
+"2026-12-27"
+],
+"/zh/checkmates/rook-mate/": [
+"d18141b71c4d",
+"2026-12-27"
+],
+"/zh/checkmates/two-bishop-mate/": [
+"28d44828e100",
+"2026-12-27"
+],
+"/zh/checkmates/two-rook-ladder/": [
+"e98008946f64",
+"2026-12-27"
+],
+"/zh/elo-calculator/": [
+"34e5df3be09a",
+"2026-12-27"
+],
+"/zh/endgame/": [
+"0d7e60e25222",
+"2026-12-27"
+],
+"/zh/endgame/alekhine-the-outside-passed-pawn/": [
+"b543a0811817",
+"2026-12-27"
+],
+"/zh/endgame/an-extra-bishop/": [
+"2727116ddfc6",
+"2026-12-27"
+],
+"/zh/endgame/an-extra-exchange/": [
+"83c7ec0b3f9b",
+"2026-12-27"
+],
+"/zh/endgame/an-extra-pawn-in-a-knight-endgame/": [
+"2db4459cc506",
+"2026-12-27"
+],
+"/zh/endgame/an-extra-rook/": [
+"ff27174a5dc7",
+"2026-12-27"
+],
+"/zh/endgame/bishop-against-rook/": [
+"090406a7d2fe",
+"2026-12-27"
+],
+"/zh/endgame/botvinnik-the-rescue/": [
+"fb8604662e9f",
+"2026-12-27"
+],
+"/zh/endgame/breakthrough/": [
+"52e6c46bba82",
+"2026-12-27"
+],
+"/zh/endgame/capablanca-the-king-advances/": [
+"24807f0df310",
+"2026-12-27"
+],
+"/zh/endgame/drawing-against-a-rooks-pawn/": [
+"c07da140194f",
+"2026-12-27"
+],
+"/zh/endgame/fischer-bishop-beats-knight/": [
+"1b1035531f24",
+"2026-12-27"
+],
+"/zh/endgame/fischer-the-seventh-rank/": [
+"914c63925aae",
+"2026-12-27"
+],
+"/zh/endgame/holding-the-opposition/": [
+"996f328eaacf",
+"2026-12-27"
+],
+"/zh/endgame/key-squares/": [
+"9a3507a5e43b",
+"2026-12-27"
+],
+"/zh/endgame/king-and-pawn-win-or-draw/": [
+"63b593460785",
+"2026-12-27"
+],
+"/zh/endgame/king-in-front-of-the-pawn/": [
+"28903d04c667",
+"2026-12-27"
+],
+"/zh/endgame/king-to-the-short-side/": [
+"9e1aea79dece",
+"2026-12-27"
+],
+"/zh/endgame/lucena-position-the-bridge/": [
+"ef4535ff2497",
+"2026-12-27"
+],
+"/zh/endgame/opponent-without-a-knight/": [
+"85ec100c5bb9",
+"2026-12-27"
+],
+"/zh/endgame/opponent-without-a-queen/": [
+"47aff3e0f962",
+"2026-12-27"
+],
+"/zh/endgame/opponent-without-a-rook/": [
+"7ad80d60ce41",
+"2026-12-27"
+],
+"/zh/endgame/opposite-coloured-bishops-a-fortress/": [
+"595a3787e2ea",
+"2026-12-27"
+],
+"/zh/endgame/outside-passed-pawn/": [
+"277750f1bc9c",
+"2026-12-27"
+],
+"/zh/endgame/philidor-position/": [
+"6e12ed0b384a",
+"2026-12-27"
+],
+"/zh/endgame/queen-against-a-pawn-on-the-seventh/": [
+"73fca8efcc4d",
+"2026-12-27"
+],
+"/zh/endgame/queen-against-rook/": [
+"6fc9692bafb6",
+"2026-12-27"
+],
+"/zh/endgame/retis-study/": [
+"f797aee7e461",
+"2026-12-27"
+],
+"/zh/endgame/rook-against-pawn-cut-off-the-king/": [
+"69111c0c708d",
+"2026-12-27"
+],
+"/zh/endgame/rook-against-rook-and-bishop/": [
+"32d5655fac89",
+"2026-12-27"
+],
+"/zh/endgame/rook-and-bishop-philidors-win/": [
+"876f8822f972",
+"2026-12-27"
+],
+"/zh/endgame/rook-behind-the-passed-pawn/": [
+"0a1e466426f3",
+"2026-12-27"
+],
+"/zh/endgame/rubinstein-a-pawn-ending/": [
+"7d4b539c1c5e",
+"2026-12-27"
+],
+"/zh/endgame/saved-by-the-bishops-pawn/": [
+"e6e16649bc8e",
+"2026-12-27"
+],
+"/zh/endgame/smyslov-a-rook-ending/": [
+"6cabcf4eff76",
+"2026-12-27"
+],
+"/zh/endgame/the-rule-of-the-square/": [
+"cddfbcc85837",
+"2026-12-27"
+],
+"/zh/endgame/the-saavedra-study/": [
+"7cd79c97526e",
+"2026-12-27"
+],
+"/zh/endgame/the-wrong-bishop/": [
+"d8a72585594e",
+"2026-12-27"
+],
+"/zh/endgame/three-pawns-against-four/": [
+"2087c696ad29",
+"2026-12-27"
+],
+"/zh/endgame/triangulation/": [
+"0845b0c008a7",
+"2026-12-27"
+],
+"/zh/endgame/vancura-position/": [
+"b7e8d9b6853c",
+"2026-12-27"
+],
+"/zh/exercises/": [
+"21d11baa85d2",
+"2026-12-27"
+],
+"/zh/figures/": [
+"fcd75c486f7f",
+"2026-12-27"
+],
+"/zh/figures/akbar-the-great/": [
+"c8ecb7367a7f",
+"2026-12-27"
+],
+"/zh/figures/alfonso-x-the-wise/": [
+"e43dc403a75e",
+"2026-12-27"
+],
+"/zh/figures/as-suli/": [
+"4615443984a4",
+"2026-12-27"
+],
+"/zh/figures/benjamin-franklin/": [
+"dc3a243d083e",
+"2026-12-27"
+],
+"/zh/figures/charles-xii/": [
+"2badd0b2f5cb",
+"2026-12-27"
+],
+"/zh/figures/julius-caesar/": [
+"b2b546ccdc57",
+"2026-12-27"
+],
+"/zh/figures/leo-tolstoy/": [
+"e0332d0e2a10",
+"2026-12-27"
+],
+"/zh/figures/napoleon/": [
+"28d606e876a0",
+"2026-12-27"
+],
+"/zh/figures/paul-morphy/": [
+"d9bc8b4d35ef",
+"2026-12-27"
+],
+"/zh/figures/philidor/": [
+"8028d1cf86f6",
+"2026-12-27"
+],
+"/zh/figures/sun-tzu/": [
+"f40cb47f455f",
+"2026-12-27"
+],
+"/zh/figures/teresa-of-avila/": [
+"7e7217279b44",
+"2026-12-27"
+],
+"/zh/figures/wen-tianxiang/": [
+"736b1e07502a",
+"2026-12-27"
+],
+"/zh/games/alekhine-reti-alekhine/": [
+"643a302f031d",
+"2026-12-27"
+],
+"/zh/games/anands-immortal/": [
+"a92cc89dda29",
+"2026-12-27"
+],
+"/zh/games/botvinnik-bishop-to-a3/": [
+"0b7572278694",
+"2026-12-27"
+],
+"/zh/games/capablanca-the-marshall-attack/": [
+"cbac2ed7bf8d",
+"2026-12-27"
+],
+"/zh/games/chess-of-love/": [
+"539330f1f369",
+"2026-12-27"
+],
+"/zh/games/chigorin-an-evans-gambit-in-havana/": [
+"bee1d0d463a6",
+"2026-12-27"
+],
+"/zh/games/euwe-the-pearl-of-zandvoort/": [
+"65fd58fb5c5a",
+"2026-12-27"
+],
+"/zh/games/fischer-the-game-of-the-century/": [
+"7adbc8524e71",
+"2026-12-27"
+],
+"/zh/games/grecos-attack/": [
+"fa0e694b1973",
+"2026-12-27"
+],
+"/zh/games/lasker-two-bishop-sacrifices/": [
+"1fa361515953",
+"2026-12-27"
+],
+"/zh/games/menchik-a-new-club-member/": [
+"4a3d6e57440f",
+"2026-12-27"
+],
+"/zh/games/nimzowitsch-the-immortal-zugzwang/": [
+"c8eaa2798671",
+"2026-12-27"
+],
+"/zh/games/petrosian-queen-to-h8/": [
+"e55fedba9708",
+"2026-12-27"
+],
+"/zh/games/smyslov-a-passed-pawn-instead-of-a-rook/": [
+"542a7ebfc0c1",
+"2026-12-27"
+],
+"/zh/games/steinitz-the-move-that-was-never-made/": [
+"5dd0300c2519",
+"2026-12-27"
+],
+"/zh/games/tal-knight-to-f4/": [
+"25796bf346b1",
+"2026-12-27"
+],
+"/zh/games/the-chinese-immortal/": [
+"108156a760e0",
+"2026-12-27"
+],
+"/zh/games/the-immortal-game/": [
+"205939de5093",
+"2026-12-27"
+],
+"/zh/games/the-indian-defence/": [
+"025e7b23b739",
+"2026-12-27"
+],
+"/zh/games/the-king-hunt/": [
+"e4bcb2114f46",
+"2026-12-27"
+],
+"/zh/games/the-opera-game/": [
+"74e2c7d919ed",
+"2026-12-27"
+],
+"/zh/history/": [
+"538615cb8280",
+"2026-12-27"
+],
+"/zh/history/chess-in-paintings/": [
+"5c3d2f5c92d2",
+"2026-12-27"
+],
+"/zh/history/chess-piece-names/": [
+"7f8f1bb57b22",
+"2026-12-27"
+],
+"/zh/history/chess-pieces/": [
+"49164e338048",
+"2026-12-27"
+],
+"/zh/history/china/": [
+"75deeff11c48",
+"2026-12-27"
+],
+"/zh/history/europe/": [
+"c2bba4d5c4bb",
+"2026-12-27"
+],
+"/zh/history/guess-the-century/": [
+"ea96b3d1ccdb",
+"2026-12-27"
+],
+"/zh/history/how-pieces-moved/": [
+"70736d57b951",
+"2026-12-27"
+],
+"/zh/history/how-the-rules-changed/": [
+"7072528b6ab7",
+"2026-12-27"
+],
+"/zh/history/india/": [
+"80ae0f8476c6",
+"2026-12-27"
+],
+"/zh/history/opening-statistics/": [
+"eecba9ed93ac",
+"2026-12-27"
+],
+"/zh/history/spread-of-chess/": [
+"6ee2404e60ad",
+"2026-12-27"
+],
+"/zh/history/timeline/": [
+"c4df7224fb32",
+"2026-12-27"
+],
+"/zh/history/wheat-and-chessboard/": [
+"5ad3cbc528e6",
+"2026-12-27"
+],
+"/zh/history/world-chess-champions/": [
+"4e43bc0aaa4b",
+"2026-12-27"
+],
+"/zh/lessons/before-and-after-1475/": [
+"569f5a46ece9",
+"2026-12-27"
+],
+"/zh/lessons/castling/": [
+"e0a2e7a820c3",
+"2026-12-27"
+],
+"/zh/lessons/check/": [
+"92e3311daea9",
+"2026-12-27"
+],
+"/zh/lessons/checkmate/": [
+"71fe2010c6f2",
+"2026-12-27"
+],
+"/zh/lessons/en-passant/": [
+"84bf072e7dea",
+"2026-12-27"
+],
+"/zh/lessons/minister-and-elephant/": [
+"10760beeefec",
+"2026-12-27"
+],
+"/zh/lessons/the-bishop/": [
+"23b1556a51bb",
+"2026-12-27"
+],
+"/zh/lessons/the-first-moves/": [
+"0699c1b631db",
+"2026-12-27"
+],
+"/zh/lessons/the-king/": [
+"5db8e27d2683",
+"2026-12-27"
+],
+"/zh/lessons/the-knight/": [
+"7a25e7db808c",
+"2026-12-27"
+],
+"/zh/lessons/the-pawn/": [
+"6a75009fec44",
+"2026-12-27"
+],
+"/zh/lessons/the-pieces-of-xiangqi/": [
+"e9cff78caf1d",
+"2026-12-27"
+],
+"/zh/lessons/the-queen/": [
+"9f987c6752a2",
+"2026-12-27"
+],
+"/zh/lessons/the-rook/": [
+"42defc11d9cf",
+"2026-12-27"
+],
+"/zh/lessons/what-pieces-are-worth/": [
+"35aea24d3497",
+"2026-12-27"
+],
+"/zh/middlegame/": [
+"8ba627c87611",
+"2026-12-27"
+],
+"/zh/middlegame/a-break-in-the-centre/": [
+"a4810d8b5798",
+"2026-12-27"
+],
+"/zh/middlegame/a-piece-out-of-play/": [
+"0a3d30d33332",
+"2026-12-27"
+],
+"/zh/middlegame/a-square-for-the-knight/": [
+"ac2eda525e84",
+"2026-12-27"
+],
+"/zh/middlegame/breaking-through-to-the-king/": [
+"c989ffbff5e8",
+"2026-12-27"
+],
+"/zh/middlegame/castling-on-opposite-sides/": [
+"a41374fa1ed7",
+"2026-12-27"
+],
+"/zh/middlegame/hanging-pawns/": [
+"96e768613870",
+"2026-12-27"
+],
+"/zh/middlegame/space/": [
+"088a5884905e",
+"2026-12-27"
+],
+"/zh/middlegame/the-blockade/": [
+"3e5abddef89c",
+"2026-12-27"
+],
+"/zh/middlegame/the-exchange-sacrifice/": [
+"cb5558e8076b",
+"2026-12-27"
+],
+"/zh/middlegame/the-isolated-pawn/": [
+"c4d61bc9cd63",
+"2026-12-27"
+],
+"/zh/middlegame/the-minority-attack/": [
+"ae4fab014347",
+"2026-12-27"
+],
+"/zh/middlegame/the-open-file/": [
+"3b55900206e4",
+"2026-12-27"
+],
+"/zh/middlegame/the-two-bishops/": [
+"c373752b867e",
+"2026-12-27"
+],
+"/zh/openings/": [
+"6e31da7336d4",
+"2026-12-27"
+],
+"/zh/openings/alapin-variation/": [
+"c183dd75538e",
+"2026-12-27"
+],
+"/zh/openings/alekhine-defence/": [
+"df151e1555ac",
+"2026-12-27"
+],
+"/zh/openings/benko-gambit/": [
+"2639dd948960",
+"2026-12-27"
+],
+"/zh/openings/berlin-defence/": [
+"cb9211256cbc",
+"2026-12-27"
+],
+"/zh/openings/caro-kann-defence/": [
+"724c35c8ce76",
+"2026-12-27"
+],
+"/zh/openings/catalan-opening/": [
+"caf83285f530",
+"2026-12-27"
+],
+"/zh/openings/closed-sicilian/": [
+"291805f47bb8",
+"2026-12-27"
+],
+"/zh/openings/dragon-variation/": [
+"879c886fb736",
+"2026-12-27"
+],
+"/zh/openings/dutch-defence/": [
+"b81e05d6670e",
+"2026-12-27"
+],
+"/zh/openings/english-opening/": [
+"cfa489634cea",
+"2026-12-27"
+],
+"/zh/openings/evans-gambit/": [
+"1d8282ff4405",
+"2026-12-27"
+],
+"/zh/openings/four-knights-game/": [
+"a75dbf1a20f9",
+"2026-12-27"
+],
+"/zh/openings/french-defence/": [
+"b6e6b10a81db",
+"2026-12-27"
+],
+"/zh/openings/grunfeld-defence/": [
+"3b1da29d2e48",
+"2026-12-27"
+],
+"/zh/openings/italian-game/": [
+"35e5968627c0",
+"2026-12-27"
+],
+"/zh/openings/kings-gambit/": [
+"4a1c453ce620",
+"2026-12-27"
+],
+"/zh/openings/kings-indian-defence/": [
+"4dbc104fd187",
+"2026-12-27"
+],
+"/zh/openings/lines/alapin-variation-against-the-sicilian/": [
+"df7c501c3668",
+"2026-12-27"
+],
+"/zh/openings/lines/caro-kann-defence/": [
+"ac96274a0c8e",
+"2026-12-27"
+],
+"/zh/openings/lines/catalan-opening/": [
+"c7a08382dcb7",
+"2026-12-27"
+],
+"/zh/openings/lines/defending-against-scholars-mate/": [
+"1df554c8d86d",
+"2026-12-27"
+],
+"/zh/openings/lines/french-defence/": [
+"53b940de7a1d",
+"2026-12-27"
+],
+"/zh/openings/lines/grunfeld-defence/": [
+"da56d299e12d",
+"2026-12-27"
+],
+"/zh/openings/lines/italian-game/": [
+"cafc80a8c264",
+"2026-12-27"
+],
+"/zh/openings/lines/kings-indian-defence/": [
+"ee3d9f9f7e8f",
+"2026-12-27"
+],
+"/zh/openings/lines/london-system/": [
+"9b4b894963c1",
+"2026-12-27"
+],
+"/zh/openings/lines/nimzo-indian-defence/": [
+"f1c889004487",
+"2026-12-27"
+],
+"/zh/openings/lines/queens-gambit/": [
+"01e78c79d615",
+"2026-12-27"
+],
+"/zh/openings/lines/ruy-lopez/": [
+"865e96f994c0",
+"2026-12-27"
+],
+"/zh/openings/lines/scotch-game/": [
+"4153c05a81e8",
+"2026-12-27"
+],
+"/zh/openings/lines/sicilian-najdorf-variation/": [
+"a737018be98d",
+"2026-12-27"
+],
+"/zh/openings/lines/slav-defence/": [
+"8b8ceb0a618a",
+"2026-12-27"
+],
+"/zh/openings/lines/two-knights-defence-meeting-ng5/": [
+"04b82f206da9",
+"2026-12-27"
+],
+"/zh/openings/london-system/": [
+"daa01f53bac9",
+"2026-12-27"
+],
+"/zh/openings/marshall-attack/": [
+"0d753ed6d4b6",
+"2026-12-27"
+],
+"/zh/openings/modern-benoni/": [
+"0fd97d867e4f",
+"2026-12-27"
+],
+"/zh/openings/najdorf-variation/": [
+"ee6060014b2d",
+"2026-12-27"
+],
+"/zh/openings/nimzo-indian-defence/": [
+"c2ca7960f58d",
+"2026-12-27"
+],
+"/zh/openings/petrovs-defence/": [
+"6eba16ec7794",
+"2026-12-27"
+],
+"/zh/openings/philidor-defence/": [
+"55844c3d0928",
+"2026-12-27"
+],
+"/zh/openings/pirc-defence/": [
+"1f8d13dfcce7",
+"2026-12-27"
+],
+"/zh/openings/queens-gambit-accepted/": [
+"6c496f3ba68d",
+"2026-12-27"
+],
+"/zh/openings/queens-gambit-declined/": [
+"93b8b8f28525",
+"2026-12-27"
+],
+"/zh/openings/queens-indian-defence/": [
+"4d09b2830e80",
+"2026-12-27"
+],
+"/zh/openings/reti-opening/": [
+"3666bb0b6d5b",
+"2026-12-27"
+],
+"/zh/openings/ruy-lopez/": [
+"b38c68cf88b3",
+"2026-12-27"
+],
+"/zh/openings/scandinavian-defence/": [
+"4f0de42227cb",
+"2026-12-27"
+],
+"/zh/openings/scheveningen-variation/": [
+"677d706a34e2",
+"2026-12-27"
+],
+"/zh/openings/scotch-game/": [
+"e81b34efbf0b",
+"2026-12-27"
+],
+"/zh/openings/semi-slav-defence/": [
+"a8ee5a5d21ae",
+"2026-12-27"
+],
+"/zh/openings/slav-defence/": [
+"d03430d9ba32",
+"2026-12-27"
+],
+"/zh/openings/sveshnikov-variation/": [
+"9f4333cac9ab",
+"2026-12-27"
+],
+"/zh/openings/taimanov-variation/": [
+"1aeb56a178de",
+"2026-12-27"
+],
+"/zh/openings/tarrasch-defence/": [
+"6d5f6f73b642",
+"2026-12-27"
+],
+"/zh/openings/two-knights-defence/": [
+"05b726c9b8b5",
+"2026-12-27"
+],
+"/zh/openings/vienna-game/": [
+"7528ea3177a9",
+"2026-12-27"
+],
+"/zh/play/": [
+"919e84afd4d3",
+"2026-12-27"
+],
+"/zh/players/": [
+"d8fffb3cface",
+"2026-12-27"
+],
+"/zh/players/alexander-alekhine/": [
+"4fd09ac366a7",
+"2026-12-27"
+],
+"/zh/players/aron-nimzowitsch/": [
+"b3dc3b8b49da",
+"2026-12-27"
+],
+"/zh/players/bobby-fischer/": [
+"138c9de27e3f",
+"2026-12-27"
+],
+"/zh/players/emanuel-lasker/": [
+"6d1b64c00fc4",
+"2026-12-27"
+],
+"/zh/players/jose-raul-capablanca/": [
+"a8d8f310f631",
+"2026-12-27"
+],
+"/zh/players/max-euwe/": [
+"fd01eb3f9e2e",
+"2026-12-27"
+],
+"/zh/players/mikhail-botvinnik/": [
+"4cac4a23f634",
+"2026-12-27"
+],
+"/zh/players/mikhail-chigorin/": [
+"6d4dbec53402",
+"2026-12-27"
+],
+"/zh/players/mikhail-tal/": [
+"89eb64d766b7",
+"2026-12-27"
+],
+"/zh/players/tigran-petrosian/": [
+"2b66ef9862bf",
+"2026-12-27"
+],
+"/zh/players/vasily-smyslov/": [
+"f51572b34c10",
+"2026-12-27"
+],
+"/zh/players/vera-menchik/": [
+"c730f0f02419",
+"2026-12-27"
+],
+"/zh/players/wilhelm-steinitz/": [
+"1597742250d9",
+"2026-12-27"
+],
+"/zh/puzzles/": [
+"6cb56eb1dfed",
+"2026-12-27"
+],
+"/zh/puzzles/advanced-pawn/": [
+"635aa38b450e",
+"2026-12-27"
+],
+"/zh/puzzles/attack-on-f2-and-f7/": [
+"87c87f5971d5",
+"2026-12-27"
+],
+"/zh/puzzles/attraction/": [
+"7c03cf65810b",
+"2026-12-27"
+],
+"/zh/puzzles/back-rank-mate/": [
+"ac5015ef2930",
+"2026-12-27"
+],
+"/zh/puzzles/bishop-endgame/": [
+"f27bcf577c22",
+"2026-12-27"
+],
+"/zh/puzzles/clearance/": [
+"cb7d12e41f74",
+"2026-12-27"
+],
+"/zh/puzzles/deflection/": [
+"6d43b515f873",
+"2026-12-27"
+],
+"/zh/puzzles/discovered-attack/": [
+"b4d923129572",
+"2026-12-27"
+],
+"/zh/puzzles/double-check/": [
+"b4ef7c288ee6",
+"2026-12-27"
+],
+"/zh/puzzles/en-passant/": [
+"d9d38252f9fb",
+"2026-12-27"
+],
+"/zh/puzzles/endgame/": [
+"affa66daeb91",
+"2026-12-27"
+],
+"/zh/puzzles/exposed-king/": [
+"3a145289f82d",
+"2026-12-27"
+],
+"/zh/puzzles/fork/": [
+"69cc93e51fcc",
+"2026-12-27"
+],
+"/zh/puzzles/hanging-piece/": [
+"2a1afb7d0c37",
+"2026-12-27"
+],
+"/zh/puzzles/in-between-move/": [
+"b3fd250eb72f",
+"2026-12-27"
+],
+"/zh/puzzles/interference/": [
+"1d769091fb6a",
+"2026-12-27"
+],
+"/zh/puzzles/kingside-attack/": [
+"3c6f2a90cee7",
+"2026-12-27"
+],
+"/zh/puzzles/knight-endgame/": [
+"062649af9374",
+"2026-12-27"
+],
+"/zh/puzzles/mate-in-1/": [
+"c38e7299a639",
+"2026-12-27"
+],
+"/zh/puzzles/mate-in-2/": [
+"a3f993cfd4e9",
+"2026-12-27"
+],
+"/zh/puzzles/mate-in-3/": [
+"ed3b71a6d1a1",
+"2026-12-27"
+],
+"/zh/puzzles/mate-in-4-or-more/": [
+"5a14b3df2a73",
+"2026-12-27"
+],
+"/zh/puzzles/middlegame/": [
+"ff5256c0b6a7",
+"2026-12-27"
+],
+"/zh/puzzles/only-defence/": [
+"f0355976b491",
+"2026-12-27"
+],
+"/zh/puzzles/opening-tactics/": [
+"5b155a085233",
+"2026-12-27"
+],
+"/zh/puzzles/pawn-endgame/": [
+"1a115afd2a06",
+"2026-12-27"
+],
+"/zh/puzzles/pin/": [
+"537631447fda",
+"2026-12-27"
+],
+"/zh/puzzles/promotion/": [
+"74c8ccb62a97",
+"2026-12-27"
+],
+"/zh/puzzles/queen-endgame/": [
+"8a4bdc39aaa0",
+"2026-12-27"
+],
+"/zh/puzzles/queens-and-rooks/": [
+"609f6da96dfa",
+"2026-12-27"
+],
+"/zh/puzzles/quiet-move/": [
+"a2de0124ef7d",
+"2026-12-27"
+],
+"/zh/puzzles/removing-the-defender/": [
+"e025c75eff79",
+"2026-12-27"
+],
+"/zh/puzzles/rook-endgame/": [
+"cc58fe2a1d3a",
+"2026-12-27"
+],
+"/zh/puzzles/sacrifice/": [
+"d8a0d90c8059",
+"2026-12-27"
+],
+"/zh/puzzles/skewer/": [
+"acd4212880a1",
+"2026-12-27"
+],
+"/zh/puzzles/smothered-mate/": [
+"2266aee013c4",
+"2026-12-27"
+],
+"/zh/puzzles/special/": [
+"3d74590ca9b2",
+"2026-12-27"
+],
+"/zh/puzzles/special/count-the-exchange/": [
+"c7969c324054",
+"2026-12-27"
+],
+"/zh/puzzles/special/mate-by-old-rules/": [
+"35ee337243c4",
+"2026-12-27"
+],
+"/zh/puzzles/special/place-the-piece/": [
+"d9be8ec2ab40",
+"2026-12-27"
+],
+"/zh/puzzles/special/take-it-or-leave-it/": [
+"316bcd6ba706",
+"2026-12-27"
+],
+"/zh/puzzles/special/the-last-move/": [
+"d10c22d27de2",
+"2026-12-27"
+],
+"/zh/puzzles/special/what-is-the-threat/": [
+"4f460deb694d",
+"2026-12-27"
+],
+"/zh/puzzles/special/where-is-the-mistake/": [
+"7dc2e73d43f4",
+"2026-12-27"
+],
+"/zh/puzzles/special/who-has-to-go/": [
+"8e4a1e6dc767",
+"2026-12-27"
+],
+"/zh/puzzles/special/why-this-move/": [
+"6faaed451e20",
+"2026-12-27"
+],
+"/zh/puzzles/special/your-opponent-helps/": [
+"247eb86cfa45",
+"2026-12-27"
+],
+"/zh/puzzles/trapped-piece/": [
+"99ceea679c0c",
+"2026-12-27"
+],
+"/zh/puzzles/typical-mating-patterns/": [
+"b9848e364ef9",
+"2026-12-27"
+],
+"/zh/puzzles/x-ray/": [
+"984254630e8d",
+"2026-12-27"
+],
+"/zh/puzzles/zugzwang/": [
+"9b4498188cc6",
+"2026-12-27"
+],
+"/zh/variants/chaturanga/": [
+"4a5e905208fa",
+"2026-12-27"
+],
+"/zh/variants/chess-before-1475/": [
+"63c17024a6e5",
+"2026-12-27"
+],
+"/zh/variants/xiangqi/": [
+"348a513215a4",
+"2026-12-27"
+]
+}
