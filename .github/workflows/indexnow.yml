@@ -1,0 +1,26 @@
+# После каждого обновления сайта сообщает поисковикам (Bing, Yandex, Naver, Seznam) адреса изменившихся страниц
+name: indexnow
+on:
+  push:
+    branches: [main]
+    paths: ['tools/lastmod.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for the new pages
+        run: sleep 180
+      - name: Send addresses
+        run: |
+          python3 - <<'PY'
+          import json,urllib.request,datetime
+          H='history-chess.github.io';K='b7c1e94fd25a4c0e8a63f0d9275be418'
+          L=json.load(open('tools/lastmod.json'));d=max(v[1] for v in L.values())
+          U=[f'https://{H}{a}' for a,v in L.items() if v[1]==d][:10000]
+          r=urllib.request.Request('https://api.indexnow.org/indexnow',json.dumps({'host':H,'key':K,'keyLocation':f'https://{H}/{K}.txt','urlList':U}).encode(),{'Content-Type':'application/json; charset=utf-8'})
+          with urllib.request.urlopen(r,timeout=60) as x:print(len(U),'addresses, answer',x.status)
+          PY

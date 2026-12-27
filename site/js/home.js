@@ -1,0 +1,83 @@
+// Главная: задача дня, ступени курса, перенос прогресса. Ниже — маршруты.
+const Home={
+  render(root){
+    const nEx=EXERCISES.length,nOp=OPENINGS.reduce((n,o)=>n+o.lines.length,0);
+    root.innerHTML=`<section class="hero"><div class="hero-in"><div class="hero-t"><h1 class="masthead"><span>History</span> <span>Chess</span></h1><p class="hero-lede">${T.h.lede}</p><p class="hero-go"><a class="btn btn-gold" href="#trainer">${T.h.play}</a><a class="btn btn-night" href="#path">${T.h.course}</a></p><p class="hero-n0">${T.h.n0[0]} <a href="#${LV0().id}">${T.h.n0[doneN(LESSONS.map(l=>l.id))?3:2]}</a></p></div>
+      <div class="hero-b"><div class="gilt"><div class="bd"></div></div><div class="msg" id="h-msg" aria-live="polite"></div></div></div></section>
+      <div class="meander" aria-hidden="true"></div>${adBox('home')}
+      <section class="sec trio"><a href="#trainer"><h2>${T.nav[0]}</h2><p>${T.h5[0]}</p></a><a href="#tasks"><h2>${T.nav[1]}</h2><p>${T.h.t2((28021).toLocaleString(T.loc),Object.keys(THEMES).length)}</p></a><a href="#exercises"><h2>${T.nav[2]}</h2><p>${T.h.t3(nEx,nOp)}</p></a><a href="#masters"><h2>${T.nav[3]}</h2><p>${T.h5[1]}</p></a><a href="#history"><h2>${T.nav[4]}</h2><p>${T.h5[2]}</p></a></section>
+      <section class="sec ep" id="odd"><h2 class="sec-title">${T.odd.t}</h2><p class="lede">${T.odd.l}</p>${oddCards(['rm','drop','last','old','why'])}<p class="row"><a class="btn btn-gold" href="#special">${T.odd.all}</a></p></section>
+      <section class="sec ep" id="eras"><h2 class="sec-title">${T.h.ep[0]}</h2><p class="lede">${T.h.ep[1]}</p>${eraCards()}</section>
+      <section class="sec ep duel-sec" id="duel"><h2 class="sec-title">${T.nav[3]}</h2><p class="lede">${T.ma.l}</p>${duelBand(MASTERS)}${duelStrip(MASTERS)}<h3 class="du-h">${T.ma.hist}</h3>${duelBand()}${duelStrip()}</section>
+      <section class="sec path" id="path"><h2 class="sec-title">${T.h.path}</h2>
+        <form class="lvl" id="h-lvl"><label class="rng" for="h-r"><span>${T.h.lvl}</span><output id="h-o"></output></label><input type="range" id="h-r" min="300" max="2400" step="50"><button class="btn">${T.h.pick}</button></form>
+        <div id="stages"></div></section>
+      <section class="sec move"><h2>${T.h.pr}</h2><p>${T.h.prd}</p><div class="row">${btn('m-copy',T.h.copy,'btn-line')}</div><form class="paste" id="m-form"><label for="m-in" class="sr">${T.h.code}</label><input id="m-in" placeholder="${T.h.paste}" autocomplete="off"><button class="btn btn-line">${T.h.load}</button></form><p id="m-msg" aria-live="polite"></p></section>`;
+    this.daily(root);this.stages();
+    const r=$('#h-r');r.value=clamp(Math.round((S.pr+S.tr)/100)*50,300,2400);const o=()=>$('#h-o').textContent=`${r.value} · ${rank(+r.value)}`;o();r.oninput=o;
+    $('#h-lvl').onsubmit=e=>{e.preventDefault();S.pr=S.tr=+r.value;S.start=+r.value;save();this.stages(true)};
+    $('#m-copy').onclick=async()=>{const {seen,game,...x}=S,c=btoa(unescape(encodeURIComponent(JSON.stringify(x))));const m=$('#m-msg');try{await navigator.clipboard.writeText(c);m.textContent=T.h.copied}catch{$('#m-in').value=c;$('#m-in').select();m.textContent=T.h.manual}};
+    $('#m-form').onsubmit=e=>{e.preventDefault();const m=$('#m-msg');try{const x=JSON.parse(decodeURIComponent(escape(atob($('#m-in').value.trim()))));if(typeof x.pr!=='number'||typeof x.tr!=='number')throw 0;const lg=S.lang;Object.assign(S,x,{lang:lg});useSkin(S.set.skin);save();m.textContent=T.h.loaded;this.stages()}catch{m.textContent=T.h.bad}};
+  },
+  leave(){this.run&&this.run.stop();this.g&&this.g.stop();this.run=this.g=null;this.off=true},
+  async daily(root){this.off=false;const bl=a=>`<b>${a[0]}</b> ${a[1]} <a href="#tasks">${a[2]}</a>`;const b=new Board($('.bd',root)),m=(h,c)=>{const e=$('#h-msg');if(e)say(e,h,c)};b.set(START);m(T.h.day);
+    let L;try{L=await load('daily')}catch{m(T.h.dayFail);return}if(this.off)return;
+    const d=new Date,row=L[Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%L.length];const mate=row.themes.includes('b')?2:3,done=()=>S.day===today();
+    const run=this.run=new Run(b,row,{hold:true,turn:x=>{if(run.i===1)g.lead=`<b>${T.h.day}${dot()}</b> ${T.h.dayTurn(run.me==='w',mate)}`;g.turn(x)},right:(x,f)=>g.right(x,f),step:()=>m(g.good,'ok'),wrong:(s,n,x,f)=>g.wrong(x,f),
+      end:()=>{S.day=today();save();g.ended=true;m(`${run.gave?'':g.good}<p>${bl(T.h.dayEnd)}</p>`,'ok')}});
+    const g=this.g=new Guide({run,b,say:m,tag:'h'});g.box=()=>$('#h-msg');
+    if(done()){run.i=0;b.set(row.fen,{anim:false});run.go(300).then(()=>{if(!this.off)m(bl(T.h.dayDone),'ok')})}else run.go(900)},
+  prog(s){const all=[...s.ex,...s.op],n=all.filter(exDone).length,w=Object.entries(S.wins).some(([l,c])=>+l>=s.bot&&c);
+    return{t:S.pn?clamp((S.pr-s.r[0]+100)/(s.r[1]-s.r[0]+100),0,1):0,n,all:all.length,w,ok:S.pr>=s.r[1]&&n===all.length&&w}},
+  stages(jump){const P=STAGES.map(s=>this.prog(s)),st=S.start||0;let cur=STAGES.findIndex((s,i)=>!P[i].ok&&s.r[1]>st);if(cur<0)cur=STAGES.length-1;
+    $('#stages').innerHTML=STAGES.map((s,i)=>{const p=P[i],bar=(l,v,x)=>`<div class="pb"><span>${l}</span><span>${x}</span><i style="--w:${Math.round(v*100)}%"></i></div>`;
+      return `<details class="stage ${p.ok?'ok':''}" ${i===cur?'open':''}><summary><span class="st-r">${s.r[0]}–${s.r[1]}</span><span class="st-n">${s.n}</span><span class="st-s">${p.ok?T.h.ok:i===cur?T.h.here:''}</span></summary>
+      <div class="st-b"><div><p class="st-f">${s.f}</p><h3>${T.h.themes}</h3><div class="filters">${[...s.th].map(c=>`<a class="chip" href="#theme-${c}">${THEMES[c][0]}</a>`).join('')}</div><h3>${T.h.exs}</h3><ul class="todo">${[...s.ex,...s.op].map(x=>`<li class="${exDone(x)?'did':''}"><a href="#${x}">${exTitle(x)}${exDone(x)?`<small>${T.h.did}</small>`:''}</a></li>`).join('')}</ul></div>
+      <div class="st-p">${bar(T.h.rating,p.t,T.h.of(S.pn?Math.round(S.pr):'—',s.r[1]))}${bar(T.h.ex,p.n/p.all,T.h.of(p.n,p.all))}${bar(T.h.beat(s.bot),p.w?1:0,p.w?T.h.yes:T.h.no)}<button type="button" class="btn btn-line" data-bot="${s.bot}">${T.h.spar(s.bot)}</button></div></div></details>`}).join('');
+    $$('[data-bot]').forEach(b=>b.onclick=()=>{Trainer.pending={lvl:+b.dataset.bot,me:rnd(['w','b'])};location.hash='trainer'});
+    if(jump)$$('.stage')[cur].scrollIntoView({block:'center'})}
+};
+const view=$('#view');let active=null;
+function route(){
+  const spot=/^#(path|eras)$/.test(location.hash)?location.hash.slice(1):'',h=keyHere(),known=EXERCISES.some(e=>e.id===h)||OPENINGS.some(o=>o.id===h);if(PATHS&&h&&location.hash)history.replaceState(null,'',urlOf(h));nav.here=h;
+  if(active&&active.leave)active.leave();view.className='';
+  let sec='';
+  if(h==='trainer'){active=Trainer;sec='trainer';Trainer.render(view)}
+  else if(h==='tasks'||(h.startsWith('theme-')&&THEMES[h.slice(6)])){active=Tasks;sec='tasks';Tasks.render(view,h.slice(6)&&h!=='tasks'?h.slice(6):'')}
+  else if(isOdd(h)){active=Odd;sec='tasks';Odd.open(view,h)}
+  else if(h==='exercises'){active=Ex;sec='exercises';Ex.catalog(view)}
+  else if(isNew(h)){active=Era;sec='exercises';Era.open(view,h)}
+  else if(isDuel(h)){active=Duel;sec='masters';Duel.open(view,h)}
+  else if(isDrill(h)){active=Drill;sec='trainer';Drill.open(view,h)}
+  else if(h==='history'||h.startsWith('hi-')){active=Hist;sec='history';Hist.open(view,h.slice(3)&&h!=='history'?h.slice(3):'')}
+  else if(known){active=Ex;sec='exercises';Ex.open(view,h)}
+  else{active=Home;view.className='is-home';Home.render(view)}
+  $$('.nav a').forEach(a=>a.dataset.k===sec&&sec?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  Seo.set(h);chromeLang();Ref.add(h);
+  if(window.hit)hit(active===Home?'home':h,sec||'home');
+  fillAds();if(spot&&!h)$('#'+spot).scrollIntoView();else scrollTo(0,0);
+}
+addEventListener('hashchange',()=>{if(!T)return;const h=location.hash.slice(1);if(/^(path|eras)$/.test(h)&&active===Home)return $('#'+h).scrollIntoView();if(h==='view')return;if(PATHS&&!isKey(h))return;route()});
+// Шапка и подвал на текущем языке
+const LINKS=['https://database.lichess.org/#puzzles','https://github.com/nmrugg/stockfish.js','https://github.com/jhlywa/chess.js','https://github.com/maurimo/chess-art','https://github.com/rozim/ChessData','https://github.com/lichess-org/chess-openings','https://www.naturalearthdata.com/'];
+function chrome(){$$('.nav a').forEach((a,i)=>a.textContent=T.nav[i]);$('.nav').setAttribute('aria-label',T.sections);$('.skip').textContent=T.skip;$$('.brand')[0].setAttribute('aria-label',T.home);
+  $('#foot').innerHTML=(T.foot+(T.loc==='zh'?'':' ')+T.foot3).replace(/\{(\d)\}/g,(_,n)=>`<a href="${LINKS[n-1]}">`).replace(/\{\/\}/g,'</a>');$('.ad-footer').setAttribute('aria-label',T.ad);footNav()}
+// Ссылки на эту же страницу на других языках: в меню и внизу
+function chromeLang(){if(PATHS)$$('a[data-k]').forEach(a=>{if(!a.dataset.lang)a.setAttribute('href',urlOf(a.dataset.k))});$$('#lang [data-lang],#foot-l [data-lang]').forEach(a=>a.setAttribute('href',PATHS?urlOf(nav.here||'',a.dataset.lang):'#'+(nav.here||'')));
+  const own=$(`#lang [data-lang=${S.lang}]`);$('#lang-btn').setAttribute('aria-label',`${T.langs}: ${$('span',own).textContent}`);$('#lang-now').textContent=S.lang.toUpperCase();$$('#lang [data-lang],#foot-l [data-lang]').forEach(b=>b.dataset.lang===S.lang?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}
+// Карта сайта в подвале
+function footNav(){const G=[[0,['trainer','openings','middlegame','endgame','kpk']],[1,['tasks','special','theme-e','theme-f','theme-a']],[2,['exercises','l-rook','l-castle','l-mate','m-q']],[3,['masters','duels','d-tal','d-fischer','d-caesar']],[4,['history','hi-men','hi-champ','hi-grain','hi-elo']]];$('#foot-n').innerHTML=G.map(([i,L])=>`<ul>${L.map((k,j)=>`<li><a href="#${k}">${j?titleOf(k):`<b>${T.nav[i]}</b>`}</a></li>`).join('')}</ul>`).join('')}
+// Выбор языка: своё меню, как на сайте Ehre und Treue
+{const box=$('#lang'),bt=$('#lang-btn'),ls=$('#lang-list'),it=$$('[data-lang]',ls);
+  const open=(on,back)=>{ls.hidden=!on;box.classList.toggle('open',on);bt.setAttribute('aria-expanded',on);if(!on&&back)bt.focus({preventScroll:true})};
+  bt.onclick=e=>{const on=ls.hidden;open(on);if(on&&!e.detail)($('[aria-current]',ls)||it[0]).focus({preventScroll:true})};
+  bt.onkeydown=e=>{if(e.key==='ArrowDown'){e.preventDefault();open(true);($('[aria-current]',ls)||it[0]).focus({preventScroll:true})}};
+  ls.onkeydown=e=>{const i=it.indexOf(document.activeElement),n={ArrowDown:i+1,ArrowUp:i-1,Home:0,End:it.length-1}[e.key];if(n==null)return;e.preventDefault();it[(n+it.length)%it.length].focus({preventScroll:true})};
+  ls.onclick=async e=>{const b=e.target.closest('[data-lang]');if(!b)return;if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();const l=b.dataset.lang,y=scrollY;open(false,true);if(l===S.lang)return;box.classList.add('wait');try{await nav.lang(l)}catch{return}finally{box.classList.remove('wait')}scrollTo(0,y)};
+  $('#foot-l').onclick=async e=>{const b=e.target.closest('[data-lang]');if(!b||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();if(b.dataset.lang!==S.lang)await nav.lang(b.dataset.lang).catch(()=>{})};
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!ls.hidden){e.stopPropagation();open(false,true)}},true);
+  addEventListener('pointerdown',e=>{if(!ls.hidden&&!box.contains(e.target))open(false)});box.addEventListener('focusout',e=>{if(e.relatedTarget&&!box.contains(e.relatedTarget))open(false)})}
+// Язык при первом входе берётся из браузера
+const guess=()=>{for(const x of navigator.languages||[]){const l=x.slice(0,2).toLowerCase();if(LANGS.includes(l))return l;if(['uk','be','kk'].includes(l))return 'ru'}return 'en'};
+window.LANG=window.LANG||{};useSkin(S.set.skin);
+getLang(langHere()||(LANGS.includes(S.lang)?S.lang:guess())).then(()=>{chrome();route();document.documentElement.classList.remove('wait-lang')},()=>{document.documentElement.classList.remove('wait-lang');view.innerHTML='<p class="msg" style="padding:2rem 16px">History Chess could not load. Check your connection and reload the page.</p>'});
