@@ -37,15 +37,23 @@ const reachBoard=(p,old,fen)=>{const R=reach(p,old);let h='';for(let y=7;y>=0;y-
 const Hist={
   open(root){const t=T.hi,H=window.HIST;this.dead={v:false};
     const sec=(k,body,src)=>`<section class="hs" id="h-${k}"><h2>${t.s[k][0]}</h2><p class="lede">${t.s[k][1]}</p>${body}${src?`<p class="note src-n">${src}</p>`:''}</section>`,db=t.src.db(fmtN(H.n)),D=H.dec,yrs=D.map(d=>d[0]);
-    root.innerHTML=`<article class="cat hist"><header><h1>${t.t}</h1><p class="lede">${t.l}</p></header>
+    const X='<a href="https://chesshistory.github.io/" target="_blank" rel="noopener" lang="en">A visual history of chessmen</a>',W='<a href="https://en.wikipedia.org/wiki/Chess_piece" target="_blank" rel="noopener">Wikipedia</a>',hx=(k,n)=>sec(k,Hands.html(k),n);
+    root.innerHTML=`<article class="cat hist"><header><h1>${t.t}</h1><p class="lede">${t.l}</p><nav class="hnav" aria-label="${t.t}">${Object.entries(t.nav).map(([k,n])=>`<button type="button" class="chip" data-to="${k}">${n}</button>`).join('')}</nav></header>
       ${sec('map',`<div class="mapw"><div class="map"><svg viewBox="0 0 ${H.map.w} ${H.map.h}" aria-hidden="true"><path class="land" d="${H.map.d}"/><g id="mp-r"></g></svg>${t.map.map(([k,y,n],i)=>`<button type="button" class="mp" data-i="${i}" style="left:${H.map.p[k][0]/H.map.w*100}%;top:${H.map.p[k][1]/H.map.h*100}%" aria-label="${esc(n)}, ${esc(y)}"><span>${i+1}</span></button>`).join('')}</div></div><div class="card" id="mp-c" aria-live="polite"></div>`)}
       ${sec('rules',`<div class="tm-s"><input type="range" id="tm" min="0" max="${t.rules.length-1}" step="1" value="0" aria-label="${t.yr}"><div class="tm-l">${t.rules.map((r,i)=>`<button type="button" data-k="${i}">${r[0]}</button>`).join('')}</div></div><div class="tm"><div class="tm-b"></div><div class="tm-t"><div class="card" id="tm-c" aria-live="polite"></div><div class="tm-r"><figure><div id="tm-q"></div><figcaption>${t.qm}</figcaption></figure><figure><div id="tm-e"></div><figcaption>${t.bm}</figcaption></figure></div></div></div>`)}
+      ${hx('hand')}
       ${sec('power',`<div id="c-pow"></div>`,t.src.calc)}
+      ${hx('men',t.src.men(X))}
+      ${hx('art',t.src.art(X))}
       ${adBox('exercises')}
+      ${hx('word',t.src.word(W))}
+      ${hx('guess')}
+      ${hx('grain',t.src.grain)}
       ${sec('moves',`<div class="ch" id="c-mv"></div>`,db)}
       ${sec('fash',`<div class="sm" id="c-fa"></div>`)}
       <div class="two-c">${sec('draws',`<div class="ch" id="c-dr"></div>`)}${sec('len',`<div class="ch" id="c-le"></div>`)}</div><p class="note src-n">${db}</p>
       ${sec('comp',`<div class="ch" id="c-pc"></div>`,t.src.comp)}
+      ${hx('elo',t.src.elo)}
       ${sec('champ',`<div class="reign" id="c-ch"></div><div class="card" id="ch-c" aria-live="polite"></div>`)}
       ${sec('line',`<ol class="ln-t">${t.line.map((x,i)=>`<li><button type="button" aria-expanded="false" data-l="${i}"><time>${x[0]}</time><b>${x[1]}</b></button><p hidden>${x[2]}</p></li>`).join('')}</ol>`)}</article>`;
     const card=(id,a,b,c,more='')=>{const e=$(id);e.innerHTML=`<p class="c-y">${a}</p><h3>${b}</h3><p>${c}</p>${more}`;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')};
@@ -80,6 +88,7 @@ const Hist={
     const c0=1886,c1=2027,rg=$('#c-ch');rg.innerHTML=t.ch.map(([n,a,b],i)=>`<button type="button" data-c="${i}" style="left:${(a-c0)/(c1-c0)*100}%;width:${(b-a)/(c1-c0)*100}%" aria-label="${esc(n)}, ${a}–${b}"></button>`).join('')+[1900,1925,1950,1975,2000].map(y=>`<span style="left:${(y-c0)/(c1-c0)*100}%">${y}</span>`).join('');
     const king=i=>{i=(i+t.ch.length)%t.ch.length;const [n,a,b,x]=t.ch[i];$$('[data-c]',rg).forEach((e,k)=>e.setAttribute('aria-pressed',k===i));card('#ch-c',b>2026?`${a} →`:`${a}–${b}`,n,x,`<div class="row">${btn('ch-p',T.lesUi.prev,'btn-line')}${btn('ch-n',t.next,'btn-gold')}</div>`);$('#ch-p').onclick=()=>king(i-1);$('#ch-n').onclick=()=>king(i+1)};
     rg.onclick=e=>{const b=rg.getBoundingClientRect(),y=c0+(e.clientX-b.left)/b.width*(c1-c0);const f=e.target.closest('[data-c]');if(e.detail===0&&f)return king(+f.dataset.c);let k=0,d=1e9;t.ch.forEach(([,a,z],i)=>{const q=Math.abs((a+z)/2-y)-(z-a)/2;if(q<d){d=q;k=i}});king(k)};king(t.ch.length-1);
+    $$('.hnav [data-to]',root).forEach(b=>b.onclick=()=>$('#h-'+b.dataset.to).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));Hands.init();
     // Даты
     $$('[data-l]',root).forEach(b=>b.onclick=()=>{const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);b.nextElementSibling.hidden=o})},
   leave(){if(this.dead)this.dead.v=true}
