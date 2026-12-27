@@ -42,10 +42,17 @@ p{margin:0}ul,ol{margin:0;padding:0;list-style:none}
 @media (max-width:379px){.nav a{font-size:1.02rem}.nav{gap:.5rem}.seal{width:34px;height:34px;font-size:1.25rem}.head-in{gap:.5rem}}
 
 /* язык */
-.lang{position:relative;display:grid;place-items:center;flex:none;width:44px;height:44px;margin-right:-8px;color:var(--gold-lo);font:700 1.05rem/1 var(--display)}
-.lang select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
-.lang select option{color:#2D251E;background:#FBF8F2}
-.lang:focus-within{outline:2px solid var(--gold);outline-offset:-4px}
+.lang{position:relative;flex:none}
+.lang-btn{position:relative;display:flex;align-items:center;gap:.4rem;height:38px;padding:0 .75rem;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:700 1.02rem/1 var(--display);letter-spacing:.06em;cursor:pointer;transition:border-color .3s}
+.lang-btn::before{content:"";position:absolute;inset:-4px}
+.lang-btn svg{width:10px;height:6px;fill:none;stroke:currentColor;stroke-width:1.3;transition:transform .3s cubic-bezier(.2,.8,.2,1)}.lang.open .lang-btn svg{transform:rotate(180deg)}
+.lang-btn:hover,.lang.open .lang-btn{border-color:var(--gold)}.lang.wait .lang-btn{opacity:.55}
+.lang-list{position:absolute;right:0;top:calc(100% + .55rem);z-index:40;min-width:12.5rem;padding:.35rem;background:var(--paper);border:1px solid var(--line);border-radius:3px;box-shadow:0 18px 40px -18px rgba(20,12,4,.6);animation:lang-in .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes lang-in{from{opacity:0;transform:translateY(-6px)}}
+.lang-list button{display:flex;align-items:center;gap:.7rem;width:100%;min-height:44px;padding:.3rem .7rem;border:0;border-radius:2px;background:none;color:var(--ink);font:400 1.12rem/1.2 "EB Garamond","Lang Names",Georgia,serif;text-align:left;cursor:pointer}
+.lang-list b{min-width:1.9rem;color:var(--gold-lo);font:700 .95rem/1 var(--display);letter-spacing:.08em}
+.lang-list :is(button:hover,button:focus-visible,[aria-current]){background:var(--bg-2)}
+.lang-list [aria-current]::after{content:"";width:6px;height:12px;margin:-4px 4px 0 auto;border:solid var(--gold-lo);border-width:0 1.8px 1.8px 0;transform:rotate(42deg)}
 
 /* хинди и китайский: свои шрифты и высота строки */
 :lang(hi){--serif:"EB Garamond","Tiro Devanagari Hindi","Noto Serif Devanagari","Kohinoor Devanagari","Nirmala UI",serif;--display:"Cormorant Garamond","Tiro Devanagari Hindi","Noto Serif Devanagari","Kohinoor Devanagari","Nirmala UI",serif}

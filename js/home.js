@@ -62,8 +62,16 @@ addEventListener('hashchange',()=>{if(!T)return;if(/^#(path|eras)$/.test(locatio
 const LINKS=['https://database.lichess.org/#puzzles','https://github.com/nmrugg/stockfish.js','https://github.com/jhlywa/chess.js','https://github.com/maurimo/chess-art','https://github.com/rozim/ChessData','https://github.com/lichess-org/chess-openings','https://www.naturalearthdata.com/'];
 function chrome(){$$('.nav a').forEach((a,i)=>a.textContent=T.nav[i]);$('.nav').setAttribute('aria-label',T.sections);$('.skip').textContent=T.skip;$('.brand').setAttribute('aria-label',T.home);
   $('#foot').innerHTML=(T.foot+(T.loc==='zh'?'':' ')+T.foot3).replace(/\{(\d)\}/g,(_,n)=>`<a href="${LINKS[n-1]}">`).replace(/\{\/\}/g,'</a>');$('.ad-footer').setAttribute('aria-label',T.ad);$('meta[name=description]').content=T.desc;
-  const l=$('#lang');l.value=S.lang;l.setAttribute('aria-label',T.langs);$('#lang-now').textContent=S.lang.toUpperCase()}
-$('#lang').onchange=async e=>{const l=e.target.value,y=scrollY;try{await getLang(l)}catch{e.target.value=S.lang;return}save();chrome();route();scrollTo(0,y)};
+  const own=$(`#lang [data-lang=${S.lang}]`);$('#lang-btn').setAttribute('aria-label',`${T.langs}: ${$('span',own).textContent}`);$('#lang-now').textContent=S.lang.toUpperCase();$$('#lang [data-lang]').forEach(b=>b===own?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}
+// Выбор языка: своё меню, как на сайте Ehre und Treue
+{const box=$('#lang'),bt=$('#lang-btn'),ls=$('#lang-list'),it=$$('[data-lang]',ls);
+  const open=(on,back)=>{ls.hidden=!on;box.classList.toggle('open',on);bt.setAttribute('aria-expanded',on);if(!on&&back)bt.focus({preventScroll:true})};
+  bt.onclick=e=>{const on=ls.hidden;open(on);if(on&&!e.detail)($('[aria-current]',ls)||it[0]).focus({preventScroll:true})};
+  bt.onkeydown=e=>{if(e.key==='ArrowDown'){e.preventDefault();open(true);($('[aria-current]',ls)||it[0]).focus({preventScroll:true})}};
+  ls.onkeydown=e=>{const i=it.indexOf(document.activeElement),n={ArrowDown:i+1,ArrowUp:i-1,Home:0,End:it.length-1}[e.key];if(n==null)return;e.preventDefault();it[(n+it.length)%it.length].focus({preventScroll:true})};
+  ls.onclick=async e=>{const b=e.target.closest('[data-lang]');if(!b)return;const l=b.dataset.lang,y=scrollY;open(false,true);if(l===S.lang)return;box.classList.add('wait');try{await getLang(l)}catch{return}finally{box.classList.remove('wait')}save();chrome();route();scrollTo(0,y)};
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!ls.hidden){e.stopPropagation();open(false,true)}},true);
+  addEventListener('pointerdown',e=>{if(!ls.hidden&&!box.contains(e.target))open(false)});box.addEventListener('focusout',e=>{if(e.relatedTarget&&!box.contains(e.relatedTarget))open(false)})}
 // Язык при первом входе берётся из браузера
 const guess=()=>{for(const x of navigator.languages||[]){const l=x.slice(0,2).toLowerCase();if(LANGS.includes(l))return l;if(['uk','be','kk'].includes(l))return 'ru'}return 'en'};
 window.LANG=window.LANG||{};useSkin(S.set.skin);
