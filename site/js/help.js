@@ -17,7 +17,7 @@ const Owl={
     if(!S.set.owl&&!navigator.webdriver&&!window.SNAP)this.pt=setTimeout(()=>this.pop(),26e3)},
   name(){if(!this.b||!T.hp)return;this.b.setAttribute('aria-label',T.hp.ask);this.b.title=T.hp.ask;const h=$('#owl-h');if(h)h.setAttribute('aria-label',T.hp.ask)},
   // пока угол занят, на телефоне она сидит в шапке рядом с нотой
-  away(){if(!this.b)return;const r=this.b.getBoundingClientRect(),hit=!this.open_&&$$('.board:not(.mini),.tools .btn').some(x=>{const q=x.getBoundingClientRect();return q.width&&q.bottom>r.top-4&&q.top<r.bottom+4&&q.right>r.left-4&&q.left<r.right+4});this.b.classList.toggle('away',hit);document.documentElement.classList.toggle('owl-up',hit)},
+  away(){if(!this.b)return;const o=this.b,r={left:o.offsetLeft,top:o.offsetTop,right:o.offsetLeft+o.offsetWidth,bottom:o.offsetTop+o.offsetHeight},hit=!this.open_&&$$('.board:not(.mini),.tools .btn').some(x=>{const q=x.getBoundingClientRect();return q.width&&q.bottom>r.top-4&&q.top<r.bottom+4&&q.right>r.left-4&&q.left<r.right+4});this.b.classList.toggle('away',hit);document.documentElement.classList.toggle('owl-up',hit)},
   page(){this.name();this.away();if(this.el&&this.lang!==S.lang){const o=this.open_;this.el.remove();this.el=null;this.log=[];this.open_=false;if(o)this.show()}else if(this.open_){this.chips();if(innerWidth<700)this.hide()}},
   pop(){if(this.open_||S.set.owl||document.hidden)return;S.set.owl=1;save();if(this.b.classList.contains('away'))return;const d=document.createElement('button');d.type='button';d.className='owl-p';d.textContent=T.hp.pop;d.onclick=()=>{d.remove();this.show()};document.body.append(d);setTimeout(()=>d.remove(),9000)},
 
