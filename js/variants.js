@@ -494,8 +494,54 @@ function vbest(v, fen, lv = 2, seen = {}, st = '') {
   }
   return p.mv(pick);
 }
+// Для разбора партии: s — оценка позиции, su — сыгранного хода u на той же глубине, best — лучший ход
+function vscan(v, fen, u) {
+  const p = new VPos(v, fen),
+    mv = p.legal(),
+    N = new Map(
+      mv.map(m => {
+        const x = p.mv(m);
+        return [m, x];
+      })
+    ),
+    is = m => N.get(m).from + N.get(m).to === u,
+    end = x => (Math.abs(x) > MATE - 1e3 ? Math.sign(x) * 1e4 : x),
+    t0 = Date.now();
+  let order = vsort(p, mv.slice()),
+    r = null;
+  order = [...order.filter(is), ...order.filter(m => !is(m))];
+  try {
+    for (let d = 1; d <= 6; d++) {
+      vStop = d === 1 ? 1 / 0 : t0 + 380;
+      vN = 0;
+      let best = -1e9,
+        bm = null,
+        su = 0;
+      const sc = [];
+      order.forEach((m, i) => {
+        const q = p.make(m),
+          s = -vs(p, d - 1, -MATE * 2, i ? -best : MATE * 2, 1);
+        p.undo(q);
+        if (!i) su = s;
+        else sc.push([m, s]);
+        if (s > best) {
+          best = s;
+          bm = m;
+        }
+      });
+      const x = N.get(bm);
+      r = {s: end(best), su: end(su), best: x.from + x.to, from: x.from, to: x.to, d};
+      order = [order[0], ...sc.sort((a, b) => b[1] - a[1]).map(x => x[0])];
+      if (Math.abs(best) > MATE - 1e3) break;
+    }
+  } catch (e) {
+    if (e !== 0) throw e;
+  }
+  return r;
+}
 if (typeof importScripts === 'function')
   onmessage = e => {
+    if (e.data.scan) return postMessage({id: e.data.id, r: vscan(e.data.v, e.data.fen, e.data.u)});
     const {id, v, fen, lv, seen, st} = e.data;
     postMessage({id, m: vbest(v, fen, lv, seen, st)});
   };
