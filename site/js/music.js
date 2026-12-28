@@ -8,7 +8,7 @@ const Music={
   // какой набор звучит на странице: у соперника свой, потом кампания, потом эпоха
   of(k){if(isDuel(k)&&k.startsWith('d-')){const d=duOf(k.slice(2));return MUSIC.D[d.id]||(d.m?'golden':'salon')}
     const c=k.startsWith('c-')&&campOf(k.slice(2))||(k&&k!=='campaigns'&&Camp.home(k));if(c)return c.id==='phil'?'greece':this.has(c.id)?c.id:'salon';
-    if(/^(l|era|old)-(india|china|europe)$/.test(k))return{india:'india',china:'china',europe:'spain'}[k.split('-')[1]];return k.startsWith('mg-')?'golden':'salon'},
+    if(k==='alfonso')return 'spain';if(/^(l|era|old)-(india|china|europe)$/.test(k))return{india:'india',china:'china',europe:'spain'}[k.split('-')[1]];return k.startsWith('mg-')?'golden':'salon'},
   lib:s=>(MUSIC.L.find(x=>x[0]===s)||[])[1],has(s){return !!(MUSIC.S[s]||this.lib(s))},
   // «+rome» — раздел, который посетитель выбрал сам; он играет на всех страницах
   list(){const s=this.set;return s==='+all'?Object.keys(MUSIC.T):s[0]==='+'?this.lib(s.slice(1)):MUSIC.S[s]||this.lib(s)||MUSIC.S.salon},

@@ -137,5 +137,5 @@ const Era={
       if(!k){$('#x-tools').innerHTML=btn('g-p',T.lesUi.prev,'btn-line')+btn('g-a',T.fl.play,'btn-line')+btn('g-n',T.x.more,'btn-gold');$('#g-p').onclick=()=>{auto(false);view(i-1)};$('#g-n').onclick=()=>{auto(false);view(i+1)};$('#g-a').onclick=()=>{const x=!on;auto(x);if(x){if(i===M.length)view(0);tick()}};auto(false);view(0)}
       else{hits=asks=slips=0;$('#x-tools').innerHTML=btn('x-hint',T.hint,'btn-line')+btn('x-new',T.x.from0,'btn-line');$('#x-hint').onclick=()=>{if(b.movable&&this.want){tried=2;slips++;b.arrows([[this.want.from,this.want.to]])}};$('#x-new').onclick=()=>go(k);to(k===2?g.mo[0]:g.at);guess()}};
     $$('[data-t]',root).forEach(x=>x.onclick=()=>go(+x.dataset.t));
-    root.addEventListener('keydown',this.keys=x=>{if(dead.v)return root.removeEventListener('keydown',this.keys);if(mode||x.target.closest('.board'))return;if(x.key==='ArrowRight'){auto(false);view(i+1)}if(x.key==='ArrowLeft'){auto(false);view(i-1)}});go(g.mo&&Camp.at(g.id)?2:0)}
+    root.addEventListener('keydown',this.keys=x=>{if(dead.v)return root.removeEventListener('keydown',this.keys);if(mode||x.target.closest('.board'))return;if(x.key==='ArrowRight'){auto(false);view(i+1)}if(x.key==='ArrowLeft'){auto(false);view(i-1)}});go(g.mo&&(Camp.at(g.id)||Camp.pk===g.id)?2:0)}
 };

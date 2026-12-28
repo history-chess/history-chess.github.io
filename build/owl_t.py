@@ -11,7 +11,7 @@ with sync_playwright() as p:
     b=p.chromium.launch()
     for l in L:
         c=b.new_context(viewport={'width':390,'height':844},locale=l,device_scale_factor=2);g=c.new_page();E=[];g.on('pageerror',lambda e:E.append(str(e)));g.on('console',lambda m:m.type in('error','warning') and E.append(m.text[:300]))
-        g.goto('http://127.0.0.1:8123/#');g.evaluate(f"localStorage.setItem('caissa-1',JSON.stringify({{...JSON.parse(localStorage['caissa-1']||'{{}}'),lang:'{l}',rl:{{india:1,shatranj:1,europe:1,china:1}}}}))");g.goto('http://127.0.0.1:8123/#d-plato');g.reload();g.wait_for_timeout(1500);g.click('#owl');g.wait_for_timeout(600)
+        g.goto('http://127.0.0.1:8123/#');g.evaluate(f"localStorage.setItem('caissa-1',JSON.stringify({{...JSON.parse(localStorage['caissa-1']||'{{}}'),lang:'{l}',rl:{{india:1,shatranj:1,europe:1,china:1}}}}))");g.goto('http://127.0.0.1:8123/#d-plato');g.reload();g.wait_for_timeout(1500);g.evaluate('Owl.show()');g.wait_for_timeout(600)
         print('=====',l)
         for q in Q[l]:
             t=g.evaluate("async q=>{const t=performance.now();const h=await Owl.answer(q);const d=document.createElement('div');d.innerHTML=h;return [d.innerText.replace(/\\s+/g,' '),[...d.querySelectorAll('a')].map(a=>a.getAttribute('href')).join(' '),Math.round(performance.now()-t)]}",q);print(f'• {q}\n    {t[0][:230]}  [{t[1][:120]}] {t[2]}мс')

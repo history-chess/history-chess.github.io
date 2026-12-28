@@ -7,7 +7,7 @@ const START='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 // Прогресс хранится в браузере посетителя
 const KEY='caissa-1';
 const S=Object.assign({pr:600,pn:0,tr:600,tn:0,streak:0,best:0,seen:[],miss:{},th:{},ex:{},op:{},vis:{},wins:{},storm:0,day:null,game:null,set:{coach:true,bar:true}},(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}})());
-const save=()=>{S.since=S.since||new Date().toISOString().slice(0,10);try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const save=()=>{S.since=S.since||new Date().toISOString().slice(0,10);const h=S.rh=S.rh||{};h[today()]=[Math.round(S.pr),Math.round(S.tr)];const k=Object.keys(h);if(k.length>400)delete h[k[0]];try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const today=()=>{const d=new Date;return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
 const elo=(r,opp,res,k)=>r+k*(res-1/(1+10**((opp-r)/400)));
 

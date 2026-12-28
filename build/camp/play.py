@@ -7,7 +7,7 @@ with sync_playwright() as p:
     for l in langs:
         g=b.new_context(reduced_motion='reduce',locale=l,viewport={'width':1200,'height':900}).new_page();E=[];g.on('pageerror',lambda e:E.append(str(e)[:200]))
         g.add_init_script("localStorage['caissa-1']=localStorage['caissa-1']||JSON.stringify({rl:{india:1,shatranj:1,europe:1,china:1}})");g.goto('http://127.0.0.1:8123/');g.wait_for_timeout(1500)
-        g.evaluate("window.S0=()=>JSON.stringify(S.cp)")
+        g.evaluate("window.S0=()=>JSON.stringify(S.cp);Camp.was(CAMPS[0]);CAMPS.forEach(c=>S.cp.o[c.id]=2)")
         r=g.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),out=[];
           const go=async k=>{location.hash=k;await W(60)};
           for(const c of CAMPS){await go('c-'+c.id);for(const k of c.rows.flat()){

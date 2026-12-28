@@ -17,7 +17,7 @@ const Owl={
     if(!window.SNAP&&(!navigator.webdriver||window.KNOCK))this.knocks()},
   name(){if(!this.b||!T.hp)return;this.b.setAttribute('aria-label',T.hp.ask);this.b.title=T.hp.ask;const h=$('#owl-h');if(h)h.setAttribute('aria-label',T.hp.ask)},
   // пока угол занят, на телефоне она сидит в шапке рядом с нотой
-  away(){if(!this.b)return;const o=this.b,r={left:o.offsetLeft,top:o.offsetTop,right:o.offsetLeft+o.offsetWidth,bottom:o.offsetTop+o.offsetHeight},hit=!this.open_&&$$('.board:not(.mini),.tools .btn').some(x=>{const q=x.getBoundingClientRect();return q.width&&q.bottom>r.top-4&&q.top<r.bottom+4&&q.right>r.left-4&&q.left<r.right+4});this.b.classList.toggle('away',hit);document.documentElement.classList.toggle('owl-up',hit)},
+  away(){if(!this.b)return;const o=this.b,r={left:o.offsetLeft,top:o.offsetTop,right:o.offsetLeft+o.offsetWidth,bottom:o.offsetTop+o.offsetHeight},hit=!this.open_&&$$('.board:not(.mini),.tools .btn,.fm-t').some(x=>{const q=x.getBoundingClientRect();return q.width&&q.bottom>r.top-4&&q.top<r.bottom+4&&q.right>r.left-4&&q.left<r.right+4});this.b.classList.toggle('away',hit);document.documentElement.classList.toggle('owl-up',hit)},
   page(){$$('.owl-p').forEach(e=>e.remove());this.name();this.away();if(this.el&&this.lang!==S.lang){const o=this.open_;this.el.remove();this.el=null;this.log=[];this.open_=false;if(o)this.show()}else if(this.open_){this.chips();if(innerWidth<700)this.hide()}},
   // Иногда сова сама пишет: первый раз вскоре после прихода, потом всё реже, не больше четырёх раз в день.
   // Закрыли крестиком — до завтра молчит, закрыли три дня подряд — молчит неделю.
@@ -26,7 +26,8 @@ const Owl={
     this.pt=setInterval(()=>{if(document.hidden)return;t+=1;if(this.open_){t=0;next=Math.max(next,this.WAIT[2]*K);return}if(t<next||Date.now()-last<3500*Math.min(1,K))return;const k=this.kn(),n=k.n;if(n>=this.WAIT.length||k.off>Date.now())return;if(!this.knock())return;k.n++;S.set.kn=k;save();t=0;next=(this.WAIT[k.n]||1e9)*K},1e3)},
   kn(){const d=new Date().toDateString(),k=S.set.kn||{};return k.d===d?k:{d,n:0,x:k.x||0,off:k.off||0}},
   // что сказать: сначала по странице, потом общее; подряд не повторяется
-  line_(){const Y=T.hp.say,k=nav.here||'',kind=this.kind(k),A=[...(Y[kind]||[]),...Y.all].filter(x=>x[0]!==this.said);if(!S.set.owl&&kind==='home')return [T.hp.pop,'start'];if(!S.set.kn)return Y.all[0];return Math.random()<.5&&Y[kind]&&Y[kind].some(x=>x[0]!==this.said)?rnd(A.slice(0,A.length-Y.all.filter(x=>x[0]!==this.said).length)):rnd(A)},
+  // примерно в одном случае из трёх вместо вопроса звучит шутка
+  line_(){if(S.set.kn&&S.set.owl&&Math.random()<.34)return [this.joke(),''];const Y=T.hp.say,k=nav.here||'',kind=this.kind(k),A=[...(Y[kind]||[]),...Y.all].filter(x=>x[0]!==this.said);if(!S.set.owl&&kind==='home')return [T.hp.pop,'start'];if(!S.set.kn)return Y.all[0];return Math.random()<.5&&Y[kind]&&Y[kind].some(x=>x[0]!==this.said)?rnd(A.slice(0,A.length-Y.all.filter(x=>x[0]!==this.said).length)):rnd(A)},
   knock(){if(document.querySelector('dialog[open],.mu-t,.owl-p')||!$('#mus-p').hidden||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName))return false;
     const up=this.b.classList.contains('away'),h=$('#owl-h'),src=up?(h&&h.offsetWidth?h:null):this.b;if(!src)return false;const [t,id]=this.line_();this.said=t;
     const d=document.createElement('div');d.className='owl-p'+(up?' up':'');d.innerHTML=`<button type="button" class="op-m">${this.FACE}<span><b>${T.hp.t}</b><span role="status"></span></span></button><button type="button" class="op-x" aria-label="${T.hp.close}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>`;document.body.append(d);
@@ -96,10 +97,11 @@ const Owl={
     if(/^(ещ[её]|еще|more|mehr|altro|ancora|और|更多|还有)\W*$/iu.test(q.trim())&&this.last)return this.more();
     // страница побеждает, если вопрос назвал её по имени, а готовый ответ зацепился за одно слово
     const page=X&&X.tt&&(!I||!L.near&&((I.n<2&&X.tc>.99&&X.tt>1)||(I.n<2&&(X.tc>.6||/^(d|ob|op)-/.test(X.k))&&!(this.PIC[I.id]||['castle','ep','stale','check','goal'].includes(I.id))&&!(own<2&&!/^d-/.test(X.k)))||(/^d-/.test(X.k)&&X.tc>=.5&&!['eval','best','rules'].includes(I.id)&&I.n<3&&!['hi','who','thx','bye','rude','how'].includes(I.id))));
-    if(I&&!page)return this.told(I.id,q);
+    if(I&&(!page||I.id==='fun'))return this.told(I.id,q);
     if(L.length&&(X.tt||X.cov>.75))return this.pages(L,q);
     return `<p>${U.none}</p>`},
-  async told(id,q=''){const [,a]=HELP[S.lang].q[id];
+  joke(){const L=T.hp.jk;if(!this.jq||!this.jq.length||this.jl!==S.lang){this.jl=S.lang;this.jq=L.map((_,i)=>i).sort(()=>Math.random()-.5)}return L[this.jq.pop()]},
+  async told(id,q=''){const [,a]=HELP[S.lang].q[id];if(a==='{jk}')return `<p>${this.joke()}</p><p class="ow-n"><button type="button" class="ow-a q" data-do="fun">${T.hp.jm}</button></p>`;
     if(a==='{eval}'||a==='{best}')return this.board(id);if(a==='{fact}'){const F=Object.values(T.fx).flat().filter(x=>typeof x==='string');return `<p>${rnd(F)}</p>`}
     if(a==='{here}'){const k=nav.here||'',[,d]=Seo.of(k);return `<p>${this.T().here.replace('{t}',titleOf(k))} ${d}</p>${this.links(Ref.sib(k).slice(0,3))}`}
     if(a==='{rules}'){const v=Object.keys(this.OLD).find(k=>this.OLD[k].test(q))||this.rule(),go={c:['l-start','l-castle'],india:['old-india','l-india','era-india'],shatranj:['c-baghdad','d-khosrow','d-khayyam'],china:['old-china','l-china','era-china'],europe:['old-europe','l-europe','era-europe']}[v];return `<p><b>${T.rl.t[v]}${dot()}</b> ${T.rl.g[v]} ${T.rl.d[v].slice(0,2).join(' ')}</p><p class="ow-n"><button type="button" class="ow-a" data-do="rules:${v}">${T.rl.t.c}</button>${go.map(k=>this.link(k)).join('')}</p>`}
@@ -109,7 +111,7 @@ const Owl={
     const B=(d,t)=>`<button type="button" class="ow-a" data-do="${d}">${t}</button>`,U=this.T();
     if(id==='music')h+=`<p class="ow-n">${B('music',Music.playing?U.off:U.on)}</p>`;else if(id==='next')h+=`<p class="ow-n">${B('next',S.set.next===false?U.on:U.off)}</p>`;
     else if(id==='lang')h+=`<p class="ow-n">${$$('#lang [data-lang]').map(a=>`<a class="ow-a" href="${a.getAttribute('href')}" data-do="lang:${a.dataset.lang}">${$('span',a).textContent}</a>`).join('')}</p>`;
-    else if(id==='skin'&&$('.skins'))h+=`<p class="ow-n">${B('skins',T.skins)}</p>`;else if(id==='save')h+=`<p class="ow-n">${B('save',T.h.pr)}</p>`;else if(id==='day')h+=`<p class="ow-n">${B('day',T.h.day)}</p>`;
+    else if(id==='skin'&&$('.skins'))h+=`<p class="ow-n">${B('skins',T.skins)}</p>`;else if(id==='save')h+=`<p class="ow-n">${B('save',T.pf.nav)}</p>`;else if(id==='day')h+=`<p class="ow-n">${B('day',T.h.day)}</p>`;
     else if(id==='start'&&S.pn+S.tn>8)h+=this.links(['tasks','campaigns','duels']);else h+=this.links((this.GO[id]||[]).filter(k=>k!==nav.here));return h},
   // найденные страницы: о человеке рассказывает подробно, остальное коротко
   async pages(L,q){const U=this.T(),X=L[0];this.last={L,i:0};const d=X.k.startsWith('d-')&&duOf(X.k.slice(2));let h='';
@@ -137,6 +139,6 @@ const Owl={
   async act(d,x){if(d.startsWith('rules'))return Rules.show(d.slice(6)||'c');if(d==='music'){Music.turn(!Music.playing);return void(x.textContent=Music.playing?this.T().off:this.T().on)}if(d==='next'){S.set.next=S.set.next===false;save();Flow.stop();return void(x.textContent=S.set.next?this.T().off:this.T().on)}
     if(d==='more'){x.closest('p').remove();return void this.say(this.more())}if(d==='best')return this.ask(this.T().chips.duel[1]);
     if(d==='skins'){const s=$('.skins');if(!s)return;if(innerWidth<700)this.hide();s.open=true;return s.scrollIntoView({block:'center',behavior:Flow.calm()?'auto':'smooth'})}
-    if(d==='save'||d==='day'){const go=()=>{const e=$(d==='save'?'.sec.move':'#h-day');if(e)e.scrollIntoView({block:'center'})};if(active!==Home){nav.go('');setTimeout(go,900)}else go();if(innerWidth<700)this.hide();return}
+    if(d==='save'){nav.go('profile');if(innerWidth<700)this.hide();return}if(d==='fun'){x.closest('p').remove();return void this.say(await this.told('fun'))}if(d==='day'){const go=()=>{const e=$('#h-day');if(e)e.scrollIntoView({block:'center'})};if(active!==Home){nav.go('');setTimeout(go,900)}else go();if(innerWidth<700)this.hide();return}
     if(d.startsWith('lang:')){const l=d.slice(5);if(l!==S.lang)return void nav.lang(l).catch(()=>{})}}
 };

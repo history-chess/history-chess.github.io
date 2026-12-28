@@ -64,9 +64,20 @@ window.OLDP={
 'cl-chi1':{v:'china',f:'4kab2/4a4/2C5r/3n4p/9/4p1C1P/P8/4B4/4K4/3A1Acr1 b',s:'h1h2 g5g2 h2g2'},
 'cl-chi2':{v:'china',f:'2baka3/4c4/9/p2n5/3n2b2/4r4/2p1p4/3A5/3p5/3AK1B2 b',s:'e5g5 d1e2 g5g1'},
 'cl-eur1':{v:'europe',f:'r2qk3/2pB2pr/2nb4/ppP1p1N1/2b5/4P3/PP1PNP2/R1BQK3 b',s:'h7h1 e2g1 h1g1'},
-'cl-alf64':{v:'europe',f:'5K2/7r/4k1rn/4p3/4P3/5N2/8/3R1R2 w',s:'f3g5 g6g5 f1f6 e6f6 d1d6'},
-'cl-eur2':{v:'europe',f:'r1bqk3/p3p1r1/Pp1b4/1BpNnppp/4n3/1P2P1P1/2P1NPRP/R1BQK3 b',s:'e5f3 e1f1 e4d2'}
+'cl-alf64':{v:'europe',f:'2r1r3/8/2n5/3p4/3P4/NR1K4/R7/2k5 b',s:'c6b4 b3b4 c8c3 d3c3 e8e3'},
+'cl-eur2':{v:'europe',f:'r1bqk3/p3p1r1/Pp1b4/1BpNnppp/4n3/1P2P1P1/2P1NPRP/R1BQK3 b',s:'e5f3 e1f1 e4d2'},
+// из рукописи Альфонсо X: позиции сняты с миниатюр. alt — второй ход, который тоже ставит мат
+'cl-ms43':{v:'europe',f:'2r1r3/8/b1n5/8/3P4/2PK4/6RR/2k5 b',s:'c6b4 c3b4 c8c3 d3c3 e8e3'},
+'cl-ms40':{v:'europe',f:'1r1r4/8/1n6/2p5/2P5/1NK5/R6R/1k6 b',s:'b6a4 a2a4 b8b3 c3b3 d8d3'},
+'cl-ms41':{v:'europe',f:'4k3/1R6/R7/4N3/5ppp/5rq1/6K1/8 b',s:'h4h3 g2g1 h3h2 g1g2 f3f2 g2h1 f2f1 h1g2 f1g1'},
+'cl-ms38':{v:'europe',f:'6k1/8/5PP1/8/6NR/2n4B/1rrp3R/K3q3 w',s:'h4h8 g8h8 h3f5 h8g8 h2h8 g8h8 g6g7 h8g8 g4h6'},
+'cl-ms32':{v:'europe',f:'r1b1kb2/7R/2Rq1P2/3n1BN1/4p3/p1p1np2/7r/4K3 w',s:'c6c8 a8c8 h7e7 d5e7 f6f7 e8d8 g5e6'},
+'cl-ms55':{v:'europe',f:'6Qr/7P/8/1p6/1p6/1pk1P3/3n4/K1B5 b',s:'b3b2 a1a2 b4b3 a2a3 d2c4',alt:{4:'d2b1'}},
+'cl-ms18':{v:'europe',f:'kn1QN1r1/p1p5/1p5b/p2N1B2/1P5n/pp4q1/5pr1/2BR3K w',s:'d5c7 a8b7 e8d6 b7c6 b4b5 c6c5 c1e3 c5b4 c7d5 b4a4 d1d4'},
+'cl-ms22':{v:'europe',f:'1bnq4/2k2pp1/2p1p3/N3q3/1RP1prr1/1Q1PB3/4K2n/5B2 w',s:'b4b7 c7d6 c4c5 d6d5 b3c4 d5d4 a5c6 d4c3 b7b3 c3c2 c6b4'}
 };
+// Листы рукописи: задача, лист, номер в издании Мюссер, где на миниатюре доска (доли ширины и высоты), высота картинки при ширине 1100
+window.LEAVES=[['cl-alf64','42v',63,[.3232,.3668,.6973,.876],814],['cl-ms43','43r',64,[.3267,.4032,.6552,.914],706],['cl-ms40','40r',58,[.3101,.3468,.6579,.8709],710],['cl-ms38','38r',54,[.3107,.4224,.6673,.8961],799],['cl-ms55','55r',88,[.3151,.375,.6536,.8622],758],['cl-ms32','32r',43,[.3375,.4411,.6405,.8409],813],['cl-ms41','41v',61,[.3445,.4171,.6782,.9039],760],['cl-ms18','18r',19,[.3938,.4288,.6969,.8821],727],['cl-ms22','22r',0,[.3474,.3683,.6451,.8584],644]];
 // Позиции из настоящих партий, которые играют против движка сами
 EXERCISES.push(
 {id:'r-bourd',lv:[1600,2500],fen:'2b2r1k/3Bb1pp/2P5/p3p3/2Qp4/4q3/PPR2pPP/5R1K b - - 1 28',goal:'win',k:'hist'},
@@ -81,7 +92,7 @@ window.CAMPS=[
 {id:'india',set:'india',need:[],rows:[['l-india'],['cl-ind1'],['g-mohesh','d-harsha'],['cl-ind2'],['g-sultan','g-anand'],['d-akbar']]},
 {id:'baghdad',set:'india',need:['india'],rows:[['cl-shat1'],['cl-h55'],['cl-dilaram','d-khosrow'],['cl-armies'],['d-adli','d-timur'],['cl-wheel'],['d-suli']]},
 {id:'china',set:'china',need:['india'],rows:[['l-china'],['cl-chi1'],['d-suntzu','g-liu'],['cl-chi2'],['g-ding'],['d-wen']]},
-{id:'spain',set:'medieval',need:['baghdad','china'],rows:[['l-europe'],['cl-eur1'],['cl-alf64'],['cl-eur2'],['d-alfonso']]},
+{id:'spain',set:'medieval',need:['baghdad','china'],rows:[['l-europe'],['cl-eur1'],['cl-alf64','cl-ms43'],['cl-ms40'],['cl-eur2'],['cl-ms38','cl-ms55'],['cl-ms32','cl-ms41'],['cl-ms18','cl-ms22'],['d-alfonso']]},
 {id:'renaissance',set:'medieval',need:[],rows:[['g-amor'],['g-damiano'],['d-teresa','d-lucena'],['g-lopez'],['d-lopez','g-polerio'],['g-fool'],['g-gift'],['g-greco','g-smother'],['d-greco']]},
 {id:'enlight',set:'classic',need:['renaissance','spain'],rows:[['g-legal'],['d-charles','d-franklin'],['g-bowdler'],['g-smith'],['d-philidor','g-remusat'],['g-turk'],['d-turk','g-bertrand'],['d-napoleon']]},
 {id:'romantic',set:'classic',need:['enlight'],rows:[['g-bourd'],['d-staunton','r-bourd'],['g-cochrane'],['g-immortal'],['g-evergreen'],['g-kolisch','g-paulsen'],['d-anderssen'],['g-opera'],['g-bird'],['d-morphy']]},

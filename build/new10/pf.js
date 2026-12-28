@@ -1,0 +1,8 @@
+// Тексты мультиков, рукописи, профиля, новых правил кампаний и шуток совы. Дописываются в словари и в ответы помощника (inject.js)
+const L=['ru','en','de','it','hi','zh'],X=Object.fromEntries(L.map(l=>[l,require('./pf_'+l+'.js')]));
+const SAVE={ru:'Прогресс хранится в этом браузере. Чтобы продолжить на другом устройстве, откройте профиль: там есть ссылка для переноса и копия файлом.',en:'Progress is kept in this browser. To carry on with another device, open your profile: it has a link for moving and a backup file.',de:'Der Fortschritt liegt in diesem Browser. Für ein anderes Gerät öffnen Sie Ihr Profil: Dort gibt es einen Link zum Umziehen und eine Sicherung als Datei.',it:'I progressi restano in questo browser. Per continuare su un altro dispositivo apri il profilo: lì trovi il link per trasferirli e la copia in un file.',hi:'प्रगति इसी ब्राउज़र में रहती है। दूसरे उपकरण पर जारी रखने के लिए अपनी प्रोफ़ाइल खोलिए: वहाँ ले जाने का लिंक और फ़ाइल दोनों हैं।',zh:'进度保存在这个浏览器里。想换设备继续，请打开档案：那里有转移链接，也能保存成文件。'};
+module.exports={X,
+ // js — запись значения, l — язык
+ block(l,js){const x=X[l],{seo:ms,...M}=x.ms,{seo:pf,...F}=x.pf,p={};for(const k in x.msp)p[k]=[x.msp[k][0],x.ms.book,x.msp[k][1],x.msp[k][2]];
+  return `Object.assign(T.cp,${js(x.cp)});T.du.md0=${js(x.md0)};Object.assign(T.cp.p,${js(p)});T.ms=${js(M)};T.fm=${js(x.fm)};T.pf=${js(F)};T.hp.jk=${js(x.jk)};T.hp.jm=${js(x.fun[1])};T.seo.p.alfonso=${js(ms)};T.seo.p.profile=${js(pf)};`},
+ help(l,H){const f=X[l].fun[0].split('|');H.q.save[1]=SAVE[l];H.q.joke[0]=H.q.joke[0].split('|').filter(k=>!f.some(x=>k.startsWith(x)||x.startsWith(k))).join('|');H.q.fun=[X[l].fun[0],'{jk}'];return H}};

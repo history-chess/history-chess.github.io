@@ -54,6 +54,8 @@ const duOpen=d=>{const i=DUELS.indexOf(d);return i<1||!!S.du.w[d.id]||!!S.du.n[d
 const duNext=(D=DUELS)=>{const L=D.filter(d=>!S.du.w[d.id]&&duOpen(d));return (D===DUELS&&L.find(d=>(S.du.n[d.id]||0)<2))||L[0]},duWon=(D=DUELS)=>D.filter(d=>S.du.w[d.id]).length;
 const duLock=d=>{const i=DUELS.indexOf(d);return DUELS.slice(0,i).find(x=>!S.du.w[x.id]&&(S.du.n[x.id]||0)<2)||DUELS[i-1]};
 const duStr=(d,mine)=>d.m?String(mine?myLv():d.lv):d.r==='c'?String(mine?myLv():d.lv):T.old.lv[mine?d.lv-1:d.lv].toLowerCase();
+// Настоящая сила известна только у тех, чьи партии записали. Остальные играют «по характеру»
+const duReal=d=>!!d.m||['philidor','turk','napoleon','tolstoy','staunton','anderssen','morphy','lopez','greco'].includes(d.id);
 const myLv=()=>clamp(Math.round(S.tr/50)*50,300,2500);
 const face=(d,c='')=>`<img class="face ${c}" src="${ROOT}img/${d.id}.svg" alt="" width="96" height="96" loading="lazy">`;
 const duelCard=d=>{const p=duP(d),o=duOpen(d),w=S.du.w[d.id];
@@ -113,7 +115,7 @@ const Duel={
        <details class="rules who-is" open><summary><h2>${T.du.who}</h2></summary><p class="who-r">${p.y}${S.lang==='zh'?'，':', '}${p.r}${dot()}</p><p>${p.b}</p><dl><dt>${T.du.str}</dt><dd>${Q?`${d.lv}. ${T.ma.rec(d.rec[0].toLocaleString(T.loc),...d.rec.slice(1))}`:p.l}</dd><dt>${T.du.man}</dt><dd>${p.s}</dd>${Q?`<dt>${T.ma.first}</dt><dd class="fm">${d.f.map(([m,x])=>`<span>${nt(m)}</span><i style="--w:${x}%"></i><span>${x} %</span>`).join('')}</dd><dt>${T.ma.game}</dt><dd><a href="#mg-${d.id}">${T.gm['mg-'+d.id][0]}</a>, ${T.gm['mg-'+d.id][1]}</dd>`:''}</dl></details>
        <details class="rules who-q" id="d-q" hidden><summary><h2>${d.id==='teresa'||d.id==='menchik'?T.ph.qtf:T.ph.qt}</h2></summary><div></div></details>
        ${Rules.box(d.r)}
-       <form class="setup" id="d-set"><h2>${T.t.nu}</h2><fieldset class="seg"><legend>${T.du.mode}</legend>${T.du.md.map((x,i)=>`<label><input type="radio" name="md" value="${i}"><span>${x}<small>${duStr(d,i)}</small></span></label>`).join('')}</fieldset>
+       <form class="setup" id="d-set"><h2>${T.t.nu}</h2><fieldset class="seg"><legend>${T.du.mode}</legend>${T.du.md.map((x,i)=>`<label><input type="radio" name="md" value="${i}"><span>${i||duReal(d)?x:T.du.md0}<small>${duStr(d,i)}</small></span></label>`).join('')}</fieldset>
        <fieldset class="seg"><legend>${T.t.col}</legend>${['w','b'].map((c,i)=>`<label><input type="radio" name="me" value="${c}"><span>${(xq?U.red:U.white)[i]}</span></label>`).join('')}</fieldset><button class="btn btn-gold">${T.t.go}</button></form>
        <p class="crumb"><a href="#${HM}">${T.du.map}</a></p>`,'exercises');
     if(xq)this.signs(root);else if(!C)this.dress(root,d.r==='india'?ERAS[0]:ERAS[2]);else if(d.set)this.dress(root,{set:d.set});

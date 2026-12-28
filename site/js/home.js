@@ -1,11 +1,12 @@
-// Главная: задача дня, ступени курса, перенос прогресса. Ниже — маршруты.
+// Главная: вызов, кампании, задача дня, ступени курса. Ниже — маршруты.
 const Home={
   render(root){
     const nEx=EXERCISES.length,nOp=OPENINGS.reduce((n,o)=>n+o.lines.length,0);
     root.innerHTML=`<section class="hero"><div class="hero-in"><div class="hero-t"><p class="hero-n" aria-hidden="true">History Chess</p><h1 class="hero-h">${T.cp.h.t}</h1><p class="hero-lede">${T.cp.h.l}</p><p class="hero-go"><a class="btn btn-gold" id="h-go" href="#d-napoleon">${T.cp.h.go}</a><a class="btn btn-night" href="#campaigns">${T.cp.h.jour}</a></p><p class="hero-n0"><a href="#${LV0().id}">${T.cp.h.zero}</a> <a href="#trainer">${T.h.play}</a> <a href="#" data-owl>${T.hp.ask}</a></p></div>
       <div class="hero-b"><div class="foe" id="h-foe" aria-live="polite"></div><div class="gilt"><div class="bd"></div></div><div class="foes" id="h-foes" role="group" aria-label="${T.cp.h.pick}"></div></div></div></section>
-      <div class="meander" aria-hidden="true"></div>${adBox('home')}
-      <section class="sec ep" id="camp"><h2 class="sec-title">${T.cp.t}</h2><p class="lede">${T.cp.l}</p><div class="cm-row">${Camp.picks().map(c=>Camp.card(c)).join('')}</div><p class="row"><a class="btn btn-gold" href="#campaigns">${T.cp.map}</a></p></section>
+      <div class="meander" aria-hidden="true"></div>
+      <section class="sec ep" id="camp"><h2 class="sec-title">${T.cp.t}</h2><p class="lede">${T.cp.l}</p>${Cine.box('home',1)}<div class="cm-row">${Camp.picks().map(c=>Camp.card(c)).join('')}</div><p class="row"><a class="btn btn-gold" href="#campaigns">${T.cp.map}</a></p></section>
+      ${adBox('home')}
       <section class="sec trio"><a href="#trainer"><h2>${T.nav[0]}</h2><p>${T.h5[0]}</p></a><a href="#tasks"><h2>${T.nav[1]}</h2><p>${T.h.t2((28021).toLocaleString(T.loc),Object.keys(THEMES).length)}</p></a><a href="#exercises"><h2>${T.nav[2]}</h2><p>${T.h.t3(nEx,nOp)}</p></a><a href="#masters"><h2>${T.nav[3]}</h2><p>${T.h5[1]}</p></a><a href="#history"><h2>${T.nav[4]}</h2><p>${T.h5[2]}</p></a></section>
       <section class="sec ep" id="h-day"><h2 class="sec-title">${T.h.day}</h2><div class="day"><div class="bd"></div><div class="msg" id="h-msg" aria-live="polite"></div></div></section>
       <section class="sec ep" id="odd"><h2 class="sec-title">${T.odd.t}</h2><p class="lede">${T.odd.l}</p>${oddCards(['rm','drop','last','old','why'])}<p class="row"><a class="btn btn-gold" href="#special">${T.odd.all}</a></p></section>
@@ -14,12 +15,10 @@ const Home={
       <section class="sec path" id="path"><h2 class="sec-title">${T.h.path}</h2>
         <form class="lvl" id="h-lvl"><label class="rng" for="h-r"><span>${T.h.lvl}</span><output id="h-o"></output></label><input type="range" id="h-r" min="300" max="2400" step="50"><button class="btn">${T.h.pick}</button></form>
         <div id="stages"></div></section>
-      <section class="sec move"><h2>${T.h.pr}</h2><p>${T.h.prd}</p><div class="row">${btn('m-copy',T.h.copy,'btn-line')}</div><form class="paste" id="m-form"><label for="m-in" class="sr">${T.h.code}</label><input id="m-in" placeholder="${T.h.paste}" autocomplete="off"><button class="btn btn-line">${T.h.load}</button></form><p id="m-msg" aria-live="polite"></p></section>`;
+      <section class="sec move"><h2>${T.pf.t}</h2><p>${T.pf.l}</p><p class="row"><a class="btn btn-line" href="#profile">${T.pf.nav}</a></p></section>`;
     this.foe(root);this.daily(root);this.stages();
     const r=$('#h-r');r.value=clamp(Math.round((S.pr+S.tr)/100)*50,300,2400);const o=()=>$('#h-o').textContent=`${r.value} · ${rank(+r.value)}`;o();r.oninput=o;
     $('#h-lvl').onsubmit=e=>{e.preventDefault();S.pr=S.tr=+r.value;S.start=+r.value;save();this.stages(true)};
-    $('#m-copy').onclick=async()=>{const {seen,game,...x}=S,c=btoa(unescape(encodeURIComponent(JSON.stringify(x))));const m=$('#m-msg');try{await navigator.clipboard.writeText(c);m.textContent=T.h.copied}catch{$('#m-in').value=c;$('#m-in').select();m.textContent=T.h.manual}};
-    $('#m-form').onsubmit=e=>{e.preventDefault();const m=$('#m-msg');try{const x=JSON.parse(decodeURIComponent(escape(atob($('#m-in').value.trim()))));if(typeof x.pr!=='number'||typeof x.tr!=='number')throw 0;const lg=S.lang;Object.assign(S,x,{lang:lg});useSkin(S.set.skin);save();m.textContent=T.h.loaded;this.stages()}catch{m.textContent=T.h.bad}};
   },
   leave(){clearInterval(this.cy);this.run&&this.run.stop();this.g&&this.g.stop();this.run=this.g=null;this.off=true},
   // Вызов с порога: доска ждёт первого хода, и партия с выбранной личностью начинается сразу
@@ -62,6 +61,8 @@ function route(){
   else if(isDrill(h)){active=Drill;sec='trainer';Drill.open(view,h)}
   else if(h==='history'||h.startsWith('hi-')){active=Hist;sec='history';Hist.open(view,h.slice(3)&&h!=='history'?h.slice(3):'')}
   else if(h==='music'){active=Music;sec='';Music.render(view)}
+  else if(h==='alfonso'){active=Leaf;sec='history';Leaf.open_(view)}
+  else if(h==='profile'){active=Prof;sec='';Prof.open_(view)}
   else if(known){active=Ex;sec='exercises';Ex.open(view,h)}
   else{active=Home;view.className='is-home';Home.render(view)}
   $$('.nav a').forEach(a=>a.dataset.s===sec&&sec?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
@@ -78,7 +79,7 @@ function chrome(){$$('.nav a').forEach(a=>{const i=['trainer','tasks','exercises
 function chromeLang(){if(PATHS)$$('a[data-k]').forEach(a=>{if(!a.dataset.lang)a.setAttribute('href',urlOf(a.dataset.k))});$$('#lang [data-lang],#foot-l [data-lang]').forEach(a=>a.setAttribute('href',PATHS?urlOf(nav.here||'',a.dataset.lang):'#'+(nav.here||'')));
   const own=$(`#lang [data-lang=${S.lang}]`);$('#lang-btn').setAttribute('aria-label',`${T.langs}: ${$('span',own).textContent}`);$('#lang-now').textContent=S.lang.toUpperCase();$$('#lang [data-lang],#foot-l [data-lang]').forEach(b=>b.dataset.lang===S.lang?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}
 // Карта сайта в подвале
-function footNav(){const G=[[0,['trainer','openings','middlegame','endgame','kpk']],[1,['tasks','special','theme-e','theme-f','theme-a']],[2,['exercises','l-rook','l-castle','l-mate','m-q']],[5,['campaigns','c-baghdad','c-renaissance','c-romantic','c-coldwar']],[3,['masters','duels','phil','d-tal','d-napoleon']],[4,['history','hi-men','hi-champ','hi-grain','hi-elo','music']]];$('#foot-n').innerHTML=G.map(([i,L])=>`<ul>${L.map((k,j)=>`<li><a href="#${k}">${j?titleOf(k):`<b>${T.nav[i]||T.cp.t}</b>`}</a></li>`).join('')}</ul>`).join('')}
+function footNav(){const G=[[0,['trainer','openings','middlegame','endgame','kpk']],[1,['tasks','special','theme-e','theme-f','theme-a']],[2,['exercises','l-rook','l-castle','l-mate','m-q']],[5,['campaigns','c-spain','c-renaissance','c-romantic','c-coldwar','profile']],[3,['masters','duels','phil','d-tal','d-napoleon']],[4,['history','alfonso','hi-men','hi-champ','hi-grain','hi-elo','music']]];$('#foot-n').innerHTML=G.map(([i,L])=>`<ul>${L.map((k,j)=>`<li><a href="#${k}">${j?titleOf(k):`<b>${T.nav[i]||T.cp.t}</b>`}</a></li>`).join('')}</ul>`).join('')}
 // Выбор языка: своё меню, как на сайте Ehre und Treue
 {const box=$('#lang'),bt=$('#lang-btn'),ls=$('#lang-list'),it=$$('[data-lang]',ls);
   const open=(on,back)=>{ls.hidden=!on;box.classList.toggle('open',on);bt.setAttribute('aria-expanded',on);if(!on&&back)bt.focus({preventScroll:true})};
