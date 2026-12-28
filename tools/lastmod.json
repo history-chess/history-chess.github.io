@@ -8,7 +8,7 @@
 "2026-12-28"
 ],
 "/de/board-vision/blindfold-calculation/": [
-"b4534f793738",
+"b3abae118c05",
 "2026-12-28"
 ],
 "/de/board-vision/coordinates/": [
@@ -16,11 +16,11 @@
 "2026-12-27"
 ],
 "/de/board-vision/every-check/": [
-"bbd63ecc0ed7",
+"0739f71d6931",
 "2026-12-28"
 ],
 "/de/board-vision/knights-route/": [
-"7c078d8a3873",
+"7d39ce791901",
 "2026-12-28"
 ],
 "/de/board-vision/what-is-hanging/": [
@@ -212,8 +212,8 @@
 "2026-12-27"
 ],
 "/de/endgame/king-and-pawn-win-or-draw/": [
-"a6026d4b751c",
-"2026-12-27"
+"a2a465d9acbc",
+"2026-12-28"
 ],
 "/de/endgame/king-in-front-of-the-pawn/": [
 "3dbeb9955f69",
@@ -612,7 +612,7 @@
 "2026-12-27"
 ],
 "/de/games/play/the-draw-kasparov-missed/": [
-"d7c19bf081d5",
+"c7f7f9ed3022",
 "2026-12-28"
 ],
 "/de/games/polerio-domenico-fried-liver/": [
@@ -708,7 +708,7 @@
 "2026-12-27"
 ],
 "/de/history/": [
-"8bb9ce6590c6",
+"4560d4f23130",
 "2026-12-28"
 ],
 "/de/history/chess-in-paintings/": [
@@ -732,7 +732,7 @@
 "2026-12-27"
 ],
 "/de/history/guess-the-century/": [
-"0571e02e735d",
+"60e99cafc30d",
 "2026-12-28"
 ],
 "/de/history/how-pieces-moved/": [
@@ -832,11 +832,11 @@
 "2026-12-27"
 ],
 "/de/middlegame/a-break-in-the-centre/": [
-"50fdca1bca83",
+"0abea148a12c",
 "2026-12-28"
 ],
 "/de/middlegame/a-piece-out-of-play/": [
-"216a94c615d7",
+"06c41898adfd",
 "2026-12-28"
 ],
 "/de/middlegame/a-square-for-the-knight/": [
@@ -848,35 +848,35 @@
 "2026-12-28"
 ],
 "/de/middlegame/castling-on-opposite-sides/": [
-"e884a693d07b",
+"34729ec66eee",
 "2026-12-28"
 ],
 "/de/middlegame/hanging-pawns/": [
-"05e9e59b2d07",
+"6f88267e660e",
 "2026-12-28"
 ],
 "/de/middlegame/space/": [
-"adf61cd9233b",
+"e2c532afb231",
 "2026-12-28"
 ],
 "/de/middlegame/the-blockade/": [
-"9533956cbac1",
+"cbadd0078f9c",
 "2026-12-28"
 ],
 "/de/middlegame/the-exchange-sacrifice/": [
-"40d352f1572a",
+"dbbf3c5059cc",
 "2026-12-28"
 ],
 "/de/middlegame/the-isolated-pawn/": [
-"4044136bb260",
+"b4ce825d2fc7",
 "2026-12-28"
 ],
 "/de/middlegame/the-minority-attack/": [
-"6dacf6b02c58",
+"0afe8fd09694",
 "2026-12-28"
 ],
 "/de/middlegame/the-open-file/": [
-"ecd40506ea21",
+"3be5d1d9aebf",
 "2026-12-28"
 ],
 "/de/middlegame/the-two-bishops/": [
@@ -1456,7 +1456,7 @@
 "2026-12-28"
 ],
 "/en/board-vision/blindfold-calculation/": [
-"383b6ada8371",
+"af89ff7f5d1b",
 "2026-12-28"
 ],
 "/en/board-vision/coordinates/": [
@@ -1464,15 +1464,15 @@
 "2026-12-27"
 ],
 "/en/board-vision/every-check/": [
-"295b933acd1e",
+"78d72c5ee12c",
 "2026-12-28"
 ],
 "/en/board-vision/knights-route/": [
-"34928ddbd6b7",
+"25ef847c3b58",
 "2026-12-28"
 ],
 "/en/board-vision/what-is-hanging/": [
-"6c58b836900d",
+"1f6d9c200aae",
 "2026-12-28"
 ],
 "/en/campaigns/": [
@@ -2156,7 +2156,7 @@
 "2026-12-27"
 ],
 "/en/history/": [
-"c8c2d4c3dd33",
+"d08f6ef2d7be",
 "2026-12-28"
 ],
 "/en/history/chess-in-paintings/": [
@@ -2180,7 +2180,7 @@
 "2026-12-27"
 ],
 "/en/history/guess-the-century/": [
-"b416c3d81b4d",
+"aab730ff3d8f",
 "2026-12-28"
 ],
 "/en/history/how-pieces-moved/": [
@@ -2280,11 +2280,11 @@
 "2026-12-27"
 ],
 "/en/middlegame/a-break-in-the-centre/": [
-"72bec50bac3c",
+"13dfc2db6ade",
 "2026-12-28"
 ],
 "/en/middlegame/a-piece-out-of-play/": [
-"bf9c02bb024a",
+"ce20bc99fac9",
 "2026-12-28"
 ],
 "/en/middlegame/a-square-for-the-knight/": [
@@ -2292,7 +2292,7 @@
 "2026-12-28"
 ],
 "/en/middlegame/breaking-through-to-the-king/": [
-"62682997cd35",
+"ffd601246343",
 "2026-12-28"
 ],
 "/en/middlegame/castling-on-opposite-sides/": [
@@ -2300,31 +2300,31 @@
 "2026-12-28"
 ],
 "/en/middlegame/hanging-pawns/": [
-"231a9bbcafa1",
+"27339f18088b",
 "2026-12-28"
 ],
 "/en/middlegame/space/": [
-"25086031b213",
+"f8196badfe09",
 "2026-12-28"
 ],
 "/en/middlegame/the-blockade/": [
-"0fb223cc6292",
+"e3b23934937d",
 "2026-12-28"
 ],
 "/en/middlegame/the-exchange-sacrifice/": [
-"1c23bd986abb",
+"5d4069db69da",
 "2026-12-28"
 ],
 "/en/middlegame/the-isolated-pawn/": [
-"718074fa38f2",
+"7ecf1806d815",
 "2026-12-28"
 ],
 "/en/middlegame/the-minority-attack/": [
-"0f7d53bfacd6",
+"c5b84413def0",
 "2026-12-28"
 ],
 "/en/middlegame/the-open-file/": [
-"240b9fb2e73e",
+"11f241f4454a",
 "2026-12-28"
 ],
 "/en/middlegame/the-two-bishops/": [
@@ -2864,7 +2864,7 @@
 "2026-12-27"
 ],
 "/en/puzzles/special/why-this-move/": [
-"7dd3fece7a3a",
+"65d5249097c3",
 "2026-12-28"
 ],
 "/en/puzzles/special/your-opponent-helps/": [
@@ -2916,7 +2916,7 @@
 "2026-12-28"
 ],
 "/hi/board-vision/knights-route/": [
-"a426b638a020",
+"860dd2cdd860",
 "2026-12-28"
 ],
 "/hi/board-vision/what-is-hanging/": [
@@ -3508,7 +3508,7 @@
 "2026-12-27"
 ],
 "/hi/games/play/the-draw-kasparov-missed/": [
-"45f79f5dfc89",
+"e7f55833f5dd",
 "2026-12-28"
 ],
 "/hi/games/polerio-domenico-fried-liver/": [
@@ -3604,7 +3604,7 @@
 "2026-12-27"
 ],
 "/hi/history/": [
-"b818344315e5",
+"560cc4c5acb1",
 "2026-12-28"
 ],
 "/hi/history/chess-in-paintings/": [
@@ -3628,7 +3628,7 @@
 "2026-12-27"
 ],
 "/hi/history/guess-the-century/": [
-"bf8fec56d21f",
+"d5671d5da7cf",
 "2026-12-28"
 ],
 "/hi/history/how-pieces-moved/": [
@@ -3728,23 +3728,23 @@
 "2026-12-27"
 ],
 "/hi/middlegame/a-break-in-the-centre/": [
-"dccb0eb9a4a2",
+"cc6d6a1a2190",
 "2026-12-28"
 ],
 "/hi/middlegame/a-piece-out-of-play/": [
-"242dba1213d3",
+"195a940822ab",
 "2026-12-28"
 ],
 "/hi/middlegame/a-square-for-the-knight/": [
-"0c4478603e97",
+"3db5e487b13e",
 "2026-12-28"
 ],
 "/hi/middlegame/breaking-through-to-the-king/": [
-"3f22bc09a1e0",
+"8df387602cc5",
 "2026-12-28"
 ],
 "/hi/middlegame/castling-on-opposite-sides/": [
-"2e0a2abc5763",
+"db70fb0831a5",
 "2026-12-28"
 ],
 "/hi/middlegame/hanging-pawns/": [
@@ -3752,23 +3752,23 @@
 "2026-12-28"
 ],
 "/hi/middlegame/space/": [
-"fa06b20014cd",
+"1873c3bceff2",
 "2026-12-28"
 ],
 "/hi/middlegame/the-blockade/": [
-"4b92a51c116f",
+"7b1f4a34bc43",
 "2026-12-28"
 ],
 "/hi/middlegame/the-exchange-sacrifice/": [
-"b3ff72de239d",
+"bf868b2457c4",
 "2026-12-28"
 ],
 "/hi/middlegame/the-isolated-pawn/": [
-"f1c768b8ec67",
+"d4a7f0caa423",
 "2026-12-28"
 ],
 "/hi/middlegame/the-minority-attack/": [
-"3d520b68592f",
+"822f78d8411e",
 "2026-12-28"
 ],
 "/hi/middlegame/the-open-file/": [
@@ -3776,7 +3776,7 @@
 "2026-12-28"
 ],
 "/hi/middlegame/the-two-bishops/": [
-"95762645415f",
+"0097190271b2",
 "2026-12-28"
 ],
 "/hi/openings/": [
@@ -4312,8 +4312,8 @@
 "2026-12-27"
 ],
 "/hi/puzzles/special/why-this-move/": [
-"dcab506053bc",
-"2026-12-27"
+"505df95f5919",
+"2026-12-28"
 ],
 "/hi/puzzles/special/your-opponent-helps/": [
 "dd1a29381ec2",
@@ -4360,16 +4360,16 @@
 "2026-12-27"
 ],
 "/it/board-vision/every-check/": [
-"a2e95eac97e7",
+"0b8f926a7e52",
 "2026-12-28"
 ],
 "/it/board-vision/knights-route/": [
-"efde8f03efcc",
+"52279b58bf4b",
 "2026-12-28"
 ],
 "/it/board-vision/what-is-hanging/": [
-"cc6060526615",
-"2026-12-27"
+"3dd98429db88",
+"2026-12-28"
 ],
 "/it/campaigns/": [
 "e03cd16b7c3d",
@@ -4556,7 +4556,7 @@
 "2026-12-27"
 ],
 "/it/endgame/king-and-pawn-win-or-draw/": [
-"2be67b91bd49",
+"d9abc46e232e",
 "2026-12-28"
 ],
 "/it/endgame/king-in-front-of-the-pawn/": [
@@ -5052,7 +5052,7 @@
 "2026-12-27"
 ],
 "/it/history/": [
-"ff649e42bc5d",
+"536d9161a90e",
 "2026-12-28"
 ],
 "/it/history/chess-in-paintings/": [
@@ -5076,7 +5076,7 @@
 "2026-12-27"
 ],
 "/it/history/guess-the-century/": [
-"1c1c5a18f1ec",
+"f3e7a694f95d",
 "2026-12-28"
 ],
 "/it/history/how-pieces-moved/": [
@@ -5184,15 +5184,15 @@
 "2026-12-28"
 ],
 "/it/middlegame/a-square-for-the-knight/": [
-"1c85c368c2b6",
+"5bc17edf6fb7",
 "2026-12-28"
 ],
 "/it/middlegame/breaking-through-to-the-king/": [
-"e2761831ce29",
+"3f207a4fab2b",
 "2026-12-28"
 ],
 "/it/middlegame/castling-on-opposite-sides/": [
-"355fe48eff93",
+"08e34ef0394d",
 "2026-12-28"
 ],
 "/it/middlegame/hanging-pawns/": [
@@ -5204,27 +5204,27 @@
 "2026-12-28"
 ],
 "/it/middlegame/the-blockade/": [
-"4d936ac3de37",
+"44d9f2b7467a",
 "2026-12-28"
 ],
 "/it/middlegame/the-exchange-sacrifice/": [
-"57f0c45cc4ce",
+"54478e0dd8ae",
 "2026-12-28"
 ],
 "/it/middlegame/the-isolated-pawn/": [
-"5ce7485470c0",
+"01f7e6ce2b32",
 "2026-12-28"
 ],
 "/it/middlegame/the-minority-attack/": [
-"89c28d1f7e00",
+"c5b2715387ac",
 "2026-12-28"
 ],
 "/it/middlegame/the-open-file/": [
-"7d6dcc99700f",
+"34f57b653d3c",
 "2026-12-28"
 ],
 "/it/middlegame/the-two-bishops/": [
-"47abc0601067",
+"5978ef5ee36f",
 "2026-12-28"
 ],
 "/it/openings/": [
@@ -5760,7 +5760,7 @@
 "2026-12-27"
 ],
 "/it/puzzles/special/why-this-move/": [
-"48c48c7caa2b",
+"50039f9d2ef7",
 "2026-12-28"
 ],
 "/it/puzzles/special/your-opponent-helps/": [
@@ -5800,7 +5800,7 @@
 "2026-12-28"
 ],
 "/ru/board-vision/blindfold-calculation/": [
-"163690652630",
+"ec149e4d5381",
 "2026-12-28"
 ],
 "/ru/board-vision/coordinates/": [
@@ -5808,11 +5808,11 @@
 "2026-12-27"
 ],
 "/ru/board-vision/every-check/": [
-"aad79a17eb76",
+"5b6ddeba67ec",
 "2026-12-28"
 ],
 "/ru/board-vision/knights-route/": [
-"6a30d0510ca2",
+"e27352cf0600",
 "2026-12-28"
 ],
 "/ru/board-vision/what-is-hanging/": [
@@ -6004,7 +6004,7 @@
 "2026-12-27"
 ],
 "/ru/endgame/king-and-pawn-win-or-draw/": [
-"2052e2375a07",
+"dd3061d2b9e0",
 "2026-12-28"
 ],
 "/ru/endgame/king-in-front-of-the-pawn/": [
@@ -6500,7 +6500,7 @@
 "2026-12-28"
 ],
 "/ru/history/": [
-"c66a7a28c02d",
+"6053bc25114e",
 "2026-12-28"
 ],
 "/ru/history/chess-in-paintings/": [
@@ -6524,7 +6524,7 @@
 "2026-12-27"
 ],
 "/ru/history/guess-the-century/": [
-"1042d83af2f7",
+"e8ff42c61f64",
 "2026-12-28"
 ],
 "/ru/history/how-pieces-moved/": [
@@ -6624,19 +6624,19 @@
 "2026-12-27"
 ],
 "/ru/middlegame/a-break-in-the-centre/": [
-"9d3fb8edd73e",
+"ea4b39297e64",
 "2026-12-28"
 ],
 "/ru/middlegame/a-piece-out-of-play/": [
-"89a4d9e89ed7",
+"5872418475a4",
 "2026-12-28"
 ],
 "/ru/middlegame/a-square-for-the-knight/": [
-"24015554f0a0",
+"e114b17b7648",
 "2026-12-28"
 ],
 "/ru/middlegame/breaking-through-to-the-king/": [
-"d7fd1d05496f",
+"0507c8aa5c9c",
 "2026-12-28"
 ],
 "/ru/middlegame/castling-on-opposite-sides/": [
@@ -6644,35 +6644,35 @@
 "2026-12-28"
 ],
 "/ru/middlegame/hanging-pawns/": [
-"2adaa07594b9",
+"6861b67247be",
 "2026-12-28"
 ],
 "/ru/middlegame/space/": [
-"9a54f40a4c24",
+"a7b781dc4cf4",
 "2026-12-28"
 ],
 "/ru/middlegame/the-blockade/": [
-"e9954e51f6de",
-"2026-12-27"
+"35213e18afa4",
+"2026-12-28"
 ],
 "/ru/middlegame/the-exchange-sacrifice/": [
-"445b8adcf10f",
+"d87dff904056",
 "2026-12-28"
 ],
 "/ru/middlegame/the-isolated-pawn/": [
-"3d78375e2ee6",
+"aa373ee73eee",
 "2026-12-28"
 ],
 "/ru/middlegame/the-minority-attack/": [
-"7362efc8b4ab",
+"ffc3b01fe8dd",
 "2026-12-28"
 ],
 "/ru/middlegame/the-open-file/": [
-"52f7e1dcaa27",
+"18bf7968523f",
 "2026-12-28"
 ],
 "/ru/middlegame/the-two-bishops/": [
-"361b765ece36",
+"427cff26fa8f",
 "2026-12-28"
 ],
 "/ru/openings/": [
@@ -7208,7 +7208,7 @@
 "2026-12-27"
 ],
 "/ru/puzzles/special/why-this-move/": [
-"320a1f6fe8a6",
+"93eddd094821",
 "2026-12-28"
 ],
 "/ru/puzzles/special/your-opponent-helps/": [
@@ -7256,15 +7256,15 @@
 "2026-12-27"
 ],
 "/zh/board-vision/every-check/": [
-"edc62ac94949",
+"c6b4e353df53",
 "2026-12-28"
 ],
 "/zh/board-vision/knights-route/": [
-"e558b3d9b770",
+"c7b1df166133",
 "2026-12-28"
 ],
 "/zh/board-vision/what-is-hanging/": [
-"85c7037cabf7",
+"1314cf80f986",
 "2026-12-28"
 ],
 "/zh/campaigns/": [
@@ -7452,7 +7452,7 @@
 "2026-12-27"
 ],
 "/zh/endgame/king-and-pawn-win-or-draw/": [
-"63b593460785",
+"338a058d25ab",
 "2026-12-28"
 ],
 "/zh/endgame/king-in-front-of-the-pawn/": [
@@ -7972,7 +7972,7 @@
 "2026-12-27"
 ],
 "/zh/history/guess-the-century/": [
-"ea96b3d1ccdb",
+"4ec8ce615af6",
 "2026-12-28"
 ],
 "/zh/history/how-pieces-moved/": [
@@ -8072,11 +8072,11 @@
 "2026-12-27"
 ],
 "/zh/middlegame/a-break-in-the-centre/": [
-"67cbfebd7493",
+"230a9125e41e",
 "2026-12-28"
 ],
 "/zh/middlegame/a-piece-out-of-play/": [
-"3f5e0a1258b4",
+"e0f894531560",
 "2026-12-28"
 ],
 "/zh/middlegame/a-square-for-the-knight/": [
@@ -8084,15 +8084,15 @@
 "2026-12-28"
 ],
 "/zh/middlegame/breaking-through-to-the-king/": [
-"081f627a05d3",
+"385c839bad28",
 "2026-12-28"
 ],
 "/zh/middlegame/castling-on-opposite-sides/": [
-"6aab0157f8e0",
+"54e75e38eb76",
 "2026-12-28"
 ],
 "/zh/middlegame/hanging-pawns/": [
-"7c3321351b52",
+"ee3ef8306d51",
 "2026-12-28"
 ],
 "/zh/middlegame/space/": [
@@ -8104,23 +8104,23 @@
 "2026-12-28"
 ],
 "/zh/middlegame/the-exchange-sacrifice/": [
-"27ebf55d5c5f",
+"0348832f6ec1",
 "2026-12-28"
 ],
 "/zh/middlegame/the-isolated-pawn/": [
-"0ee88cdd110c",
+"7cb19fef326a",
 "2026-12-28"
 ],
 "/zh/middlegame/the-minority-attack/": [
-"2c5fa74b1d63",
+"ca5c93863dca",
 "2026-12-28"
 ],
 "/zh/middlegame/the-open-file/": [
-"17edf76c5f7e",
+"6fa70af62827",
 "2026-12-28"
 ],
 "/zh/middlegame/the-two-bishops/": [
-"683a3f6b8f6b",
+"371f8aac3b1d",
 "2026-12-28"
 ],
 "/zh/openings/": [
@@ -8656,7 +8656,7 @@
 "2026-12-27"
 ],
 "/zh/puzzles/special/why-this-move/": [
-"3d5909f0522c",
+"995dca1e8e85",
 "2026-12-28"
 ],
 "/zh/puzzles/special/your-opponent-helps/": [
