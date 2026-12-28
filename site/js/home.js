@@ -61,6 +61,7 @@ function route(){
   else if(isDuel(h)){active=Duel;sec=Camp.at(h)?'camp':'masters';Duel.open(view,h)}
   else if(isDrill(h)){active=Drill;sec='trainer';Drill.open(view,h)}
   else if(h==='history'||h.startsWith('hi-')){active=Hist;sec='history';Hist.open(view,h.slice(3)&&h!=='history'?h.slice(3):'')}
+  else if(h==='music'){active=Music;sec='';Music.render(view)}
   else if(known){active=Ex;sec='exercises';Ex.open(view,h)}
   else{active=Home;view.className='is-home';Home.render(view)}
   $$('.nav a').forEach(a=>a.dataset.s===sec&&sec?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
@@ -77,7 +78,7 @@ function chrome(){$$('.nav a').forEach(a=>{const i=['trainer','tasks','exercises
 function chromeLang(){if(PATHS)$$('a[data-k]').forEach(a=>{if(!a.dataset.lang)a.setAttribute('href',urlOf(a.dataset.k))});$$('#lang [data-lang],#foot-l [data-lang]').forEach(a=>a.setAttribute('href',PATHS?urlOf(nav.here||'',a.dataset.lang):'#'+(nav.here||'')));
   const own=$(`#lang [data-lang=${S.lang}]`);$('#lang-btn').setAttribute('aria-label',`${T.langs}: ${$('span',own).textContent}`);$('#lang-now').textContent=S.lang.toUpperCase();$$('#lang [data-lang],#foot-l [data-lang]').forEach(b=>b.dataset.lang===S.lang?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}
 // Карта сайта в подвале
-function footNav(){const G=[[0,['trainer','openings','middlegame','endgame','kpk']],[1,['tasks','special','theme-e','theme-f','theme-a']],[2,['exercises','l-rook','l-castle','l-mate','m-q']],[5,['campaigns','c-baghdad','c-renaissance','c-romantic','c-coldwar']],[3,['masters','duels','phil','d-tal','d-napoleon']],[4,['history','hi-men','hi-champ','hi-grain','hi-elo']]];$('#foot-n').innerHTML=G.map(([i,L])=>`<ul>${L.map((k,j)=>`<li><a href="#${k}">${j?titleOf(k):`<b>${T.nav[i]||T.cp.t}</b>`}</a></li>`).join('')}</ul>`).join('')}
+function footNav(){const G=[[0,['trainer','openings','middlegame','endgame','kpk']],[1,['tasks','special','theme-e','theme-f','theme-a']],[2,['exercises','l-rook','l-castle','l-mate','m-q']],[5,['campaigns','c-baghdad','c-renaissance','c-romantic','c-coldwar']],[3,['masters','duels','phil','d-tal','d-napoleon']],[4,['history','hi-men','hi-champ','hi-grain','hi-elo','music']]];$('#foot-n').innerHTML=G.map(([i,L])=>`<ul>${L.map((k,j)=>`<li><a href="#${k}">${j?titleOf(k):`<b>${T.nav[i]||T.cp.t}</b>`}</a></li>`).join('')}</ul>`).join('')}
 // Выбор языка: своё меню, как на сайте Ehre und Treue
 {const box=$('#lang'),bt=$('#lang-btn'),ls=$('#lang-list'),it=$$('[data-lang]',ls);
   const open=(on,back)=>{ls.hidden=!on;box.classList.toggle('open',on);bt.setAttribute('aria-expanded',on);if(!on&&back)bt.focus({preventScroll:true})};

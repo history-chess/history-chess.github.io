@@ -4,7 +4,7 @@ const Owl={
   log:[],open_:false,D:{},
   FACE:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M13 16c-1-6 1-10 3-12 3 5 8 6 16 6s13-1 16-6c2 2 4 6 3 12 3 5 4 11 4 18 0 15-10 25-23 25S9 49 9 34c0-7 1-13 4-18z" fill="#8C6A3A"/><path d="M20 38c0 10 5 17 12 17s12-7 12-17z" fill="#D9BE86"/><path d="M26 45q2 2 4 0M34 45q2 2 4 0M30 50q2 2 4 0" fill="none" stroke="#8C6A3A" stroke-width="1.700" stroke-linecap="round"/><g class="oe"><circle cx="22" cy="27" r="9.500" fill="#F6EBCF" stroke="#C9A557" stroke-width="2.600"/><circle cx="42" cy="27" r="9.500" fill="#F6EBCF" stroke="#C9A557" stroke-width="2.600"/><circle cx="23" cy="27" r="4.700" fill="#1E1A16"/><circle cx="41" cy="27" r="4.700" fill="#1E1A16"/><circle cx="24.600" cy="25.200" r="1.500" fill="#F6EBCF"/><circle cx="42.600" cy="25.200" r="1.500" fill="#F6EBCF"/></g><path d="M32 31l4 5-4 6-4-6z" fill="#E0A640"/></svg>',
   // ключи страниц и действия к готовым ответам
-  GO:{start:['l-rook','l-start','trainer'],goal:['l-mate','m-q','m-2r'],pawn:['l-pawn'],knight:['l-knight','v-knight'],bishop:['l-bishop'],rook:['l-rook'],queen:['l-queen'],king:['l-king'],castle:['l-castle'],ep:['l-ep'],promo:['l-pawn'],stale:['l-mate'],draw:['l-mate'],check:['l-check'],value:['l-value'],note:['v-coord'],level:['trainer','hi-elo'],why:['tasks','v-hang'],unlock:['duels','masters','phil'],stars:['campaigns'],camp:['campaigns','c-india','c-renaissance','c-phil'],inv:['hi-map','era-india','history'],champ:['hi-champ','masters'],elo:['hi-elo'],grain:['hi-grain'],eng:['trainer','duels'],open:['openings','op-italian','hi-stats'],end:['endgame','r-luc','r-phil'],tac:['tasks','theme-e','theme-f','theme-b'],quote:['phil','duels'],phil:['phil','c-phil'],two:['trainer','duels','masters'],skin:['trainer']},
+  GO:{start:['l-rook','l-start','trainer'],goal:['l-mate','m-q','m-2r'],pawn:['l-pawn'],knight:['l-knight','v-knight'],bishop:['l-bishop'],rook:['l-rook'],queen:['l-queen'],king:['l-king'],castle:['l-castle'],ep:['l-ep'],promo:['l-pawn'],stale:['l-mate'],draw:['l-mate'],check:['l-check'],value:['l-value'],note:['v-coord'],level:['trainer','hi-elo'],why:['tasks','v-hang'],unlock:['duels','masters','phil'],stars:['campaigns'],camp:['campaigns','c-india','c-renaissance','c-phil'],inv:['hi-map','era-india','history'],champ:['hi-champ','masters'],elo:['hi-elo'],grain:['hi-grain'],eng:['trainer','duels'],open:['openings','op-italian','hi-stats'],end:['endgame','r-luc','r-phil'],tac:['tasks','theme-e','theme-f','theme-b'],quote:['phil','duels'],phil:['phil','c-phil'],two:['trainer','duels','masters'],skin:['trainer'],music:['music']},
   PIC:{pawn:'p',knight:'n',bishop:'b',rook:'r',queen:'q',king:'k'},
   T(){return HELP[S.lang].ui},
   load(){const l=S.lang;window.HELP=window.HELP||{};return HELP[l]?Promise.resolve():(this.D[l]=this.D[l]||loadScript('lang/help-'+l+'.js').catch(e=>{delete this.D[l];throw e}))},
@@ -14,15 +14,33 @@ const Owl={
     let q=0;const f=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;this.away()})};addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();setTimeout(f,500);setTimeout(f,1800);
     document.addEventListener('click',e=>{const a=e.target.closest('[data-owl]');if(a){e.preventDefault();this.show()}});
     addEventListener('keydown',e=>{if(e.key==='Escape'&&this.open_&&!$('dialog[open]')){this.hide();b.focus({preventScroll:true})}});
-    if(!S.set.owl&&!navigator.webdriver&&!window.SNAP)this.pt=setTimeout(()=>this.pop(),26e3)},
+    if(!window.SNAP&&(!navigator.webdriver||window.KNOCK))this.knocks()},
   name(){if(!this.b||!T.hp)return;this.b.setAttribute('aria-label',T.hp.ask);this.b.title=T.hp.ask;const h=$('#owl-h');if(h)h.setAttribute('aria-label',T.hp.ask)},
   // пока угол занят, на телефоне она сидит в шапке рядом с нотой
   away(){if(!this.b)return;const o=this.b,r={left:o.offsetLeft,top:o.offsetTop,right:o.offsetLeft+o.offsetWidth,bottom:o.offsetTop+o.offsetHeight},hit=!this.open_&&$$('.board:not(.mini),.tools .btn').some(x=>{const q=x.getBoundingClientRect();return q.width&&q.bottom>r.top-4&&q.top<r.bottom+4&&q.right>r.left-4&&q.left<r.right+4});this.b.classList.toggle('away',hit);document.documentElement.classList.toggle('owl-up',hit)},
-  page(){this.name();this.away();if(this.el&&this.lang!==S.lang){const o=this.open_;this.el.remove();this.el=null;this.log=[];this.open_=false;if(o)this.show()}else if(this.open_){this.chips();if(innerWidth<700)this.hide()}},
-  pop(){if(this.open_||S.set.owl||document.hidden)return;S.set.owl=1;save();if(this.b.classList.contains('away'))return;const d=document.createElement('button');d.type='button';d.className='owl-p';d.textContent=T.hp.pop;d.onclick=()=>{d.remove();this.show()};document.body.append(d);setTimeout(()=>d.remove(),9000)},
+  page(){$$('.owl-p').forEach(e=>e.remove());this.name();this.away();if(this.el&&this.lang!==S.lang){const o=this.open_;this.el.remove();this.el=null;this.log=[];this.open_=false;if(o)this.show()}else if(this.open_){this.chips();if(innerWidth<700)this.hide()}},
+  // Иногда сова сама пишет: первый раз вскоре после прихода, потом всё реже, не больше четырёх раз в день.
+  // Закрыли крестиком — до завтра молчит, закрыли три дня подряд — молчит неделю.
+  WAIT:[40,420,900,1500],
+  knocks(){const K=window.KNOCK||1;let t=0,last=Date.now(),next=this.WAIT[this.kn().n?1:0]*K;const touch=()=>{last=Date.now()};['pointerdown','keydown','scroll'].forEach(e=>addEventListener(e,touch,{passive:true,capture:true}));
+    this.pt=setInterval(()=>{if(document.hidden)return;t+=1;if(this.open_){t=0;next=Math.max(next,this.WAIT[2]*K);return}if(t<next||Date.now()-last<3500*Math.min(1,K))return;const k=this.kn(),n=k.n;if(n>=this.WAIT.length||k.off>Date.now())return;if(!this.knock())return;k.n++;S.set.kn=k;save();t=0;next=(this.WAIT[k.n]||1e9)*K},1e3)},
+  kn(){const d=new Date().toDateString(),k=S.set.kn||{};return k.d===d?k:{d,n:0,x:k.x||0,off:k.off||0}},
+  // что сказать: сначала по странице, потом общее; подряд не повторяется
+  line_(){const Y=T.hp.say,k=nav.here||'',kind=this.kind(k),A=[...(Y[kind]||[]),...Y.all].filter(x=>x[0]!==this.said);if(!S.set.owl&&kind==='home')return [T.hp.pop,'start'];if(!S.set.kn)return Y.all[0];return Math.random()<.5&&Y[kind]&&Y[kind].some(x=>x[0]!==this.said)?rnd(A.slice(0,A.length-Y.all.filter(x=>x[0]!==this.said).length)):rnd(A)},
+  knock(){if(document.querySelector('dialog[open],.mu-t,.owl-p')||!$('#mus-p').hidden||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName))return false;
+    const up=this.b.classList.contains('away'),h=$('#owl-h'),src=up?(h&&h.offsetWidth?h:null):this.b;if(!src)return false;const [t,id]=this.line_();this.said=t;
+    const d=document.createElement('div');d.className='owl-p'+(up?' up':'');d.innerHTML=`<button type="button" class="op-m">${this.FACE}<span><b>${T.hp.t}</b><span role="status"></span></span></button><button type="button" class="op-x" aria-label="${T.hp.close}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>`;document.body.append(d);
+    if(up){const q=h.getBoundingClientRect();d.style.top=q.bottom+10+'px';d.style.setProperty('--tail',Math.max(14,d.getBoundingClientRect().right-q.left-q.width/2-7)+'px')}
+    // поверх доски сообщение не ложится: тогда остаётся только метка на сове
+    const over=sel=>{const z=d.getBoundingClientRect();return $$(sel).some(x=>{const q=x.getBoundingClientRect();return q.width&&q.bottom>z.top&&q.top<z.bottom&&q.right>z.left&&q.left<z.right})};
+    if(!up&&over('.tools .btn')){d.classList.add('up','free');d.style.top=$('.site-head').getBoundingClientRect().bottom+8+'px'}const busy=over('.board:not(.mini)');
+    this.badge(true,t,id);if(busy)d.remove();else{setTimeout(()=>{const e=$('[role=status]',d);if(e)e.textContent=t},60);$('.op-m',d).onclick=()=>this.reply(t,id);$('.op-x',d).onclick=()=>{d.remove();this.badge(false);const k=this.kn();k.n=9;k.x=(k.x||0)+1;if(k.x>=3){k.x=0;k.off=Date.now()+6048e5}S.set.kn=k;save()};setTimeout(()=>{if(d.isConnected){d.classList.add('bye');setTimeout(()=>d.remove(),320)}},14e3)}
+    if(!Flow.calm())src.animate([0,-7,0,-4,0].map(y=>({transform:`translateY(${y}px)`})),{duration:620,easing:'ease-out'});return true},
+  badge(on,t,id){this.msg=on?[t,id]:null;[this.b,$('#owl-h')].forEach(e=>e&&e.classList.toggle('new',on))},
+  async reply(t,id){const k=this.kn();k.x=0;S.set.kn=k;$$('.owl-p').forEach(e=>e.remove());this.msg=null;await this.show();if(!this.el)return;this.say(`<p>${t}</p>`);if(!id)return;const h=await this.told(id).catch(()=>'');if(h&&this.el)this.say(h)},
 
   toggle(){this.open_?this.hide():this.show()},
-  async show(){clearTimeout(this.pt);S.set.owl=1;save();$$('.owl-p').forEach(e=>e.remove());try{await this.load()}catch{return}
+  async show(){if(this.msg){const [t,id]=this.msg;this.badge(false);return this.reply(t,id)}this.badge(false);S.set.owl=1;save();$$('.owl-p').forEach(e=>e.remove());try{await this.load()}catch{return}
     if(!this.el){this.lang=S.lang;const U=this.T(),d=this.el=document.createElement('section');d.className='owl-w';d.id='owl-w';d.setAttribute('role','dialog');d.setAttribute('aria-label',T.hp.t);
       d.innerHTML=`<header>${this.FACE}<b>${T.hp.t}</b><button type="button" class="ow-x" aria-label="${T.hp.close}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></header><div class="ow-l" role="log" aria-live="polite" tabindex="0"></div><div class="ow-c"></div><form><label class="sr" for="ow-i">${U.ph}</label><input id="ow-i" autocomplete="off" enterkeyhint="send" maxlength="200" placeholder="${U.ph}"><button aria-label="${U.send}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.500L16.500 10 11 15.500"/></svg></button></form>`;
       document.body.append(d);$('.ow-x',d).onclick=()=>{this.hide();this.b.focus({preventScroll:true})};$('form',d).onsubmit=e=>{e.preventDefault();const i=$('#ow-i'),v=i.value.trim();if(!v)return;i.value='';this.ask(v)};
@@ -34,7 +52,8 @@ const Owl={
   hide(){if(!this.el)return;this.el.hidden=true;this.open_=false;this.b.setAttribute('aria-expanded','false');this.b.classList.remove('on');this.away()},
 
   // Вопросы на выбор: свои для каждого вида страницы
-  chips(){const C=this.T().chips,k=nav.here||'',kind=k===''?'home':k.startsWith('d-')||k==='trainer'?'duel':k==='tasks'||k==='special'||/^(theme|u)-/.test(k)?'task':k==='campaigns'||/^(c|cl|g|mg)-/.test(k)?'camp':k==='exercises'||/^l-/.test(k)?'les':'home';
+  kind:k=>k===''?'home':k.startsWith('d-')||k==='trainer'?'duel':k==='tasks'||k==='special'||/^(theme|u)-/.test(k)?'task':k==='campaigns'||/^(c|cl|g|mg)-/.test(k)?'camp':k==='exercises'||/^l-/.test(k)?'les':'home',
+  chips(){const C=this.T().chips,kind=this.kind(nav.here||'');
     const L=[...C[kind],...C.all];$('.ow-c',this.el).innerHTML=L.map(x=>`<button type="button">${x}</button>`).join('')},
   say(html,who='o'){const L=$('.ow-l',this.el),p=document.createElement('div');p.className='ow-m '+who;p.innerHTML=html;L.append(p);if(who==='u')p.scrollIntoView({block:'nearest'});else L.scrollTop=Math.max(0,p.offsetTop-(p.previousElementSibling&&p.previousElementSibling.classList.contains('u')?p.previousElementSibling.offsetHeight+18:12));return p},
   link:(k,t)=>`<a class="ow-a" href="#${k}">${t||(k==='trainer'?T.nav[0]:titleOf(k))}</a>`,

@@ -1,0 +1,38 @@
+{
+"ru": [
+"Как проходит партия",
+"Выберите цвет и силу от 300 до 2500. На 300 компьютер зевает фигуры, на 1200 играет как крепкий любитель, а на 2500 почти не прощает ошибок.",
+"Тренер следит за каждым вашим ходом. Если вы теряете фигуру или упускаете выигрыш, он скажет почему и предложит взять ход назад. Кнопка «Подсказка» покажет хороший ход и объяснит, зачем он нужен.",
+"Партия хранится в вашем браузере: закройте страницу и доиграйте завтра. Регистрации нет, всё бесплатно."
+],
+"en": [
+"How a game works",
+"Choose your colour and a strength from 300 to 2500. At 300 the computer drops pieces, at 1200 it plays like a solid club amateur, and at 2500 it forgives almost nothing.",
+"The coach watches every move you make. If you lose a piece or miss a win, it tells you why and offers to take the move back. The Hint button shows a good move and explains what it is for.",
+"Your game is kept in your browser: close the page and finish it tomorrow. There is no sign-up, and everything is free."
+],
+"de": [
+"So läuft eine Partie",
+"Wählen Sie die Farbe und eine Stärke von 300 bis 2500. Bei 300 stellt der Computer Figuren ein, bei 1200 spielt er wie ein solider Vereinsspieler, bei 2500 verzeiht er fast nichts.",
+"Der Trainer schaut bei jedem Zug zu. Verlieren Sie eine Figur oder verpassen Sie einen Gewinn, sagt er, warum, und bietet an, den Zug zurückzunehmen. Der Hinweis zeigt einen guten Zug und erklärt, wozu er dient.",
+"Die Partie bleibt in Ihrem Browser gespeichert: Schließen Sie die Seite und spielen Sie morgen weiter. Ohne Anmeldung, alles kostenlos."
+],
+"it": [
+"Come si svolge una partita",
+"Scegli il colore e una forza da 300 a 2500. A 300 il computer regala pezzi, a 1200 gioca come un buon dilettante di circolo, a 2500 non perdona quasi nulla.",
+"L’allenatore segue ogni tua mossa. Se perdi un pezzo o ti sfugge una vittoria, ti dice perché e propone di riprendere la mossa. Il pulsante del suggerimento mostra una buona mossa e spiega a che cosa serve.",
+"La partita resta nel tuo browser: chiudi la pagina e finiscila domani. Niente registrazione, tutto gratis."
+],
+"hi": [
+"बाज़ी कैसे चलती है",
+"अपना रंग चुनिए और 300 से 2500 तक ताक़त तय कीजिए। 300 पर कंप्यूटर मोहरे गँवाता है, 1200 पर मज़बूत शौकिया खिलाड़ी की तरह खेलता है और 2500 पर लगभग कोई ग़लती माफ़ नहीं करता।",
+"कोच आपकी हर चाल देखता है। मोहरा गया या जीत हाथ से निकली, तो वह वजह बताता है और चाल वापस लेने को कहता है। संकेत का बटन अच्छी चाल दिखाता है और समझाता है कि वह किसलिए है।",
+"बाज़ी आपके ब्राउज़र में सहेजी रहती है: पन्ना बंद कीजिए और कल पूरी कीजिए। रजिस्ट्रेशन नहीं है, सब कुछ मुफ़्त है।"
+],
+"zh": [
+"对局怎么进行",
+"先选颜色，再选 300 到 2500 的强度。300 时电脑会白送棋子，1200 时像扎实的业余棋手，2500 时几乎不放过任何错误。",
+"教练会看着你的每一步棋。丢了子或者错过胜机，它会说明原因，并让你悔棋。点“提示”按钮，它会给出一步好棋，并解释这步棋的用意。",
+"棋局保存在你的浏览器里：关掉页面，明天接着下。不用注册，全部免费。"
+]
+}
