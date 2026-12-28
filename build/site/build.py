@@ -73,6 +73,7 @@ def page(l,k,q,root=False):
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld(l,k,q,own),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')}</script>
 {fonts(l)}'''+HEAD+f'<link rel="preload" as="script" fetchpriority="low" href="/lang/{l}.js?v={h(f"lang/{l}.js")}">\n'
+    if k=='history' or k.startswith('hi-'):m+=f'<link rel="preload" as="script" href="/lang/hist-{l}.js?v={h(f"lang/hist-{l}.js")}">\n'
     if root:m+=f"<script>try{{var s=JSON.parse(localStorage['caissa-1']||'{{}}').lang,g=s||(navigator.language||'en').slice(0,2);if(g!=='en'){{var c=document.documentElement.classList;c.add('wait-lang');setTimeout(function(){{c.remove('wait-lang')}},3500)}}}}catch(e){{}}</script>\n"
     s=s.replace('</head>',m+'</head>',1)
     s=re.sub(r'<header class="site-head">.*?</header>',lambda _:q['head'],s,count=1,flags=re.S);s=re.sub(r'<main id="view"[^>]*></main>',lambda _:f'<main id="view" tabindex="-1" class="{q["cls"]}">{q["view"]}</main>',s,count=1)

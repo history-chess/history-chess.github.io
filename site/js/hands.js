@@ -49,16 +49,16 @@ const Hands = {
         'ar-p',
         t.art.map((a, i) => [i, a[0]]),
         0
-      )}<div class="ar"><figure><div class="ar-f" id="ar-f"></div><figcaption id="ar-c"></figcaption></figure><div class="card" id="ar-t" aria-live="polite"></div></div>`;
+      )}<div class="ar"><figure><div class="ar-f" id="ar-f"></div><figcaption id="ar-c"></figcaption><p class="hs-p" id="ar-s"></p></figure><div class="card" id="ar-t" aria-live="polite"></div></div>`;
     if (k === 'word')
       return `${chips(
         'wd-p',
         ['b', 'q', 'r', 'n'].map(p => [p, P[p]]),
         'b'
-      )}<div class="wd"><div class="mapw"><div class="map wd-m" id="wd-m"></div></div><div><p class="wd-s" id="wd-s" aria-live="polite"></p><div class="wd-g" id="wd-g"></div></div></div>`;
+      )}<p class="hs-p" id="wd-t" aria-live="polite"></p><div class="wd"><div class="mapw"><div class="map wd-m" id="wd-m"></div></div><div><p class="wd-s" id="wd-s" aria-live="polite"></p><div class="wd-g" id="wd-g"></div></div></div>`;
     if (k === 'guess') return `<div class="gsx" id="gs"></div>`;
     if (k === 'grain')
-      return `<div class="wh"><div class="wh-b" id="gr-b">${Array.from({length: 64}, (_, i) => `<button type="button" class="${(i + (i >> 3)) % 2 ? 'd' : ''}" data-g="${i + 1}" aria-label="${i + 1}">${i + 1}</button>`).join('')}</div><div class="wh-t"><div class="numz" id="gr-n" aria-live="polite"></div><div class="wh-i" id="gr-i"></div><div class="row">${btn('gr-1', '× 2', 'btn-gold')}${btn('gr-a', t.gAll, 'btn-line')}${btn('gr-0', t.gNew, 'btn-line')}</div></div></div>`;
+      return `<div class="wh"><div class="wh-b" id="gr-b">${Array.from({length: 64}, (_, i) => `<button type="button" class="${(i + (i >> 3)) % 2 ? 'd' : ''}" data-g="${i + 1}" aria-label="${i + 1}">${i + 1}</button>`).join('')}</div><div class="wh-t"><div class="numz" id="gr-n" aria-live="polite"></div><div class="wh-i" id="gr-i"></div><div class="row">${btn('gr-1', '× 2', 'btn-gold')}${btn('gr-a', t.gAll, 'btn-line')}${btn('gr-0', t.gNew, 'btn-line')}</div></div></div><p class="hs-p">${Story.t.gr.grain}</p>`;
     if (k === 'elo')
       return `<div class="elo"><div class="elo-t"><label>${t.eMe} <b id="el-a"></b><input type="range" id="el-1" min="800" max="2900" step="10"></label><label>${t.eOp} <b id="el-b"></b><input type="range" id="el-2" min="800" max="3600" step="1"></label>${chips(
         'el-p',
@@ -188,7 +188,7 @@ const Hands = {
       Z = HANDS.sets.map(s => s[0]),
       st = {p: 'b', i: 2};
     const draw = () => {
-      $('#mn-w').textContent = t.pn[st.p];
+      $('#mn-w').textContent = t.pn[st.p] + ' ' + Story.t.pn[st.p];
       $('#mn-s').innerHTML = Z.map(
         (k, i) =>
           `<button type="button" data-i="${i}" aria-pressed="${i === st.i}" aria-label="${esc(t.sets[k][0] + ', ' + t.sets[k][1] + ', ' + t.pc[st.p])}">${manImg(k, st.p)}<span>${t.sets[k][1]}</span></button>`
@@ -199,7 +199,7 @@ const Hands = {
       const s = Z[st.i],
         [n, y, w, x] = t.sets[s];
       $('#mn-c').innerHTML =
-        `<div class="card pop"><p class="c-y">${y}</p><h3>${n}</h3><p class="mn-m">${w}</p><p>${x}</p><div class="row">${btn('mn-a', T.lesUi.prev, 'btn-line')}${btn('mn-b', T.hx.nx, 'btn-gold')}</div></div><div class="mn-f">${['k', 'q', 'b', 'n', 'r', 'p'].map(p => `<button type="button" data-p="${p}" aria-pressed="${p === st.p}">${manImg(s, p)}<span>${t.pc[p]}</span></button>`).join('')}</div>`;
+        `<div class="card pop"><p class="c-y">${y}</p><h3>${n}</h3><p class="mn-m">${w}</p><p>${x}</p><p>${Story.t.sets[Z[st.i]]}</p><div class="row">${btn('mn-a', T.lesUi.prev, 'btn-line')}${btn('mn-b', T.hx.nx, 'btn-gold')}</div></div><div class="mn-f">${['k', 'q', 'b', 'n', 'r', 'p'].map(p => `<button type="button" data-p="${p}" aria-pressed="${p === st.p}">${manImg(s, p)}<span>${t.pc[p]}</span></button>`).join('')}</div>`;
       $('#mn-a').onclick = () => go(st.i - 1);
       $('#mn-b').onclick = () => go(st.i + 1);
     };
@@ -258,6 +258,7 @@ const Hands = {
       $('#ar-f').innerHTML =
         `<img src="${ROOT}img/art/${f}" alt="${esc(n)}" width="${w}" height="${h}" loading="lazy" decoding="async">${pts.map(([x, z], j) => `<button type="button" style="left:${x}%;top:${z}%" aria-label="${esc(t.art[a][3][j][0])}">${j + 1}</button>`).join('')}`;
       $('#ar-c').innerHTML = `<b>${n}</b> ${who}`;
+      $('#ar-s').textContent = Story.t.art[a];
       $$('#ar-f button').forEach((b, j) => (b.onclick = () => point(j)));
       point(0);
     };
@@ -275,6 +276,7 @@ const Hands = {
       nm = new Intl.DisplayNames([T.loc], {type: 'language'}),
       ln = l => nm.of(l);
     const show = p => {
+      $('#wd-t').textContent = Story.t.word[p];
       const L = Object.entries(HANDS.words[p]).sort((a, b) => b[1].length - a[1].length),
         max = L[0][1].length,
         all = {};

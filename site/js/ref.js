@@ -364,8 +364,10 @@ const Ref = {
     if (p === 'hi') return this.hist(r);
     return '';
   },
-  hist(r) {
+  async hist(r) {
+    await Story.load();
     const t = T.hi,
+      s = Story.t,
       x = T.hx,
       U = T.seo.u,
       h = `<h2>${U.full}</h2>`,
@@ -375,20 +377,32 @@ const Ref = {
       h +
       (
         {
-          map: () => dl(t.map.map(m => [m[1], B(m[2], m[3])])),
-          rules: () => dl(t.rules.map(m => [m[0], B(m[1], m[2])])),
-          champ: () => dl(t.ch.map(c => [c[2] > 2026 ? `${c[1]} →` : `${c[1]}–${c[2]}`, B(c[0], c[3])])),
-          line: () => dl(t.line.map(m => [m[0], B(m[1], m[2])])),
+          map: () =>
+            Story.stops()
+              .map(x =>
+                x.k
+                  ? `<h4>${x.n}, ${x.y}</h4>${Story.ps(x.x)}${Story.facts(x.f)}`
+                  : `<h3>${x.n}, ${x.y}</h3>${Story.ps(x.x)}`
+              )
+              .join(''),
+          rules: () => dl(t.rules.map((m, i) => [m[0], B(m[1], m[2]) + Story.ps(s.rules[i])])),
+          champ: () =>
+            dl(t.ch.map((c, i) => [c[2] > 2026 ? `${c[1]} →` : `${c[1]}–${c[2]}`, B(c[0], c[3]) + Story.ps(s.ch[i])])),
+          line: () => dl(t.line.map((m, i) => [m[0], B(m[1], m[2]) + Story.ps(s.line[i])])),
           hand: () => `<p>${['q0', 'q1', 'b0', 'b1'].map(k => x.hs[k]).join('</p><p>')}</p>`,
           men: () =>
-            dl(HANDS.sets.map(([k]) => [x.sets[k][1], B(x.sets[k][0], x.sets[k][2] + dot() + ' ' + x.sets[k][3])])) +
-            dl(['k', 'q', 'b', 'n', 'r', 'p'].map(k => [x.pc[k], x.pn[k]])),
+            dl(
+              HANDS.sets.map(([k]) => [
+                x.sets[k][1],
+                B(x.sets[k][0], x.sets[k][2] + dot() + ' ' + x.sets[k][3]) + Story.ps(s.sets[k])
+              ])
+            ) + dl(['k', 'q', 'b', 'n', 'r', 'p'].map(k => [x.pc[k], x.pn[k] + ' ' + s.pn[k]])),
           guess: () => dl(HANDS.sets.map(([k]) => [x.sets[k][1], B(x.sets[k][0], x.sets[k][3])])),
           art: () =>
             x.art
               .map(
-                a =>
-                  `<h3>${a[0]}. ${a[1]}</h3><p>${a[2]}</p><ul class="ref-u">${a[3].map(q => `<li>${B(q[0], q[1])}</li>`).join('')}</ul>`
+                (a, i) =>
+                  `<h3>${a[0]}. ${a[1]}</h3><p>${a[2]}</p>${Story.ps(s.art[i])}<ul class="ref-u">${a[3].map(q => `<li>${B(q[0], q[1])}</li>`).join('')}</ul>`
               )
               .join(''),
           word: () => {
@@ -396,7 +410,7 @@ const Ref = {
             return ['b', 'q', 'r', 'n']
               .map(
                 p =>
-                  `<h3>${x.pc[p]}</h3><ul class="ref-u">${Object.entries(HANDS.words[p])
+                  `<h3>${x.pc[p]}</h3>${Story.ps(s.word[p])}<ul class="ref-u">${Object.entries(HANDS.words[p])
                     .sort((a, b) => b[1].length - a[1].length)
                     .map(
                       ([m, w]) =>

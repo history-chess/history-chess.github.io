@@ -214,12 +214,57 @@ const reachBoard = (p, old, fen) => {
     .replace(/<\/div>$/, h + '</div>');
 };
 
+// Рассказы (lang/hist-*.js) весят как небольшая книга, поэтому загружаются только в разделе «История»
+const Story = {
+  get t() {
+    return (window.STORY || {})[S.lang];
+  },
+  load() {
+    const l = S.lang;
+    if (this.t) return Promise.resolve();
+    return (this[l] =
+      this[l] ||
+      loadScript('lang/hist-' + l + '.js').catch(e => {
+        delete this[l];
+        throw e;
+      }));
+  },
+  ps: a => (Array.isArray(a) ? a : [a]).map(p => `<p>${p}</p>`).join(''),
+  facts: L => `<dl class="fx">${L.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`,
+  link: k => (k ? `<a class="btn btn-line" href="#${k}">${titleOf(k)}</a>` : ''),
+  // Карта: четыре эпохи, в каждой сначала вступление, потом остановки по порядку
+  stops() {
+    const s = this.t;
+    return s.ep.flatMap((e, i) => [
+      {e: i, n: e[2], y: e[1], x: e[3]},
+      ...HIST.stops.flatMap(([k, z, l], j) =>
+        z === i ? [{e: i, k, j, l, y: s.map[j][0], n: s.map[j][1], x: s.map[j][2], f: s.map[j][3]}] : []
+      )
+    ]);
+  }
+};
+
 const Hist = {
   // only — одна тема отдельной страницей: #hi-men, #hi-elo…
   open(root, only = '') {
+    this.leave();
+    const dead = (this.dead = {v: false});
+    if (!Story.t) {
+      // готовую страницу с сервера не стираем: рассказы придут через мгновение
+      if (!$('.hist', root)) root.innerHTML = `<article class="cat hist"><p class="note">${T.thinking}</p></article>`;
+      const go = () => {
+        if (dead.v) return;
+        this.open(root, only);
+        Flow.enter();
+      };
+      Story.load().then(go, () => {
+        if (!dead.v) root.innerHTML = `<article class="cat hist"><p class="note">${T.t.hf}</p></article>`;
+      });
+      return;
+    }
     const t = T.hi,
+      s = Story.t,
       H = window.HIST;
-    this.dead = {v: false};
     const has = k =>
         !only ||
         ({hand: ['hand', 'power'], stats: ['moves', 'fash', 'draws', 'len', 'comp']}[only] || [only]).includes(k),
@@ -235,7 +280,8 @@ const Hist = {
     const X =
         '<a href="https://chesshistory.github.io/" target="_blank" rel="noopener" lang="en">A visual history of chessmen</a>',
       W = '<a href="https://en.wikipedia.org/wiki/Chess_piece" target="_blank" rel="noopener">Wikipedia</a>',
-      hx = (k, n) => sec(k, Hands.html(k), n);
+      hx = (k, n) => sec(k, Hands.html(k), n),
+      say = k => `<p class="hs-p">${s.gr[k]}</p>`;
     root.innerHTML = `<article class="cat hist"><header>${
       only
         ? `<p class="crumb"><a href="#history">${t.t}</a></p><h1>${titleOf('hi-' + only)}</h1><p class="lede">${solo ? t.s[only][1] : T.seo.p['hi-' + only][1]}</p></header>`
@@ -243,86 +289,97 @@ const Hist = {
             .map(([k, n]) => `<button type="button" class="chip" data-to="${k}">${n}</button>`)
             .join('')}</nav></header>`
     }
-      ${sec('map', `<div class="mapw"><div class="map"><svg viewBox="0 0 ${H.map.w} ${H.map.h}" aria-hidden="true"><path class="land" d="${H.map.d}"/><g id="mp-r"></g></svg>${t.map.map(([k, y, n], i) => `<button type="button" class="mp" data-i="${i}" style="left:${(H.map.p[k][0] / H.map.w) * 100}%;top:${(H.map.p[k][1] / H.map.h) * 100}%" aria-label="${esc(n)}, ${esc(y)}"><span>${i + 1}</span></button>`).join('')}</div></div><div class="card" id="mp-c" aria-live="polite"></div>`)}
-      ${sec('rules', `<div class="tm-s"><input type="range" id="tm" min="0" max="${t.rules.length - 1}" step="1" value="0" aria-label="${t.yr}"><div class="tm-l">${t.rules.map((r, i) => `<button type="button" data-k="${i}">${r[0]}</button>`).join('')}</div></div><div class="tm"><div class="tm-b"></div><div class="tm-t"><div class="card" id="tm-c" aria-live="polite"></div><div class="tm-r"><figure><div id="tm-q"></div><figcaption>${t.qm}</figcaption></figure><figure><div id="tm-e"></div><figcaption>${t.bm}</figcaption></figure></div></div></div>`)}
+      ${sec('map', `<div class="hm-w"><div class="hm-l"><div class="ep-t" role="group" aria-label="${esc(t.s.map[0])}">${s.ep.map((e, i) => `<button type="button" data-e="${i}"><b>${e[0]}</b><span>${e[1]}</span></button>`).join('')}</div><div class="mapw"><div class="map"><svg viewBox="0 0 ${H.map.w} ${H.map.h}" aria-hidden="true"><path class="land" d="${H.map.d}"/><g id="mp-r"></g></svg>${H.stops.map(([k], i) => `<button type="button" class="mp" data-i="${i}" style="left:${(H.map.p[k][0] / H.map.w) * 100}%;top:${(H.map.p[k][1] / H.map.h) * 100}%" aria-label="${esc(s.map[i][1])}, ${esc(s.map[i][0])}"><span>${i + 1}</span></button>`).join('')}</div></div><div class="hm-n"><button type="button" id="mp-p" aria-label="${T.lesUi.prev}">‹</button><p id="mp-o"></p><button type="button" id="mp-n" aria-label="${t.next}">›</button><i id="mp-b"></i></div></div><div class="card story" id="mp-c" aria-live="polite"></div></div>`)}
+      ${sec('rules', `<div class="tm-s"><input type="range" id="tm" min="0" max="${t.rules.length - 1}" step="1" value="0" aria-label="${t.yr}"><div class="tm-l">${t.rules.map((r, i) => `<button type="button" data-k="${i}">${r[0]}</button>`).join('')}</div></div><div class="tm"><div class="tm-b"></div><div class="tm-t"><div class="card story" id="tm-c" aria-live="polite"></div><div class="tm-r"><figure><div id="tm-q"></div><figcaption>${t.qm}</figcaption></figure><figure><div id="tm-e"></div><figcaption>${t.bm}</figcaption></figure></div></div></div>`)}
       ${only ? '' : `<section class="hs" id="h-ms"><h2><a href="#alfonso">${T.ms.t}</a></h2>${Leaf.card()}</section>`}
       ${hx('hand')}
-      ${sec('power', `<div id="c-pow"></div>`, t.src.calc)}
+      ${sec('power', `<div id="c-pow"></div>${say('power')}`, t.src.calc)}
       ${hx('men', t.src.men(X))}
       ${hx('art', t.src.art(X))}
       ${only ? '' : adBox('exercises')}
       ${hx('word', t.src.word(W))}
       ${hx('guess')}
       ${hx('grain', t.src.grain)}
-      ${sec('moves', `<div class="ch" id="c-mv"></div>`, db)}
-      ${sec('fash', `<div class="sm" id="c-fa"></div>`)}
-      ${!has('draws') ? '' : `<div class="two-c">${sec('draws', `<div class="ch" id="c-dr"></div>`)}${sec('len', `<div class="ch" id="c-le"></div>`)}</div><p class="note src-n">${db}</p>`}
-      ${sec('comp', `<div class="ch" id="c-pc"></div>`, t.src.comp)}
+      ${sec('moves', `<div class="ch" id="c-mv"></div>${say('moves')}`, db)}
+      ${sec('fash', `<div class="sm" id="c-fa"></div>${say('fash')}`)}
+      ${!has('draws') ? '' : `<div class="two-c">${sec('draws', `<div class="ch" id="c-dr"></div>${say('draws')}`)}${sec('len', `<div class="ch" id="c-le"></div>${say('len')}`)}</div><p class="note src-n">${db}</p>`}
+      ${sec('comp', `<div class="ch" id="c-pc"></div>${say('comp')}`, t.src.comp)}
       ${hx('elo', t.src.elo)}
-      ${sec('champ', `<div class="reign" id="c-ch"></div><div class="card" id="ch-c" aria-live="polite"></div>`)}
-      ${sec('line', `<ol class="ln-t">${t.line.map((x, i) => `<li><button type="button" aria-expanded="false" data-l="${i}"><time>${x[0]}</time><b>${x[1]}</b></button><p hidden>${x[2]}</p></li>`).join('')}</ol>`)}</article>`;
+      ${sec('champ', `<div class="reign" id="c-ch"></div><div class="card story" id="ch-c" aria-live="polite"></div>`)}
+      ${sec('line', `<ol class="ln-t">${t.line.map((x, i) => `<li><button type="button" aria-expanded="false" data-l="${i}"><time>${x[0]}</time><b>${x[1]}</b></button><div hidden><p>${x[2]}</p>${Story.ps(s.line[i])}${H.lk.line[i] ? `<p class="row">${Story.link(H.lk.line[i])}</p>` : ''}</div></li>`).join('')}</ol>`)}</article>`;
     const card = (id, a, b, c, more = '') => {
       const e = $(id);
-      e.innerHTML = `<p class="c-y">${a}</p><h3>${b}</h3><p>${c}</p>${more}`;
+      e.innerHTML = `<p class="c-y">${a}</p><h3>${b}</h3>${c}${more}`;
       e.classList.remove('pop');
       void e.offsetWidth;
       e.classList.add('pop');
     };
+    // Кнопка под длинным рассказом возвращает к началу блока: там карта, ползунок или шкала
+    const top = k => {
+      const e = $(k);
+      if (e.getBoundingClientRect().top < 0) e.scrollIntoView({behavior: Flow.calm() ? 'auto' : 'smooth'});
+    };
     // Карта
     if (has('map')) {
-      const R = [
-          ['kannauj', 'persia'],
-          ['kannauj', 'samarkand'],
-          ['samarkand', 'changan'],
-          ['changan', 'nara'],
-          ['kannauj', 'ayutthaya'],
-          ['persia', 'baghdad'],
-          ['baghdad', 'cordoba'],
-          ['cordoba', 'einsiedeln'],
-          ['samarkand', 'novgorod'],
-          ['einsiedeln', 'lewis'],
-          ['cordoba', 'valencia']
-        ],
-        P = H.map.p;
-      const into = {};
-      R.forEach(([a, b]) => (into[b] = a));
-      const place = (i, scroll = true) => {
-        i = (i + t.map.length) % t.map.length;
-        const m = t.map[i];
-        $$('.mp').forEach((b, k) => {
-          b.setAttribute('aria-pressed', k === i);
-          b.classList.toggle('past', k < i);
+      const L = Story.stops(),
+        P = H.map.p,
+        w = $('.mapw');
+      let at = 0;
+      const arc = k => {
+        const [x1, y1] = P[H.from[k]],
+          [x2, y2] = P[k];
+        return `M${x1} ${y1}Q${(x1 + x2) / 2} ${(y1 + y2) / 2 - Math.hypot(x2 - x1, y2 - y1) * 0.18} ${x2} ${y2}`;
+      };
+      // что показать в окошке карты: остановку или середину всей эпохи
+      const look = (x, how) => {
+        const q = x.k ? P[x.k] : H.mid[x.e];
+        w.scrollTo({
+          left: (q[0] / H.map.w) * w.scrollWidth - w.clientWidth / 2,
+          top: (q[1] / H.map.h) * w.scrollHeight - w.clientHeight / 2,
+          behavior: how
         });
-        $('#mp-r').innerHTML = t.map
-          .slice(0, i + 1)
-          .map((x, k) => {
-            const a = into[x[0]];
-            if (!a) return '';
-            const [x1, y1] = P[a],
-              [x2, y2] = P[x[0]],
-              mx = (x1 + x2) / 2,
-              my = (y1 + y2) / 2 - Math.hypot(x2 - x1, y2 - y1) * 0.18;
-            return `<path pathLength="1" class="rt${k === i ? ' now' : ''}" d="M${x1} ${y1}Q${mx} ${my} ${x2} ${y2}"/>`;
-          })
+      };
+      const place = (i, how = 'smooth') => {
+        at = i = (i + L.length) % L.length;
+        const x = L[i],
+          n = L[(i + 1) % L.length],
+          zoom = $('.map').dataset.z;
+        $$('[data-e]', root).forEach((b, k) => b.setAttribute('aria-pressed', k === x.e));
+        $('.map').dataset.z = x.e;
+        $$('.mp').forEach((b, j) => {
+          const mine = H.stops[j][1] === x.e;
+          b.setAttribute('aria-pressed', x.j === j);
+          b.classList.toggle('far', !mine);
+          b.classList.toggle('past', mine && x.k != null && j < x.j);
+        });
+        $('#mp-r').innerHTML = H.stops
+          .map(([k, e], j) =>
+            H.from[k] && (e < x.e || (e === x.e && (!x.k || j <= x.j)))
+              ? `<path pathLength="1" class="rt${e < x.e ? ' old' : j === x.j ? ' now' : ''}" d="${arc(k)}"/>`
+              : ''
+          )
           .join('');
+        $('#mp-o').textContent = s.ui.of(i + 1, L.length);
+        $('#mp-b').style.setProperty('--w', ((i + 1) / L.length) * 100 + '%');
         card(
           '#mp-c',
-          m[1],
-          m[2],
-          m[3],
-          `<div class="row">${btn('mp-p', T.lesUi.prev, 'btn-line')}${btn('mp-n', t.next, 'btn-gold')}</div>`
+          x.y,
+          x.n,
+          Story.ps(x.x),
+          `${x.f ? Story.facts(x.f) : ''}<div class="row">${btn('mp-m', s.ui.go(n.k ? n.n : s.ep[n.e][0]), 'btn-gold')}${Story.link(x.l)}</div>`
         );
-        $('#mp-p').onclick = () => place(i - 1);
-        $('#mp-n').onclick = () => place(i + 1);
-        const w = $('.mapw');
-        if (scroll) w.scrollTo({left: (P[m[0]][0] / H.map.w) * w.scrollWidth - w.clientWidth / 2, behavior: 'smooth'});
+        $('#mp-m').onclick = () => {
+          place(at + 1);
+          top('.ep-t');
+        };
+        look(x, how === 'smooth' && zoom === String(x.e) && !Flow.calm() ? 'smooth' : 'auto');
       };
-      $$('.mp').forEach(b => (b.onclick = () => place(+b.dataset.i, false)));
-      place(0, false);
-      {
-        const w = $('.mapw');
-        w.scrollLeft = (P.kannauj[0] / H.map.w) * w.scrollWidth - w.clientWidth / 2;
-      }
+      $('#mp-p').onclick = () => place(at - 1);
+      $('#mp-n').onclick = () => place(at + 1);
+      $$('[data-e]', root).forEach((b, e) => (b.onclick = () => place(L.findIndex(x => x.e === e))));
+      $$('.mp').forEach((b, j) => (b.onclick = () => place(L.findIndex(x => x.j === j))));
+      place(0, 'auto');
+      onWidth(w, () => look(L[at], 'auto'));
     }
     // Машина времени
     if (has('rules')) {
@@ -331,13 +388,16 @@ const Hist = {
         B8 = '8/8/8/8/3B4/8/8/8',
         LK = ['old-india', null, 'old-europe', 'l-europe', 'l-castle', 'trainer', 'trainer', 'trainer', 'trainer'];
       ['india', 'medieval'].forEach(skinCss);
+      let cur = 0;
       const time = k => {
+        cur = k;
         const r = t.rules[k],
+          nx = t.rules[k + 1],
           set = SE[k],
           old = k < 3;
         $('#tm').value = k;
         $('#tm').style.setProperty('--p', (k / (t.rules.length - 1)) * 100 + '%');
-        $$('[data-k]', root).forEach((b, i) => b.setAttribute('aria-pressed', i === k));
+        $$('.tm-l button').forEach((b, i) => b.setAttribute('aria-pressed', i === k));
         const box = $('.tm-b');
         box.innerHTML = diagram(k ? START : VARS.india.fen);
         [box, $('#tm-q'), $('#tm-e')].forEach(e => {
@@ -352,14 +412,17 @@ const Hist = {
           '#tm-c',
           r[0],
           r[1],
-          r[2],
-          LK[k]
-            ? `<p class="row"><a class="btn btn-line" href="#${LK[k]}">${LK[k].startsWith('l-') ? t.les : t.play}</a></p>`
-            : ''
+          `<p class="c-l">${r[2]}</p>${Story.ps(s.rules[k])}`,
+          `<div class="row">${nx ? btn('tm-n', s.ui.go(nx[1]), 'btn-gold') : ''}${LK[k] ? `<a class="btn btn-line" href="#${LK[k]}">${LK[k].startsWith('l-') ? t.les : t.play}</a>` : ''}</div>`
         );
+        if (nx)
+          $('#tm-n').onclick = () => {
+            time(k + 1);
+            top('.tm-s');
+          };
       };
-      $('#tm').oninput = e => time(+e.target.value);
-      $$('[data-k]', root).forEach(b => (b.onclick = () => time(+b.dataset.k)));
+      $('#tm').oninput = e => +e.target.value !== cur && time(+e.target.value);
+      $$('.tm-l button').forEach(b => (b.onclick = () => time(+b.dataset.k)));
       time(0);
     }
     // Сила фигур: среднее число полей на пустой доске, посчитано здесь же
@@ -522,11 +585,17 @@ const Hist = {
           '#ch-c',
           b > 2026 ? `${a} →` : `${a}–${b}`,
           n,
-          x,
-          `<div class="row">${btn('ch-p', T.lesUi.prev, 'btn-line')}${btn('ch-n', t.next, 'btn-gold')}</div>`
+          `<p class="c-l">${x}</p>${Story.ps(s.ch[i])}`,
+          `<div class="row">${btn('ch-p', T.lesUi.prev, 'btn-line')}${btn('ch-n', t.next, 'btn-gold')}${Story.link(H.lk.ch[i])}</div>`
         );
-        $('#ch-p').onclick = () => king(i - 1);
-        $('#ch-n').onclick = () => king(i + 1);
+        for (const [id, d] of [
+          ['#ch-p', -1],
+          ['#ch-n', 1]
+        ])
+          $(id).onclick = () => {
+            king(i + d);
+            top('#c-ch');
+          };
       };
       rg.onclick = e => {
         const b = rg.getBoundingClientRect(),

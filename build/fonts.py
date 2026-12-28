@@ -26,7 +26,7 @@ face('Tiro Devanagari Hindi','400','normal','tiro-hi.woff2','U+0900-097F,U+0964-
 rz=lambda *F:set(c for f in F for c in open(f,encoding='utf8').read() if ord(c)>0x2E7F)
 L='/home/claude/site/lang/';used=rz(L+'zh.js','/home/claude/site/js/home.js','/home/claude/site/js/banners.js','/home/claude/site/index.html')
 # знаки, которые есть только в репликах и ответах помощника, лежат отдельно и грузятся вместе с ними
-more=rz(L+'lines-zh.js',L+'help-zh.js')-used
+more=rz(L+'lines-zh.js',L+'help-zh.js',L+'hist-zh.js')-used
 print('китайских знаков',len(used),'и',len(more))
 def cut(used,w,out,ur):
     parts=[]

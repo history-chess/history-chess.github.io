@@ -1,0 +1,217 @@
+/* Рассказы раздела «История»: эпохи, карта, длинные тексты под картинками */
+.ep-t {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+}
+.ep-t button {
+  display: grid;
+  gap: 0.15rem;
+  align-content: center;
+  min-height: 56px;
+  padding: 0.45rem 0.35rem;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: none;
+  text-align: center;
+  cursor: pointer;
+}
+.ep-t button:first-child {
+  border-left: 0;
+}
+.ep-t b {
+  font: 700 1.12rem/1.1 var(--display);
+}
+.ep-t span {
+  color: var(--muted);
+  font: 500 0.95rem/1.1 var(--display);
+}
+.ep-t button:hover {
+  background: var(--bg-2);
+}
+.ep-t button[aria-pressed='true'] {
+  background: var(--bg-2);
+  box-shadow: inset 0 3px 0 var(--gold);
+}
+#h-map .mapw {
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+}
+.mp.far {
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+}
+.mp.far span {
+  width: 9px;
+  height: 9px;
+  border: 0;
+  background: var(--c0);
+  color: transparent;
+  font-size: 0;
+}
+.rt.old {
+  opacity: 0.22;
+}
+.hm-n {
+  position: relative;
+  display: grid;
+  grid-template-columns: 52px 1fr 52px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.hm-n button {
+  min-height: 46px;
+  border: 0;
+  background: none;
+  color: var(--gold-lo);
+  font: 700 1.7rem/1 var(--display);
+  cursor: pointer;
+}
+.hm-n button:hover {
+  background: var(--bg-2);
+}
+.hm-n p {
+  text-align: center;
+  color: var(--muted);
+  font: 500 1.05rem/1 var(--display);
+}
+.hm-n i {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: var(--w, 0);
+  height: 2px;
+  background: var(--gold);
+  transition: width 0.4s ease-out;
+}
+#wd-t {
+  margin: 0 0 1rem;
+}
+/* рассказ */
+.story {
+  max-width: 68ch;
+}
+.story > p + p:not(.row) {
+  margin-top: 0.75rem;
+}
+.story .c-l {
+  font: 600 1.28rem/1.35 var(--display);
+}
+.story .row {
+  margin-top: 1.1rem;
+}
+.story h3 {
+  line-height: 1.1;
+}
+.hs-p {
+  max-width: 66ch;
+  margin-top: 0.9rem;
+}
+.fx {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.55rem 1.4rem;
+  margin: 1rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+.fx dt {
+  color: var(--gold-lo);
+  font: 600 1rem/1.2 var(--display);
+}
+.fx dd {
+  margin: 0.05rem 0 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  line-height: 1.3;
+}
+.ln-t li > div {
+  padding-bottom: 0.7rem;
+}
+.ln-t li > div > p:first-child {
+  font: 600 1.2rem/1.35 var(--display);
+}
+.ln-t li > div .row {
+  padding-top: 0.2rem;
+}
+.ref h4 {
+  margin: 1.3rem 0 0.35rem;
+  font: 700 1.3rem/1.2 var(--display);
+}
+.ref dd p {
+  margin-top: 0.5rem;
+}
+/* окошко карты следует за остановкой: Европа тесная, поэтому крупнее */
+#h-map .mapw {
+  height: min(380px, 46dvh);
+}
+#h-map .map {
+  min-width: 760px;
+}
+#h-map .map[data-z='1'],
+#h-map .map[data-z='2'] {
+  min-width: 1240px;
+}
+#h-map .map[data-z='3'] {
+  min-width: 1000px;
+}
+@media (min-width: 960px) {
+  .hm-w {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    gap: clamp(1.6rem, 3vw, 2.8rem);
+    align-items: start;
+  }
+  .hm-l {
+    position: sticky;
+    top: 84px;
+  }
+  .hm-w .card {
+    margin-top: 0;
+  }
+  #h-map .mapw {
+    height: min(470px, 62dvh);
+  }
+  #h-map .map {
+    min-width: 960px;
+  }
+}
+@media (max-width: 420px) {
+  .ep-t b {
+    font-size: 1rem;
+  }
+  .ep-t span {
+    font-size: 0.82rem;
+  }
+  .fx {
+    grid-template-columns: 1fr;
+  }
+  .fx div {
+    display: grid;
+    grid-template-columns: 8.4rem 1fr;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+  .fx dd {
+    margin: 0;
+  }
+}
+@media (max-width: 960px) and (max-height: 520px) {
+  #h-map .mapw {
+    height: 62dvh;
+  }
+}
+@media (max-width: 360px) {
+  .ep-t {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ep-t button:nth-child(3) {
+    border-left: 0;
+  }
+  .ep-t button:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+}
