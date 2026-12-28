@@ -57,6 +57,15 @@ const till = async (js, ms = 20000) => {
   }
   return null;
 };
+// то же для самого телефона: медленный виртуальный телефон поворачивается и сворачивает окна не сразу
+const soon = async (f, ms = 15000) => {
+  const t = Date.now();
+  while (Date.now() - t < ms) {
+    if (await f()) return true;
+    await wait(400);
+  }
+  return false;
+};
 const attach = async () => {
   for (let i = 0; i < 240; i++) {
     const pid = soft(`pidof ${ID}`);
@@ -232,14 +241,14 @@ try {
   await go('');
   await press('.ad a[href^="http"]');
   await wait(3500);
-  ok(!top().includes('historychess'), 'banner opens outside', top().slice(0, 140));
+  ok(await soon(() => !top().includes('historychess')), 'banner opens outside', top().slice(0, 140));
   sh(`am start -n ${ID}/${ACT}`);
   await wait(1500);
   ok((await ev('document.body.dataset.at')) === 'home', 'the app keeps its page');
 
   // 8. с главной «Назад» сворачивает
   await back();
-  ok(!top().includes('historychess'), 'back on the first page puts the app away', top().slice(0, 120));
+  ok(await soon(() => !top().includes('historychess')), 'back on the first page puts the app away', top().slice(0, 120));
   ok(soft(`pidof ${ID}`), 'and it keeps running');
   sh(`am start -n ${ID}/${ACT}`);
   await wait(1200);
@@ -247,15 +256,14 @@ try {
   // 9. лежачее положение и тёмная тема
   await go('trainer');
   sh('settings put system user_rotation 1');
-  await wait(3000);
+  const flat = await till("innerWidth>innerHeight");
+  await wait(1200);
   shot('12-landscape');
-  ok(await ev("!document.documentElement.classList.contains('low')&&!!document.querySelector('.head-in .nav')"), 'landscape: menu in the header', await ev('[innerWidth,innerHeight,document.documentElement.scrollWidth]'));
+  ok(flat && await ev("!document.documentElement.classList.contains('low')&&!!document.querySelector('.head-in .nav')"), 'landscape: menu in the header', await ev('[innerWidth,innerHeight,document.documentElement.scrollWidth]'));
   sh('settings put system user_rotation 0');
-  await wait(2000);
-  ok(await ev("!!document.querySelector('.tabbar .nav')"), 'portrait: bar is back');
+  ok(await till("innerWidth<innerHeight&&!!document.querySelector('.tabbar .nav')"), 'portrait: bar is back');
   sh('cmd uimode night yes');
-  await wait(2500);
-  ok(await ev("matchMedia('(prefers-color-scheme:dark)').matches"), 'dark theme follows the phone');
+  ok(await till("matchMedia('(prefers-color-scheme:dark)').matches"), 'dark theme follows the phone');
   await go('campaigns');
   await wait(800);
   shot('13-dark');
