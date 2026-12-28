@@ -40,7 +40,7 @@ const Cloud = {
   },
   nice: c => c.match(/.{4}/g).join('-'),
   link(c) {
-    return location.origin + (PATHS ? urlOf('profile') : location.pathname) + '#k=' + c;
+    return linkTo('profile') + '#k=' + c;
   },
 
   // ---- шифр ----

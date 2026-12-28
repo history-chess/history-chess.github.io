@@ -5,6 +5,9 @@ const SLUG = window.SLUGS,
   PATHS = !!window.PATHS;
 const isKey = k => k === '' || Object.hasOwn(SLUG, k);
 const urlOf = (k, l = S.lang) => (PATHS ? `${ROOT}${l}/${SLUG[k] ? SLUG[k] + '/' : ''}` : '#' + k);
+// Ссылка на страницу для друга: из приложения она тоже ведёт на сайт
+const linkTo = k =>
+  (window.SITE || location.origin) + (PATHS ? urlOf(k) : window.APP ? `/${S.lang}/${SLUG[k]}/` : location.pathname);
 const pathParts = () =>
   location.pathname
     .slice(ROOT.length)

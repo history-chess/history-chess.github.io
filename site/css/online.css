@@ -424,3 +424,56 @@
 .pf-n div:last-child:nth-child(odd) {
   grid-column: 1/-1;
 }
+
+/* приглашение к партии с человеком на страницах дуэлей */
+.du-on {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.85rem;
+  max-width: 620px;
+  min-height: 72px;
+  margin: 0 0 1.5rem;
+  padding: 0.6rem 1rem 0.6rem 0.7rem;
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  background: var(--paper);
+  text-decoration: none;
+}
+.du-on > span {
+  grid-row: 1/3;
+  display: flex;
+}
+.du-on img {
+  display: block;
+  width: 48px;
+  height: 48px;
+}
+.du-on img + img {
+  margin-left: -14px;
+}
+.du-on b {
+  align-self: end;
+  font: 700 1.3rem/1.15 var(--display);
+}
+.du-on small {
+  grid-column: 2;
+  align-self: start;
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.25;
+}
+.du-on::after {
+  content: '';
+  grid-area: 1/3/3/4;
+  width: 9px;
+  height: 9px;
+  border: solid var(--gold);
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+@media (hover: hover) {
+  .du-on:hover {
+    background: var(--bg-2);
+  }
+}

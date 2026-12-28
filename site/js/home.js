@@ -247,7 +247,7 @@ function route() {
     Leaf.open_(view);
   } else if (h === 'online') {
     active = Online;
-    sec = 'online';
+    sec = 'masters';
     Online.open(view);
   } else if (h === 'profile') {
     active = Prof;
@@ -279,6 +279,8 @@ function route() {
   fillAds();
   if (spot && !h) $('#' + spot).scrollIntoView();
   else scrollTo(0, 0);
+  // приложение (app/src/native.js) узнаёт отсюда, что страница готова
+  dispatchEvent(new CustomEvent('page', {detail: h}));
 }
 addEventListener('hashchange', () => {
   if (!T) return;

@@ -585,16 +585,21 @@ const Duel = {
       .map(([h, t], i) => `<a href="#${h}"${i === k ? ' aria-current="page"' : ''}>${t}</a>`)
       .join('')}</nav>`;
   },
+  // приглашение к партии с человеком: стоит первым на всех страницах дуэлей
+  live() {
+    const [t, d] = T.nv.online;
+    return `<a class="du-on" href="#online"><span aria-hidden="true">${['owl', 'tiger'].map(x => Prof.face(x)).join('')}</span><b>${t}</b><small>${d}</small></a>`;
+  },
   wise(root) {
-    root.innerHTML = `<article class="cat duels">${this.tabs(2)}<h1>${T.ph.t}</h1><p class="lede">${T.ph.l}</p>${duelBand(PHIL)}
+    root.innerHTML = `<article class="cat duels">${this.tabs(2)}${this.live()}<h1>${T.ph.t}</h1><p class="lede">${T.ph.l}</p>${duelBand(PHIL)}
       ${T.du.ch.map((c, i) => `<h2>${c}</h2>${duelCards(PHIL.filter(d => d.c === i))}${i === 1 ? adBox('exercises') : ''}`).join('')}<p class="row"><a class="btn btn-line" href="#c-phil">${T.cp.n.phil[0]}</a></p><p class="note">${T.ph.note}</p></article>`;
   },
   great(root) {
-    root.innerHTML = `<article class="cat duels">${this.tabs(0)}<h1>${T.ma.t}</h1><p class="lede">${T.ma.l} ${T.ma.n}</p>${duelBand(MASTERS)}${duelCards(MASTERS)}${adBox('exercises')}<p class="note">${T.ma.note}</p></article>`;
+    root.innerHTML = `<article class="cat duels">${this.tabs(0)}${this.live()}<h1>${T.ma.t}</h1><p class="lede">${T.ma.l} ${T.ma.n}</p>${duelBand(MASTERS)}${duelCards(MASTERS)}${adBox('exercises')}<p class="note">${T.ma.note}</p></article>`;
   },
   // Карта пути
   map(root) {
-    root.innerHTML = `<article class="cat duels">${this.tabs(1)}<h1>${T.ma.hist}</h1><p class="lede">${T.du.l}</p>${duelBand()}
+    root.innerHTML = `<article class="cat duels">${this.tabs(1)}${this.live()}<h1>${T.ma.hist}</h1><p class="lede">${T.du.l}</p>${duelBand()}
       ${T.du.ch.map((c, i) => `<h2>${c}</h2>${duelCards(DUELS.filter(d => d.c === i))}${i === 1 ? adBox('exercises') : ''}`).join('')}<p class="note">${T.du.note}</p></article>`;
   },
 

@@ -134,12 +134,12 @@ exports.block = (l, js) => {
 };
 // Ответ совы на «можно ли сыграть с другом» и три награды
 const TWO = {
-  ru: 'Можно! Откройте «Онлайн»: создайте партию и отправьте ссылку другу или нажмите «Искать соперника». Играть можно и по старинным правилам, регистрация не нужна.',
-  en: 'You can! Open “Online”: create a game and send the link to a friend, or press “Find an opponent”. The old rules work too, and there is no sign-up.',
-  de: 'Ja! Öffnen Sie „Online“: Partie anlegen und den Link verschicken oder „Gegner suchen“ drücken. Auch die alten Regeln sind dabei, eine Anmeldung braucht es nicht.',
-  it: 'Certo! Apri «Online»: crea una partita e manda il link a un amico, oppure premi «Cerca un avversario». Si gioca anche con le regole antiche, senza registrarsi.',
-  hi: 'जी हाँ! «ऑनलाइन» खोलिए: बाज़ी बनाकर दोस्त को लिंक भेजिए या «खोज शुरू कीजिए» दबाइए। पुराने नियम भी चलते हैं, पंजीकरण नहीं चाहिए।',
-  zh: '可以！打开“在线”：创建棋局并把链接发给朋友，或者点“开始寻找”。古代规则也能下，不用注册。'
+  ru: 'Можно! Откройте «Дуэли», вкладку «Онлайн»: создайте партию и отправьте ссылку другу или нажмите «Искать соперника». Играть можно и по старинным правилам, регистрация не нужна.',
+  en: 'You can! Open “Duels” and the “Online” tab: create a game and send the link to a friend, or press “Find an opponent”. The old rules work too, and there is no sign-up.',
+  de: 'Ja! Öffnen Sie „Duelle“ und dort „Online“: Partie anlegen und den Link verschicken oder „Gegner suchen“ drücken. Auch die alten Regeln sind dabei, eine Anmeldung braucht es nicht.',
+  it: 'Certo! Apri «Duelli», scheda «Online»: crea una partita e manda il link a un amico, oppure premi «Cerca un avversario». Si gioca anche con le regole antiche, senza registrarsi.',
+  hi: 'जी हाँ! «मुक़ाबले» में «ऑनलाइन» खोलिए: बाज़ी बनाकर दोस्त को लिंक भेजिए या «खोज शुरू कीजिए» दबाइए। पुराने नियम भी चलते हैं, पंजीकरण नहीं चाहिए।',
+  zh: '可以！打开“对决”里的“在线”：创建棋局并把链接发给朋友，或者点“开始寻找”。古代规则也能下，不用注册。'
 };
 const AW = {
   ru: [['Рукопожатие', 'Сыграйте партию с живым соперником'], ['Гроза клуба', 'Победите живых соперников пять раз'], ['Старая школа', 'Сыграйте с живым соперником по старинным правилам']],

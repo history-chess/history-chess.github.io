@@ -1,0 +1,19 @@
+{
+  "appId": "io.github.historychess",
+  "appName": "History Chess",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "hostname": "history-chess.github.io"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 6000,
+      "launchAutoHide": true,
+      "launchFadeOutDuration": 250
+    },
+    "SystemBars": {
+      "initialViewportFitValueHint": "cover"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "history-chess-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "History Chess for Android and iOS, built from the site sources in ../site",
+  "type": "module",
+  "scripts": {
+    "www": "node build.mjs",
+    "sync": "node build.mjs && cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.1",
+    "@capacitor/app": "9.0.3",
+    "@capacitor/core": "9.2.1",
+    "@capacitor/filesystem": "9.0.0",
+    "@capacitor/haptics": "9.0.0",
+    "@capacitor/share": "9.0.3",
+    "@capacitor/splash-screen": "9.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.1",
+    "esbuild": "0.28.2"
+  }
+}

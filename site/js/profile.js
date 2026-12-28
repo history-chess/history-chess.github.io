@@ -143,7 +143,7 @@ const Prof = {
     };
     $$('[data-sh]', root).forEach(b => (b.onclick = () => this.share(campOf(b.dataset.sh))));
     $('#pf-l').onclick = async () => {
-      const u = location.origin + (PATHS ? urlOf('profile') : location.pathname) + '#p=' + (await this.pack()),
+      const u = linkTo('profile') + '#p=' + (await this.pack()),
         n = {title: 'History Chess', url: u};
       if (navigator.share && matchMedia('(pointer:coarse)').matches)
         try {
@@ -457,7 +457,7 @@ const Prof = {
   link(c) {
     const [a, b] = Camp.sum(c),
       n = this.name(S.set.nm);
-    return `${location.origin}${PATHS ? urlOf('c-' + c.id) : location.pathname}#v=${a}.${b}${n ? '.' + encodeURIComponent(n) : ''}`;
+    return `${linkTo('c-' + c.id)}#v=${a}.${b}${n ? '.' + encodeURIComponent(n) : ''}`;
   },
   async card(c) {
     const [a, b] = Camp.sum(c),

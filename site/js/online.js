@@ -132,7 +132,7 @@ const Online = {
     ['t', 'on'].forEach(Engine.cancel);
   },
   // адрес партии: без языка, чтобы у друга страница открылась на его языке
-  href: id => location.origin + (PATHS ? ROOT : location.pathname) + '#g=' + id,
+  href: id => (window.SITE || location.origin) + (PATHS ? ROOT : location.pathname) + '#g=' + id,
   hash() {
     return active === this && this.id ? '#g=' + this.id : '';
   },
@@ -209,7 +209,7 @@ const Online = {
     this.put('');
     this.root.innerHTML = `<article class="cat ol">${Duel.tabs(3)}<h1>${t.t}</h1><p class="lede">${t.l}</p><div id="ol-m" role="status">${say}</div>${
       L.length
-        ? `<h2>${t.mine}</h2><ul class="ol-l">${L.map(([id, g]) => `<li><button type="button" data-g="${id}">${Prof.face(g.a)}<b>${g.st === 'wait' ? t.w8 : esc(this.who(g))}</b><span>${T.du.rl[g.v]}, ${this.clock(g.c)}</span></button></li>`).join('')}</ul>`
+        ? `<h2>${t.mine}</h2><ul class="ol-l">${L.map(([id, g]) => `<li><button type="button" data-g="${id}">${Prof.face(g.a)}<b>${g.st === 'wait' ? t.w8 : esc(this.who(g))}</b><span>${this.kind(g.v, g.c)}</span></button></li>`).join('')}</ul>`
         : ''
     }${this.card()}
       <div class="cb-2 ol-2"><form class="cb-s" id="ol-q"><h2>${t.fd}</h2><p>${t.fdl}</p>${this.seg('q', [['any', t.any], ...['3+2', '5+3', '10+5'].map(x => [x, x])], o.q, t.tm)}<p class="note" id="ol-w">${t.wt0}</p><p class="row"><button class="btn btn-gold">${t.go}</button></p></form>
@@ -293,6 +293,11 @@ const Online = {
     e.scrollIntoView({block: 'center', behavior: Flow.calm() ? 'auto' : 'smooth'});
   },
   clock: c => (c === '0' ? T.on.no : c),
+  // «Шахматы, без часов»
+  kind(v, c) {
+    const t = this.clock(c);
+    return `${T.du.rl[v]}, ${t[0].toLowerCase()}${t.slice(1)}`;
+  },
 
   // ---- поиск случайного соперника ----
   find(q) {
@@ -398,7 +403,7 @@ const Online = {
       if ($('#ol-u')) return;
       const u = this.href(m.id);
       this.note(m.id, {v: m.v, c: m.c, st: 'wait'});
-      this.root.innerHTML = `<article class="cat ol ol-c"><h1>${t.lk}</h1><p class="ol-u" id="ol-u" translate="no">${u.replace(/^https?:\/\//, '')}</p><p class="row">${btn('ol-s', t.shr, 'btn-gold')}${btn('ol-y', t.cpy, 'btn-gold')}</p><p id="ol-m" role="status"></p><div class="cs-q" id="ol-qr"></div><p>${T.du.rl[m.v]}, ${this.clock(m.c)}. ${col}</p><p class="note">${t.wf}</p><p class="row"><button type="button" class="btn btn-line" id="ol-x">${t.ab}</button></p></article>`;
+      this.root.innerHTML = `<article class="cat ol ol-c"><h1>${t.lk}</h1><p class="ol-u" id="ol-u" translate="no">${u.replace(/^https?:\/\//, '')}</p><p class="row">${btn('ol-s', t.shr, 'btn-gold')}${btn('ol-y', t.cpy, 'btn-gold')}</p><p id="ol-m" role="status"></p><div class="cs-q" id="ol-qr"></div><p>${this.kind(m.v, m.c)}. ${col}</p><p class="note">${t.wf}</p><p class="row"><button type="button" class="btn btn-line" id="ol-x">${t.ab}</button></p></article>`;
       if (!navigator.share) $('#ol-s').remove();
       else {
         $('#ol-y').className = 'btn btn-line';
@@ -424,7 +429,7 @@ const Online = {
       return;
     }
     if ($('#ol-j')) return;
-    this.root.innerHTML = `<article class="cat ol ol-c"><div class="ol-i">${Prof.face(m.h.a)}</div><h1>${esc(t.inv(this.who(m.h)))}</h1><p>${T.du.rl[m.v]}, ${this.clock(m.c)}. ${col}</p><p class="note">${t.rd[m.v]}</p>${this.card()}<p class="row"><button type="button" class="btn btn-gold" id="ol-j">${t.sit}</button></p>${m.v === 'c' ? '' : Rules.box(m.v)}</article>`;
+    this.root.innerHTML = `<article class="cat ol ol-c"><div class="ol-i">${Prof.face(m.h.a)}</div><h1>${esc(t.inv(this.who(m.h)))}</h1><p>${this.kind(m.v, m.c)}. ${col}</p><p class="note">${t.rd[m.v]}</p>${this.card()}<p class="row"><button type="button" class="btn btn-gold" id="ol-j">${t.sit}</button></p>${m.v === 'c' ? '' : Rules.box(m.v)}</article>`;
     this.cardOn();
     $('#ol-j').onclick = () => {
       $('#ol-j').disabled = true;
