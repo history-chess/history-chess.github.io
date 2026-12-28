@@ -3,13 +3,14 @@ const Home = {
   render(root) {
     const nEx = EXERCISES.length,
       nOp = OPENINGS.reduce((n, o) => n + o.lines.length, 0);
-    root.innerHTML = `<section class="hero"><div class="hero-in"><div class="hero-t"><p class="hero-n" aria-hidden="true">History Chess</p><h1 class="hero-h">${T.cp.h.t}</h1><p class="hero-lede">${T.cp.h.l}</p><p class="hero-go"><a class="btn btn-gold" id="h-go" href="#d-napoleon">${T.cp.h.go}</a><a class="btn btn-night" href="#campaigns">${T.cp.h.jour}</a></p><p class="hero-n0"><a href="#${LV0().id}">${T.cp.h.zero}</a> <a href="#trainer">${T.h.play}</a> <a href="#" data-owl>${T.hp.ask}</a></p></div>
+    root.innerHTML = `<section class="hero"><div class="hero-in"><div class="hero-t"><p class="hero-n" aria-hidden="true">History Chess</p><h1 class="hero-h">${T.cp.h.t}</h1><p class="hero-lede">${T.cp.h.l}</p><p class="hero-go"><a class="btn btn-gold" id="h-go" href="#d-napoleon">${T.cp.h.go}</a><a class="btn btn-night" href="#campaigns">${T.cp.h.jour}</a></p><p class="hero-n0"><a href="#${LV0().id}">${T.cp.h.zero}</a> <a href="#trainer">${T.h.play}</a> <a href="#online">${T.nv.online[0]}</a> <a href="#" data-owl>${T.hp.ask}</a></p></div>
       <div class="hero-b"><div class="foe" id="h-foe" aria-live="polite"></div><div class="gilt"><div class="bd"></div></div><div class="foes" id="h-foes" role="group" aria-label="${T.cp.h.pick}"></div></div></div></section>
       <div class="meander" aria-hidden="true"></div>
       <section class="sec ep" id="camp"><h2 class="sec-title">${T.cp.t}</h2><p class="lede">${T.cp.l}</p>${Cine.box('home', 1)}<div class="cm-row">${Camp.picks()
         .map(c => Camp.card(c))
         .join('')}</div><p class="row"><a class="btn btn-gold" href="#campaigns">${T.cp.map}</a></p></section>
       ${adBox('home')}
+      <section class="sec ep ol-h"><a href="#online" tabindex="-1" aria-hidden="true"><span>${['owl', 'tiger', 'w-knight'].map(x => Prof.face(x, ' loading="lazy"')).join('')}</span><i>:</i><span>${['b-king', 'fox', 'dragon'].map(x => Prof.face(x, ' loading="lazy"')).join('')}</span></a><div><h2 class="sec-title">${T.on.home[0]}</h2><p class="lede">${T.on.home[1]}</p><p class="row"><a class="btn btn-gold" href="#online">${T.on.go}</a></p></div></section>
       <section class="sec trio"><a href="#trainer"><h2>${T.nav[0]}</h2><p>${T.h5[0]}</p></a><a href="#tasks"><h2>${T.nav[1]}</h2><p>${T.h.t2((28021).toLocaleString(T.loc), Object.keys(THEMES).length)}</p></a><a href="#exercises"><h2>${T.nav[2]}</h2><p>${T.h.t3(nEx, nOp)}</p></a><a href="#masters"><h2>${T.nav[3]}</h2><p>${T.h5[1]}</p></a><a href="#history"><h2>${T.nav[4]}</h2><p>${T.h5[2]}</p></a></section>
       <section class="sec ep" id="h-day"><h2 class="sec-title">${T.h.day}</h2><div class="day"><div class="bd"></div><div class="msg" id="h-msg" aria-live="polite"></div></div></section>
       <section class="sec ep" id="odd"><h2 class="sec-title">${T.odd.t}</h2><p class="lede">${T.odd.l}</p>${oddCards(['rm', 'drop', 'last', 'old', 'why'])}<p class="row"><a class="btn btn-gold" href="#special">${T.odd.all}</a></p></section>
@@ -193,6 +194,8 @@ function route() {
   const spot = /^#(path|eras)$/.test(location.hash) ? location.hash.slice(1) : '',
     h = keyHere(),
     known = EXERCISES.some(e => e.id === h) || OPENINGS.some(o => o.id === h);
+  const inv = /^#g=([a-z2-9]{10})$/.exec(location.hash);
+  if (inv) Online.want = inv[1];
   if (PATHS && h && location.hash) history.replaceState(null, '', urlOf(h));
   nav.here = h;
   if (active && active.leave) active.leave();
@@ -242,6 +245,10 @@ function route() {
     active = Leaf;
     sec = 'history';
     Leaf.open_(view);
+  } else if (h === 'online') {
+    active = Online;
+    sec = 'online';
+    Online.open(view);
   } else if (h === 'profile') {
     active = Prof;
     sec = '';
@@ -262,6 +269,7 @@ function route() {
   );
   $('#nv').classList.toggle('on', !!$('#nv-l [aria-current]'));
   if (h) Camp.strip(h);
+  Online.chip();
   Seo.set(h);
   chromeLang();
   Ref.add(h);
@@ -277,7 +285,7 @@ addEventListener('hashchange', () => {
   const h = location.hash.slice(1);
   if (/^(path|eras)$/.test(h) && active === Home) return $('#' + h).scrollIntoView();
   if (h === 'view') return;
-  if (PATHS && !isKey(h)) return;
+  if (PATHS && !isKey(h) && !/^g=[a-z2-9]{10}$/.test(h)) return;
   Flow.go(route);
 });
 // Шапка и подвал на текущем языке
@@ -343,7 +351,7 @@ function footNav() {
     [1, ['tasks', 'special', 'theme-e', 'theme-f', 'theme-a']],
     [2, ['exercises', 'l-rook', 'l-castle', 'l-mate', 'm-q']],
     [5, ['campaigns', 'c-spain', 'c-renaissance', 'c-romantic', 'c-coldwar', 'profile']],
-    [3, ['masters', 'duels', 'phil', 'd-tal', 'd-napoleon']],
+    [3, ['masters', 'duels', 'phil', 'online', 'd-napoleon']],
     [4, ['history', 'alfonso', 'hi-men', 'hi-champ', 'hi-grain', 'hi-elo', 'music']]
   ];
   $('#foot-n').innerHTML = G.map(

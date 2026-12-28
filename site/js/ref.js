@@ -19,6 +19,7 @@ const titleOf = k => {
   if (k === 'music') return T.mu.t;
   if (k === 'alfonso') return T.ms.t;
   if (k === 'profile') return T.pf.t;
+  if (k === 'online') return T.on.t;
   if (k.startsWith('theme-')) return THEMES[r][0];
   if (k.startsWith('u-')) return T.odd.k[r].n;
   if (k.startsWith('ob-')) return T.ob.o[r][0];

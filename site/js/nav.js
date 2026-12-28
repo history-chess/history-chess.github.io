@@ -18,6 +18,8 @@ const langHere = () => {
 const keyHere = () => {
   const h = location.hash.slice(1);
   if (h && isKey(h)) return h;
+  // ссылка на партию с живым соперником: #g=номер
+  if (/^g=[a-z2-9]{10}$/.test(h)) return 'online';
   if (!PATHS) return '';
   const p = pathParts();
   if (LANGS.includes(p[0])) p.shift();
@@ -45,7 +47,7 @@ const nav = {
   // Тот же раздел на другом языке
   async lang(l, push = true) {
     await getLang(l);
-    if (push && PATHS) history.pushState(null, '', urlOf(nav.here || '', l));
+    if (push && PATHS) history.pushState(null, '', urlOf(nav.here || '', l) + Online.hash());
     save();
     chrome();
     route();

@@ -38,7 +38,7 @@ const Owl = {
     tac: ['tasks', 'theme-e', 'theme-f', 'theme-b'],
     quote: ['phil', 'duels'],
     phil: ['phil', 'c-phil'],
-    two: ['trainer', 'duels', 'masters'],
+    two: ['online', 'trainer', 'duels'],
     skin: ['trainer'],
     music: ['music']
   },
@@ -119,7 +119,7 @@ const Owl = {
       },
       hit =
         !this.open_ &&
-        $$('.board:not(.mini),.tools .btn,.fm-t').some(x => {
+        $$('.board:not(.mini),.tools .btn,.fm-t,.ol-p').some(x => {
           const q = x.getBoundingClientRect();
           return (
             q.width && q.bottom > r.top - 4 && q.top < r.bottom + 4 && q.right > r.left - 4 && q.left < r.right + 4
@@ -198,6 +198,7 @@ const Owl = {
   knock() {
     if (
       document.querySelector('dialog[open],.mu-t,.owl-p') ||
+      (active === Online && (Online.live() || Online.c)) ||
       !$('#mus-p').hidden ||
       /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName)
     )
@@ -835,11 +836,15 @@ const Owl = {
         help: () => G.help++
       };
     if (active === Duel && Duel.pos) return Duel.pos();
+    if (active === Online && Online.g && Online.g.C && Online.g.over)
+      return {fen: Online.g.ch.fen(), me: Online.g.me, ch: Online.g.ch, over: true, b: Online.b};
     return null;
   },
   async board(id) {
     const U = this.T(),
       g = this.game();
+    // живому сопернику не подсказываем
+    if (active === Online && Online.live()) return `<p>${T.on.owl}</p>`;
     if (!g)
       return `<p>${$('.board:not(.mini)', view) && $('#x-hint') ? this.fill(U.task) : U.nob}</p>${$('.board:not(.mini)', view) && $('#x-hint') ? '' : this.links(['trainer', 'duels', 'phil'])}`;
     if (g.over) return `<p>${U.over}</p>`;

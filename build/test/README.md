@@ -25,3 +25,4 @@
 
 - `crawl.py` — битые ссылки и файлы, заголовки, hreflang, карта сайта.
 - `speed.py http://127.0.0.1:8131` — загрузка на медленном телефоне.
+- `play_t.mjs`, `std_t.mjs`, `play_ui.py` — партии с живым соперником: сервис, правила, два браузера (нужен `node ../cloud/play/dev.mjs <node_modules с miniflare>`).

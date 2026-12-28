@@ -576,10 +576,11 @@ const Duel = {
   },
 
   tabs(k) {
-    return `<nav class="subs three" aria-label="${T.nav[3]}">${[
+    return `<nav class="subs three four" aria-label="${T.nav[3]}">${[
       ['masters', T.ma.t],
       ['duels', T.ma.hist],
-      ['phil', T.ph.t]
+      ['phil', T.ph.t],
+      ['online', T.on.tab]
     ]
       .map(([h, t], i) => `<a href="#${h}"${i === k ? ' aria-current="page"' : ''}>${t}</a>`)
       .join('')}</nav>`;

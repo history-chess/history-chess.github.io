@@ -24,7 +24,7 @@
   object-fit: cover;
 }
 /* когда сова сидит в шапке, места меньше */
-@media (max-width: 379px) {
+@media (min-width: 350px) and (max-width: 379px) {
   .owl-up .me {
     display: none;
   }

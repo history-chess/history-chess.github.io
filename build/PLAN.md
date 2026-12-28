@@ -45,3 +45,11 @@ film.js + cine.js (мультики), leaf.js (рукопись, страниц�
 - Сохранение по коду: `js/cloud.js` и `cloud/worker.js` (Cloudflare Worker `progress`, база D1 `history-chess`, адрес progress.history-chess.workers.dev). Локальная копия: `node cloud/dev.mjs`. В боевой версии в ORIGINS только history-chess.github.io. При переезде на свой домен адрес нужно добавить туда.
 - Мультики: три сцены (`SC.a`, `ACT`, `SC.b`), переходы `WIPE`/`TR`, раскадровка — `filmsheet.py`.
 - Проверки: `test/crawl.py`, `speed.py`, `texts_t.js`, `film_t.py`, `cloud_t.py`.
+
+## 28.12.2026 (ночь) — аватарки и партии с живым соперником
+- Аватарки: `av.js` рисует `site/img/av/*.svg` (16 зверей в нарядах шахматных эпох, 12 фигур); люди — портреты всех соперников. Имена на шести языках в `new10/on.js` (T.av). Без имени игрока видно, кто на портрете.
+- Экран: `site/js/online.js`, `css/online.css`, адрес `/{язык}/online/`, приглашение `/#g=номер` (язык друга подбирается сам). Ключи от мест лежат в браузере, `caissa-on`.
+- Сервис: `cloud/play/worker.js` (Cloudflare Worker `play`, play.history-chess.workers.dev). Room — партия, Lobby — очередь, оба на Durable Objects с SQLite (бесплатный тариф: 100 000 записей в день, партия из 80 полуходов ≈ 85 записей). Правила: `std.js` (современные, сверены с chess.js на 355 тысячах позиций) и `rules.js` (старинные, берутся из js/variants.js). Если меняются правила в variants.js, запустить `node pack.mjs <node_modules с esbuild>` и выложить `dist.js`.
+- Выкладка: PUT /workers/scripts/play, модуль dist.js; при повторной выкладке migrations не нужны (тег v1 уже есть), привязки ROOM, LOBBY, RL 7103, NEW 7104.
+- Проверки: `test/play_t.mjs` (сервис; `fast` — часы, `dist` — собранный файл), `test/std_t.mjs` (правила), `test/play_ui.py` (два браузера).
+- Чата нет, только восемь готовых фраз. Рейтинга нет. Подсказки совы во время партии выключены.

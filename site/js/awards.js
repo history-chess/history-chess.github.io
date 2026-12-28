@@ -50,6 +50,9 @@ const Awards = {
         ['all', 3, () => [CAMPS.filter(c => Camp.over(c)).length, CAMPS.length]]
       ],
       [
+        ['on1', 1, () => [(S.on || {}).n || 0, 1]],
+        ['onh', 2, () => [(S.on || {}).o || 0, 1]],
+        ['on5', 2, () => [(S.on || {}).w || 0, 5]],
         ['nap', 2, one(() => S.du.w.napoleon)],
         ['phil', 2, () => [Prof.won(d => d.ph).length, 5]],
         ['old', 2, () => [['india', 'shatranj', 'china'].filter(r => Prof.won(d => d.r === r).length).length, 3]],

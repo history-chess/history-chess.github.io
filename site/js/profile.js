@@ -56,7 +56,7 @@ const Prof = {
     const sum = (o, f) => Object.values(o || {}).reduce((n, v) => n + (+f(v) || 0), 0);
     return {
       p: S.ps ?? S.pn,
-      g: S.tn + sum(S.du.n, v => v),
+      g: S.tn + ((S.on || {}).n || 0) + sum(S.du.n, v => v),
       e: sum(S.ex, v => (v && v.n) || 1) + sum(S.u, v => v.n) + sum(S.od, v => v.n) + Object.keys(S.op).length
     };
   },
@@ -64,23 +64,27 @@ const Prof = {
     if (!S.td || S.td.d !== today()) S.td = {d: today(), ...this.tally()};
   },
   // ---- портрет ----
-  FACES: [
-    'caesar',
-    'plato',
-    'akbar',
-    'harsha',
-    'suli',
-    'khayyam',
-    'suntzu',
-    'wen',
-    'alfonso',
-    'teresa',
-    'greco'
-  ].concat(['philidor', 'napoleon', 'franklin', 'voltaire', 'nietzsche', 'morphy', 'steinitz', 'menchik', 'tal']),
+  // звери и фигуры лежат в img/av (рисует build/av.js), люди — все соперники сайта
+  BEASTS: 'owl lion tiger cat wolf fox bear panda elephant eagle raven hare dog deer hedgehog dragon'.split(' '),
+  MEN: ['w', 'b'].flatMap(c => ['pawn', 'knight', 'bishop', 'rook', 'queen', 'king'].map(x => c + '-' + x)),
+  FOLK: DUELS.concat(PHIL, MASTERS)
+    .map(d => d.id)
+    .filter((x, i, a) => a.indexOf(x) === i),
   PAWN: '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 33v-3c4-2 5-6 5-10h-3l3-3a6.500 6.500 0 1 1 6 0l3 3h-3c0 4 1 8 5 10v3z" fill="#F6EBD0" stroke="#241c16" stroke-width="1.800" stroke-linejoin="round"/><circle cx="17.800" cy="11.500" r="1.200" fill="#241c16"/><circle cx="22.200" cy="11.500" r="1.200" fill="#241c16"/></svg>',
+  all() {
+    return (this.all_ = this.all_ || [...this.BEASTS, ...this.MEN, ...this.FOLK]);
+  },
+  face(a, x = '') {
+    return this.all().includes(a)
+      ? `<img src="${ROOT}img/${this.FOLK.includes(a) ? '' : 'av/'}${a}.svg" alt="" width="120" height="120"${x}>`
+      : this.PAWN;
+  },
+  // чей это портрет
+  called(a) {
+    return T.av[a] || (this.FOLK.includes(a) ? duP(duOf(a)).n : '');
+  },
   pic() {
-    const a = S.set.av;
-    return this.FACES.includes(a) ? `<img src="${ROOT}img/${a}.svg" alt="" width="120" height="123">` : this.PAWN;
+    return this.face(S.set.av);
   },
   badge() {
     const e = $('#me');
@@ -108,7 +112,7 @@ const Prof = {
       <section class="cb-h"><button type="button" class="cb-av" id="cb-av" aria-label="${c.av}">${this.pic()}</button><div class="cb-w"><input id="cb-n" maxlength="24" autocomplete="nickname" aria-label="${c.nm}" placeholder="${c.nm}" value="${esc(this.name(S.set.nm))}"><div id="cb-r"></div></div></section>
       <div class="cb-2"><section class="cb-t"><h2>${c.td}</h2><ul id="cb-d"></ul><h2>${c.go}</h2><ul class="cb-g" id="cb-g"></ul></section><section class="cb-s" id="cb-s"></section></div>
       <h2>${t.aw}</h2><p class="note">${c.pts}</p><div id="cb-a"></div>
-      <h2>${c.st}</h2><dl class="pf-n">${tile(s.pr, S.pn ? Math.round(S.pr) : '—', S.pn ? t.sn(S.ps ?? S.pn) : '')}${tile(s.tr, S.tn ? Math.round(S.tr) : '—', S.tn ? `${t.gn(S.tn)}${dot()} ${rank(S.tr)}` : '')}${tile(s.st, a, t.of(a, b))}${tile(s.cp, over.length, t.of(over.length, CAMPS.length))}${tile(s.du, this.won().length)}${tile(s.ex, ex)}${tile(s.best, S.best)}${tile(s.run, run)}</dl>
+      <h2>${c.st}</h2><dl class="pf-n">${tile(s.pr, S.pn ? Math.round(S.pr) : '—', S.pn ? t.sn(S.ps ?? S.pn) : '')}${tile(s.tr, S.tn ? Math.round(S.tr) : '—', S.tn ? `${t.gn(S.tn)}${dot()} ${rank(S.tr)}` : '')}${tile(s.st, a, t.of(a, b))}${tile(s.cp, over.length, t.of(over.length, CAMPS.length))}${tile(s.du, this.won().length)}${S.on ? tile(T.on.st, S.on.n, T.on.won(S.on.w)) : ''}${tile(s.ex, ex)}${tile(s.best, S.best)}${tile(s.run, run)}</dl>
       <div class="pf-2"><section><h2>${t.ch}</h2><div id="pf-g"></div></section><section><h2>${t.th}</h2>${this.themes()}</section></div>
       <h2>${t.camps}</h2><ul class="pf-c">${CAMPS.map(c => {
         const [x, y] = Camp.sum(c),
@@ -220,10 +224,15 @@ const Prof = {
   faces() {
     const d = document.createElement('dialog');
     d.className = 'avd';
-    d.innerHTML = `<form method="dialog"><h2 tabindex="-1" autofocus>${T.cb.av}</h2><div class="avs"><button type="button" data-f="">${this.PAWN}</button>${this.FACES.map(f => `<button type="button" data-f="${f}" aria-label="${esc(duP(duOf(f)).n)}"><img src="${ROOT}img/${f}.svg" alt="" width="120" height="123"></button>`).join('')}</div><button class="btn btn-line">${T.fm.close}</button></form>`;
+    d.innerHTML = `<form method="dialog"><h2 tabindex="-1" autofocus>${T.cb.av}</h2>${[this.BEASTS, this.MEN, this.FOLK]
+      .map(
+        (L, i) =>
+          `<h3>${T.avg[i]}</h3><div class="avs">${L.map(f => `<button type="button" data-f="${f}" aria-label="${esc(this.called(f))}" title="${esc(this.called(f))}">${this.face(f, ' loading="lazy"')}</button>`).join('')}</div>`
+      )
+      .join('')}<button class="btn btn-line">${T.fm.close}</button></form>`;
     document.body.append(d);
     $$('[data-f]', d).forEach(b => {
-      b.setAttribute('aria-pressed', b.dataset.f === (S.set.av || ''));
+      b.setAttribute('aria-pressed', b.dataset.f === (S.set.av || 'w-pawn'));
       b.onclick = () => {
         S.set.av = b.dataset.f;
         save();
@@ -603,6 +612,7 @@ const Prof = {
       ac,
       vis,
       av: S.set.av,
+      on: S.on,
       day: S.day,
       du: {w: S.du.w, n: S.du.n},
       cp: {d: S.cp.d, at: S.cp.at, o: S.cp.o || {}},
@@ -694,7 +704,14 @@ const Prof = {
     for (const [k, v] of K(x.ac)) if (!S.ac[k] && /^\d{4}-\d{1,2}-\d{1,2}$/.test(v)) S.ac[k] = v;
     if (x.vis) S.vis.coord = Math.max(S.vis.coord || 0, num(x.vis.coord, 0, 200) || 0);
     if (x.day === today()) S.day = x.day;
-    if (!S.set.av && this.FACES.includes(x.av)) S.set.av = x.av;
+    if (!S.set.av && this.all().includes(x.av)) S.set.av = x.av;
+    if (x.on && num(x.on.n) > ((S.on || {}).n || 0))
+      S.on = {
+        n: num(x.on.n),
+        w: num(x.on.w, 0, x.on.n) || 0,
+        d: num(x.on.d, 0, x.on.n) || 0,
+        o: num(x.on.o, 0, x.on.n) || 0
+      };
     up(S.op, x.op, 1);
     up(S.wins, x.wins);
     if (x.du) {
