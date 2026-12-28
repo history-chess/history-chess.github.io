@@ -83,7 +83,9 @@ class Guide{
   constructor({run,b,say,tag='z',lead='',after=''}){Object.assign(this,{run,b,say,tag,lead,after});this.notes={};this.tried=new Set;this.good='';this.dead=false}
   stop(){this.dead=true;Engine.cancel(this.tag);Engine.cancel(this.tag+'w')}
   // очередь ученика: движок заранее смотрит лучшие ходы
-  turn(rep){this.tried=new Set;const f=this.fen=this.run.ch.fen(),i=this.i=this.run.i;this.row={moves:this.run.row.moves,i,v:rep&&rep.captured?VAL[rep.captured]:0};this.pre=Engine.search(f,{go:'movetime 700',mpv:5,tag:this.tag}).catch(()=>null);
+  turn(rep){this.tried=new Set;const f=this.fen=this.run.ch.fen(),i=this.i=this.run.i;this.row={moves:this.run.row.moves,i,v:rep&&rep.captured?VAL[rep.captured]:0};const go=()=>Engine.search(f,{go:'movetime 700',mpv:5,tag:this.tag}).catch(()=>null);
+    // на главной движок ждёт, пока посетитель возьмётся за доску: он весит больше всего сайта
+    if(this.lazy&&!Guide.hot){this.pre=null;const on=()=>{Guide.hot=true;if(!this.dead&&this.fen===f&&!this.pre)this.pre=go()};['pointerdown','keydown'].forEach(e=>this.b.el.addEventListener(e,on,{once:true}))}else this.pre=go();
     if(this.good){const c=T.co;this.rep=rep?`<p class="op"><b>${T.he}: ${nt(rep.san)}.</b> ${this.reply(rep)}</p>`:'';this.say(`${this.good}${this.rep}<p><b>${T.co.your}</b> ${T.co.go}</p>`,'ok')}else this.say(this.lead,'')}
   reply(m){try{const f=m.before||null;return f?noRisk(tellC(f,uci(m.lan),null,'c',true,true)):''}catch{return ''}}
   // верный ход

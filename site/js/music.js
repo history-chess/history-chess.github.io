@@ -5,8 +5,8 @@ const Music={
   want:()=>S.set.mus==null?MUSIC.auto&&!(navigator.connection&&navigator.connection.saveData)&&!navigator.webdriver:S.set.mus,
   vol:()=>(S.set.vol==null?MUSIC.volume:S.set.vol)/100,
   // какой набор звучит на странице
-  of(k){const c=k.startsWith('c-')&&campOf(k.slice(2))||(k&&k!=='campaigns'&&Camp.home(k));if(c)return c.id;if(/^(l|era|old)-(india|china|europe)$/.test(k))return{india:'india',china:'china',europe:'spain'}[k.split('-')[1]];
-    if(isDuel(k)&&k.startsWith('d-')){const d=duOf(k.slice(2));return d.m?'golden':d.r==='china'?'china':d.r==='shatranj'?'baghdad':d.r==='india'?'india':'spain'}if(k.startsWith('mg-'))return 'golden';return 'salon'},
+  of(k){if(k==='d-confucius')return 'china';if(k==='d-khayyam')return 'baghdad';const c=k.startsWith('c-')&&campOf(k.slice(2))||(k&&k!=='campaigns'&&Camp.home(k));if(c)return MUSIC.S[c.id]?c.id:'salon';if(/^(l|era|old)-(india|china|europe)$/.test(k))return{india:'india',china:'china',europe:'spain'}[k.split('-')[1]];
+    if(isDuel(k)&&k.startsWith('d-')){const d=duOf(k.slice(2));return d.m?'golden':d.ph?'salon':d.r==='china'?'china':d.r==='shatranj'?'baghdad':d.r==='india'?'india':'spain'}if(k.startsWith('mg-'))return 'golden';return 'salon'},
   page(k){const p=$('#mus-p');if(!p.hidden){p.hidden=true;$('#mus-btn').setAttribute('aria-expanded',false)}const s=this.of(k);if(s===this.set)return;this.set=s;if(this.playing)this.play(this.pick())},
   pick(){const L=MUSIC.S[this.set],f=L.filter(x=>!this.hist.includes(x));const x=(f.length?f:L.filter(x=>x!==this.id)).concat(L)[0];return x},
   // звук идёт через регулятор громкости: на айфоне громкость самой записи менять нельзя

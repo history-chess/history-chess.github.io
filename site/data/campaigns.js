@@ -88,5 +88,6 @@ window.CAMPS=[
 {id:'vienna',set:'classic',need:['romantic'],rows:[['g-hamppe'],['g-mongredien'],['g-meitner'],['g-schlechter','r-lasker'],['g-reti'],['g-spiel'],['d-steinitz']]},
 {id:'golden',set:'classic',need:['romantic'],rows:[['g-zukertort'],['mg-steinitz','mg-chigorin'],['mg-lasker','d-tolstoy'],['g-rotlewi'],['g-edlasker','g-marshall'],['g-tarrasch'],['mg-capablanca','r-capa'],['g-torre'],['g-bogo'],['mg-alekhine','mg-nimzowitsch'],['g-reti24'],['d-capablanca','d-lasker'],['mg-menchik','mg-euwe'],['mg-botvinnik'],['d-alekhine']]},
 {id:'coldwar',set:'classic',need:['golden','vienna'],rows:[['g-geller'],['mg-smyslov','d-botvinnik'],['mg-fischer'],['g-nezh'],['mg-tal','r-reyk'],['g-bond'],['g-byrne'],['mg-petrosian','g-larsen'],['g-reyk'],['g-korchnoi'],['g-octopus','r-octopus'],['d-tal','d-fischer']]},
-{id:'machines',set:'classic',need:['coldwar'],rows:[['g-deepblue'],['r-kasparov'],['g-db97'],['g-topalov'],['g-fritz'],['g-alphazero'],['r-phil']]}
+{id:'machines',set:'classic',need:['coldwar'],rows:[['g-deepblue'],['r-kasparov'],['g-db97'],['g-topalov'],['g-fritz'],['g-alphazero'],['r-phil']]},
+{id:'phil',set:'classic',need:[],rows:[['d-heraclitus'],['d-plato','d-aristotle'],['d-confucius'],['d-seneca'],['d-khayyam'],['d-machiavelli'],['d-leibniz'],['d-voltaire','d-rousseau'],['d-kant'],['d-hegel','d-schopenhauer'],['d-nietzsche']]}
 ];

@@ -35,7 +35,7 @@ const Camp={
     return `<a class="cm${o?'':' lock'}${e?' won':''}" href="#c-${c.id}"><span class="cm-f">${this.pic(first)}</span><span class="cm-t"><b>${t[0]}</b><span>${t[1]}</span>${o?`<i style="--w:${Math.round(a/b*100)}%"></i><em>${e?T.cp.done+(S.lang==='zh'?'，':', '):''}${T.cp.stars(a,b)}</em>`:`<em>${T.cp.lock(c.need.map(id=>T.cp.n[id][0]))}</em>`}</span></a>`},
   // рисунок ступени: портрет соперника или знак вида
   pic(k){if(k.startsWith('d-'))return face(duOf(k.slice(2)));const g={l:'<path d="M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v13"/>',p:'<path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"/>',m:'<path d="M13 2L5 14h6l-1 8 9-13h-6z"/>',r:'<path d="M12 3a9 9 0 1 1-8.500 6M3 3v6h6M12 7v5l4 2"/>'}[this.kind(k)];return `<svg class="kd" viewBox="0 0 24 24" aria-hidden="true">${g}</svg>`},
-  world(root){const t=T.cp,G=[['india'],['baghdad','china'],['spain'],['renaissance'],['enlight'],['romantic'],['vienna','golden'],['coldwar'],['machines']];const all=CAMPS.map(c=>this.sum(c)).reduce((s,x)=>[s[0]+x[0],s[1]+x[1]],[0,0]);
+  world(root){const t=T.cp,G=[['india'],['baghdad','china'],['spain'],['renaissance'],['enlight'],['romantic'],['vienna','golden'],['coldwar'],['machines'],['phil']];const all=CAMPS.map(c=>this.sum(c)).reduce((s,x)=>[s[0]+x[0],s[1]+x[1]],[0,0]);
     root.innerHTML=`<article class="cat camp"><h1>${t.t}</h1><p class="lede">${t.l}</p>${campHow()}<p class="cm-sum">${t.stars(...all)}</p><div class="road">${G.map(r=>`<div class="rd${r.length>1?' two':''}">${r.map(id=>this.card(campOf(id))).join('')}</div>`).join('')}</div></article>`},
 
   page(root,c){S.cp.at=c.id;save();const t=T.cp,n=t.n[c.id],o=this.open(c),[a,b]=this.sum(c),go=this.goal(c),any=c.rows.flat().some(k=>this.past(k)),e=this.over(c);

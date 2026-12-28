@@ -1,6 +1,7 @@
 // Снимок страницы: содержимое без досок, рекламы и служебных состояний
+window.SNAP=1;
 window.snap=async k=>{S.rl={india:1,shatranj:1,europe:1,china:1};const a=Ref.add;let q;Ref.add=function(x){return q=a.call(this,x)};
-  if(k==='')history.replaceState(null,'',urlOf(''));else history.replaceState(null,'',urlOf(k));route();Ref.add=a;await q;
+  if(k==='')history.replaceState(null,'',urlOf(''));else history.replaceState(null,'',urlOf(k));route();Ref.add=a;await q;if(k.startsWith('d-')&&!duOf(k.slice(2)).m){await Lines.load();await new Promise(r=>setTimeout(r,30))}
   for(let i=0;i<60&&view.innerText.includes(T.thinking);i++)await new Promise(r=>setTimeout(r,50));await new Promise(r=>setTimeout(r,k===''||k.startsWith('hi')||k==='history'||k==='trainer'?500:90));
   linkify(document.body);const [t,d]=Seo.of(k),c=n=>n.cloneNode(true),V=c(view);
   V.querySelectorAll('.ref-d').forEach(e=>e.dataset.keep=1);

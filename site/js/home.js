@@ -2,7 +2,7 @@
 const Home={
   render(root){
     const nEx=EXERCISES.length,nOp=OPENINGS.reduce((n,o)=>n+o.lines.length,0);
-    root.innerHTML=`<section class="hero"><div class="hero-in"><div class="hero-t"><p class="hero-n" aria-hidden="true">History Chess</p><h1 class="hero-h">${T.cp.h.t}</h1><p class="hero-lede">${T.cp.h.l}</p><p class="hero-go"><a class="btn btn-gold" id="h-go" href="#d-napoleon">${T.cp.h.go}</a><a class="btn btn-night" href="#campaigns">${T.cp.h.jour}</a></p><p class="hero-n0"><a href="#${LV0().id}">${T.cp.h.zero}</a> <a href="#trainer">${T.h.play}</a></p></div>
+    root.innerHTML=`<section class="hero"><div class="hero-in"><div class="hero-t"><p class="hero-n" aria-hidden="true">History Chess</p><h1 class="hero-h">${T.cp.h.t}</h1><p class="hero-lede">${T.cp.h.l}</p><p class="hero-go"><a class="btn btn-gold" id="h-go" href="#d-napoleon">${T.cp.h.go}</a><a class="btn btn-night" href="#campaigns">${T.cp.h.jour}</a></p><p class="hero-n0"><a href="#${LV0().id}">${T.cp.h.zero}</a> <a href="#trainer">${T.h.play}</a> <a href="#" data-owl>${T.hp.ask}</a></p></div>
       <div class="hero-b"><div class="foe" id="h-foe" aria-live="polite"></div><div class="gilt"><div class="bd"></div></div><div class="foes" id="h-foes" role="group" aria-label="${T.cp.h.pick}"></div></div></div></section>
       <div class="meander" aria-hidden="true"></div>${adBox('home')}
       <section class="sec ep" id="camp"><h2 class="sec-title">${T.cp.t}</h2><p class="lede">${T.cp.l}</p><div class="cm-row">${Camp.picks().map(c=>Camp.card(c)).join('')}</div><p class="row"><a class="btn btn-gold" href="#campaigns">${T.cp.map}</a></p></section>
@@ -10,7 +10,7 @@ const Home={
       <section class="sec ep" id="h-day"><h2 class="sec-title">${T.h.day}</h2><div class="day"><div class="bd"></div><div class="msg" id="h-msg" aria-live="polite"></div></div></section>
       <section class="sec ep" id="odd"><h2 class="sec-title">${T.odd.t}</h2><p class="lede">${T.odd.l}</p>${oddCards(['rm','drop','last','old','why'])}<p class="row"><a class="btn btn-gold" href="#special">${T.odd.all}</a></p></section>
       <section class="sec ep" id="eras"><h2 class="sec-title">${T.h.ep[0]}</h2><p class="lede">${T.h.ep[1]}</p>${eraCards()}</section>
-      <section class="sec ep duel-sec" id="duel"><h2 class="sec-title">${T.nav[3]}</h2><p class="lede">${T.ma.l}</p>${duelBand(MASTERS)}${duelStrip(MASTERS)}<h3 class="du-h">${T.ma.hist}</h3>${duelBand()}${duelStrip()}</section>
+      <section class="sec ep duel-sec" id="duel"><h2 class="sec-title">${T.nav[3]}</h2><p class="lede">${T.ma.l}</p>${duelBand(MASTERS)}${duelStrip(MASTERS)}<h3 class="du-h">${T.ma.hist}</h3>${duelBand()}${duelStrip()}<h3 class="du-h">${T.ph.t}</h3>${duelBand(PHIL)}${duelStrip(PHIL)}</section>
       <section class="sec path" id="path"><h2 class="sec-title">${T.h.path}</h2>
         <form class="lvl" id="h-lvl"><label class="rng" for="h-r"><span>${T.h.lvl}</span><output id="h-o"></output></label><input type="range" id="h-r" min="300" max="2400" step="50"><button class="btn">${T.h.pick}</button></form>
         <div id="stages"></div></section>
@@ -23,7 +23,7 @@ const Home={
   },
   leave(){clearInterval(this.cy);this.run&&this.run.stop();this.g&&this.g.stop();this.run=this.g=null;this.off=true},
   // Вызов с порога: доска ждёт первого хода, и партия с выбранной личностью начинается сразу
-  foe(root){const L=['napoleon','caesar','teresa','lopez','greco','philidor','tolstoy'].map(duOf),d0=new Date,day=Math.floor(Date.UTC(d0.getFullYear(),d0.getMonth(),d0.getDate())/864e5),b=new Board($('.hero .bd',root));let d;
+  foe(root){const L=['napoleon','plato','caesar','nietzsche','teresa','greco','kant'].map(duOf),d0=new Date,day=Math.floor(Date.UTC(d0.getFullYear(),d0.getMonth(),d0.getDate())/864e5),b=new Board($('.hero .bd',root));let d;
     const pick=(x,auto)=>{d=x;const p=duP(d);$('#h-foe').setAttribute('aria-live',auto?'off':'polite');$('#h-foe').innerHTML=`${face(d,'big-f')}<div><b>${p.n}</b><span>${p.r}</span><q>${p.hi}</q></div>`;$('#h-go').setAttribute('href','#d-'+d.id);linkify($('#h-go').parentNode);$$('#h-foes button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.f===d.id));if(!Flow.calm())[...$('#h-foe').children].forEach((e,i)=>e.animate([{opacity:0,transform:i?'translateX(14px)':'scale(.8)'},{opacity:1,transform:'none'}],{duration:420,easing:Flow.EZ}))};
     $('#h-foes').innerHTML=L.map(x=>`<button type="button" data-f="${x.id}" aria-label="${duP(x).n}" title="${duP(x).n}">${face(x)}</button>`).join('');$('#h-foes').onclick=e=>{const x=e.target.closest('[data-f]');if(x)pick(duOf(x.dataset.f))};
     const c=new Chess;b.set(START);b.movable='w';b.legal=legal(()=>c);b.paint();b.onMove=(f,t)=>{S.du.g[d.id]={md:S.du.md,me:'w',mv:[f+t],help:0};save();if(PATHS)nav.go('d-'+d.id);else location.hash='d-'+d.id};pick(Object.keys(S.du.n).length?L[day%L.length]:L[0]);
@@ -34,7 +34,7 @@ const Home={
     const d=new Date,row=L[Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%L.length];const mate=row.themes.includes('b')?2:3,done=()=>S.day===today();
     const run=this.run=new Run(b,row,{hold:true,turn:x=>{if(run.i===1)g.lead=`<b>${T.h.day}${dot()}</b> ${T.h.dayTurn(run.me==='w',mate)}`;g.turn(x)},right:(x,f)=>g.right(x,f),step:()=>m(g.good,'ok'),wrong:(s,n,x,f)=>g.wrong(x,f),
       end:()=>{S.day=today();save();g.ended=true;m(`${run.gave?'':g.good}<p>${bl(T.h.dayEnd)}</p>`,'ok');if(!run.gave)Flow.win(b,2)}});
-    const g=this.g=new Guide({run,b,say:m,tag:'h'});g.box=()=>$('#h-msg');
+    const g=this.g=new Guide({run,b,say:m,tag:'h'});g.lazy=true;g.box=()=>$('#h-msg');
     if(done()){run.i=0;b.set(row.fen,{anim:false});run.go(300).then(()=>{if(!this.off)m(bl(T.h.dayDone),'ok')})}else run.go(900)},
   prog(s){const all=[...s.ex,...s.op],n=all.filter(exDone).length,w=Object.entries(S.wins).some(([l,c])=>+l>=s.bot&&c);
     return{t:S.pn?clamp((S.pr-s.r[0]+100)/(s.r[1]-s.r[0]+100),0,1):0,n,all:all.length,w,ok:S.pr>=s.r[1]&&n===all.length&&w}},
@@ -64,7 +64,7 @@ function route(){
   else if(known){active=Ex;sec='exercises';Ex.open(view,h)}
   else{active=Home;view.className='is-home';Home.render(view)}
   $$('.nav a').forEach(a=>a.dataset.s===sec&&sec?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  if(h)Camp.strip(h);Seo.set(h);chromeLang();Ref.add(h);Music.page(h);
+  if(h)Camp.strip(h);Seo.set(h);chromeLang();Ref.add(h);Music.page(h);Owl.page();
   if(window.hit)hit(active===Home?'home':h,sec||'home');
   fillAds();if(spot&&!h)$('#'+spot).scrollIntoView();else scrollTo(0,0);
 }
@@ -77,7 +77,7 @@ function chrome(){$$('.nav a').forEach(a=>{const i=['trainer','tasks','exercises
 function chromeLang(){if(PATHS)$$('a[data-k]').forEach(a=>{if(!a.dataset.lang)a.setAttribute('href',urlOf(a.dataset.k))});$$('#lang [data-lang],#foot-l [data-lang]').forEach(a=>a.setAttribute('href',PATHS?urlOf(nav.here||'',a.dataset.lang):'#'+(nav.here||'')));
   const own=$(`#lang [data-lang=${S.lang}]`);$('#lang-btn').setAttribute('aria-label',`${T.langs}: ${$('span',own).textContent}`);$('#lang-now').textContent=S.lang.toUpperCase();$$('#lang [data-lang],#foot-l [data-lang]').forEach(b=>b.dataset.lang===S.lang?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}
 // Карта сайта в подвале
-function footNav(){const G=[[0,['trainer','openings','middlegame','endgame','kpk']],[1,['tasks','special','theme-e','theme-f','theme-a']],[2,['exercises','l-rook','l-castle','l-mate','m-q']],[5,['campaigns','c-baghdad','c-renaissance','c-romantic','c-coldwar']],[3,['masters','duels','d-tal','d-napoleon','d-caesar']],[4,['history','hi-men','hi-champ','hi-grain','hi-elo']]];$('#foot-n').innerHTML=G.map(([i,L])=>`<ul>${L.map((k,j)=>`<li><a href="#${k}">${j?titleOf(k):`<b>${T.nav[i]||T.cp.t}</b>`}</a></li>`).join('')}</ul>`).join('')}
+function footNav(){const G=[[0,['trainer','openings','middlegame','endgame','kpk']],[1,['tasks','special','theme-e','theme-f','theme-a']],[2,['exercises','l-rook','l-castle','l-mate','m-q']],[5,['campaigns','c-baghdad','c-renaissance','c-romantic','c-coldwar']],[3,['masters','duels','phil','d-tal','d-napoleon']],[4,['history','hi-men','hi-champ','hi-grain','hi-elo']]];$('#foot-n').innerHTML=G.map(([i,L])=>`<ul>${L.map((k,j)=>`<li><a href="#${k}">${j?titleOf(k):`<b>${T.nav[i]||T.cp.t}</b>`}</a></li>`).join('')}</ul>`).join('')}
 // Выбор языка: своё меню, как на сайте Ehre und Treue
 {const box=$('#lang'),bt=$('#lang-btn'),ls=$('#lang-list'),it=$$('[data-lang]',ls);
   const open=(on,back)=>{ls.hidden=!on;box.classList.toggle('open',on);bt.setAttribute('aria-expanded',on);if(!on&&back)bt.focus({preventScroll:true})};
@@ -90,5 +90,7 @@ function footNav(){const G=[[0,['trainer','openings','middlegame','endgame','kpk
   addEventListener('pointerdown',e=>{if(!ls.hidden&&!box.contains(e.target))open(false)});box.addEventListener('focusout',e=>{if(e.relatedTarget&&!box.contains(e.relatedTarget))open(false)})}
 // Язык при первом входе берётся из браузера
 const guess=()=>{for(const x of navigator.languages||[]){const l=x.slice(0,2).toLowerCase();if(LANGS.includes(l))return l;if(['uk','be','kk'].includes(l))return 'ru'}return 'en'};
+// Хранилище на устройстве: со второго раза сайт открывается сразу, а без сети работает то, что уже открывали
+const device=()=>{if(!PATHS||window.SNAP||navigator.webdriver||!('serviceWorker' in navigator)||!isSecureContext)return;const go=()=>navigator.serviceWorker.register(ROOT+'sw.js').then(()=>navigator.serviceWorker.ready).then(r=>{const L=performance.getEntriesByType('resource').map(e=>e.name).filter(n=>n.startsWith(location.origin+'/'));r.active.postMessage({add:[location.origin+location.pathname,...new Set(L)]})}).catch(()=>{});setTimeout(()=>window.requestIdleCallback?requestIdleCallback(go,{timeout:6e3}):go(),2500)};
 window.LANG=window.LANG||{};useSkin(S.set.skin);
-getLang(langHere()||(LANGS.includes(S.lang)?S.lang:guess())).then(()=>{chrome();route();Flow.enter();Music.init();document.documentElement.classList.remove('wait-lang')},()=>{document.documentElement.classList.remove('wait-lang');view.innerHTML='<p class="msg" style="padding:2rem 16px">History Chess could not load. Check your connection and reload the page.</p>'});
+getLang(langHere()||(LANGS.includes(S.lang)?S.lang:guess())).then(()=>{chrome();route();Flow.enter();Music.init();Owl.init();device();document.documentElement.classList.remove('wait-lang')},()=>{document.documentElement.classList.remove('wait-lang');view.innerHTML='<p class="msg" style="padding:2rem 16px">History Chess could not load. Check your connection and reload the page.</p>'});

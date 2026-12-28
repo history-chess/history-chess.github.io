@@ -37,6 +37,7 @@ T=re.sub(r'<link rel="stylesheet"[^>]*>\n?','',T);T=re.sub(r'<script src=[^>]*><
 T=T.replace('</body>','@@END@@</body>') if '</body>' in T else T+'@@END@@'
 HEAD=f'''<link rel="icon" href="/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="/icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#1A1611">
 <link rel="stylesheet" href="/css/app.css?v={h('css/app.css')}">
 <script>window.ROOT='/';window.PATHS=1;window.FV={FV}</script>
@@ -46,6 +47,9 @@ SCR=f'''<script defer src="/ads.js?v={h('ads.js')}"></script>
 <!-- Счётчик посещений: Cloudflare Web Analytics -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token":"934d8a75c13848fd820594295ddda074"}}'></script>
 '''
+# шрифты первого экрана запрашиваются сразу, чтобы текст не перерисовывался
+FONT={'ru':['ebg-cyrillic','cg7-cyrillic','cg6-cyrillic','uni-latin'],'hi':['tiro-hi','uni-latin'],'zh':['uni-latin']}
+fonts=lambda l:''.join(f'<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/{f}.woff2?v={h("fonts/"+f+".woff2")}">\n' for f in FONT.get(l,['ebg-latin','cg7-latin','cg6-latin','uni-latin']))
 esc=lambda s:s.replace('&','&amp;').replace('"','&quot;').replace('<','&lt;')
 def page(l,k,q,root=False):
     u=lambda x:B+(f'/{x}/'+(SL[k]+'/' if k else ''))
@@ -63,8 +67,7 @@ def page(l,k,q,root=False):
 <meta property="og:image" content="{B}/{'share-'+l+'.png' if os.path.exists(R+'/share-'+l+'.png') else 'share.png'}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld(l,k,q,own),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')}</script>
-<link rel="preload" as="script" href="/lang/{l}.js?v={h(f'lang/{l}.js')}">
-'''+HEAD
+{fonts(l)}'''+HEAD+f'<link rel="preload" as="script" fetchpriority="low" href="/lang/{l}.js?v={h(f"lang/{l}.js")}">\n'
     if root:m+=f"<script>try{{var s=JSON.parse(localStorage['caissa-1']||'{{}}').lang,g=s||(navigator.language||'en').slice(0,2);if(g!=='en'){{var c=document.documentElement.classList;c.add('wait-lang');setTimeout(function(){{c.remove('wait-lang')}},3500)}}}}catch(e){{}}</script>\n"
     s=s.replace('</head>',m+'</head>',1)
     s=re.sub(r'<header class="site-head">.*?</header>',lambda _:q['head'],s,count=1,flags=re.S);s=re.sub(r'<main id="view"[^>]*></main>',lambda _:f'<main id="view" tabindex="-1" class="{q["cls"]}">{q["view"]}</main>',s,count=1)

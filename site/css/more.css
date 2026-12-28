@@ -65,3 +65,9 @@
 .steps .alt{display:block;font-style:normal;color:var(--muted);margin-top:.25rem}
 .msg.ok .gd:first-child>p:first-child>b:first-child{color:var(--ok)}
 .hero .msg.ok .gd p.wy b:first-child,.hero .msg.ok .op b,.hero .msg.bad p+p b:first-child{color:inherit}.hero .msg .wy{color:inherit}.hero .vars button{background:transparent;color:var(--night-ink);border-color:color-mix(in srgb,var(--night-ink) 35%,transparent)}
+/* Три раздела дуэлей: на узком экране подписи переносятся */
+@media (max-width:640px){.subs.three a{flex:1 1 0;white-space:normal;text-align:center;font-size:1rem;line-height:1.1;padding:.3rem .25rem}}
+/* Настоящие цитаты списком */
+.who-q blockquote{margin:.8rem 0 0;padding-left:.8rem;border-left:2px solid var(--gold);font:italic 500 1.12rem/1.35 var(--display)}.who-q cite{display:block;margin:.15rem 0 0 .9rem;font-style:normal;font-size:.9rem;color:var(--muted)}.who-q div{padding-bottom:.5rem}
+.tk-b{display:inline-flex;align-items:center;gap:.45rem;min-height:40px;margin:.15rem 0 -.45rem;padding:0 .2rem 0 0;border:0;background:none;color:var(--muted);font:500 1.02rem/1 var(--serif);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.22em;cursor:pointer}.tk-b svg{width:19px;height:17px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linejoin:round}.tk-b:hover{color:var(--ink);text-decoration-color:var(--gold)}
+@media (pointer:coarse){.tk-b{min-height:44px}}

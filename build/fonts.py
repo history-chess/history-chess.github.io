@@ -23,18 +23,25 @@ for sub in ('latin-ext','greek'):
     t=TTFont(N+f'@fontsource-variable/eb-garamond/files/eb-garamond-{sub}-wght-normal.woff2');o=subset.Options();o.flavor='woff2';u=subset.Subsetter(o);u.populate(unicodes=[ord(c) for c in set(open('/home/claude/site/data/hands.js',encoding='utf8').read()+''.join(open(f,encoding='utf8').read() for f in glob.glob('/home/claude/site/lang/*.js'))) if ord(c)>255]);u.subset(t);t.flavor='woff2';t.save(O+f'ebg-{sub}.woff2');face('EB Garamond','400 800','normal',f'ebg-{sub}.woff2',R[sub])
 shutil.copy(N+'@fontsource/tiro-devanagari-hindi/files/tiro-devanagari-hindi-devanagari-400-normal.woff2',O+'tiro-hi.woff2')
 face('Tiro Devanagari Hindi','400','normal','tiro-hi.woff2','U+0900-097F,U+0964-0965,U+200C-200D,U+20B9,U+25CC')
-used=set(c for c in open('/home/claude/site/lang/zh.js',encoding='utf8').read()+open('/home/claude/site/js/home.js').read()+open('/home/claude/site/js/banners.js',encoding='utf8').read()+open('/home/claude/site/index.html').read() if ord(c)>0x2E7F)
-print('китайских знаков',len(used))
-for w in ('400','700'):
+rz=lambda *F:set(c for f in F for c in open(f,encoding='utf8').read() if ord(c)>0x2E7F)
+L='/home/claude/site/lang/';used=rz(L+'zh.js','/home/claude/site/js/home.js','/home/claude/site/js/banners.js','/home/claude/site/index.html')
+# знаки, которые есть только в репликах и ответах помощника, лежат отдельно и грузятся вместе с ними
+more=rz(L+'lines-zh.js',L+'help-zh.js')-used
+print('китайских знаков',len(used),'и',len(more))
+def cut(used,w,out,ur):
     parts=[]
     for f in sorted(glob.glob(N+f'@fontsource/noto-serif-sc/files/noto-serif-sc-[0-9]*-{w}-normal.woff2')+glob.glob(N+f'@fontsource/noto-serif-sc/files/noto-serif-sc-chinese-simplified-{w}-normal.woff2')):
         t=TTFont(f);have=used&set(map(chr,t.getBestCmap()));have-=set().union(*[p[1] for p in parts]) if parts else set()
         if not have: continue
         o=subset.Options();o.layout_features=[];o.hinting=False;o.notdef_outline=True;o.drop_tables+=['GSUB','GPOS','GDEF','BASE','vhea','vmtx','VORG'];s=subset.Subsetter(o);s.populate(unicodes=[ord(c) for c in have]);s.subset(t);t.flavor=None
         n=f'/tmp/nsc-{w}-{len(parts)}.ttf';t.save(n);parts.append((n,have))
-    got=set().union(*[p[1] for p in parts]);print(w,'частей',len(parts),'нет знаков',''.join(used-got))
-    m=Merger().merge([p[0] for p in parts]) if len(parts)>1 else TTFont(parts[0][0]);m.flavor='woff2';m.save(O+f'nsc-{w}.woff2')
-    face('Noto Serif SC',w,'normal',f'nsc-{w}.woff2','U+2E80-9FFF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF')
+    got=set().union(*[p[1] for p in parts]);print(out,'частей',len(parts),'нет знаков',''.join(used-got))
+    m=Merger().merge([p[0] for p in parts]) if len(parts)>1 else TTFont(parts[0][0]);m.flavor='woff2';m.save(O+out)
+    face('Noto Serif SC',w,'normal',out,ur)
+for w in ('400','700'):
+    cut(used,w,f'nsc-{w}.woff2','U+2E80-9FFF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF')
+    # более поздняя запись с точным списком знаков перекрывает общую
+    if more:cut(more,w,f'nsc2-{w}.woff2',','.join(f'U+{ord(c):X}' for c in sorted(more)))
 # названия языков в меню: только нужные знаки
 import glob as _g
 for src,txt,out,ur in ((N+'@fontsource/tiro-devanagari-hindi/files/tiro-devanagari-hindi-devanagari-400-normal.woff2','हिन्दी','ln-hi.woff2','U+0900-097F'),(O+'nsc-400.woff2','中文','ln-zh.woff2','U+4E2D,U+6587')):

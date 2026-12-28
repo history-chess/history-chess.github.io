@@ -35,7 +35,7 @@ const Era={
     root.innerHTML=`<article class="cat era"><div class="era-top"><div><p class="crumb"><a href="#exercises">${T.nav[2]}</a></p><h1>${t.t}</h1><p class="era-y">${t.y}</p><p class="lede">${t.l}</p></div><div class="era-b" ${eraSkin(e)}>${diagram(VARS[e.id].fen,true,xq)}</div></div>
       <h2>${T.lesUi.hist}</h2><dl class="tl">${t.tl.map(([d,x])=>`<div><dt>${d}</dt><dd>${x}</dd></div>`).join('')}</dl>
       <h2>${T.lesUi.go}</h2><ul class="cards">${card(e.les,L.steps[0].f,true,xq,T.lesUi.les)}${card(e.play,VARS[e.id].fen,true,xq,T.lesUi.play)}${e.gm.map(id=>{const g=GAMES.find(g=>g.id===id);return card(id,fin(g),g.side==='w',false,T.gm[id][1])}).join('')}</ul>
-      <h2>${T.du.era}</h2>${duelCards(DUELS.filter(d=>d.e===e.id))}
+      <h2>${T.du.era}</h2>${duelCards([...DUELS,...PHIL].filter(d=>d.e===e.id))}
       ${e.op.length?`<h2>${T.lesUi.ops}</h2><p class="lede">${t.op}</p><div class="filters">${e.op.map(o=>`<a class="chip" href="#${o}">${exTitle(o)}</a>`).join('')}</div>`:''}
       ${adBox('exercises')}</article>`},
 
