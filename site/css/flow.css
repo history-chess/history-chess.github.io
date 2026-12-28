@@ -1,50 +1,303 @@
 /* Переходы между страницами */
-::view-transition{background:var(--bg)}
-.site-head{view-transition-name:head}
-::view-transition-group(head){animation-duration:0s;z-index:5}
-::view-transition-old(head){display:none}::view-transition-new(head){animation:none}
-::view-transition-old(root){animation:pg-out .17s ease-in both}
-::view-transition-new(root){animation:pg-in .46s cubic-bezier(.2,.75,.2,1) .06s both}
-::view-transition-group(foe){animation-duration:.55s;animation-timing-function:cubic-bezier(.3,.7,.2,1);z-index:4}
-@keyframes pg-out{to{opacity:0;transform:translateY(-12px)}}
-@keyframes pg-in{from{opacity:0;transform:translateY(26px)}}
+::view-transition {
+  background: var(--bg);
+}
+.site-head {
+  view-transition-name: head;
+}
+::view-transition-group(head) {
+  animation-duration: 0s;
+  z-index: 5;
+}
+::view-transition-old(head) {
+  display: none;
+}
+::view-transition-new(head) {
+  animation: none;
+}
+::view-transition-old(root) {
+  animation: pg-out 0.17s ease-in both;
+}
+::view-transition-new(root) {
+  animation: pg-in 0.46s cubic-bezier(0.2, 0.75, 0.2, 1) 0.06s both;
+}
+::view-transition-group(foe) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+  z-index: 4;
+}
+@keyframes pg-out {
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+@keyframes pg-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
 /* доска: взятие, вспышка */
-.pc.gone{pointer-events:none;z-index:0}
-.spk{position:absolute;aspect-ratio:1;translate:-50% -50%;pointer-events:none;z-index:4}
-.spk>i{position:absolute;inset:4%;border:3px solid #e6d3a5;border-radius:50%;animation:spk-r .6s cubic-bezier(.15,.7,.3,1) both}
-.spk>b{position:absolute;left:50%;top:50%;width:34%;height:3px;margin-top:-1.5px;border-radius:2px;background:linear-gradient(90deg,transparent,#f0dca6);transform-origin:0 50%;transform:rotate(var(--a));animation:spk-l .65s ease-out both}
-@keyframes spk-r{from{opacity:1;scale:.35}to{opacity:0;scale:1.35}}
-@keyframes spk-l{from{opacity:0;transform:rotate(var(--a)) translateX(20%) scaleX(.2)}35%{opacity:1}to{opacity:0;transform:rotate(var(--a)) translateX(165%) scaleX(.7)}}
+.pc.gone {
+  pointer-events: none;
+  z-index: 0;
+}
+.spk {
+  position: absolute;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+  z-index: 4;
+}
+.spk > i {
+  position: absolute;
+  inset: 4%;
+  border: 3px solid #e6d3a5;
+  border-radius: 50%;
+  animation: spk-r 0.6s cubic-bezier(0.15, 0.7, 0.3, 1) both;
+}
+.spk > b {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34%;
+  height: 3px;
+  margin-top: -1.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #f0dca6);
+  transform-origin: 0 50%;
+  transform: rotate(var(--a));
+  animation: spk-l 0.65s ease-out both;
+}
+@keyframes spk-r {
+  from {
+    opacity: 1;
+    scale: 0.35;
+  }
+  to {
+    opacity: 0;
+    scale: 1.35;
+  }
+}
+@keyframes spk-l {
+  from {
+    opacity: 0;
+    transform: rotate(var(--a)) translateX(20%) scaleX(0.2);
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: rotate(var(--a)) translateX(165%) scaleX(0.7);
+  }
+}
 /* победа */
-.vic{position:absolute;inset:0;z-index:6;pointer-events:none;display:grid;place-items:center;overflow:hidden}
-.vic.v3{background:radial-gradient(circle,rgba(28,20,10,.74) 0 34%,rgba(28,20,10,.36) 58%,transparent 78%);animation:vic 3s ease both}
-.vic.v2{background:radial-gradient(circle,rgba(28,20,10,.42) 0 30%,transparent 66%);animation:vic 2s ease both}
-@keyframes vic{0%{opacity:0}9%,80%{opacity:1}100%{opacity:0}}
-.vic svg{position:absolute;inset:9%;width:82%;height:82%;overflow:visible;filter:drop-shadow(0 2px 3px rgba(20,12,4,.5))}
-.vic.v2 svg{inset:22%;width:56%;height:56%}
-.vic .st{fill:none;stroke:url(#lg);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:st .75s ease-out .05s forwards}
-@keyframes st{to{stroke-dashoffset:0}}
-.vic .lf{fill:url(#lg);stroke:#7a5c28;stroke-width:.25;scale:0;animation:lf .5s cubic-bezier(.2,1.5,.4,1) var(--d) forwards}
-@keyframes lf{to{scale:1}}
-.vt{position:relative;text-align:center;color:#f0dca6}.vt b{display:block;max-width:58cqw;font:700 clamp(1.5rem,10.5cqw,3.6rem)/1.05 var(--display);text-shadow:0 2px 8px rgba(10,6,2,.7);overflow-wrap:break-word;animation:vt .6s cubic-bezier(.2,1.2,.3,1) .3s both}
-@keyframes vt{from{opacity:0;transform:scale(.72)}}
-.vt p{display:flex;justify-content:center;gap:1.2cqw;margin-top:1cqw}.vt i{font:normal 10cqw/1 var(--serif);color:rgba(240,220,166,.22)}
-.vt i.on{color:#ecd8a2;text-shadow:0 0 14px rgba(236,216,162,.55);animation:star .55s cubic-bezier(.2,1.3,.4,1) var(--d) both}
-@keyframes star{from{opacity:0;transform:translateY(-140%) rotate(-160deg) scale(2.4)}}
-.vic u{position:absolute;left:50%;top:50%;width:1.9cqw;height:1.9cqw;background:#e3cc97;rotate:45deg;scale:var(--s);animation:bit 1.5s cubic-bezier(.12,.72,.35,1) var(--d) both}
-.vic u.l{width:3.4cqw;height:1.7cqw;border-radius:100% 0;background:linear-gradient(120deg,#f0dca6,#a9874a)}
-.vic.v3 u{animation-duration:2.3s}
-@keyframes bit{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}12%{opacity:1}65%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r))}}
+.vic {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.vic.v3 {
+  background: radial-gradient(circle, rgba(28, 20, 10, 0.74) 0 34%, rgba(28, 20, 10, 0.36) 58%, transparent 78%);
+  animation: vic 3s ease both;
+}
+.vic.v2 {
+  background: radial-gradient(circle, rgba(28, 20, 10, 0.42) 0 30%, transparent 66%);
+  animation: vic 2s ease both;
+}
+@keyframes vic {
+  0% {
+    opacity: 0;
+  }
+  9%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.vic svg {
+  position: absolute;
+  inset: 9%;
+  width: 82%;
+  height: 82%;
+  overflow: visible;
+  filter: drop-shadow(0 2px 3px rgba(20, 12, 4, 0.5));
+}
+.vic.v2 svg {
+  inset: 22%;
+  width: 56%;
+  height: 56%;
+}
+.vic .st {
+  fill: none;
+  stroke: url(#lg);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: st 0.75s ease-out 0.05s forwards;
+}
+@keyframes st {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.vic .lf {
+  fill: url(#lg);
+  stroke: #7a5c28;
+  stroke-width: 0.25;
+  scale: 0;
+  animation: lf 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) var(--d) forwards;
+}
+@keyframes lf {
+  to {
+    scale: 1;
+  }
+}
+.vt {
+  position: relative;
+  text-align: center;
+  color: #f0dca6;
+}
+.vt b {
+  display: block;
+  max-width: 58cqw;
+  font: 700 clamp(1.5rem, 10.5cqw, 3.6rem)/1.05 var(--display);
+  text-shadow: 0 2px 8px rgba(10, 6, 2, 0.7);
+  overflow-wrap: break-word;
+  animation: vt 0.6s cubic-bezier(0.2, 1.2, 0.3, 1) 0.3s both;
+}
+@keyframes vt {
+  from {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+}
+.vt p {
+  display: flex;
+  justify-content: center;
+  gap: 1.2cqw;
+  margin-top: 1cqw;
+}
+.vt i {
+  font: normal 10cqw/1 var(--serif);
+  color: rgba(240, 220, 166, 0.22);
+}
+.vt i.on {
+  color: #ecd8a2;
+  text-shadow: 0 0 14px rgba(236, 216, 162, 0.55);
+  animation: star 0.55s cubic-bezier(0.2, 1.3, 0.4, 1) var(--d) both;
+}
+@keyframes star {
+  from {
+    opacity: 0;
+    transform: translateY(-140%) rotate(-160deg) scale(2.4);
+  }
+}
+.vic u {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.9cqw;
+  height: 1.9cqw;
+  background: #e3cc97;
+  rotate: 45deg;
+  scale: var(--s);
+  animation: bit 1.5s cubic-bezier(0.12, 0.72, 0.35, 1) var(--d) both;
+}
+.vic u.l {
+  width: 3.4cqw;
+  height: 1.7cqw;
+  border-radius: 100% 0;
+  background: linear-gradient(120deg, #f0dca6, #a9874a);
+}
+.vic.v3 u {
+  animation-duration: 2.3s;
+}
+@keyframes bit {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  12% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--r));
+  }
+}
 /* автопереход */
-.btn-gold{position:relative}
-.btn.tick{overflow:hidden;isolation:isolate}
-.btn.tick::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:#3a2a0d;transform-origin:0 50%;animation:tick var(--t) linear both}
-@keyframes tick{from{transform:scaleX(0)}}
-.stay{min-height:46px;padding:.3rem .5rem;border:0;background:none;color:var(--muted);font:600 1.06rem/1.15 var(--display);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:.2em;cursor:pointer}
+.btn-gold {
+  position: relative;
+}
+.btn.tick {
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn.tick::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: #3a2a0d;
+  transform-origin: 0 50%;
+  animation: tick var(--t) linear both;
+}
+@keyframes tick {
+  from {
+    transform: scaleX(0);
+  }
+}
+.stay {
+  min-height: 46px;
+  padding: 0.3rem 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 600 1.06rem/1.15 var(--display);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
 /* дорога кампаний */
-.road::before,.stg::before{transform-origin:50% 0;animation:grow 1.5s cubic-bezier(.3,.6,.2,1) both}
-@keyframes grow{from{transform:scaleY(0)}}
-.nd.here{animation:here 2.6s ease-in-out infinite}
-@keyframes here{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--gold) 9%,transparent)}}
-.foe>*{animation:none}
-@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+.road::before,
+.stg::before {
+  transform-origin: 50% 0;
+  animation: grow 1.5s cubic-bezier(0.3, 0.6, 0.2, 1) both;
+}
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+.nd.here {
+  animation: here 2.6s ease-in-out infinite;
+}
+@keyframes here {
+  50% {
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--gold) 9%, transparent);
+  }
+}
+.foe > * {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

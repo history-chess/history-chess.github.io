@@ -23,13 +23,15 @@ p=f'{R}/css/fonts.css';wr(p,re.sub(r'\.\./fonts/([\w-]+\.woff2)',lambda m:f'../f
 # 2. один скрипт и одни стили вместо тридцати файлов; ads.js остаётся отдельным, его правят руками
 esb=lambda a,ext:subprocess.run([f'{HERE}/node_modules/.bin/esbuild',f'--loader={ext}','--minify-whitespace','--minify-syntax','--charset=utf8'],input=a,capture_output=True,text=True,check=True).stdout
 app=[f for f in JS if f!='ads.js'];wr(f'{R}/js/app.js',''.join(esb(rd(f'{R}/{f}'),'js').rstrip().rstrip(';')+';\n' for f in app));wr(f'{R}/css/app.css',esb('\n'.join(rd(f'{R}/{f}') for f in CSS),'css'))
+wr(f'{R}/js/film.js',esb(rd(f'{R}/js/film.js'),'js'))  # мультики: отдельный файл, грузится по нажатию
 subprocess.run(['node','--check',f'{R}/js/app.js'],check=True)
+HIDE={'profile'}  # страница нужна посетителю, а не поиску
 for f in app:
-    if f!='js/variants.js' and not f.startswith('lib/'):os.remove(f'{R}/{f}')
+    if f not in('js/variants.js','js/film.js') and not f.startswith('lib/'):os.remove(f'{R}/{f}')
 for f in CSS:os.remove(f'{R}/{f}')
 for f in os.listdir(f'{R}/css'):
     if f!='app.css':wr(f'{R}/css/{f}',esb(rd(f'{R}/css/{f}'),'css'))
-D=[f'{d}/{f}' for d in('lang','data','css') for f in sorted(os.listdir(f'{R}/{d}')) if f!='app.css']+['js/variants.js']
+D=[f'{d}/{f}' for d in('lang','data','css') for f in sorted(os.listdir(f'{R}/{d}')) if f!='app.css']+['js/variants.js','js/film.js']
 FV=json.dumps({f:h(f) for f in D},separators=(',',':'))
 V=h('js/app.js')+h('css/app.css')+hashlib.sha256(FV.encode()).hexdigest()[:4]
 # 3. шаблон
@@ -51,6 +53,9 @@ SCR=f'''<script defer src="/ads.js?v={h('ads.js')}"></script>
 FONT={'ru':['ebg-cyrillic','cg7-cyrillic','cg6-cyrillic','uni-latin'],'hi':['tiro-hi','uni-latin'],'zh':['uni-latin']}
 fonts=lambda l:''.join(f'<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/{f}.woff2?v={h("fonts/"+f+".woff2")}">\n' for f in FONT.get(l,['ebg-latin','cg7-latin','cg6-latin','uni-latin']))
 esc=lambda s:s.replace('&','&amp;').replace('"','&quot;').replace('<','&lt;')
+NL='\n'
+# картинка для ссылки: у кампаний и рукописи своя, у остальных страниц общая на язык
+ogi=lambda l,k:f'img/film/og-{k[2:]}.jpg' if os.path.exists(f'{R}/img/film/og-{k[2:]}.jpg') and k[:2]=='c-' else 'img/ms/og.jpg' if k=='alfonso' or k.startswith('cl-ms') else 'share-'+l+'.png' if os.path.exists(R+'/share-'+l+'.png') else 'share.png'
 def page(l,k,q,root=False):
     u=lambda x:B+(f'/{x}/'+(SL[k]+'/' if k else ''))
     own=B+'/' if root else u(l);alt=''.join(f'<link rel="alternate" hreflang="{HL.get(x,x)}" href="{u(x)}">\n' for x in L)+f'<link rel="alternate" hreflang="x-default" href="{u("en") if k else B+"/"}">\n'
@@ -63,8 +68,8 @@ def page(l,k,q,root=False):
 <meta property="og:title" content="{esc(q["t"])}">
 <meta property="og:description" content="{esc(q["d"])}">
 <meta property="og:url" content="{own}">
-<meta property="og:locale" content="{OG[l]}">
-<meta property="og:image" content="{B}/{'share-'+l+'.png' if os.path.exists(R+'/share-'+l+'.png') else 'share.png'}">
+<meta property="og:locale" content="{OG[l]}">{NL+'<meta name="robots" content="noindex">' if k in HIDE else ''}
+<meta property="og:image" content="{B}/{ogi(l,k)}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld(l,k,q,own),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')}</script>
 {fonts(l)}'''+HEAD+f'<link rel="preload" as="script" fetchpriority="low" href="/lang/{l}.js?v={h(f"lang/{l}.js")}">\n'
@@ -113,10 +118,10 @@ lm=f'{R}/tools/lastmod.json';LM=json.load(open(lm)) if os.path.exists(lm) else {
 for (l,k),q in OUT.items():
     s=page(l,k,q);wr(f'{R}/{l}/'+(SL[k]+'/' if k else '')+'index.html',s);size+=len(s.encode())
     a=f'/{l}/'+(SL[k]+'/' if k else '');z=hashlib.sha256((q['t']+q['d']+re.sub(r'<[^>]+>','',q['view'])).encode()).hexdigest()[:12]
-    if LM.get(a,['',''])[0]!=z:LM[a]=[z,today];new+=1
+    if k not in HIDE and LM.get(a,['',''])[0]!=z:LM[a]=[z,today];new+=1
 if ('en','') in OUT:wr(f'{R}/index.html',page('en','',OUT['en',''],True));LM['/']=[LM['/en/'][0],LM['/en/'][1]]
 if not only:
-    live={f'/{l}/'+(SL[k]+'/' if k else '') for l in L for k in KK}|{'/'};LM={k:v for k,v in LM.items() if k in live}
+    live={f'/{l}/'+(SL[k]+'/' if k else '') for l in L for k in KK if k not in HIDE}|{'/'};LM={k:v for k,v in LM.items() if k in live}
 wr(lm,json.dumps(LM,indent=0,sort_keys=True))
 u=lambda l,k:f'/{l}/'+(SL[k]+'/' if k else '')
 for l in L:

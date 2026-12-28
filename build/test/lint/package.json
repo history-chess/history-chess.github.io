@@ -1,0 +1,1 @@
+{"private":true,"type":"module","scripts":{"lint":"node lint.mjs","format":"prettier --config prettierrc.json --write ../../../site/js/*.js ../../../site/css/site.css"},"devDependencies":{"eslint":"^9","globals":"^17","prettier":"^3"}}

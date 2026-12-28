@@ -318,7 +318,7 @@ ev:{1997:'Deep Blue gewinnt einen Wettkampf gegen Kasparow.',2006:'Das Programm 
 };Object.assign(L.ex,X.ex3);Object.assign(L.exg,X.exg3);Object.assign(L.gm,X.gm3);Object.assign(L,X)}
 //@/more
 //@why
-{Object.assign(window.LANG.de,{
+{const l0=Q=>Q[0].charAt(0).toLowerCase()+Q[0].slice(1);Object.assign(window.LANG.de,{
 why:{h:'Wozu das gut ist',plan:['Was Weiß will','Was Schwarz will','Der Haken'],planT:'Worum es hier geht',next:'Was man als Nächstes spielt',idea:'Die Idee',steps:'Zug für Zug',tapStep:'Tippen Sie auf einen Zug, dann zeigt ihn das Brett.',not:s=>`Warum nicht ${s}?`,tipT:'So sehen Sie es selbst',
 sac:n=>`Ein Opfer. Nimmt der Gegner an, entscheidet ${n}.`,sac0:'Ein Opfer, und es kommt mit Zinsen zurück.',res:g=>`Am Ende haben Sie ${g} gewonnen.`,resM:'Und das ist matt.',resD:'Die Stellung ist gerettet.',weak:a=>`Der Zug verliert nicht, aber der Moment ist vorbei: Der Gegner kommt noch zu ${a}.`,busy:'Ich schaue, was der Gegner antwortet…',
 none:'Ein ruhiger, nützlicher Zug, die Figur steht dort besser.',
@@ -419,7 +419,7 @@ why:{n:'Wozu dieser Zug?',d:'Ein Eröffnungszug ist gespielt. Raten Sie, wozu.',
 })}
 //@/why
 //@coach
-{const l0=Q=>Q[0].charAt(0).toLowerCase()+Q[0].slice(1),up=s=>s.charAt(0).toUpperCase()+s.slice(1);Object.assign(window.LANG.de,{
+{const l0=Q=>Q[0].charAt(0).toLowerCase()+Q[0].slice(1);Object.assign(window.LANG.de,{
 co:{sp:' ',resB:'Am Ende ist alles zurückgeholt.',qf:'die Dame für eine schwächere Figur',yes:s=>`${s}, richtig!`,no:s=>`${s} passt nicht.`,does:'Was dabei herauskommt:',fail:'Wo es hakt:',dir:'Tipp:',vars:'Probieren Sie einen dieser Züge.',pick:'Nur einer davon stimmt.',your:'Sie sind am Zug.',go:'Wie geht es weiter?',back:'Zug zurücknehmen',
 m1:(Q,s)=>`${Q[0]} auf ${s} gibt Schach.`,m2:'Zwei Figuren geben zugleich Schach, beide kann man nicht abwehren.',
 hold:[(Q,p,L)=>`${Q[0]} auf ${p} lässt den König nicht nach ${L.join(', ')}.`,(Q,p,L)=>`${Q[0]} auf ${p} bewacht ${L.join(', ')}.`],

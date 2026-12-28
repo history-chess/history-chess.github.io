@@ -1,18 +1,200 @@
 /* Разбор под доской, ссылки «Смотрите также», карта сайта в подвале */
-.ref{max-width:1240px;margin:0 auto;padding:1.4rem clamp(16px,4vw,40px) 2.4rem;display:grid;gap:2rem}
-.ref h2{font-size:clamp(1.5rem,3.4vw,2.1rem)}.ref h3{font-size:1.3rem;margin-top:1.2rem}
-.ref-b{border-top:1px solid var(--line);padding-top:1.6rem;display:grid;gap:.75rem;justify-items:start}.ref-b>*{max-width:46rem}.ref-b>.ref-x,.ref-b>details{width:100%}
-.ref-l{display:grid;gap:.5rem}.ref-l li{padding-left:.9rem;border-left:2px solid var(--line)}.ref-l b,.ref-u b{font:700 1.12em/1.2 var(--display)}
-.ref-u{display:grid;gap:.45rem}.ref-u li{padding-left:1.1rem;position:relative}.ref-u li::before{content:"";position:absolute;left:.1rem;top:.62em;width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
-.ref-m{font:600 1.12rem/1.5 var(--display);color:var(--gold-lo)}
-.ref details{border-bottom:1px solid var(--line)}.ref summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:700 1.2rem/1.2 var(--display);color:var(--gold-lo)}.ref summary::before{content:"+";width:1.3rem;font-weight:500}.ref details[open]>summary::before{content:"−"}.ref details>:not(summary){margin-bottom:.8rem}
-.ref-x{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr);gap:1.1rem;align-items:start;max-width:46rem;margin-top:.6rem}.ref-x h3{margin-top:0}
-.ref-t{border-collapse:collapse}.ref-t th,.ref-t td{padding:.4rem .9rem .4rem 0;border-bottom:1px solid var(--line);text-align:right;overflow-wrap:anywhere}.ref-t :is(th,td):first-child{text-align:left}.ref-t th{color:var(--muted);font-weight:500}
-.ref-n ul{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}.ref-n a{display:inline-flex;align-items:center;min-height:40px;padding:.2rem .95rem;border:1px solid var(--line);border-radius:999px;text-decoration:none;line-height:1.2}.ref-n a:hover{border-color:var(--gold)}
-.hist .ref{padding-inline:0}.hs h2 a{text-decoration:none}.hs h2 a:hover{text-decoration:underline;text-decoration-thickness:1px}
-.foot-n{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1.2rem 1.6rem;margin:1.1rem 0 1.3rem}.foot-n ul{display:grid;gap:.1rem;align-content:start}.foot-n a{display:inline-block;padding:.22rem 0;text-decoration:none}.foot-n a:hover{text-decoration:underline}.foot-n b{font:700 1.15rem/1.2 var(--display);color:var(--gold-hi)}
-.foot-l{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;margin-bottom:1rem}.foot-l a{padding:.3rem 0;text-decoration:none;border-bottom:1px solid transparent}.foot-l a[aria-current]{color:var(--gold-hi);border-color:var(--gold)}.foot-l a:hover{border-color:currentColor}.foot-l :lang(hi),.foot-l :lang(zh){font-family:"EB Garamond","Lang Names",Georgia,serif}
-@media (max-width:560px){.ref-x{grid-template-columns:minmax(0,1fr)}.ref-d{max-width:240px}}
+.ref {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 1.4rem clamp(16px, 4vw, 40px) 2.4rem;
+  display: grid;
+  gap: 2rem;
+}
+.ref h2 {
+  font-size: clamp(1.5rem, 3.4vw, 2.1rem);
+}
+.ref h3 {
+  font-size: 1.3rem;
+  margin-top: 1.2rem;
+}
+.ref-b {
+  border-top: 1px solid var(--line);
+  padding-top: 1.6rem;
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+.ref-b > * {
+  max-width: 46rem;
+}
+.ref-b > .ref-x,
+.ref-b > details {
+  width: 100%;
+}
+.ref-l {
+  display: grid;
+  gap: 0.5rem;
+}
+.ref-l li {
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--line);
+}
+.ref-l b,
+.ref-u b {
+  font: 700 1.12em/1.2 var(--display);
+}
+.ref-u {
+  display: grid;
+  gap: 0.45rem;
+}
+.ref-u li {
+  padding-left: 1.1rem;
+  position: relative;
+}
+.ref-u li::before {
+  content: '';
+  position: absolute;
+  left: 0.1rem;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+.ref-m {
+  font: 600 1.12rem/1.5 var(--display);
+  color: var(--gold-lo);
+}
+.ref details {
+  border-bottom: 1px solid var(--line);
+}
+.ref summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font: 700 1.2rem/1.2 var(--display);
+  color: var(--gold-lo);
+}
+.ref summary::before {
+  content: '+';
+  width: 1.3rem;
+  font-weight: 500;
+}
+.ref details[open] > summary::before {
+  content: '−';
+}
+.ref details > :not(summary) {
+  margin-bottom: 0.8rem;
+}
+.ref-x {
+  display: grid;
+  grid-template-columns: minmax(120px, 200px) minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: start;
+  max-width: 46rem;
+  margin-top: 0.6rem;
+}
+.ref-x h3 {
+  margin-top: 0;
+}
+.ref-t {
+  border-collapse: collapse;
+}
+.ref-t th,
+.ref-t td {
+  padding: 0.4rem 0.9rem 0.4rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.ref-t :is(th, td):first-child {
+  text-align: left;
+}
+.ref-t th {
+  color: var(--muted);
+  font-weight: 500;
+}
+.ref-n ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+.ref-n a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.2rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  text-decoration: none;
+  line-height: 1.2;
+}
+.ref-n a:hover {
+  border-color: var(--gold);
+}
+.hist .ref {
+  padding-inline: 0;
+}
+.hs h2 a {
+  text-decoration: none;
+}
+.hs h2 a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.foot-n {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1.2rem 1.6rem;
+  margin: 1.1rem 0 1.3rem;
+}
+.foot-n ul {
+  display: grid;
+  gap: 0.1rem;
+  align-content: start;
+}
+.foot-n a {
+  display: inline-block;
+  padding: 0.22rem 0;
+  text-decoration: none;
+}
+.foot-n a:hover {
+  text-decoration: underline;
+}
+.foot-n b {
+  font: 700 1.15rem/1.2 var(--display);
+  color: var(--gold-hi);
+}
+.foot-l {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.2rem;
+  margin-bottom: 1rem;
+}
+.foot-l a {
+  padding: 0.3rem 0;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.foot-l a[aria-current] {
+  color: var(--gold-hi);
+  border-color: var(--gold);
+}
+.foot-l a:hover {
+  border-color: currentColor;
+}
+.foot-l :lang(hi),
+.foot-l :lang(zh) {
+  font-family: 'EB Garamond', 'Lang Names', Georgia, serif;
+}
+@media (max-width: 560px) {
+  .ref-x {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ref-d {
+    max-width: 240px;
+  }
+}
 
 /* главная открылась не на языке посетителя: ждём перевод, чтобы текст не мигал */
-.wait-lang :is(#view,.nav,.foot){visibility:hidden}
+.wait-lang :is(#view, .nav, .foot) {
+  visibility: hidden;
+}
