@@ -1,14 +1,14 @@
 {
 "/": [
-"4a3f00aff8fa",
+"444ec2a0dfda",
 "2026-12-28"
 ],
 "/de/": [
-"bc6c93f3f5ea",
+"1959d93d0cba",
 "2026-12-28"
 ],
 "/de/board-vision/blindfold-calculation/": [
-"7294ce8e32bf",
+"b4534f793738",
 "2026-12-28"
 ],
 "/de/board-vision/coordinates/": [
@@ -16,11 +16,11 @@
 "2026-12-27"
 ],
 "/de/board-vision/every-check/": [
-"da39cabc97f0",
+"0739f71d6931",
 "2026-12-28"
 ],
 "/de/board-vision/knights-route/": [
-"15cadd00d0b9",
+"9304d7ba9525",
 "2026-12-28"
 ],
 "/de/board-vision/what-is-hanging/": [
@@ -28,16 +28,16 @@
 "2026-12-28"
 ],
 "/de/campaigns/": [
-"5fd8a14e3b07",
+"fce599aed808",
 "2026-12-28"
 ],
 "/de/campaigns/age-of-napoleon/": [
-"3748972dcd3c",
-"2026-12-27"
+"ac343a8780d2",
+"2026-12-28"
 ],
 "/de/campaigns/ancient-india/": [
-"7030317b8584",
-"2026-12-27"
+"204bad3b8278",
+"2026-12-28"
 ],
 "/de/campaigns/ancient-india/the-elephant-leaps/": [
 "becf4ae3e46b",
@@ -48,8 +48,8 @@
 "2026-12-27"
 ],
 "/de/campaigns/china/": [
-"69e112a66c92",
-"2026-12-27"
+"9181f2e8fb64",
+"2026-12-28"
 ],
 "/de/campaigns/china/cannon-and-general/": [
 "8613abae76a3",
@@ -60,36 +60,68 @@
 "2026-12-27"
 ],
 "/de/campaigns/cold-war/": [
-"673f614355ef",
-"2026-12-27"
+"e02d11a7069a",
+"2026-12-28"
 ],
 "/de/campaigns/golden-age/": [
-"c3c325554a3c",
-"2026-12-27"
+"5ee55b9711e7",
+"2026-12-28"
 ],
 "/de/campaigns/man-and-machine/": [
-"06df6d83d115",
-"2026-12-27"
+"734bd621ad56",
+"2026-12-28"
 ],
 "/de/campaigns/medieval-spain/": [
-"47303ec697b1",
-"2026-12-27"
+"e4d69dfdc2fb",
+"2026-12-28"
+],
+"/de/campaigns/medieval-spain/alfonso-dilaram-folio-38/": [
+"4783145fb8c2",
+"2026-12-28"
 ],
 "/de/campaigns/medieval-spain/alfonso-problem-64/": [
-"c2babe42c5ce",
-"2026-12-27"
+"1e4c05fad1c4",
+"2026-12-28"
+],
+"/de/campaigns/medieval-spain/alfonso-problem-folio-18/": [
+"038cfad523bc",
+"2026-12-28"
+],
+"/de/campaigns/medieval-spain/alfonso-problem-folio-22/": [
+"213fb30a9d80",
+"2026-12-28"
+],
+"/de/campaigns/medieval-spain/alfonso-problem-folio-32/": [
+"5dc0513d4cd5",
+"2026-12-28"
+],
+"/de/campaigns/medieval-spain/alfonso-problem-folio-40/": [
+"102aa2b3e5d9",
+"2026-12-28"
+],
+"/de/campaigns/medieval-spain/alfonso-problem-folio-41/": [
+"332b2f445df0",
+"2026-12-28"
+],
+"/de/campaigns/medieval-spain/alfonso-problem-folio-43/": [
+"3f3b6928ad2e",
+"2026-12-28"
+],
+"/de/campaigns/medieval-spain/alfonso-problem-folio-55/": [
+"33d178f9c05d",
+"2026-12-28"
 ],
 "/de/campaigns/medieval-spain/the-tower-gate/": [
-"07f0ad0de886",
-"2026-12-27"
+"8316b8ee9ffd",
+"2026-12-28"
 ],
 "/de/campaigns/medieval-spain/two-knights/": [
-"b8dad2d403f0",
-"2026-12-27"
+"20edb79687fd",
+"2026-12-28"
 ],
 "/de/campaigns/persia-and-baghdad/": [
-"94c706f47c68",
-"2026-12-27"
+"41c2b3fb1c20",
+"2026-12-28"
 ],
 "/de/campaigns/persia-and-baghdad/al-adli-sacrifice/": [
 "4d736692de9e",
@@ -112,20 +144,20 @@
 "2026-12-27"
 ],
 "/de/campaigns/renaissance/": [
-"e1309f698868",
-"2026-12-27"
+"490fb65ac30e",
+"2026-12-28"
 ],
 "/de/campaigns/romantic-chess/": [
-"3c42837bb01e",
-"2026-12-27"
+"a6dc429318bd",
+"2026-12-28"
 ],
 "/de/campaigns/school-of-philosophers/": [
-"46ecad8b4d6e",
+"89ef4133ef55",
 "2026-12-28"
 ],
 "/de/campaigns/vienna-coffeehouses/": [
-"4213337e5872",
-"2026-12-27"
+"348b7e36d2cf",
+"2026-12-28"
 ],
 "/de/checkmates/bishop-and-knight-mate/": [
 "4bd49f47a13d",
@@ -148,8 +180,8 @@
 "2026-12-27"
 ],
 "/de/elo-calculator/": [
-"67ce7f096214",
-"2026-12-27"
+"c552bbcc2ebb",
+"2026-12-28"
 ],
 "/de/endgame/": [
 "8a76c497b7c3",
@@ -180,8 +212,8 @@
 "2026-12-27"
 ],
 "/de/endgame/botvinnik-the-rescue/": [
-"449720603bb6",
-"2026-12-27"
+"63ce078c1e16",
+"2026-12-28"
 ],
 "/de/endgame/breakthrough/": [
 "1134b8c5c288",
@@ -328,27 +360,27 @@
 "2026-12-28"
 ],
 "/de/figures/akbar-the-great/": [
-"1d24c91e9d03",
+"22487e40518b",
 "2026-12-28"
 ],
 "/de/figures/al-adli/": [
-"5d363e49e0f3",
+"64d80fae8e1a",
 "2026-12-28"
 ],
 "/de/figures/alfonso-x-the-wise/": [
-"9f02b5532127",
+"e2bf105c6c08",
 "2026-12-28"
 ],
 "/de/figures/as-suli/": [
-"65b0403f8375",
+"0d00bfab2728",
 "2026-12-28"
 ],
 "/de/figures/benjamin-franklin/": [
-"9a76db09d56f",
+"5ecd8b7091ca",
 "2026-12-28"
 ],
 "/de/figures/charles-xii/": [
-"c08261daa41f",
+"4ac53579f3cf",
 "2026-12-28"
 ],
 "/de/figures/gioachino-greco/": [
@@ -356,7 +388,7 @@
 "2026-12-28"
 ],
 "/de/figures/harsha/": [
-"c8c50f6df595",
+"1f854ba8e581",
 "2026-12-28"
 ],
 "/de/figures/howard-staunton/": [
@@ -364,11 +396,11 @@
 "2026-12-28"
 ],
 "/de/figures/julius-caesar/": [
-"1fe48baf8a17",
+"a4e3bc47a3aa",
 "2026-12-28"
 ],
 "/de/figures/khosrow/": [
-"ada5f6e33631",
+"611ced8af286",
 "2026-12-28"
 ],
 "/de/figures/leo-tolstoy/": [
@@ -376,7 +408,7 @@
 "2026-12-28"
 ],
 "/de/figures/lucena/": [
-"20ca63cfc63b",
+"b6e719bbdc33",
 "2026-12-28"
 ],
 "/de/figures/napoleon/": [
@@ -396,11 +428,11 @@
 "2026-12-28"
 ],
 "/de/figures/sun-tzu/": [
-"32843b00e23d",
+"9fdf1d6ea2f5",
 "2026-12-28"
 ],
 "/de/figures/teresa-of-avila/": [
-"7c2d4423ec78",
+"7f6a2312ea80",
 "2026-12-28"
 ],
 "/de/figures/the-turk/": [
@@ -408,11 +440,11 @@
 "2026-12-28"
 ],
 "/de/figures/timur/": [
-"72283f330b47",
+"8aacd27722ec",
 "2026-12-28"
 ],
 "/de/figures/wen-tianxiang/": [
-"0e1f45e7018c",
+"cac3bd041c57",
 "2026-12-28"
 ],
 "/de/games/adams-torre-1920/": [
@@ -424,8 +456,8 @@
 "2026-12-27"
 ],
 "/de/games/alphazero-stockfish-2017/": [
-"db971deeea19",
-"2026-12-27"
+"1b7d91cf6227",
+"2026-12-28"
 ],
 "/de/games/anands-immortal/": [
 "5015c32f3946",
@@ -436,8 +468,8 @@
 "2026-12-27"
 ],
 "/de/games/bogoljubow-alekhine-1922/": [
-"9abbe1b19fc0",
-"2026-12-27"
+"64efb7449b7a",
+"2026-12-28"
 ],
 "/de/games/botvinnik-bishop-to-a3/": [
 "b2395c310a4b",
@@ -464,20 +496,20 @@
 "2026-12-27"
 ],
 "/de/games/damiano-1512/": [
-"2ccc0b528ea3",
-"2026-12-27"
+"423a810000d7",
+"2026-12-28"
 ],
 "/de/games/deep-blue-kasparov-1996/": [
-"89d9d3a7af6c",
-"2026-12-27"
+"9211bd852314",
+"2026-12-28"
 ],
 "/de/games/deep-blue-kasparov-1997-game-6/": [
-"c4838860965c",
-"2026-12-27"
+"d24e42c3099e",
+"2026-12-28"
 ],
 "/de/games/deep-fritz-kramnik-2006/": [
-"cd75cd86e407",
-"2026-12-27"
+"54a9988a3ff9",
+"2026-12-28"
 ],
 "/de/games/euwe-the-pearl-of-zandvoort/": [
 "080f79cee662",
@@ -488,24 +520,24 @@
 "2026-12-27"
 ],
 "/de/games/fischer-the-game-of-the-century/": [
-"c06b9b3e8e6f",
-"2026-12-27"
+"ed84f86cfc8d",
+"2026-12-28"
 ],
 "/de/games/geller-euwe-1953/": [
 "98e2e95a9290",
 "2026-12-27"
 ],
 "/de/games/greco-bishop-mate/": [
-"0f91d8da60f3",
-"2026-12-27"
+"844701c4291b",
+"2026-12-28"
 ],
 "/de/games/greco-greek-gift/": [
-"2d48317fd7e9",
-"2026-12-27"
+"1e91a8226957",
+"2026-12-28"
 ],
 "/de/games/greco-smothered-mate/": [
-"05b3713379c5",
-"2026-12-27"
+"821c4e0445e1",
+"2026-12-28"
 ],
 "/de/games/grecos-attack/": [
 "5b3fcf439740",
@@ -516,8 +548,8 @@
 "2026-12-27"
 ],
 "/de/games/immortal-draw/": [
-"b235341f70a2",
-"2026-12-27"
+"152e00eb5900",
+"2026-12-28"
 ],
 "/de/games/karpov-kasparov-1985-game-16/": [
 "55a5b0147f9f",
@@ -528,24 +560,24 @@
 "2026-12-27"
 ],
 "/de/games/kasparov-topalov-1999/": [
-"856de533ff93",
-"2026-12-27"
+"2266d3e8f43f",
+"2026-12-28"
 ],
 "/de/games/kolisch-anderssen-1860/": [
 "837349f36344",
 "2026-12-27"
 ],
 "/de/games/larsen-spassky-1970/": [
-"00e3ed6c1586",
-"2026-12-27"
+"7ec9cf1ff54a",
+"2026-12-28"
 ],
 "/de/games/lasker-thomas-king-hunt/": [
 "e52933704677",
 "2026-12-27"
 ],
 "/de/games/lasker-two-bishop-sacrifices/": [
-"2b0d8833bab5",
-"2026-12-27"
+"c44f518f2780",
+"2026-12-28"
 ],
 "/de/games/legal-mate-1750/": [
 "320a82cd698e",
@@ -564,16 +596,16 @@
 "2026-12-27"
 ],
 "/de/games/napoleon-bertrand/": [
-"fd84fc6789e9",
-"2026-12-27"
+"c7e9e1b76b1f",
+"2026-12-28"
 ],
 "/de/games/napoleon-madame-de-remusat/": [
 "40174ff4e3cf",
 "2026-12-27"
 ],
 "/de/games/napoleon-the-turk-1809/": [
-"2197caf6d391",
-"2026-12-27"
+"244f9113325d",
+"2026-12-28"
 ],
 "/de/games/nimzowitsch-tarrasch-1914/": [
 "a08607b4d981",
@@ -596,8 +628,8 @@
 "2026-12-27"
 ],
 "/de/games/play/fischer-reykjavik/": [
-"d55e1f6cf77c",
-"2026-12-27"
+"7aab285ba384",
+"2026-12-28"
 ],
 "/de/games/play/kasparov-octopus-knight/": [
 "1605797df1e4",
@@ -616,8 +648,8 @@
 "2026-12-28"
 ],
 "/de/games/polerio-domenico-fried-liver/": [
-"29eb3a74ae46",
-"2026-12-27"
+"6d21d8ec9cc2",
+"2026-12-28"
 ],
 "/de/games/polugaevsky-nezhmetdinov-1958/": [
 "32dafe34f17c",
@@ -628,20 +660,20 @@
 "2026-12-27"
 ],
 "/de/games/reti-tartakower-1910/": [
-"8159ad6d9d52",
-"2026-12-27"
+"02622f613667",
+"2026-12-28"
 ],
 "/de/games/robert-byrne-fischer-1963/": [
 "6c07c5e40573",
 "2026-12-27"
 ],
 "/de/games/rotlewi-rubinstein-1907/": [
-"50a26d969f21",
-"2026-12-27"
+"454ebb84337f",
+"2026-12-28"
 ],
 "/de/games/ruy-lopez-leonardo-1560/": [
-"35433dccbcb0",
-"2026-12-27"
+"7d78dd5f8a4a",
+"2026-12-28"
 ],
 "/de/games/schlechter-lasker-1910/": [
 "dfe24b438226",
@@ -704,24 +736,28 @@
 "2026-12-27"
 ],
 "/de/games/zukertort-blackburne-1883/": [
-"220965f3b857",
-"2026-12-27"
+"0ca9f967a65a",
+"2026-12-28"
 ],
 "/de/history/": [
-"175cee970838",
+"0d72e1c0f0da",
+"2026-12-28"
+],
+"/de/history/alfonso-book-of-games-1283/": [
+"46ab6b366acb",
 "2026-12-28"
 ],
 "/de/history/chess-in-paintings/": [
-"8dcb0ceb2140",
-"2026-12-27"
+"333a3c61a790",
+"2026-12-28"
 ],
 "/de/history/chess-piece-names/": [
-"ee5ee395db37",
-"2026-12-27"
+"73f4880bcfe4",
+"2026-12-28"
 ],
 "/de/history/chess-pieces/": [
-"1c8f9dfdc6ab",
-"2026-12-27"
+"194132ba5552",
+"2026-12-28"
 ],
 "/de/history/china/": [
 "b2fe4955346c",
@@ -732,44 +768,44 @@
 "2026-12-27"
 ],
 "/de/history/guess-the-century/": [
-"268122a62cce",
+"625789ac449a",
 "2026-12-28"
 ],
 "/de/history/how-pieces-moved/": [
-"f245051444ce",
-"2026-12-27"
+"d7857d08bf48",
+"2026-12-28"
 ],
 "/de/history/how-the-rules-changed/": [
-"00114f05efa8",
-"2026-12-27"
+"9bb339f5578b",
+"2026-12-28"
 ],
 "/de/history/india/": [
 "38a208e248b9",
 "2026-12-28"
 ],
 "/de/history/opening-statistics/": [
-"b39bd689f222",
-"2026-12-27"
+"6721ed724b25",
+"2026-12-28"
 ],
 "/de/history/spread-of-chess/": [
-"94bb94579619",
-"2026-12-27"
+"3b471ce8ebc5",
+"2026-12-28"
 ],
 "/de/history/timeline/": [
-"3e943095f323",
-"2026-12-27"
+"7d6adfc039de",
+"2026-12-28"
 ],
 "/de/history/wheat-and-chessboard/": [
-"da3a4b238b5d",
-"2026-12-27"
+"9f2c6c525f6f",
+"2026-12-28"
 ],
 "/de/history/world-chess-champions/": [
-"d7f6109b05c1",
-"2026-12-27"
+"bffe6627a2b7",
+"2026-12-28"
 ],
 "/de/lessons/before-and-after-1475/": [
-"813478d17d4e",
-"2026-12-27"
+"0f16d61ef1ff",
+"2026-12-28"
 ],
 "/de/lessons/castling/": [
 "35405ab31bf2",
@@ -832,23 +868,23 @@
 "2026-12-27"
 ],
 "/de/middlegame/a-break-in-the-centre/": [
-"dfb0d2d23245",
+"50fdca1bca83",
 "2026-12-28"
 ],
 "/de/middlegame/a-piece-out-of-play/": [
-"7127bc727206",
+"216a94c615d7",
 "2026-12-28"
 ],
 "/de/middlegame/a-square-for-the-knight/": [
-"97cfd428956a",
+"d50919057a43",
 "2026-12-28"
 ],
 "/de/middlegame/breaking-through-to-the-king/": [
-"0b3530c221db",
+"9ce4738d916a",
 "2026-12-28"
 ],
 "/de/middlegame/castling-on-opposite-sides/": [
-"e884a693d07b",
+"7c0d44616747",
 "2026-12-28"
 ],
 "/de/middlegame/hanging-pawns/": [
@@ -856,31 +892,31 @@
 "2026-12-28"
 ],
 "/de/middlegame/space/": [
-"e2c532afb231",
+"8d58faede6fb",
 "2026-12-28"
 ],
 "/de/middlegame/the-blockade/": [
-"9533956cbac1",
+"c9d974ad7054",
 "2026-12-28"
 ],
 "/de/middlegame/the-exchange-sacrifice/": [
-"46c9f906f192",
+"78a1ba7f7b9d",
 "2026-12-28"
 ],
 "/de/middlegame/the-isolated-pawn/": [
-"796cbc57135b",
+"89fa43194a4e",
 "2026-12-28"
 ],
 "/de/middlegame/the-minority-attack/": [
-"0afe8fd09694",
+"7eb5b08a8ff0",
 "2026-12-28"
 ],
 "/de/middlegame/the-open-file/": [
-"e72b0f3ac170",
+"ecd40506ea21",
 "2026-12-28"
 ],
 "/de/middlegame/the-two-bishops/": [
-"e9782cd0ac27",
+"43244e7ebde2",
 "2026-12-28"
 ],
 "/de/music/": [
@@ -980,8 +1016,8 @@
 "2026-12-27"
 ],
 "/de/openings/lines/grunfeld-defence/": [
-"011e59c177ce",
-"2026-12-27"
+"eddd3371bce1",
+"2026-12-28"
 ],
 "/de/openings/lines/italian-game/": [
 "abd1a5d3c3be",
@@ -1008,8 +1044,8 @@
 "2026-12-27"
 ],
 "/de/openings/lines/scotch-game/": [
-"3b8ea1bb6a73",
-"2026-12-27"
+"1fb98e39e6bc",
+"2026-12-28"
 ],
 "/de/openings/lines/sicilian-najdorf-variation/": [
 "40422718d8a2",
@@ -1120,59 +1156,59 @@
 "2026-12-28"
 ],
 "/de/philosophers/aristotle/": [
-"1044ff121a60",
+"3eac6684213c",
 "2026-12-28"
 ],
 "/de/philosophers/arthur-schopenhauer/": [
-"a5c84b625f78",
+"52ad046500b1",
 "2026-12-28"
 ],
 "/de/philosophers/confucius/": [
-"d274fd126cd5",
+"9aadca6d7038",
 "2026-12-28"
 ],
 "/de/philosophers/friedrich-nietzsche/": [
-"57704d5b423f",
+"36cf59eef183",
 "2026-12-28"
 ],
 "/de/philosophers/georg-hegel/": [
-"bd76d428e5a1",
+"df6ac33421a7",
 "2026-12-28"
 ],
 "/de/philosophers/gottfried-leibniz/": [
-"3007da4fb4a7",
+"e8c8193951c0",
 "2026-12-28"
 ],
 "/de/philosophers/heraclitus/": [
-"f9cb5c39611a",
+"c6c3b3983773",
 "2026-12-28"
 ],
 "/de/philosophers/immanuel-kant/": [
-"740bddacf554",
+"97163cb74556",
 "2026-12-28"
 ],
 "/de/philosophers/jean-jacques-rousseau/": [
-"17cf5affc555",
+"92147dc4ef1b",
 "2026-12-28"
 ],
 "/de/philosophers/niccolo-machiavelli/": [
-"e6b0318b1119",
+"3b709353205b",
 "2026-12-28"
 ],
 "/de/philosophers/omar-khayyam/": [
-"a0df0089b9a2",
+"821191d6ce46",
 "2026-12-28"
 ],
 "/de/philosophers/plato/": [
-"c06e40743515",
+"134e36cfe61d",
 "2026-12-28"
 ],
 "/de/philosophers/seneca/": [
-"f21b380ad76a",
+"e191d1a7e7e0",
 "2026-12-28"
 ],
 "/de/philosophers/voltaire/": [
-"3120009a6681",
+"c2e78cefb1a9",
 "2026-12-28"
 ],
 "/de/play/": [
@@ -1456,11 +1492,11 @@
 "2026-12-27"
 ],
 "/en/": [
-"4a3f00aff8fa",
+"444ec2a0dfda",
 "2026-12-28"
 ],
 "/en/board-vision/blindfold-calculation/": [
-"383b6ada8371",
+"af89ff7f5d1b",
 "2026-12-28"
 ],
 "/en/board-vision/coordinates/": [
@@ -1468,11 +1504,11 @@
 "2026-12-27"
 ],
 "/en/board-vision/every-check/": [
-"2a4874651402",
+"83e7f9f0404a",
 "2026-12-28"
 ],
 "/en/board-vision/knights-route/": [
-"b09be77e48c7",
+"8b533a864ab5",
 "2026-12-28"
 ],
 "/en/board-vision/what-is-hanging/": [
@@ -1480,16 +1516,16 @@
 "2026-12-28"
 ],
 "/en/campaigns/": [
-"041812f13429",
+"f47da7b1728e",
 "2026-12-28"
 ],
 "/en/campaigns/age-of-napoleon/": [
-"eb3f35a9d117",
-"2026-12-27"
+"6dcdb029724f",
+"2026-12-28"
 ],
 "/en/campaigns/ancient-india/": [
-"958ab8c11d3d",
-"2026-12-27"
+"4583dc786042",
+"2026-12-28"
 ],
 "/en/campaigns/ancient-india/the-elephant-leaps/": [
 "e1e861e2bc74",
@@ -1500,8 +1536,8 @@
 "2026-12-27"
 ],
 "/en/campaigns/china/": [
-"b745dd7ee093",
-"2026-12-27"
+"c6e8c6f24677",
+"2026-12-28"
 ],
 "/en/campaigns/china/cannon-and-general/": [
 "87e688d7b4d1",
@@ -1512,36 +1548,68 @@
 "2026-12-27"
 ],
 "/en/campaigns/cold-war/": [
-"b3c5769619b7",
-"2026-12-27"
+"30509c0b43c4",
+"2026-12-28"
 ],
 "/en/campaigns/golden-age/": [
-"dd1624a47897",
-"2026-12-27"
+"1b8c45aa89f5",
+"2026-12-28"
 ],
 "/en/campaigns/man-and-machine/": [
-"70fb27eab726",
-"2026-12-27"
+"003f080308d7",
+"2026-12-28"
 ],
 "/en/campaigns/medieval-spain/": [
-"fd37f1c776fd",
-"2026-12-27"
+"901ce50e3c05",
+"2026-12-28"
+],
+"/en/campaigns/medieval-spain/alfonso-dilaram-folio-38/": [
+"fec363819547",
+"2026-12-28"
 ],
 "/en/campaigns/medieval-spain/alfonso-problem-64/": [
-"710915133025",
-"2026-12-27"
+"f79fd1b5b866",
+"2026-12-28"
+],
+"/en/campaigns/medieval-spain/alfonso-problem-folio-18/": [
+"3a017bdaadf5",
+"2026-12-28"
+],
+"/en/campaigns/medieval-spain/alfonso-problem-folio-22/": [
+"6b1e17d5deab",
+"2026-12-28"
+],
+"/en/campaigns/medieval-spain/alfonso-problem-folio-32/": [
+"fbcfdb77ed47",
+"2026-12-28"
+],
+"/en/campaigns/medieval-spain/alfonso-problem-folio-40/": [
+"424a19991bdc",
+"2026-12-28"
+],
+"/en/campaigns/medieval-spain/alfonso-problem-folio-41/": [
+"c63ac46b7a13",
+"2026-12-28"
+],
+"/en/campaigns/medieval-spain/alfonso-problem-folio-43/": [
+"dec131e364ae",
+"2026-12-28"
+],
+"/en/campaigns/medieval-spain/alfonso-problem-folio-55/": [
+"7fd8ef61e0d4",
+"2026-12-28"
 ],
 "/en/campaigns/medieval-spain/the-tower-gate/": [
-"5b81238ac7aa",
-"2026-12-27"
+"7b8374d25160",
+"2026-12-28"
 ],
 "/en/campaigns/medieval-spain/two-knights/": [
-"f0135a749d8b",
-"2026-12-27"
+"5bdbc7cd3aee",
+"2026-12-28"
 ],
 "/en/campaigns/persia-and-baghdad/": [
-"bf804ded2e7b",
-"2026-12-27"
+"b3875c3ef95c",
+"2026-12-28"
 ],
 "/en/campaigns/persia-and-baghdad/al-adli-sacrifice/": [
 "5c8a9d346b35",
@@ -1564,20 +1632,20 @@
 "2026-12-27"
 ],
 "/en/campaigns/renaissance/": [
-"abf05763edc3",
-"2026-12-27"
+"03e3947efc3f",
+"2026-12-28"
 ],
 "/en/campaigns/romantic-chess/": [
-"923542f26358",
-"2026-12-27"
+"85bc5e83e46d",
+"2026-12-28"
 ],
 "/en/campaigns/school-of-philosophers/": [
-"d4338dce388e",
+"9418fb31e5ec",
 "2026-12-28"
 ],
 "/en/campaigns/vienna-coffeehouses/": [
-"0b39ce3429f1",
-"2026-12-27"
+"6eee90b9675d",
+"2026-12-28"
 ],
 "/en/checkmates/bishop-and-knight-mate/": [
 "9b095f9cf6ae",
@@ -1600,8 +1668,8 @@
 "2026-12-27"
 ],
 "/en/elo-calculator/": [
-"02fabdeb30e1",
-"2026-12-27"
+"e072053de50d",
+"2026-12-28"
 ],
 "/en/endgame/": [
 "e5eeb31cee85",
@@ -1632,8 +1700,8 @@
 "2026-12-27"
 ],
 "/en/endgame/botvinnik-the-rescue/": [
-"34cae02b2ae0",
-"2026-12-27"
+"afa62c07ad69",
+"2026-12-28"
 ],
 "/en/endgame/breakthrough/": [
 "db53559948fa",
@@ -1780,27 +1848,27 @@
 "2026-12-28"
 ],
 "/en/figures/akbar-the-great/": [
-"291e6490bb97",
+"119719cbcdfd",
 "2026-12-28"
 ],
 "/en/figures/al-adli/": [
-"e80c12a3b00e",
+"da7c53692002",
 "2026-12-28"
 ],
 "/en/figures/alfonso-x-the-wise/": [
-"14eae422cd3a",
+"608f8547ea39",
 "2026-12-28"
 ],
 "/en/figures/as-suli/": [
-"0649c5b96f75",
+"84915a0ab7af",
 "2026-12-28"
 ],
 "/en/figures/benjamin-franklin/": [
-"67b0cfd0eacd",
+"5d7725752263",
 "2026-12-28"
 ],
 "/en/figures/charles-xii/": [
-"e0240927eabc",
+"b102dbc26bb8",
 "2026-12-28"
 ],
 "/en/figures/gioachino-greco/": [
@@ -1808,7 +1876,7 @@
 "2026-12-28"
 ],
 "/en/figures/harsha/": [
-"0aa5b69c15a3",
+"91c1fd910858",
 "2026-12-28"
 ],
 "/en/figures/howard-staunton/": [
@@ -1816,11 +1884,11 @@
 "2026-12-28"
 ],
 "/en/figures/julius-caesar/": [
-"1434f1f619b6",
+"a3af3a3d2cf5",
 "2026-12-28"
 ],
 "/en/figures/khosrow/": [
-"a9307fe39f24",
+"a8cc4ca9c5a3",
 "2026-12-28"
 ],
 "/en/figures/leo-tolstoy/": [
@@ -1828,7 +1896,7 @@
 "2026-12-28"
 ],
 "/en/figures/lucena/": [
-"dc8fbac6b8fe",
+"8d5b12a172f5",
 "2026-12-28"
 ],
 "/en/figures/napoleon/": [
@@ -1848,11 +1916,11 @@
 "2026-12-28"
 ],
 "/en/figures/sun-tzu/": [
-"eade8d919553",
+"9c070acd87a4",
 "2026-12-28"
 ],
 "/en/figures/teresa-of-avila/": [
-"121483f82109",
+"19b2771affa5",
 "2026-12-28"
 ],
 "/en/figures/the-turk/": [
@@ -1860,11 +1928,11 @@
 "2026-12-28"
 ],
 "/en/figures/timur/": [
-"daefd58f3c6b",
+"4e36566a7617",
 "2026-12-28"
 ],
 "/en/figures/wen-tianxiang/": [
-"71325dc4cb85",
+"1547e8057727",
 "2026-12-28"
 ],
 "/en/games/adams-torre-1920/": [
@@ -1876,8 +1944,8 @@
 "2026-12-27"
 ],
 "/en/games/alphazero-stockfish-2017/": [
-"fa89cc8ab17f",
-"2026-12-27"
+"89e764bc2f2d",
+"2026-12-28"
 ],
 "/en/games/anands-immortal/": [
 "6341861bd147",
@@ -1888,8 +1956,8 @@
 "2026-12-27"
 ],
 "/en/games/bogoljubow-alekhine-1922/": [
-"361fe7a81918",
-"2026-12-27"
+"6ffa17bdd1c9",
+"2026-12-28"
 ],
 "/en/games/botvinnik-bishop-to-a3/": [
 "6bc9d1ec56e5",
@@ -1916,20 +1984,20 @@
 "2026-12-27"
 ],
 "/en/games/damiano-1512/": [
-"f1b3f50b09a4",
-"2026-12-27"
+"a6d27dbb5752",
+"2026-12-28"
 ],
 "/en/games/deep-blue-kasparov-1996/": [
-"f6ab0e1f3e91",
-"2026-12-27"
+"836896395b22",
+"2026-12-28"
 ],
 "/en/games/deep-blue-kasparov-1997-game-6/": [
-"f37f6b1f0cbf",
-"2026-12-27"
+"d190153c4528",
+"2026-12-28"
 ],
 "/en/games/deep-fritz-kramnik-2006/": [
-"10c73f92266f",
-"2026-12-27"
+"9aabef6442c7",
+"2026-12-28"
 ],
 "/en/games/euwe-the-pearl-of-zandvoort/": [
 "21e5a98527ae",
@@ -1940,24 +2008,24 @@
 "2026-12-27"
 ],
 "/en/games/fischer-the-game-of-the-century/": [
-"aed376a42039",
-"2026-12-27"
+"ab22210df570",
+"2026-12-28"
 ],
 "/en/games/geller-euwe-1953/": [
 "d3280810e8a2",
 "2026-12-27"
 ],
 "/en/games/greco-bishop-mate/": [
-"0f029e6ae634",
-"2026-12-27"
+"d6c6f27e867c",
+"2026-12-28"
 ],
 "/en/games/greco-greek-gift/": [
-"abbd00e74766",
-"2026-12-27"
+"bb586f17291b",
+"2026-12-28"
 ],
 "/en/games/greco-smothered-mate/": [
-"a0f244a1ee6f",
-"2026-12-27"
+"7b38780d179d",
+"2026-12-28"
 ],
 "/en/games/grecos-attack/": [
 "3c34f58b594a",
@@ -1968,8 +2036,8 @@
 "2026-12-27"
 ],
 "/en/games/immortal-draw/": [
-"c2baf183e427",
-"2026-12-27"
+"4a2e8a6faba7",
+"2026-12-28"
 ],
 "/en/games/karpov-kasparov-1985-game-16/": [
 "740c57ca9284",
@@ -1980,24 +2048,24 @@
 "2026-12-27"
 ],
 "/en/games/kasparov-topalov-1999/": [
-"d2e39adaf269",
-"2026-12-27"
+"9f20e03de74f",
+"2026-12-28"
 ],
 "/en/games/kolisch-anderssen-1860/": [
 "aaeec1844eb5",
 "2026-12-27"
 ],
 "/en/games/larsen-spassky-1970/": [
-"89db70fdebd2",
-"2026-12-27"
+"a7f2bdf66486",
+"2026-12-28"
 ],
 "/en/games/lasker-thomas-king-hunt/": [
 "d58864feaef0",
 "2026-12-27"
 ],
 "/en/games/lasker-two-bishop-sacrifices/": [
-"18c7c5130f74",
-"2026-12-27"
+"2350ceb2e9e6",
+"2026-12-28"
 ],
 "/en/games/legal-mate-1750/": [
 "f7fbd366552a",
@@ -2016,16 +2084,16 @@
 "2026-12-27"
 ],
 "/en/games/napoleon-bertrand/": [
-"cdb0c5ebf87d",
-"2026-12-27"
+"e895af68f0d2",
+"2026-12-28"
 ],
 "/en/games/napoleon-madame-de-remusat/": [
 "0831d0cd47a1",
 "2026-12-27"
 ],
 "/en/games/napoleon-the-turk-1809/": [
-"8c3eb306c6d5",
-"2026-12-27"
+"ebe784668b99",
+"2026-12-28"
 ],
 "/en/games/nimzowitsch-tarrasch-1914/": [
 "19df48282738",
@@ -2048,8 +2116,8 @@
 "2026-12-27"
 ],
 "/en/games/play/fischer-reykjavik/": [
-"2abf2589c2c7",
-"2026-12-27"
+"a5c50f787bbb",
+"2026-12-28"
 ],
 "/en/games/play/kasparov-octopus-knight/": [
 "ec46234b14be",
@@ -2068,8 +2136,8 @@
 "2026-12-27"
 ],
 "/en/games/polerio-domenico-fried-liver/": [
-"d113cc881c4f",
-"2026-12-27"
+"9f8708b142e8",
+"2026-12-28"
 ],
 "/en/games/polugaevsky-nezhmetdinov-1958/": [
 "a32401e36f03",
@@ -2080,20 +2148,20 @@
 "2026-12-27"
 ],
 "/en/games/reti-tartakower-1910/": [
-"fe3ebec5af60",
-"2026-12-27"
+"0b05c16c3e0c",
+"2026-12-28"
 ],
 "/en/games/robert-byrne-fischer-1963/": [
 "691fedeb4e33",
 "2026-12-27"
 ],
 "/en/games/rotlewi-rubinstein-1907/": [
-"d03ebf54279c",
-"2026-12-27"
+"b4c3061b0b4b",
+"2026-12-28"
 ],
 "/en/games/ruy-lopez-leonardo-1560/": [
-"75e8176cd3b2",
-"2026-12-27"
+"22c6810fa672",
+"2026-12-28"
 ],
 "/en/games/schlechter-lasker-1910/": [
 "207183ba3ec6",
@@ -2156,24 +2224,28 @@
 "2026-12-27"
 ],
 "/en/games/zukertort-blackburne-1883/": [
-"096ddb9aac56",
-"2026-12-27"
+"bffdcc1d2325",
+"2026-12-28"
 ],
 "/en/history/": [
-"c8c2d4c3dd33",
+"b10d930fc1e8",
+"2026-12-28"
+],
+"/en/history/alfonso-book-of-games-1283/": [
+"c539f4193b37",
 "2026-12-28"
 ],
 "/en/history/chess-in-paintings/": [
-"175137314bae",
-"2026-12-27"
+"e1d2ddc6646f",
+"2026-12-28"
 ],
 "/en/history/chess-piece-names/": [
-"b86007cf1fb6",
-"2026-12-27"
+"e22dcad2a51f",
+"2026-12-28"
 ],
 "/en/history/chess-pieces/": [
-"91b18d4753c9",
-"2026-12-27"
+"cc83b355ca0e",
+"2026-12-28"
 ],
 "/en/history/china/": [
 "d862dded0a24",
@@ -2184,44 +2256,44 @@
 "2026-12-27"
 ],
 "/en/history/guess-the-century/": [
-"b416c3d81b4d",
+"f14efc0334d3",
 "2026-12-28"
 ],
 "/en/history/how-pieces-moved/": [
-"5fbbd47fbe98",
-"2026-12-27"
+"867e43d3082d",
+"2026-12-28"
 ],
 "/en/history/how-the-rules-changed/": [
-"bef86d02400a",
-"2026-12-27"
+"78a3717417c0",
+"2026-12-28"
 ],
 "/en/history/india/": [
 "bce97901bed8",
 "2026-12-28"
 ],
 "/en/history/opening-statistics/": [
-"cd578afd4b12",
-"2026-12-27"
+"5995350639d7",
+"2026-12-28"
 ],
 "/en/history/spread-of-chess/": [
-"77cb3142cd6c",
-"2026-12-27"
+"467bdf13500d",
+"2026-12-28"
 ],
 "/en/history/timeline/": [
-"dada05d8544e",
-"2026-12-27"
+"302b42dc9c4b",
+"2026-12-28"
 ],
 "/en/history/wheat-and-chessboard/": [
-"d024977db338",
-"2026-12-27"
+"cf7ead430ec6",
+"2026-12-28"
 ],
 "/en/history/world-chess-champions/": [
-"e3b5ec1dea59",
-"2026-12-27"
+"05b642755dfb",
+"2026-12-28"
 ],
 "/en/lessons/before-and-after-1475/": [
-"8a433f971d85",
-"2026-12-27"
+"24be853d9fd3",
+"2026-12-28"
 ],
 "/en/lessons/castling/": [
 "9592e6e2eadf",
@@ -2284,23 +2356,23 @@
 "2026-12-27"
 ],
 "/en/middlegame/a-break-in-the-centre/": [
-"72bec50bac3c",
+"380d1d0b85e0",
 "2026-12-28"
 ],
 "/en/middlegame/a-piece-out-of-play/": [
-"bf9c02bb024a",
+"7e66a2806c56",
 "2026-12-28"
 ],
 "/en/middlegame/a-square-for-the-knight/": [
-"465e9b6c63f7",
+"f187dad5c4d0",
 "2026-12-28"
 ],
 "/en/middlegame/breaking-through-to-the-king/": [
-"ffd601246343",
+"62682997cd35",
 "2026-12-28"
 ],
 "/en/middlegame/castling-on-opposite-sides/": [
-"e28df2ab9946",
+"318c1ed3d5fa",
 "2026-12-28"
 ],
 "/en/middlegame/hanging-pawns/": [
@@ -2308,31 +2380,31 @@
 "2026-12-28"
 ],
 "/en/middlegame/space/": [
-"0b189a3a0e15",
+"25086031b213",
 "2026-12-28"
 ],
 "/en/middlegame/the-blockade/": [
-"1d159d12606a",
+"a3c3a217435d",
 "2026-12-28"
 ],
 "/en/middlegame/the-exchange-sacrifice/": [
-"8d033cd7421f",
+"f21d1d03f2b8",
 "2026-12-28"
 ],
 "/en/middlegame/the-isolated-pawn/": [
-"718074fa38f2",
+"186beaa30c8e",
 "2026-12-28"
 ],
 "/en/middlegame/the-minority-attack/": [
-"0f7d53bfacd6",
+"9e3d8b9a41e9",
 "2026-12-28"
 ],
 "/en/middlegame/the-open-file/": [
-"940df4068497",
+"04a3d51b8c76",
 "2026-12-28"
 ],
 "/en/middlegame/the-two-bishops/": [
-"5a857682c33b",
+"8069cbc9136e",
 "2026-12-28"
 ],
 "/en/music/": [
@@ -2432,8 +2504,8 @@
 "2026-12-27"
 ],
 "/en/openings/lines/grunfeld-defence/": [
-"d45cb376cb71",
-"2026-12-27"
+"2d1197fdc705",
+"2026-12-28"
 ],
 "/en/openings/lines/italian-game/": [
 "9ff782eae495",
@@ -2460,8 +2532,8 @@
 "2026-12-27"
 ],
 "/en/openings/lines/scotch-game/": [
-"f739a2f23229",
-"2026-12-27"
+"d11a1fdb75a3",
+"2026-12-28"
 ],
 "/en/openings/lines/sicilian-najdorf-variation/": [
 "125e2ccd940a",
@@ -2572,59 +2644,59 @@
 "2026-12-28"
 ],
 "/en/philosophers/aristotle/": [
-"a279e1382940",
+"05effe3f5cd3",
 "2026-12-28"
 ],
 "/en/philosophers/arthur-schopenhauer/": [
-"ff202ba13f62",
+"95fbee79b8d7",
 "2026-12-28"
 ],
 "/en/philosophers/confucius/": [
-"2e214d1b1add",
+"4d9195ea88f1",
 "2026-12-28"
 ],
 "/en/philosophers/friedrich-nietzsche/": [
-"268f93fb922b",
+"c461d06371a1",
 "2026-12-28"
 ],
 "/en/philosophers/georg-hegel/": [
-"ebe4e0d6c491",
+"1f70e54497f4",
 "2026-12-28"
 ],
 "/en/philosophers/gottfried-leibniz/": [
-"78408e9f9ce4",
+"01606dc35f0a",
 "2026-12-28"
 ],
 "/en/philosophers/heraclitus/": [
-"16032450c566",
+"569dd7408a8b",
 "2026-12-28"
 ],
 "/en/philosophers/immanuel-kant/": [
-"432742f56985",
+"1f7528222f95",
 "2026-12-28"
 ],
 "/en/philosophers/jean-jacques-rousseau/": [
-"e1b6c0053e46",
+"5b540a18a381",
 "2026-12-28"
 ],
 "/en/philosophers/niccolo-machiavelli/": [
-"47f9da64bb88",
+"fbd466698001",
 "2026-12-28"
 ],
 "/en/philosophers/omar-khayyam/": [
-"2f73b011a22c",
+"38f21c78f63e",
 "2026-12-28"
 ],
 "/en/philosophers/plato/": [
-"0a738b1f044e",
+"095ddebeeb21",
 "2026-12-28"
 ],
 "/en/philosophers/seneca/": [
-"9b6d3c4d3146",
+"f785aa476ad7",
 "2026-12-28"
 ],
 "/en/philosophers/voltaire/": [
-"f3e006d950b3",
+"c5daed46a197",
 "2026-12-28"
 ],
 "/en/play/": [
@@ -2872,7 +2944,7 @@
 "2026-12-27"
 ],
 "/en/puzzles/special/why-this-move/": [
-"b75489480438",
+"061b0611edc2",
 "2026-12-28"
 ],
 "/en/puzzles/special/your-opponent-helps/": [
@@ -2908,7 +2980,7 @@
 "2026-12-27"
 ],
 "/hi/": [
-"c20d825200dd",
+"0eb4471ad4f8",
 "2026-12-28"
 ],
 "/hi/board-vision/blindfold-calculation/": [
@@ -2920,11 +2992,11 @@
 "2026-12-27"
 ],
 "/hi/board-vision/every-check/": [
-"6a455c2d9c25",
+"9927a13d104e",
 "2026-12-28"
 ],
 "/hi/board-vision/knights-route/": [
-"5eb100ee77ba",
+"a247a59e17e6",
 "2026-12-28"
 ],
 "/hi/board-vision/what-is-hanging/": [
@@ -2932,16 +3004,16 @@
 "2026-12-27"
 ],
 "/hi/campaigns/": [
-"1ed15818757a",
+"870600b2f350",
 "2026-12-28"
 ],
 "/hi/campaigns/age-of-napoleon/": [
-"1a4978a0cbb3",
-"2026-12-27"
+"e98fea13b3c2",
+"2026-12-28"
 ],
 "/hi/campaigns/ancient-india/": [
-"b216dda373a0",
-"2026-12-27"
+"01a42c874de2",
+"2026-12-28"
 ],
 "/hi/campaigns/ancient-india/the-elephant-leaps/": [
 "563ea1428e24",
@@ -2952,8 +3024,8 @@
 "2026-12-27"
 ],
 "/hi/campaigns/china/": [
-"7ce1eb8078e6",
-"2026-12-27"
+"f1e6b9f4b704",
+"2026-12-28"
 ],
 "/hi/campaigns/china/cannon-and-general/": [
 "be11daeddca4",
@@ -2964,36 +3036,68 @@
 "2026-12-27"
 ],
 "/hi/campaigns/cold-war/": [
-"21dfff116936",
-"2026-12-27"
+"13e2db3261d8",
+"2026-12-28"
 ],
 "/hi/campaigns/golden-age/": [
-"e4b62880c471",
-"2026-12-27"
+"220e9d5cc9b8",
+"2026-12-28"
 ],
 "/hi/campaigns/man-and-machine/": [
-"08d3b16e0956",
-"2026-12-27"
+"7f8786bf6154",
+"2026-12-28"
 ],
 "/hi/campaigns/medieval-spain/": [
-"8f1357aa8127",
-"2026-12-27"
+"d5375dd584bf",
+"2026-12-28"
+],
+"/hi/campaigns/medieval-spain/alfonso-dilaram-folio-38/": [
+"d298c38a8fb6",
+"2026-12-28"
 ],
 "/hi/campaigns/medieval-spain/alfonso-problem-64/": [
-"a2928404eb0e",
-"2026-12-27"
+"8e13c9554d07",
+"2026-12-28"
+],
+"/hi/campaigns/medieval-spain/alfonso-problem-folio-18/": [
+"7b32e5161274",
+"2026-12-28"
+],
+"/hi/campaigns/medieval-spain/alfonso-problem-folio-22/": [
+"72c54decb162",
+"2026-12-28"
+],
+"/hi/campaigns/medieval-spain/alfonso-problem-folio-32/": [
+"428b3306ddf9",
+"2026-12-28"
+],
+"/hi/campaigns/medieval-spain/alfonso-problem-folio-40/": [
+"230e435c49ee",
+"2026-12-28"
+],
+"/hi/campaigns/medieval-spain/alfonso-problem-folio-41/": [
+"dd4051703425",
+"2026-12-28"
+],
+"/hi/campaigns/medieval-spain/alfonso-problem-folio-43/": [
+"86d1d7cc4454",
+"2026-12-28"
+],
+"/hi/campaigns/medieval-spain/alfonso-problem-folio-55/": [
+"c72e7c57d64f",
+"2026-12-28"
 ],
 "/hi/campaigns/medieval-spain/the-tower-gate/": [
-"d518789d24c3",
-"2026-12-27"
+"a6936ad5eea6",
+"2026-12-28"
 ],
 "/hi/campaigns/medieval-spain/two-knights/": [
-"99a06a249d6b",
-"2026-12-27"
+"76776eda0761",
+"2026-12-28"
 ],
 "/hi/campaigns/persia-and-baghdad/": [
-"15cbcf0cb7f2",
-"2026-12-27"
+"56cab51ee326",
+"2026-12-28"
 ],
 "/hi/campaigns/persia-and-baghdad/al-adli-sacrifice/": [
 "3ea32c3568a5",
@@ -3016,20 +3120,20 @@
 "2026-12-27"
 ],
 "/hi/campaigns/renaissance/": [
-"43c880d4b861",
-"2026-12-27"
+"24abcaacaf86",
+"2026-12-28"
 ],
 "/hi/campaigns/romantic-chess/": [
-"ddee38aa5adc",
-"2026-12-27"
+"a46084259a8d",
+"2026-12-28"
 ],
 "/hi/campaigns/school-of-philosophers/": [
-"6fc253128042",
+"02764b240c85",
 "2026-12-28"
 ],
 "/hi/campaigns/vienna-coffeehouses/": [
-"dddfa35389c2",
-"2026-12-27"
+"4c4af844297b",
+"2026-12-28"
 ],
 "/hi/checkmates/bishop-and-knight-mate/": [
 "25768f8e5bc3",
@@ -3052,8 +3156,8 @@
 "2026-12-27"
 ],
 "/hi/elo-calculator/": [
-"4e50a9df4447",
-"2026-12-27"
+"c1eeee402c53",
+"2026-12-28"
 ],
 "/hi/endgame/": [
 "3488b533ffc7",
@@ -3084,8 +3188,8 @@
 "2026-12-27"
 ],
 "/hi/endgame/botvinnik-the-rescue/": [
-"1e86b4018ae9",
-"2026-12-27"
+"91e40cf2e474",
+"2026-12-28"
 ],
 "/hi/endgame/breakthrough/": [
 "5cd9bc13c53d",
@@ -3116,7 +3220,7 @@
 "2026-12-27"
 ],
 "/hi/endgame/king-and-pawn-win-or-draw/": [
-"2da84247197c",
+"88fc38bf5ff5",
 "2026-12-28"
 ],
 "/hi/endgame/king-in-front-of-the-pawn/": [
@@ -3232,27 +3336,27 @@
 "2026-12-28"
 ],
 "/hi/figures/akbar-the-great/": [
-"33526851db36",
+"39c3beb58a94",
 "2026-12-28"
 ],
 "/hi/figures/al-adli/": [
-"fc8b30c89ce1",
+"11648e35c2f5",
 "2026-12-28"
 ],
 "/hi/figures/alfonso-x-the-wise/": [
-"321dc86421b1",
+"56f7181ea1a6",
 "2026-12-28"
 ],
 "/hi/figures/as-suli/": [
-"92dee1af9b62",
+"472797f8d303",
 "2026-12-28"
 ],
 "/hi/figures/benjamin-franklin/": [
-"950706a66f01",
+"5e600f53511f",
 "2026-12-28"
 ],
 "/hi/figures/charles-xii/": [
-"f99711e65169",
+"8015c367f3b7",
 "2026-12-28"
 ],
 "/hi/figures/gioachino-greco/": [
@@ -3260,7 +3364,7 @@
 "2026-12-28"
 ],
 "/hi/figures/harsha/": [
-"83cab3dd34c1",
+"a8c6caae5348",
 "2026-12-28"
 ],
 "/hi/figures/howard-staunton/": [
@@ -3268,11 +3372,11 @@
 "2026-12-28"
 ],
 "/hi/figures/julius-caesar/": [
-"82da54a42e28",
+"259450343063",
 "2026-12-28"
 ],
 "/hi/figures/khosrow/": [
-"51c3407d9dbd",
+"b4cbc5b2b843",
 "2026-12-28"
 ],
 "/hi/figures/leo-tolstoy/": [
@@ -3280,7 +3384,7 @@
 "2026-12-28"
 ],
 "/hi/figures/lucena/": [
-"4dd396f40d9f",
+"12a54a94b087",
 "2026-12-28"
 ],
 "/hi/figures/napoleon/": [
@@ -3300,11 +3404,11 @@
 "2026-12-28"
 ],
 "/hi/figures/sun-tzu/": [
-"9417452d2aa5",
+"c98b7dbea62c",
 "2026-12-28"
 ],
 "/hi/figures/teresa-of-avila/": [
-"c54e2bc62f3d",
+"9a23a2d8a29b",
 "2026-12-28"
 ],
 "/hi/figures/the-turk/": [
@@ -3312,11 +3416,11 @@
 "2026-12-28"
 ],
 "/hi/figures/timur/": [
-"f774a9c1c6f7",
+"12abef0fab96",
 "2026-12-28"
 ],
 "/hi/figures/wen-tianxiang/": [
-"af4236ef3c64",
+"1b289545f6dc",
 "2026-12-28"
 ],
 "/hi/games/adams-torre-1920/": [
@@ -3328,8 +3432,8 @@
 "2026-12-27"
 ],
 "/hi/games/alphazero-stockfish-2017/": [
-"bff82d4867a9",
-"2026-12-27"
+"809fd4e84250",
+"2026-12-28"
 ],
 "/hi/games/anands-immortal/": [
 "58dc6b8bd914",
@@ -3340,8 +3444,8 @@
 "2026-12-27"
 ],
 "/hi/games/bogoljubow-alekhine-1922/": [
-"91868c596286",
-"2026-12-27"
+"971884d37487",
+"2026-12-28"
 ],
 "/hi/games/botvinnik-bishop-to-a3/": [
 "19832785875d",
@@ -3368,20 +3472,20 @@
 "2026-12-27"
 ],
 "/hi/games/damiano-1512/": [
-"0a2862d7a493",
-"2026-12-27"
+"abf6a1d10540",
+"2026-12-28"
 ],
 "/hi/games/deep-blue-kasparov-1996/": [
-"02ca38a418a3",
-"2026-12-27"
+"b8e0215729d3",
+"2026-12-28"
 ],
 "/hi/games/deep-blue-kasparov-1997-game-6/": [
-"8fa89bed5b04",
-"2026-12-27"
+"56fcbe4926ea",
+"2026-12-28"
 ],
 "/hi/games/deep-fritz-kramnik-2006/": [
-"f76f28248254",
-"2026-12-27"
+"2541b2c4bcea",
+"2026-12-28"
 ],
 "/hi/games/euwe-the-pearl-of-zandvoort/": [
 "c0f74770d024",
@@ -3392,24 +3496,24 @@
 "2026-12-27"
 ],
 "/hi/games/fischer-the-game-of-the-century/": [
-"cf97a8cbab5e",
-"2026-12-27"
+"d97f38d444ff",
+"2026-12-28"
 ],
 "/hi/games/geller-euwe-1953/": [
 "90c4890a3bf1",
 "2026-12-27"
 ],
 "/hi/games/greco-bishop-mate/": [
-"2c8694c8c737",
-"2026-12-27"
+"fc702b422892",
+"2026-12-28"
 ],
 "/hi/games/greco-greek-gift/": [
-"e0eee4c22c8e",
-"2026-12-27"
+"9e1bbe3d0f08",
+"2026-12-28"
 ],
 "/hi/games/greco-smothered-mate/": [
-"46d39fca80b4",
-"2026-12-27"
+"2c4c25640d3a",
+"2026-12-28"
 ],
 "/hi/games/grecos-attack/": [
 "a87c960eb2c6",
@@ -3420,8 +3524,8 @@
 "2026-12-27"
 ],
 "/hi/games/immortal-draw/": [
-"894f6fb16f6b",
-"2026-12-27"
+"fd3b5f4dbf64",
+"2026-12-28"
 ],
 "/hi/games/karpov-kasparov-1985-game-16/": [
 "f56d7501ad69",
@@ -3432,24 +3536,24 @@
 "2026-12-27"
 ],
 "/hi/games/kasparov-topalov-1999/": [
-"2536a26e96a8",
-"2026-12-27"
+"335693003f0f",
+"2026-12-28"
 ],
 "/hi/games/kolisch-anderssen-1860/": [
 "e32db1eb5bf9",
 "2026-12-27"
 ],
 "/hi/games/larsen-spassky-1970/": [
-"c1cd36b4b112",
-"2026-12-27"
+"059f341a6b06",
+"2026-12-28"
 ],
 "/hi/games/lasker-thomas-king-hunt/": [
 "530609017843",
 "2026-12-27"
 ],
 "/hi/games/lasker-two-bishop-sacrifices/": [
-"cd44f116cc31",
-"2026-12-27"
+"71c20f9fa268",
+"2026-12-28"
 ],
 "/hi/games/legal-mate-1750/": [
 "bece77311b81",
@@ -3468,16 +3572,16 @@
 "2026-12-27"
 ],
 "/hi/games/napoleon-bertrand/": [
-"41e48b369c2f",
-"2026-12-27"
+"403a9e2a4cd5",
+"2026-12-28"
 ],
 "/hi/games/napoleon-madame-de-remusat/": [
 "31546bec827a",
 "2026-12-27"
 ],
 "/hi/games/napoleon-the-turk-1809/": [
-"e0504b876d67",
-"2026-12-27"
+"963119831b09",
+"2026-12-28"
 ],
 "/hi/games/nimzowitsch-tarrasch-1914/": [
 "d3bba143eb79",
@@ -3500,8 +3604,8 @@
 "2026-12-27"
 ],
 "/hi/games/play/fischer-reykjavik/": [
-"00a4b20eb8e1",
-"2026-12-27"
+"734ff00cbd97",
+"2026-12-28"
 ],
 "/hi/games/play/kasparov-octopus-knight/": [
 "eeb5f33b2343",
@@ -3520,8 +3624,8 @@
 "2026-12-28"
 ],
 "/hi/games/polerio-domenico-fried-liver/": [
-"352053fef677",
-"2026-12-27"
+"2c1561be4865",
+"2026-12-28"
 ],
 "/hi/games/polugaevsky-nezhmetdinov-1958/": [
 "38fc0bd19481",
@@ -3532,20 +3636,20 @@
 "2026-12-27"
 ],
 "/hi/games/reti-tartakower-1910/": [
-"4285b21b2b18",
-"2026-12-27"
+"7e9d328d21e0",
+"2026-12-28"
 ],
 "/hi/games/robert-byrne-fischer-1963/": [
 "ae34cb356894",
 "2026-12-27"
 ],
 "/hi/games/rotlewi-rubinstein-1907/": [
-"d9d412e02403",
-"2026-12-27"
+"5da617ead4a1",
+"2026-12-28"
 ],
 "/hi/games/ruy-lopez-leonardo-1560/": [
-"0c2a550c8162",
-"2026-12-27"
+"17902c6f3542",
+"2026-12-28"
 ],
 "/hi/games/schlechter-lasker-1910/": [
 "64cfd2ddf92e",
@@ -3608,24 +3712,28 @@
 "2026-12-27"
 ],
 "/hi/games/zukertort-blackburne-1883/": [
-"3e03b246e2d6",
-"2026-12-27"
+"73afa00d81f5",
+"2026-12-28"
 ],
 "/hi/history/": [
-"560cc4c5acb1",
+"e061ee249dc1",
+"2026-12-28"
+],
+"/hi/history/alfonso-book-of-games-1283/": [
+"d72d4c54a657",
 "2026-12-28"
 ],
 "/hi/history/chess-in-paintings/": [
-"bb1b6746495d",
-"2026-12-27"
+"d4ce402e2349",
+"2026-12-28"
 ],
 "/hi/history/chess-piece-names/": [
-"5851aa1f94aa",
-"2026-12-27"
+"8deb2edfc714",
+"2026-12-28"
 ],
 "/hi/history/chess-pieces/": [
-"36467f8aea45",
-"2026-12-27"
+"0b3bc67e8380",
+"2026-12-28"
 ],
 "/hi/history/china/": [
 "bc1e86618bb7",
@@ -3636,44 +3744,44 @@
 "2026-12-27"
 ],
 "/hi/history/guess-the-century/": [
-"d78a1d21bafd",
+"5c60f650b6d0",
 "2026-12-28"
 ],
 "/hi/history/how-pieces-moved/": [
-"70b54073a14f",
-"2026-12-27"
+"1357cf595829",
+"2026-12-28"
 ],
 "/hi/history/how-the-rules-changed/": [
-"c9e4522e8193",
-"2026-12-27"
+"ffbeff2cec36",
+"2026-12-28"
 ],
 "/hi/history/india/": [
 "18d7d4f571ec",
 "2026-12-28"
 ],
 "/hi/history/opening-statistics/": [
-"582ce07d4347",
-"2026-12-27"
+"522b86751b07",
+"2026-12-28"
 ],
 "/hi/history/spread-of-chess/": [
-"a42117484047",
-"2026-12-27"
+"3841592cb5b4",
+"2026-12-28"
 ],
 "/hi/history/timeline/": [
-"cfdc76d8304b",
-"2026-12-27"
+"93c32044d8cc",
+"2026-12-28"
 ],
 "/hi/history/wheat-and-chessboard/": [
-"f6461c799284",
-"2026-12-27"
+"d146abb6002b",
+"2026-12-28"
 ],
 "/hi/history/world-chess-champions/": [
-"8ab598bb17ed",
-"2026-12-27"
+"4b782f54007c",
+"2026-12-28"
 ],
 "/hi/lessons/before-and-after-1475/": [
-"057174eadbca",
-"2026-12-27"
+"0b5f3f32e1d3",
+"2026-12-28"
 ],
 "/hi/lessons/castling/": [
 "2b64463a6850",
@@ -3736,27 +3844,27 @@
 "2026-12-27"
 ],
 "/hi/middlegame/a-break-in-the-centre/": [
-"a0874835622e",
+"4e038944386a",
 "2026-12-28"
 ],
 "/hi/middlegame/a-piece-out-of-play/": [
-"04879104e161",
+"bbb108f4bd38",
 "2026-12-28"
 ],
 "/hi/middlegame/a-square-for-the-knight/": [
-"0c4478603e97",
+"44cfafce1029",
 "2026-12-28"
 ],
 "/hi/middlegame/breaking-through-to-the-king/": [
-"0cfa42067be8",
+"8df387602cc5",
 "2026-12-28"
 ],
 "/hi/middlegame/castling-on-opposite-sides/": [
-"787b55f13b65",
+"bc33aece7495",
 "2026-12-28"
 ],
 "/hi/middlegame/hanging-pawns/": [
-"f99ace817777",
+"b71af60725f9",
 "2026-12-28"
 ],
 "/hi/middlegame/space/": [
@@ -3764,19 +3872,19 @@
 "2026-12-28"
 ],
 "/hi/middlegame/the-blockade/": [
-"7b1f4a34bc43",
+"4b92a51c116f",
 "2026-12-28"
 ],
 "/hi/middlegame/the-exchange-sacrifice/": [
-"40bfe0297ce6",
+"b3ff72de239d",
 "2026-12-28"
 ],
 "/hi/middlegame/the-isolated-pawn/": [
-"d98eecf69741",
+"569c65aadea2",
 "2026-12-28"
 ],
 "/hi/middlegame/the-minority-attack/": [
-"265a73379e30",
+"3d520b68592f",
 "2026-12-28"
 ],
 "/hi/middlegame/the-open-file/": [
@@ -3784,7 +3892,7 @@
 "2026-12-28"
 ],
 "/hi/middlegame/the-two-bishops/": [
-"95762645415f",
+"01a5d5ccf32b",
 "2026-12-28"
 ],
 "/hi/music/": [
@@ -3884,8 +3992,8 @@
 "2026-12-27"
 ],
 "/hi/openings/lines/grunfeld-defence/": [
-"2ca2296ba4a5",
-"2026-12-27"
+"6ee17fbfe6cc",
+"2026-12-28"
 ],
 "/hi/openings/lines/italian-game/": [
 "fb566701de5c",
@@ -3912,8 +4020,8 @@
 "2026-12-27"
 ],
 "/hi/openings/lines/scotch-game/": [
-"72d9baca88c6",
-"2026-12-27"
+"468f1196787e",
+"2026-12-28"
 ],
 "/hi/openings/lines/sicilian-najdorf-variation/": [
 "45bb393342f4",
@@ -4024,59 +4132,59 @@
 "2026-12-28"
 ],
 "/hi/philosophers/aristotle/": [
-"e1cdf2c9f38e",
+"dc48b61680ea",
 "2026-12-28"
 ],
 "/hi/philosophers/arthur-schopenhauer/": [
-"a7a5b0685a8d",
+"f4751ffbceae",
 "2026-12-28"
 ],
 "/hi/philosophers/confucius/": [
-"cba37af886eb",
+"c4230f2702b3",
 "2026-12-28"
 ],
 "/hi/philosophers/friedrich-nietzsche/": [
-"b177e2cf3e97",
+"b8a008e67056",
 "2026-12-28"
 ],
 "/hi/philosophers/georg-hegel/": [
-"c42a8b10e1ae",
+"fde142e7074b",
 "2026-12-28"
 ],
 "/hi/philosophers/gottfried-leibniz/": [
-"faab9d985279",
+"fb48648ab230",
 "2026-12-28"
 ],
 "/hi/philosophers/heraclitus/": [
-"c6355a57c92c",
+"3e81377a0832",
 "2026-12-28"
 ],
 "/hi/philosophers/immanuel-kant/": [
-"1dd2cab74427",
+"346f18567bca",
 "2026-12-28"
 ],
 "/hi/philosophers/jean-jacques-rousseau/": [
-"d6e34ef8f1b8",
+"831625eec821",
 "2026-12-28"
 ],
 "/hi/philosophers/niccolo-machiavelli/": [
-"e910f1994e2e",
+"922bb6df5649",
 "2026-12-28"
 ],
 "/hi/philosophers/omar-khayyam/": [
-"e2a744e12cb2",
+"75e2804df4f5",
 "2026-12-28"
 ],
 "/hi/philosophers/plato/": [
-"0419657b2c1c",
+"755151872e91",
 "2026-12-28"
 ],
 "/hi/philosophers/seneca/": [
-"3a7ca4015fc5",
+"1b40206a4557",
 "2026-12-28"
 ],
 "/hi/philosophers/voltaire/": [
-"ade849182242",
+"4514ed278cf7",
 "2026-12-28"
 ],
 "/hi/play/": [
@@ -4324,7 +4432,7 @@
 "2026-12-27"
 ],
 "/hi/puzzles/special/why-this-move/": [
-"e8e00c382ade",
+"03cca584e7c2",
 "2026-12-28"
 ],
 "/hi/puzzles/special/your-opponent-helps/": [
@@ -4360,11 +4468,11 @@
 "2026-12-27"
 ],
 "/it/": [
-"8858e44e11ad",
+"c35f23dde4d9",
 "2026-12-28"
 ],
 "/it/board-vision/blindfold-calculation/": [
-"e941b47e0f61",
+"3205b069efdb",
 "2026-12-28"
 ],
 "/it/board-vision/coordinates/": [
@@ -4376,7 +4484,7 @@
 "2026-12-28"
 ],
 "/it/board-vision/knights-route/": [
-"5e8dbdd76328",
+"18c47e277eb6",
 "2026-12-28"
 ],
 "/it/board-vision/what-is-hanging/": [
@@ -4384,16 +4492,16 @@
 "2026-12-28"
 ],
 "/it/campaigns/": [
-"e03cd16b7c3d",
+"875f971feca0",
 "2026-12-28"
 ],
 "/it/campaigns/age-of-napoleon/": [
-"a2fa83301968",
-"2026-12-27"
+"e9f0577fb2c5",
+"2026-12-28"
 ],
 "/it/campaigns/ancient-india/": [
-"6cc654bef646",
-"2026-12-27"
+"fbb04afd9cec",
+"2026-12-28"
 ],
 "/it/campaigns/ancient-india/the-elephant-leaps/": [
 "6739e63b8344",
@@ -4404,8 +4512,8 @@
 "2026-12-27"
 ],
 "/it/campaigns/china/": [
-"c345d7741348",
-"2026-12-27"
+"ea999fb12f3d",
+"2026-12-28"
 ],
 "/it/campaigns/china/cannon-and-general/": [
 "3a9c2859de59",
@@ -4416,36 +4524,68 @@
 "2026-12-27"
 ],
 "/it/campaigns/cold-war/": [
-"4b43ad402532",
-"2026-12-27"
+"d58aa528a89e",
+"2026-12-28"
 ],
 "/it/campaigns/golden-age/": [
-"4eb3efc14c69",
-"2026-12-27"
+"a4ded3f970e2",
+"2026-12-28"
 ],
 "/it/campaigns/man-and-machine/": [
-"b909016f4c24",
-"2026-12-27"
+"bbdf83326f65",
+"2026-12-28"
 ],
 "/it/campaigns/medieval-spain/": [
-"d6e393edf362",
-"2026-12-27"
+"5d3efefc35a7",
+"2026-12-28"
+],
+"/it/campaigns/medieval-spain/alfonso-dilaram-folio-38/": [
+"5738812486d7",
+"2026-12-28"
 ],
 "/it/campaigns/medieval-spain/alfonso-problem-64/": [
-"d752f7249356",
-"2026-12-27"
+"c6ab644dc4f4",
+"2026-12-28"
+],
+"/it/campaigns/medieval-spain/alfonso-problem-folio-18/": [
+"51181a94f20c",
+"2026-12-28"
+],
+"/it/campaigns/medieval-spain/alfonso-problem-folio-22/": [
+"86014c3d88e5",
+"2026-12-28"
+],
+"/it/campaigns/medieval-spain/alfonso-problem-folio-32/": [
+"c6498d7cf920",
+"2026-12-28"
+],
+"/it/campaigns/medieval-spain/alfonso-problem-folio-40/": [
+"0280cb9960fb",
+"2026-12-28"
+],
+"/it/campaigns/medieval-spain/alfonso-problem-folio-41/": [
+"9735163b320c",
+"2026-12-28"
+],
+"/it/campaigns/medieval-spain/alfonso-problem-folio-43/": [
+"551f1b57f80d",
+"2026-12-28"
+],
+"/it/campaigns/medieval-spain/alfonso-problem-folio-55/": [
+"24cb586d936c",
+"2026-12-28"
 ],
 "/it/campaigns/medieval-spain/the-tower-gate/": [
-"744b42d9dd8f",
-"2026-12-27"
+"fbe4bafb356b",
+"2026-12-28"
 ],
 "/it/campaigns/medieval-spain/two-knights/": [
-"7f99293cd139",
-"2026-12-27"
+"6b31a6dbe1d7",
+"2026-12-28"
 ],
 "/it/campaigns/persia-and-baghdad/": [
-"a7bfe9f08b5e",
-"2026-12-27"
+"348127c19ea0",
+"2026-12-28"
 ],
 "/it/campaigns/persia-and-baghdad/al-adli-sacrifice/": [
 "8f419be677c3",
@@ -4468,20 +4608,20 @@
 "2026-12-27"
 ],
 "/it/campaigns/renaissance/": [
-"ee78e241622b",
-"2026-12-27"
+"4614c83271ac",
+"2026-12-28"
 ],
 "/it/campaigns/romantic-chess/": [
-"c66a8eb2817f",
-"2026-12-27"
+"ade69b02584f",
+"2026-12-28"
 ],
 "/it/campaigns/school-of-philosophers/": [
-"895929c86a03",
+"13dbb868f64d",
 "2026-12-28"
 ],
 "/it/campaigns/vienna-coffeehouses/": [
-"d1d4bef04013",
-"2026-12-27"
+"46a318a71691",
+"2026-12-28"
 ],
 "/it/checkmates/bishop-and-knight-mate/": [
 "1ddf47e81ff6",
@@ -4504,8 +4644,8 @@
 "2026-12-27"
 ],
 "/it/elo-calculator/": [
-"a6ebe1691102",
-"2026-12-27"
+"431f670bf8ad",
+"2026-12-28"
 ],
 "/it/endgame/": [
 "7b9ba039ffd2",
@@ -4536,8 +4676,8 @@
 "2026-12-27"
 ],
 "/it/endgame/botvinnik-the-rescue/": [
-"4f54a298293f",
-"2026-12-27"
+"e8bff478c42b",
+"2026-12-28"
 ],
 "/it/endgame/breakthrough/": [
 "41cab292a4d0",
@@ -4684,27 +4824,27 @@
 "2026-12-28"
 ],
 "/it/figures/akbar-the-great/": [
-"72cbd421c619",
+"8b9311755273",
 "2026-12-28"
 ],
 "/it/figures/al-adli/": [
-"47018ea16cd5",
+"09db5dbb6596",
 "2026-12-28"
 ],
 "/it/figures/alfonso-x-the-wise/": [
-"389ee9856b4e",
+"85ae6b67b29f",
 "2026-12-28"
 ],
 "/it/figures/as-suli/": [
-"52c434e1c1be",
+"424712bf659f",
 "2026-12-28"
 ],
 "/it/figures/benjamin-franklin/": [
-"b9bd781c0e5a",
+"809ad3cd82c4",
 "2026-12-28"
 ],
 "/it/figures/charles-xii/": [
-"a0f11eebacc7",
+"c1d1984d4ea3",
 "2026-12-28"
 ],
 "/it/figures/gioachino-greco/": [
@@ -4712,7 +4852,7 @@
 "2026-12-28"
 ],
 "/it/figures/harsha/": [
-"f2f155a5b4de",
+"67697bec2d07",
 "2026-12-28"
 ],
 "/it/figures/howard-staunton/": [
@@ -4720,11 +4860,11 @@
 "2026-12-28"
 ],
 "/it/figures/julius-caesar/": [
-"2f8612b34d6f",
+"0a36507d9417",
 "2026-12-28"
 ],
 "/it/figures/khosrow/": [
-"7b29f40775a1",
+"8b5c58e3fc48",
 "2026-12-28"
 ],
 "/it/figures/leo-tolstoy/": [
@@ -4732,7 +4872,7 @@
 "2026-12-28"
 ],
 "/it/figures/lucena/": [
-"85a67a5ef281",
+"5e88d9291cab",
 "2026-12-28"
 ],
 "/it/figures/napoleon/": [
@@ -4752,11 +4892,11 @@
 "2026-12-28"
 ],
 "/it/figures/sun-tzu/": [
-"5dc935589655",
+"ac2b87bc3d52",
 "2026-12-28"
 ],
 "/it/figures/teresa-of-avila/": [
-"014c88393090",
+"6c207ff35cb8",
 "2026-12-28"
 ],
 "/it/figures/the-turk/": [
@@ -4764,11 +4904,11 @@
 "2026-12-28"
 ],
 "/it/figures/timur/": [
-"3710d63b5a6b",
+"7c427eb726f4",
 "2026-12-28"
 ],
 "/it/figures/wen-tianxiang/": [
-"6495a593f757",
+"df0b9fae3714",
 "2026-12-28"
 ],
 "/it/games/adams-torre-1920/": [
@@ -4780,8 +4920,8 @@
 "2026-12-27"
 ],
 "/it/games/alphazero-stockfish-2017/": [
-"cc9833ec9e33",
-"2026-12-27"
+"8cf3adca4547",
+"2026-12-28"
 ],
 "/it/games/anands-immortal/": [
 "0caf1dcf6364",
@@ -4792,8 +4932,8 @@
 "2026-12-27"
 ],
 "/it/games/bogoljubow-alekhine-1922/": [
-"2c3f6d2e08f0",
-"2026-12-27"
+"d0ec4adbad99",
+"2026-12-28"
 ],
 "/it/games/botvinnik-bishop-to-a3/": [
 "ce922a7bb5be",
@@ -4820,20 +4960,20 @@
 "2026-12-27"
 ],
 "/it/games/damiano-1512/": [
-"34b836f86c4e",
-"2026-12-27"
+"0388b33bb306",
+"2026-12-28"
 ],
 "/it/games/deep-blue-kasparov-1996/": [
-"f262e97ce792",
-"2026-12-27"
+"c583b8b97e1f",
+"2026-12-28"
 ],
 "/it/games/deep-blue-kasparov-1997-game-6/": [
-"b59b2ba72695",
-"2026-12-27"
+"a782207a61e8",
+"2026-12-28"
 ],
 "/it/games/deep-fritz-kramnik-2006/": [
-"cac33e5c2af1",
-"2026-12-27"
+"ffa13ce78b10",
+"2026-12-28"
 ],
 "/it/games/euwe-the-pearl-of-zandvoort/": [
 "0496470a2dc9",
@@ -4844,24 +4984,24 @@
 "2026-12-27"
 ],
 "/it/games/fischer-the-game-of-the-century/": [
-"7014022994ed",
-"2026-12-27"
+"e0f9ac282cb4",
+"2026-12-28"
 ],
 "/it/games/geller-euwe-1953/": [
 "9e21a3802d07",
 "2026-12-27"
 ],
 "/it/games/greco-bishop-mate/": [
-"343d96b777b1",
-"2026-12-27"
+"7849f55f45cb",
+"2026-12-28"
 ],
 "/it/games/greco-greek-gift/": [
-"e03ce8392392",
-"2026-12-27"
+"c7674bfae587",
+"2026-12-28"
 ],
 "/it/games/greco-smothered-mate/": [
-"9937385fb790",
-"2026-12-27"
+"374096cc4a50",
+"2026-12-28"
 ],
 "/it/games/grecos-attack/": [
 "143e9bafba38",
@@ -4872,8 +5012,8 @@
 "2026-12-27"
 ],
 "/it/games/immortal-draw/": [
-"baac7958d786",
-"2026-12-27"
+"323b1f4a7eef",
+"2026-12-28"
 ],
 "/it/games/karpov-kasparov-1985-game-16/": [
 "20e0271a69fc",
@@ -4884,24 +5024,24 @@
 "2026-12-27"
 ],
 "/it/games/kasparov-topalov-1999/": [
-"eba0dfa2b61d",
-"2026-12-27"
+"6c994937dfe3",
+"2026-12-28"
 ],
 "/it/games/kolisch-anderssen-1860/": [
 "243fcc54cb86",
 "2026-12-27"
 ],
 "/it/games/larsen-spassky-1970/": [
-"2be513df0137",
-"2026-12-27"
+"5dc3cbb71532",
+"2026-12-28"
 ],
 "/it/games/lasker-thomas-king-hunt/": [
 "2737019e661a",
 "2026-12-27"
 ],
 "/it/games/lasker-two-bishop-sacrifices/": [
-"0f426c2b6f50",
-"2026-12-27"
+"435117ea30e5",
+"2026-12-28"
 ],
 "/it/games/legal-mate-1750/": [
 "63694d6433ec",
@@ -4920,16 +5060,16 @@
 "2026-12-27"
 ],
 "/it/games/napoleon-bertrand/": [
-"dfa70d04c5f2",
-"2026-12-27"
+"6689d5b93e52",
+"2026-12-28"
 ],
 "/it/games/napoleon-madame-de-remusat/": [
 "a1d4f4e13f44",
 "2026-12-27"
 ],
 "/it/games/napoleon-the-turk-1809/": [
-"e0680d1b7a3e",
-"2026-12-27"
+"95b0d78ab107",
+"2026-12-28"
 ],
 "/it/games/nimzowitsch-tarrasch-1914/": [
 "8baa16b96078",
@@ -4952,8 +5092,8 @@
 "2026-12-27"
 ],
 "/it/games/play/fischer-reykjavik/": [
-"8df9adc5e1d1",
-"2026-12-27"
+"1be6e60fb5cc",
+"2026-12-28"
 ],
 "/it/games/play/kasparov-octopus-knight/": [
 "3e8b90673572",
@@ -4972,8 +5112,8 @@
 "2026-12-28"
 ],
 "/it/games/polerio-domenico-fried-liver/": [
-"aeebd9093feb",
-"2026-12-27"
+"891bb2bb6db8",
+"2026-12-28"
 ],
 "/it/games/polugaevsky-nezhmetdinov-1958/": [
 "37610f806b3c",
@@ -4984,20 +5124,20 @@
 "2026-12-27"
 ],
 "/it/games/reti-tartakower-1910/": [
-"124da1b64488",
-"2026-12-27"
+"19d6f4cfa26f",
+"2026-12-28"
 ],
 "/it/games/robert-byrne-fischer-1963/": [
 "ebec6b5f104e",
 "2026-12-27"
 ],
 "/it/games/rotlewi-rubinstein-1907/": [
-"19de52bd9db1",
-"2026-12-27"
+"10ca56bea421",
+"2026-12-28"
 ],
 "/it/games/ruy-lopez-leonardo-1560/": [
-"35187dd3271a",
-"2026-12-27"
+"edacebe79a3d",
+"2026-12-28"
 ],
 "/it/games/schlechter-lasker-1910/": [
 "9291ff5f1e2a",
@@ -5060,24 +5200,28 @@
 "2026-12-27"
 ],
 "/it/games/zukertort-blackburne-1883/": [
-"98e466b2e6c2",
-"2026-12-27"
+"9c39ee2398cc",
+"2026-12-28"
 ],
 "/it/history/": [
-"2a6431ca9fa4",
+"7d527d8e7e6d",
+"2026-12-28"
+],
+"/it/history/alfonso-book-of-games-1283/": [
+"9172a96c1c12",
 "2026-12-28"
 ],
 "/it/history/chess-in-paintings/": [
-"ccbb5f219191",
-"2026-12-27"
+"826130db0c2b",
+"2026-12-28"
 ],
 "/it/history/chess-piece-names/": [
-"4915714af5f3",
-"2026-12-27"
+"eca667611bff",
+"2026-12-28"
 ],
 "/it/history/chess-pieces/": [
-"d38794fcc42c",
-"2026-12-27"
+"d1e267273c28",
+"2026-12-28"
 ],
 "/it/history/china/": [
 "fec75b803154",
@@ -5088,44 +5232,44 @@
 "2026-12-27"
 ],
 "/it/history/guess-the-century/": [
-"fc02428b5296",
+"fe0c7395f20c",
 "2026-12-28"
 ],
 "/it/history/how-pieces-moved/": [
-"736e698e9104",
-"2026-12-27"
+"65686bc29d1d",
+"2026-12-28"
 ],
 "/it/history/how-the-rules-changed/": [
-"abf64e8353df",
-"2026-12-27"
+"64954dd2fb81",
+"2026-12-28"
 ],
 "/it/history/india/": [
 "597fa7c4b67e",
 "2026-12-28"
 ],
 "/it/history/opening-statistics/": [
-"9325049edfe9",
-"2026-12-27"
+"d79a2e3fa864",
+"2026-12-28"
 ],
 "/it/history/spread-of-chess/": [
-"01c8e5a3578a",
-"2026-12-27"
+"567475551c9a",
+"2026-12-28"
 ],
 "/it/history/timeline/": [
-"5978ac91c1a0",
-"2026-12-27"
+"1ef1ef3b4a33",
+"2026-12-28"
 ],
 "/it/history/wheat-and-chessboard/": [
-"6c43df6eb0dc",
-"2026-12-27"
+"77708ac49b6f",
+"2026-12-28"
 ],
 "/it/history/world-chess-champions/": [
-"baf3a7401386",
-"2026-12-27"
+"9827a0915951",
+"2026-12-28"
 ],
 "/it/lessons/before-and-after-1475/": [
-"be4183b68bbc",
-"2026-12-27"
+"f30d14e2b94d",
+"2026-12-28"
 ],
 "/it/lessons/castling/": [
 "0dd0c041cdea",
@@ -5188,11 +5332,11 @@
 "2026-12-27"
 ],
 "/it/middlegame/a-break-in-the-centre/": [
-"0eeb5478c720",
+"8ad1328bf301",
 "2026-12-28"
 ],
 "/it/middlegame/a-piece-out-of-play/": [
-"ac3bcbb90ec4",
+"a4c811a2b40f",
 "2026-12-28"
 ],
 "/it/middlegame/a-square-for-the-knight/": [
@@ -5200,7 +5344,7 @@
 "2026-12-28"
 ],
 "/it/middlegame/breaking-through-to-the-king/": [
-"e2761831ce29",
+"7b06531f1a17",
 "2026-12-28"
 ],
 "/it/middlegame/castling-on-opposite-sides/": [
@@ -5208,11 +5352,11 @@
 "2026-12-28"
 ],
 "/it/middlegame/hanging-pawns/": [
-"865cfe13bed6",
+"f93470820c1b",
 "2026-12-28"
 ],
 "/it/middlegame/space/": [
-"189e80bbf5b8",
+"416f2effa72f",
 "2026-12-28"
 ],
 "/it/middlegame/the-blockade/": [
@@ -5220,23 +5364,23 @@
 "2026-12-28"
 ],
 "/it/middlegame/the-exchange-sacrifice/": [
-"8423cd85dfc3",
+"98377b59e658",
 "2026-12-28"
 ],
 "/it/middlegame/the-isolated-pawn/": [
-"01f7e6ce2b32",
+"0a7b4999831b",
 "2026-12-28"
 ],
 "/it/middlegame/the-minority-attack/": [
-"9358d7621078",
+"fd98779a480d",
 "2026-12-28"
 ],
 "/it/middlegame/the-open-file/": [
-"202cd6c256e5",
+"34f57b653d3c",
 "2026-12-28"
 ],
 "/it/middlegame/the-two-bishops/": [
-"47abc0601067",
+"e5b36ab9b0a9",
 "2026-12-28"
 ],
 "/it/music/": [
@@ -5336,8 +5480,8 @@
 "2026-12-27"
 ],
 "/it/openings/lines/grunfeld-defence/": [
-"3e5a184f1292",
-"2026-12-27"
+"ab9ea5127e7e",
+"2026-12-28"
 ],
 "/it/openings/lines/italian-game/": [
 "01660c453370",
@@ -5364,8 +5508,8 @@
 "2026-12-27"
 ],
 "/it/openings/lines/scotch-game/": [
-"75a033f0ba14",
-"2026-12-27"
+"d2e8412d2169",
+"2026-12-28"
 ],
 "/it/openings/lines/sicilian-najdorf-variation/": [
 "512a031556fe",
@@ -5476,59 +5620,59 @@
 "2026-12-28"
 ],
 "/it/philosophers/aristotle/": [
-"9098b2f079f4",
+"f4f0430cbf04",
 "2026-12-28"
 ],
 "/it/philosophers/arthur-schopenhauer/": [
-"85c72696040e",
+"e93795751962",
 "2026-12-28"
 ],
 "/it/philosophers/confucius/": [
-"e542fa4fd707",
+"5a20ba29175a",
 "2026-12-28"
 ],
 "/it/philosophers/friedrich-nietzsche/": [
-"5d717a005031",
+"f42267d30f3e",
 "2026-12-28"
 ],
 "/it/philosophers/georg-hegel/": [
-"565883bb8685",
+"557613ac9137",
 "2026-12-28"
 ],
 "/it/philosophers/gottfried-leibniz/": [
-"1d581c45d984",
+"c5ea0ec50769",
 "2026-12-28"
 ],
 "/it/philosophers/heraclitus/": [
-"a546272dd284",
+"822d07a69d80",
 "2026-12-28"
 ],
 "/it/philosophers/immanuel-kant/": [
-"8d7caf5d78d8",
+"11c4b09e5fbe",
 "2026-12-28"
 ],
 "/it/philosophers/jean-jacques-rousseau/": [
-"2d39f1507672",
+"de8ebf6f8447",
 "2026-12-28"
 ],
 "/it/philosophers/niccolo-machiavelli/": [
-"3e695265a0ce",
+"a17ab7ff19b7",
 "2026-12-28"
 ],
 "/it/philosophers/omar-khayyam/": [
-"0bdea2e8a102",
+"c8c2d3fc029f",
 "2026-12-28"
 ],
 "/it/philosophers/plato/": [
-"6c870188660a",
+"1709d0e17f4b",
 "2026-12-28"
 ],
 "/it/philosophers/seneca/": [
-"a2c895936cb3",
+"be6dd8931592",
 "2026-12-28"
 ],
 "/it/philosophers/voltaire/": [
-"36484d0c0542",
+"fc05d8966be2",
 "2026-12-28"
 ],
 "/it/play/": [
@@ -5776,7 +5920,7 @@
 "2026-12-27"
 ],
 "/it/puzzles/special/why-this-move/": [
-"e476bbfed412",
+"36b6962d919b",
 "2026-12-28"
 ],
 "/it/puzzles/special/your-opponent-helps/": [
@@ -5812,11 +5956,11 @@
 "2026-12-27"
 ],
 "/ru/": [
-"d52a117c95b4",
+"a6f5b58a20b9",
 "2026-12-28"
 ],
 "/ru/board-vision/blindfold-calculation/": [
-"ec149e4d5381",
+"4d2d8b39fdc8",
 "2026-12-28"
 ],
 "/ru/board-vision/coordinates/": [
@@ -5824,11 +5968,11 @@
 "2026-12-27"
 ],
 "/ru/board-vision/every-check/": [
-"aad79a17eb76",
+"e5e6bd98e51d",
 "2026-12-28"
 ],
 "/ru/board-vision/knights-route/": [
-"e54487a16da4",
+"0791554bb5f5",
 "2026-12-28"
 ],
 "/ru/board-vision/what-is-hanging/": [
@@ -5836,16 +5980,16 @@
 "2026-12-28"
 ],
 "/ru/campaigns/": [
-"a8504b413bb3",
+"43766ec8a3b8",
 "2026-12-28"
 ],
 "/ru/campaigns/age-of-napoleon/": [
-"77094d5f5288",
-"2026-12-27"
+"c349963b2db1",
+"2026-12-28"
 ],
 "/ru/campaigns/ancient-india/": [
-"6ed1317a5569",
-"2026-12-27"
+"d30264021fdf",
+"2026-12-28"
 ],
 "/ru/campaigns/ancient-india/the-elephant-leaps/": [
 "99927adbc08c",
@@ -5856,8 +6000,8 @@
 "2026-12-27"
 ],
 "/ru/campaigns/china/": [
-"79f9c669acfb",
-"2026-12-27"
+"4b566c712643",
+"2026-12-28"
 ],
 "/ru/campaigns/china/cannon-and-general/": [
 "3f596423ecde",
@@ -5868,36 +6012,68 @@
 "2026-12-27"
 ],
 "/ru/campaigns/cold-war/": [
-"26a897fdd549",
-"2026-12-27"
+"442b48bdcab0",
+"2026-12-28"
 ],
 "/ru/campaigns/golden-age/": [
-"5f4193ddce8d",
-"2026-12-27"
+"8bd4f105099b",
+"2026-12-28"
 ],
 "/ru/campaigns/man-and-machine/": [
-"dd0dfaee78d0",
-"2026-12-27"
+"27913656bf94",
+"2026-12-28"
 ],
 "/ru/campaigns/medieval-spain/": [
-"559c3cbe8d2c",
-"2026-12-27"
+"1ea1ec1e6382",
+"2026-12-28"
+],
+"/ru/campaigns/medieval-spain/alfonso-dilaram-folio-38/": [
+"cb10be0f9832",
+"2026-12-28"
 ],
 "/ru/campaigns/medieval-spain/alfonso-problem-64/": [
-"4e361b6b75ee",
-"2026-12-27"
+"da944cf2674d",
+"2026-12-28"
+],
+"/ru/campaigns/medieval-spain/alfonso-problem-folio-18/": [
+"8f58e463f87f",
+"2026-12-28"
+],
+"/ru/campaigns/medieval-spain/alfonso-problem-folio-22/": [
+"8a2a901b16f3",
+"2026-12-28"
+],
+"/ru/campaigns/medieval-spain/alfonso-problem-folio-32/": [
+"de366530ba8c",
+"2026-12-28"
+],
+"/ru/campaigns/medieval-spain/alfonso-problem-folio-40/": [
+"5a039a0661bd",
+"2026-12-28"
+],
+"/ru/campaigns/medieval-spain/alfonso-problem-folio-41/": [
+"4d6696d9c30e",
+"2026-12-28"
+],
+"/ru/campaigns/medieval-spain/alfonso-problem-folio-43/": [
+"8acf531d11a6",
+"2026-12-28"
+],
+"/ru/campaigns/medieval-spain/alfonso-problem-folio-55/": [
+"f149af80ab42",
+"2026-12-28"
 ],
 "/ru/campaigns/medieval-spain/the-tower-gate/": [
-"a3e142c4b172",
-"2026-12-27"
+"66d1d72570d4",
+"2026-12-28"
 ],
 "/ru/campaigns/medieval-spain/two-knights/": [
-"7f59659168e2",
-"2026-12-27"
+"b99a4d489bfa",
+"2026-12-28"
 ],
 "/ru/campaigns/persia-and-baghdad/": [
-"63f1474267a8",
-"2026-12-27"
+"0720052e8751",
+"2026-12-28"
 ],
 "/ru/campaigns/persia-and-baghdad/al-adli-sacrifice/": [
 "b4be54cac697",
@@ -5920,20 +6096,20 @@
 "2026-12-27"
 ],
 "/ru/campaigns/renaissance/": [
-"1b0410ba78fd",
-"2026-12-27"
+"aec7eabe0720",
+"2026-12-28"
 ],
 "/ru/campaigns/romantic-chess/": [
-"4fcae2fd5e96",
-"2026-12-27"
+"45181cd61621",
+"2026-12-28"
 ],
 "/ru/campaigns/school-of-philosophers/": [
-"d764632f8254",
+"6953b8501bd1",
 "2026-12-28"
 ],
 "/ru/campaigns/vienna-coffeehouses/": [
-"652dffbff4ac",
-"2026-12-27"
+"478a5d8405b3",
+"2026-12-28"
 ],
 "/ru/checkmates/bishop-and-knight-mate/": [
 "8e035d0c36db",
@@ -5956,8 +6132,8 @@
 "2026-12-27"
 ],
 "/ru/elo-calculator/": [
-"b977e9b616f2",
-"2026-12-27"
+"d0eca9f397cb",
+"2026-12-28"
 ],
 "/ru/endgame/": [
 "0fad84e41d07",
@@ -5988,8 +6164,8 @@
 "2026-12-27"
 ],
 "/ru/endgame/botvinnik-the-rescue/": [
-"9c58cb26fc7a",
-"2026-12-27"
+"ac3ce4806598",
+"2026-12-28"
 ],
 "/ru/endgame/breakthrough/": [
 "f54517c881ba",
@@ -6136,27 +6312,27 @@
 "2026-12-28"
 ],
 "/ru/figures/akbar-the-great/": [
-"fe363ca756db",
+"fc3d4561cfc3",
 "2026-12-28"
 ],
 "/ru/figures/al-adli/": [
-"dc5ee2161628",
+"6661ad1ec4fb",
 "2026-12-28"
 ],
 "/ru/figures/alfonso-x-the-wise/": [
-"a4ab5cbce73f",
+"40983753fca4",
 "2026-12-28"
 ],
 "/ru/figures/as-suli/": [
-"43fb8a8e3587",
+"af4d621143e4",
 "2026-12-28"
 ],
 "/ru/figures/benjamin-franklin/": [
-"b432f8023da1",
+"e08d937ab7ef",
 "2026-12-28"
 ],
 "/ru/figures/charles-xii/": [
-"184e619d5d1d",
+"77706f9d6e93",
 "2026-12-28"
 ],
 "/ru/figures/gioachino-greco/": [
@@ -6164,7 +6340,7 @@
 "2026-12-28"
 ],
 "/ru/figures/harsha/": [
-"18dc6edc12f4",
+"b3cb83d23b15",
 "2026-12-28"
 ],
 "/ru/figures/howard-staunton/": [
@@ -6172,11 +6348,11 @@
 "2026-12-28"
 ],
 "/ru/figures/julius-caesar/": [
-"89340424d509",
+"e47ede63dce4",
 "2026-12-28"
 ],
 "/ru/figures/khosrow/": [
-"db5dc3671ce9",
+"44ac06e147c5",
 "2026-12-28"
 ],
 "/ru/figures/leo-tolstoy/": [
@@ -6184,7 +6360,7 @@
 "2026-12-28"
 ],
 "/ru/figures/lucena/": [
-"cad1695c8492",
+"64262625bd49",
 "2026-12-28"
 ],
 "/ru/figures/napoleon/": [
@@ -6204,11 +6380,11 @@
 "2026-12-28"
 ],
 "/ru/figures/sun-tzu/": [
-"eb8bf154edbe",
+"2de26ad367c4",
 "2026-12-28"
 ],
 "/ru/figures/teresa-of-avila/": [
-"e9c5815d24fb",
+"c047d1fd1952",
 "2026-12-28"
 ],
 "/ru/figures/the-turk/": [
@@ -6216,11 +6392,11 @@
 "2026-12-28"
 ],
 "/ru/figures/timur/": [
-"f9635035ffa6",
+"020c519b0ffe",
 "2026-12-28"
 ],
 "/ru/figures/wen-tianxiang/": [
-"3c703b403323",
+"cd727647a78b",
 "2026-12-28"
 ],
 "/ru/games/adams-torre-1920/": [
@@ -6232,8 +6408,8 @@
 "2026-12-28"
 ],
 "/ru/games/alphazero-stockfish-2017/": [
-"db3199d23a1b",
-"2026-12-27"
+"b1313d24bd13",
+"2026-12-28"
 ],
 "/ru/games/anands-immortal/": [
 "b333b4aa6939",
@@ -6244,7 +6420,7 @@
 "2026-12-28"
 ],
 "/ru/games/bogoljubow-alekhine-1922/": [
-"0a92d0521ad6",
+"81e2441a2978",
 "2026-12-28"
 ],
 "/ru/games/botvinnik-bishop-to-a3/": [
@@ -6272,20 +6448,20 @@
 "2026-12-28"
 ],
 "/ru/games/damiano-1512/": [
-"3a3f6425ad21",
+"51dc8f97a75c",
 "2026-12-28"
 ],
 "/ru/games/deep-blue-kasparov-1996/": [
-"cfb0ab0623d7",
-"2026-12-27"
+"df5869465607",
+"2026-12-28"
 ],
 "/ru/games/deep-blue-kasparov-1997-game-6/": [
-"383682139bef",
-"2026-12-27"
+"d2c08eced4ad",
+"2026-12-28"
 ],
 "/ru/games/deep-fritz-kramnik-2006/": [
-"465e7e877248",
-"2026-12-27"
+"67146c5b07ca",
+"2026-12-28"
 ],
 "/ru/games/euwe-the-pearl-of-zandvoort/": [
 "606cf44bc877",
@@ -6296,7 +6472,7 @@
 "2026-12-28"
 ],
 "/ru/games/fischer-the-game-of-the-century/": [
-"b6e3f93bb676",
+"566b62a33b73",
 "2026-12-28"
 ],
 "/ru/games/geller-euwe-1953/": [
@@ -6304,15 +6480,15 @@
 "2026-12-28"
 ],
 "/ru/games/greco-bishop-mate/": [
-"d462f203833a",
+"1f91902c6cee",
 "2026-12-28"
 ],
 "/ru/games/greco-greek-gift/": [
-"92fb266b6ec4",
+"03a843dc0dc3",
 "2026-12-28"
 ],
 "/ru/games/greco-smothered-mate/": [
-"0a0b721545e3",
+"a6fa8693f7f4",
 "2026-12-28"
 ],
 "/ru/games/grecos-attack/": [
@@ -6324,7 +6500,7 @@
 "2026-12-28"
 ],
 "/ru/games/immortal-draw/": [
-"2c470aed455b",
+"e5e01527e8b4",
 "2026-12-28"
 ],
 "/ru/games/karpov-kasparov-1985-game-16/": [
@@ -6336,15 +6512,15 @@
 "2026-12-28"
 ],
 "/ru/games/kasparov-topalov-1999/": [
-"c999bdcf4b9b",
-"2026-12-27"
+"119543191419",
+"2026-12-28"
 ],
 "/ru/games/kolisch-anderssen-1860/": [
 "e55ffefe500a",
 "2026-12-28"
 ],
 "/ru/games/larsen-spassky-1970/": [
-"fd712fc5d562",
+"64f4cb589491",
 "2026-12-28"
 ],
 "/ru/games/lasker-thomas-king-hunt/": [
@@ -6352,7 +6528,7 @@
 "2026-12-28"
 ],
 "/ru/games/lasker-two-bishop-sacrifices/": [
-"9e1a9a895151",
+"d52c05e3f406",
 "2026-12-28"
 ],
 "/ru/games/legal-mate-1750/": [
@@ -6360,7 +6536,7 @@
 "2026-12-28"
 ],
 "/ru/games/levitsky-marshall-gold-coins/": [
-"5d05b0700f11",
+"ef191edaf97c",
 "2026-12-28"
 ],
 "/ru/games/mcdonnell-la-bourdonnais-1834/": [
@@ -6372,7 +6548,7 @@
 "2026-12-28"
 ],
 "/ru/games/napoleon-bertrand/": [
-"ced42a98b40d",
+"a4865e6ca63d",
 "2026-12-28"
 ],
 "/ru/games/napoleon-madame-de-remusat/": [
@@ -6380,7 +6556,7 @@
 "2026-12-28"
 ],
 "/ru/games/napoleon-the-turk-1809/": [
-"0826e2199b74",
+"1ca981b0ab1d",
 "2026-12-28"
 ],
 "/ru/games/nimzowitsch-tarrasch-1914/": [
@@ -6404,8 +6580,8 @@
 "2026-12-27"
 ],
 "/ru/games/play/fischer-reykjavik/": [
-"41101d908c5c",
-"2026-12-27"
+"211e00c1e4c1",
+"2026-12-28"
 ],
 "/ru/games/play/kasparov-octopus-knight/": [
 "29eb64fec4e0",
@@ -6420,11 +6596,11 @@
 "2026-12-27"
 ],
 "/ru/games/play/the-draw-kasparov-missed/": [
-"2854fc1fa5da",
+"73624486e0b7",
 "2026-12-28"
 ],
 "/ru/games/polerio-domenico-fried-liver/": [
-"beeb2448ac05",
+"aa4b6db45674",
 "2026-12-28"
 ],
 "/ru/games/polugaevsky-nezhmetdinov-1958/": [
@@ -6436,7 +6612,7 @@
 "2026-12-28"
 ],
 "/ru/games/reti-tartakower-1910/": [
-"3a040bc56c5a",
+"46dfaab9aa33",
 "2026-12-28"
 ],
 "/ru/games/robert-byrne-fischer-1963/": [
@@ -6444,11 +6620,11 @@
 "2026-12-28"
 ],
 "/ru/games/rotlewi-rubinstein-1907/": [
-"a12921308417",
+"b94d97fcd18b",
 "2026-12-28"
 ],
 "/ru/games/ruy-lopez-leonardo-1560/": [
-"215de377cb16",
+"2e56c391922e",
 "2026-12-28"
 ],
 "/ru/games/schlechter-lasker-1910/": [
@@ -6512,24 +6688,28 @@
 "2026-12-28"
 ],
 "/ru/games/zukertort-blackburne-1883/": [
-"45ab19e17f87",
+"160f6854eac7",
 "2026-12-28"
 ],
 "/ru/history/": [
-"7c392ed846e5",
+"2573da1ffc65",
+"2026-12-28"
+],
+"/ru/history/alfonso-book-of-games-1283/": [
+"20a38a56022e",
 "2026-12-28"
 ],
 "/ru/history/chess-in-paintings/": [
-"0f15713f41a2",
-"2026-12-27"
+"cd2bc52397a4",
+"2026-12-28"
 ],
 "/ru/history/chess-piece-names/": [
-"738b89ccbf76",
-"2026-12-27"
+"6a6897cdd3b7",
+"2026-12-28"
 ],
 "/ru/history/chess-pieces/": [
-"05fc0e6dcd30",
-"2026-12-27"
+"934c1677febd",
+"2026-12-28"
 ],
 "/ru/history/china/": [
 "1a1c81962cd8",
@@ -6540,44 +6720,44 @@
 "2026-12-27"
 ],
 "/ru/history/guess-the-century/": [
-"e8ff42c61f64",
+"19a54dda9baf",
 "2026-12-28"
 ],
 "/ru/history/how-pieces-moved/": [
-"802acdb9e732",
-"2026-12-27"
+"b145a55dabdb",
+"2026-12-28"
 ],
 "/ru/history/how-the-rules-changed/": [
-"5aec4f3f17cf",
-"2026-12-27"
+"ba8fe52911d1",
+"2026-12-28"
 ],
 "/ru/history/india/": [
 "1eaa656dcf1f",
 "2026-12-28"
 ],
 "/ru/history/opening-statistics/": [
-"246fc1e27261",
-"2026-12-27"
+"94b55bb3e4e8",
+"2026-12-28"
 ],
 "/ru/history/spread-of-chess/": [
-"7095f9e04b37",
-"2026-12-27"
+"52c5c894367c",
+"2026-12-28"
 ],
 "/ru/history/timeline/": [
-"26630c808dd4",
-"2026-12-27"
+"82ff484db977",
+"2026-12-28"
 ],
 "/ru/history/wheat-and-chessboard/": [
-"dbd1c5988ea0",
-"2026-12-27"
+"f40d55e3e4b3",
+"2026-12-28"
 ],
 "/ru/history/world-chess-champions/": [
-"fd9a87794354",
-"2026-12-27"
+"1b5fea4e8863",
+"2026-12-28"
 ],
 "/ru/lessons/before-and-after-1475/": [
-"f52915f1b15a",
-"2026-12-27"
+"1c1a9586a053",
+"2026-12-28"
 ],
 "/ru/lessons/castling/": [
 "ecd4172cd133",
@@ -6640,43 +6820,43 @@
 "2026-12-27"
 ],
 "/ru/middlegame/a-break-in-the-centre/": [
-"ce88e6905ac0",
+"cde542bd6abf",
 "2026-12-28"
 ],
 "/ru/middlegame/a-piece-out-of-play/": [
-"5872418475a4",
+"89a4d9e89ed7",
 "2026-12-28"
 ],
 "/ru/middlegame/a-square-for-the-knight/": [
-"b7d638940af1",
+"3c42ff8f9754",
 "2026-12-28"
 ],
 "/ru/middlegame/breaking-through-to-the-king/": [
-"d7fd1d05496f",
+"30a4ec079c7a",
 "2026-12-28"
 ],
 "/ru/middlegame/castling-on-opposite-sides/": [
-"a63b5674ab4a",
+"a7d39658bbcb",
 "2026-12-28"
 ],
 "/ru/middlegame/hanging-pawns/": [
-"7b284c6a150b",
+"6d5b0c1e59a7",
 "2026-12-28"
 ],
 "/ru/middlegame/space/": [
-"beff1c16d2fa",
+"881a22e8e17d",
 "2026-12-28"
 ],
 "/ru/middlegame/the-blockade/": [
-"c55726f4681c",
+"239b52669634",
 "2026-12-28"
 ],
 "/ru/middlegame/the-exchange-sacrifice/": [
-"ea29882b1804",
+"529e58bf8ede",
 "2026-12-28"
 ],
 "/ru/middlegame/the-isolated-pawn/": [
-"47f4cdf975a3",
+"0500846e0733",
 "2026-12-28"
 ],
 "/ru/middlegame/the-minority-attack/": [
@@ -6684,7 +6864,7 @@
 "2026-12-28"
 ],
 "/ru/middlegame/the-open-file/": [
-"52f7e1dcaa27",
+"18bf7968523f",
 "2026-12-28"
 ],
 "/ru/middlegame/the-two-bishops/": [
@@ -6788,8 +6968,8 @@
 "2026-12-27"
 ],
 "/ru/openings/lines/grunfeld-defence/": [
-"93f2631fa17b",
-"2026-12-27"
+"951941306506",
+"2026-12-28"
 ],
 "/ru/openings/lines/italian-game/": [
 "ee379b50d267",
@@ -6816,8 +6996,8 @@
 "2026-12-27"
 ],
 "/ru/openings/lines/scotch-game/": [
-"6237df5679b2",
-"2026-12-27"
+"10b77f92ca68",
+"2026-12-28"
 ],
 "/ru/openings/lines/sicilian-najdorf-variation/": [
 "5e363cff77d6",
@@ -6928,59 +7108,59 @@
 "2026-12-28"
 ],
 "/ru/philosophers/aristotle/": [
-"b8b857738913",
+"5a63f386578f",
 "2026-12-28"
 ],
 "/ru/philosophers/arthur-schopenhauer/": [
-"b5bbebb328cd",
+"6976cfd066b5",
 "2026-12-28"
 ],
 "/ru/philosophers/confucius/": [
-"a22070c3305a",
+"0d9c42a75f2a",
 "2026-12-28"
 ],
 "/ru/philosophers/friedrich-nietzsche/": [
-"50b3e6f6106e",
+"2726a121266f",
 "2026-12-28"
 ],
 "/ru/philosophers/georg-hegel/": [
-"d031aaf610f9",
+"cefe115a1b5c",
 "2026-12-28"
 ],
 "/ru/philosophers/gottfried-leibniz/": [
-"bbc92264d74b",
+"9106b94758f1",
 "2026-12-28"
 ],
 "/ru/philosophers/heraclitus/": [
-"7b73c7b28376",
+"fa6b74308b11",
 "2026-12-28"
 ],
 "/ru/philosophers/immanuel-kant/": [
-"7c817cf660d5",
+"e6aade6561ca",
 "2026-12-28"
 ],
 "/ru/philosophers/jean-jacques-rousseau/": [
-"6cfca9491414",
+"f8a615ab613c",
 "2026-12-28"
 ],
 "/ru/philosophers/niccolo-machiavelli/": [
-"fc8b4dad199d",
+"c81514afc994",
 "2026-12-28"
 ],
 "/ru/philosophers/omar-khayyam/": [
-"00984eb07fd8",
+"dbbad8a8554f",
 "2026-12-28"
 ],
 "/ru/philosophers/plato/": [
-"eb36b88b832a",
+"12281d92f1c8",
 "2026-12-28"
 ],
 "/ru/philosophers/seneca/": [
-"8cd1eaa7b6bf",
+"a72e2a9b0644",
 "2026-12-28"
 ],
 "/ru/philosophers/voltaire/": [
-"aa9f445d185f",
+"33b94fd66fa3",
 "2026-12-28"
 ],
 "/ru/play/": [
@@ -7228,7 +7408,7 @@
 "2026-12-27"
 ],
 "/ru/puzzles/special/why-this-move/": [
-"9e39cfa2d3fd",
+"573ab50d5b3e",
 "2026-12-28"
 ],
 "/ru/puzzles/special/your-opponent-helps/": [
@@ -7264,11 +7444,11 @@
 "2026-12-27"
 ],
 "/zh/": [
-"e8ecd0adf708",
+"7697111a5523",
 "2026-12-28"
 ],
 "/zh/board-vision/blindfold-calculation/": [
-"63b0d6152b8e",
+"a82c8d1bc30a",
 "2026-12-28"
 ],
 "/zh/board-vision/coordinates/": [
@@ -7280,24 +7460,24 @@
 "2026-12-28"
 ],
 "/zh/board-vision/knights-route/": [
-"0ea32a8d6470",
+"f0bdb435a3bc",
 "2026-12-28"
 ],
 "/zh/board-vision/what-is-hanging/": [
-"85c7037cabf7",
+"1314cf80f986",
 "2026-12-28"
 ],
 "/zh/campaigns/": [
-"fdf00925b289",
+"f50bce0bf936",
 "2026-12-28"
 ],
 "/zh/campaigns/age-of-napoleon/": [
-"d9d3595f711c",
-"2026-12-27"
+"46439e0366ee",
+"2026-12-28"
 ],
 "/zh/campaigns/ancient-india/": [
-"63d1cf0703fb",
-"2026-12-27"
+"36e2a2905755",
+"2026-12-28"
 ],
 "/zh/campaigns/ancient-india/the-elephant-leaps/": [
 "626746c75394",
@@ -7308,8 +7488,8 @@
 "2026-12-27"
 ],
 "/zh/campaigns/china/": [
-"2fbfac78df9d",
-"2026-12-27"
+"87da32353024",
+"2026-12-28"
 ],
 "/zh/campaigns/china/cannon-and-general/": [
 "500970a3146c",
@@ -7320,36 +7500,68 @@
 "2026-12-27"
 ],
 "/zh/campaigns/cold-war/": [
-"ff074f4f0e4c",
-"2026-12-27"
+"dd44b1c196d6",
+"2026-12-28"
 ],
 "/zh/campaigns/golden-age/": [
-"867692fde444",
-"2026-12-27"
+"394a9b09f094",
+"2026-12-28"
 ],
 "/zh/campaigns/man-and-machine/": [
-"cd347b51360b",
-"2026-12-27"
+"9ba955db47ad",
+"2026-12-28"
 ],
 "/zh/campaigns/medieval-spain/": [
-"0e98e774e46f",
-"2026-12-27"
+"9027153b28db",
+"2026-12-28"
+],
+"/zh/campaigns/medieval-spain/alfonso-dilaram-folio-38/": [
+"b8b77448f3f2",
+"2026-12-28"
 ],
 "/zh/campaigns/medieval-spain/alfonso-problem-64/": [
-"ead61bf31b48",
-"2026-12-27"
+"0cc808aa4e31",
+"2026-12-28"
+],
+"/zh/campaigns/medieval-spain/alfonso-problem-folio-18/": [
+"b0c5c5a92d91",
+"2026-12-28"
+],
+"/zh/campaigns/medieval-spain/alfonso-problem-folio-22/": [
+"a7b4eb7f0be6",
+"2026-12-28"
+],
+"/zh/campaigns/medieval-spain/alfonso-problem-folio-32/": [
+"ab200b2e4668",
+"2026-12-28"
+],
+"/zh/campaigns/medieval-spain/alfonso-problem-folio-40/": [
+"a4eec479c331",
+"2026-12-28"
+],
+"/zh/campaigns/medieval-spain/alfonso-problem-folio-41/": [
+"04c67db106b4",
+"2026-12-28"
+],
+"/zh/campaigns/medieval-spain/alfonso-problem-folio-43/": [
+"e77b9441d7f7",
+"2026-12-28"
+],
+"/zh/campaigns/medieval-spain/alfonso-problem-folio-55/": [
+"d663b20231ef",
+"2026-12-28"
 ],
 "/zh/campaigns/medieval-spain/the-tower-gate/": [
-"e68f84c2ae4e",
-"2026-12-27"
+"a9d0615a2efb",
+"2026-12-28"
 ],
 "/zh/campaigns/medieval-spain/two-knights/": [
-"4b2ca56a1a0e",
-"2026-12-27"
+"de780e8c57fd",
+"2026-12-28"
 ],
 "/zh/campaigns/persia-and-baghdad/": [
-"316e2f1bc960",
-"2026-12-27"
+"fa9a384141e0",
+"2026-12-28"
 ],
 "/zh/campaigns/persia-and-baghdad/al-adli-sacrifice/": [
 "943a78224d22",
@@ -7372,20 +7584,20 @@
 "2026-12-27"
 ],
 "/zh/campaigns/renaissance/": [
-"112473522904",
-"2026-12-27"
+"fbe3e7ae9cd9",
+"2026-12-28"
 ],
 "/zh/campaigns/romantic-chess/": [
-"cacb56eceb56",
-"2026-12-27"
+"f2f1b27a361a",
+"2026-12-28"
 ],
 "/zh/campaigns/school-of-philosophers/": [
-"e31dfe10701c",
+"0eedbdab0e1b",
 "2026-12-28"
 ],
 "/zh/campaigns/vienna-coffeehouses/": [
-"fe7b58999db0",
-"2026-12-27"
+"e81d48648eb0",
+"2026-12-28"
 ],
 "/zh/checkmates/bishop-and-knight-mate/": [
 "f6d26aacf950",
@@ -7408,8 +7620,8 @@
 "2026-12-27"
 ],
 "/zh/elo-calculator/": [
-"34e5df3be09a",
-"2026-12-27"
+"c65d67319598",
+"2026-12-28"
 ],
 "/zh/endgame/": [
 "0d7e60e25222",
@@ -7440,8 +7652,8 @@
 "2026-12-27"
 ],
 "/zh/endgame/botvinnik-the-rescue/": [
-"ac234e33094f",
-"2026-12-27"
+"ddda2c6879ca",
+"2026-12-28"
 ],
 "/zh/endgame/breakthrough/": [
 "112deed51fce",
@@ -7588,27 +7800,27 @@
 "2026-12-28"
 ],
 "/zh/figures/akbar-the-great/": [
-"cf871e99a175",
+"9aa296f27290",
 "2026-12-28"
 ],
 "/zh/figures/al-adli/": [
-"d7f76414733f",
+"eb2640e5544d",
 "2026-12-28"
 ],
 "/zh/figures/alfonso-x-the-wise/": [
-"7ad037a4956c",
+"0ae57edb7268",
 "2026-12-28"
 ],
 "/zh/figures/as-suli/": [
-"b0fdcadba832",
+"32732922399b",
 "2026-12-28"
 ],
 "/zh/figures/benjamin-franklin/": [
-"ccd8044c5006",
+"10219b2ec8d1",
 "2026-12-28"
 ],
 "/zh/figures/charles-xii/": [
-"743c21c60253",
+"c20f569a0c2f",
 "2026-12-28"
 ],
 "/zh/figures/gioachino-greco/": [
@@ -7616,7 +7828,7 @@
 "2026-12-28"
 ],
 "/zh/figures/harsha/": [
-"ba00386ca66b",
+"37c3c66316f8",
 "2026-12-28"
 ],
 "/zh/figures/howard-staunton/": [
@@ -7624,11 +7836,11 @@
 "2026-12-28"
 ],
 "/zh/figures/julius-caesar/": [
-"1fa0677e68fc",
+"17851a519586",
 "2026-12-28"
 ],
 "/zh/figures/khosrow/": [
-"85de16887b95",
+"6b7f5e53a6bd",
 "2026-12-28"
 ],
 "/zh/figures/leo-tolstoy/": [
@@ -7636,7 +7848,7 @@
 "2026-12-28"
 ],
 "/zh/figures/lucena/": [
-"2777199968a4",
+"d795f2bde30e",
 "2026-12-28"
 ],
 "/zh/figures/napoleon/": [
@@ -7656,11 +7868,11 @@
 "2026-12-28"
 ],
 "/zh/figures/sun-tzu/": [
-"132013ffb420",
+"e0dc077acf31",
 "2026-12-28"
 ],
 "/zh/figures/teresa-of-avila/": [
-"6cae4e37d82a",
+"9a59f4f98eb9",
 "2026-12-28"
 ],
 "/zh/figures/the-turk/": [
@@ -7668,11 +7880,11 @@
 "2026-12-28"
 ],
 "/zh/figures/timur/": [
-"197c38b417a8",
+"8b627419ef09",
 "2026-12-28"
 ],
 "/zh/figures/wen-tianxiang/": [
-"2dd8b3ac7671",
+"b3a19d312353",
 "2026-12-28"
 ],
 "/zh/games/adams-torre-1920/": [
@@ -7684,8 +7896,8 @@
 "2026-12-27"
 ],
 "/zh/games/alphazero-stockfish-2017/": [
-"e76cffe30ba1",
-"2026-12-27"
+"e8ee6e2bada8",
+"2026-12-28"
 ],
 "/zh/games/anands-immortal/": [
 "2b54ca832c1b",
@@ -7696,8 +7908,8 @@
 "2026-12-27"
 ],
 "/zh/games/bogoljubow-alekhine-1922/": [
-"3ba642221448",
-"2026-12-27"
+"2f3fb0130e22",
+"2026-12-28"
 ],
 "/zh/games/botvinnik-bishop-to-a3/": [
 "1fbe0478167a",
@@ -7724,20 +7936,20 @@
 "2026-12-27"
 ],
 "/zh/games/damiano-1512/": [
-"6b702212cf98",
-"2026-12-27"
+"8d752984873a",
+"2026-12-28"
 ],
 "/zh/games/deep-blue-kasparov-1996/": [
-"06dd565945d9",
-"2026-12-27"
+"84c94d331b8e",
+"2026-12-28"
 ],
 "/zh/games/deep-blue-kasparov-1997-game-6/": [
-"187720c87d66",
-"2026-12-27"
+"62b01e995137",
+"2026-12-28"
 ],
 "/zh/games/deep-fritz-kramnik-2006/": [
-"09ebde9502b2",
-"2026-12-27"
+"64b37a7c2a85",
+"2026-12-28"
 ],
 "/zh/games/euwe-the-pearl-of-zandvoort/": [
 "cdb98c6a1098",
@@ -7748,24 +7960,24 @@
 "2026-12-27"
 ],
 "/zh/games/fischer-the-game-of-the-century/": [
-"cf0420178d96",
-"2026-12-27"
+"8ded7ffbba08",
+"2026-12-28"
 ],
 "/zh/games/geller-euwe-1953/": [
 "6f4040f96f48",
 "2026-12-27"
 ],
 "/zh/games/greco-bishop-mate/": [
-"961488fdf98d",
-"2026-12-27"
+"bf4eb68e9300",
+"2026-12-28"
 ],
 "/zh/games/greco-greek-gift/": [
-"ed3034c59449",
-"2026-12-27"
+"aca2ed434f22",
+"2026-12-28"
 ],
 "/zh/games/greco-smothered-mate/": [
-"fe53f390f4fa",
-"2026-12-27"
+"af7ca77b2bdd",
+"2026-12-28"
 ],
 "/zh/games/grecos-attack/": [
 "da67179124ef",
@@ -7776,8 +7988,8 @@
 "2026-12-27"
 ],
 "/zh/games/immortal-draw/": [
-"6a639898f10d",
-"2026-12-27"
+"5b442d4f9d75",
+"2026-12-28"
 ],
 "/zh/games/karpov-kasparov-1985-game-16/": [
 "d54d03d21281",
@@ -7788,24 +8000,24 @@
 "2026-12-27"
 ],
 "/zh/games/kasparov-topalov-1999/": [
-"b96ec995b18e",
-"2026-12-27"
+"faf88bdc1eb1",
+"2026-12-28"
 ],
 "/zh/games/kolisch-anderssen-1860/": [
 "4acabca9aaad",
 "2026-12-27"
 ],
 "/zh/games/larsen-spassky-1970/": [
-"f9d3f83104f8",
-"2026-12-27"
+"86c6c379cf03",
+"2026-12-28"
 ],
 "/zh/games/lasker-thomas-king-hunt/": [
 "75f225cd4bf9",
 "2026-12-27"
 ],
 "/zh/games/lasker-two-bishop-sacrifices/": [
-"689daadba943",
-"2026-12-27"
+"e40157957ecb",
+"2026-12-28"
 ],
 "/zh/games/legal-mate-1750/": [
 "7408586df639",
@@ -7824,16 +8036,16 @@
 "2026-12-27"
 ],
 "/zh/games/napoleon-bertrand/": [
-"7a8574cb1570",
-"2026-12-27"
+"b66893f740ae",
+"2026-12-28"
 ],
 "/zh/games/napoleon-madame-de-remusat/": [
 "9580d821de3d",
 "2026-12-27"
 ],
 "/zh/games/napoleon-the-turk-1809/": [
-"dacbc0e12e21",
-"2026-12-27"
+"ca49062d8870",
+"2026-12-28"
 ],
 "/zh/games/nimzowitsch-tarrasch-1914/": [
 "9fe697b90a4a",
@@ -7856,8 +8068,8 @@
 "2026-12-27"
 ],
 "/zh/games/play/fischer-reykjavik/": [
-"0e81ff353cc8",
-"2026-12-27"
+"fd0310926f90",
+"2026-12-28"
 ],
 "/zh/games/play/kasparov-octopus-knight/": [
 "d9b8463bbb86",
@@ -7876,8 +8088,8 @@
 "2026-12-27"
 ],
 "/zh/games/polerio-domenico-fried-liver/": [
-"c5653ef1519c",
-"2026-12-27"
+"03b826f513e5",
+"2026-12-28"
 ],
 "/zh/games/polugaevsky-nezhmetdinov-1958/": [
 "c2f45a6adcb0",
@@ -7888,20 +8100,20 @@
 "2026-12-27"
 ],
 "/zh/games/reti-tartakower-1910/": [
-"453741bcc20a",
-"2026-12-27"
+"ae6bc17892e1",
+"2026-12-28"
 ],
 "/zh/games/robert-byrne-fischer-1963/": [
 "67ac67d9d423",
 "2026-12-27"
 ],
 "/zh/games/rotlewi-rubinstein-1907/": [
-"96e231394711",
-"2026-12-27"
+"7ccf0bb8d88d",
+"2026-12-28"
 ],
 "/zh/games/ruy-lopez-leonardo-1560/": [
-"fcdb9cb3e1b5",
-"2026-12-27"
+"c952e10b115d",
+"2026-12-28"
 ],
 "/zh/games/schlechter-lasker-1910/": [
 "3f0c5cd431f4",
@@ -7964,24 +8176,28 @@
 "2026-12-27"
 ],
 "/zh/games/zukertort-blackburne-1883/": [
-"e4106e9cbff5",
-"2026-12-27"
+"64fb78364fcf",
+"2026-12-28"
 ],
 "/zh/history/": [
-"aaa350614a2f",
+"b1a0d754b018",
+"2026-12-28"
+],
+"/zh/history/alfonso-book-of-games-1283/": [
+"318b087b737a",
 "2026-12-28"
 ],
 "/zh/history/chess-in-paintings/": [
-"5c3d2f5c92d2",
-"2026-12-27"
+"520a45953fb6",
+"2026-12-28"
 ],
 "/zh/history/chess-piece-names/": [
-"7f8f1bb57b22",
-"2026-12-27"
+"58dcb51d5f46",
+"2026-12-28"
 ],
 "/zh/history/chess-pieces/": [
-"c330a86d5179",
-"2026-12-27"
+"d6c8ffa42e3a",
+"2026-12-28"
 ],
 "/zh/history/china/": [
 "98914c0d31df",
@@ -7992,44 +8208,44 @@
 "2026-12-27"
 ],
 "/zh/history/guess-the-century/": [
-"8714066c4e66",
+"30468fa8fb18",
 "2026-12-28"
 ],
 "/zh/history/how-pieces-moved/": [
-"70736d57b951",
-"2026-12-27"
+"a3d6dc4e3860",
+"2026-12-28"
 ],
 "/zh/history/how-the-rules-changed/": [
-"7072528b6ab7",
-"2026-12-27"
+"b089433d22fb",
+"2026-12-28"
 ],
 "/zh/history/india/": [
 "607bcc8fdec8",
 "2026-12-28"
 ],
 "/zh/history/opening-statistics/": [
-"eecba9ed93ac",
-"2026-12-27"
+"964e3882ffe8",
+"2026-12-28"
 ],
 "/zh/history/spread-of-chess/": [
-"6ee2404e60ad",
-"2026-12-27"
+"bf8a409b7fd6",
+"2026-12-28"
 ],
 "/zh/history/timeline/": [
-"c4df7224fb32",
-"2026-12-27"
+"2aa62cb497a9",
+"2026-12-28"
 ],
 "/zh/history/wheat-and-chessboard/": [
-"5ad3cbc528e6",
-"2026-12-27"
+"fec151634591",
+"2026-12-28"
 ],
 "/zh/history/world-chess-champions/": [
-"4e43bc0aaa4b",
-"2026-12-27"
+"2d2bf3aa049b",
+"2026-12-28"
 ],
 "/zh/lessons/before-and-after-1475/": [
-"772a0fcf6641",
-"2026-12-27"
+"fdce40734ce3",
+"2026-12-28"
 ],
 "/zh/lessons/castling/": [
 "44d6eee62d52",
@@ -8092,7 +8308,7 @@
 "2026-12-27"
 ],
 "/zh/middlegame/a-break-in-the-centre/": [
-"230a9125e41e",
+"db256c714781",
 "2026-12-28"
 ],
 "/zh/middlegame/a-piece-out-of-play/": [
@@ -8108,11 +8324,11 @@
 "2026-12-28"
 ],
 "/zh/middlegame/castling-on-opposite-sides/": [
-"79448b24a8f2",
+"54e75e38eb76",
 "2026-12-28"
 ],
 "/zh/middlegame/hanging-pawns/": [
-"a29cc6b20253",
+"7c3321351b52",
 "2026-12-28"
 ],
 "/zh/middlegame/space/": [
@@ -8120,23 +8336,23 @@
 "2026-12-28"
 ],
 "/zh/middlegame/the-blockade/": [
-"90bc96ab06ab",
+"d16837fd0905",
 "2026-12-28"
 ],
 "/zh/middlegame/the-exchange-sacrifice/": [
-"4b2cb72e5115",
+"51967c2fcc04",
 "2026-12-28"
 ],
 "/zh/middlegame/the-isolated-pawn/": [
-"fca19fcf30be",
+"e3abc62c5a98",
 "2026-12-28"
 ],
 "/zh/middlegame/the-minority-attack/": [
-"bf0c967ae01c",
+"ca5c93863dca",
 "2026-12-28"
 ],
 "/zh/middlegame/the-open-file/": [
-"23a8ac22ad2a",
+"c8270bb858bc",
 "2026-12-28"
 ],
 "/zh/middlegame/the-two-bishops/": [
@@ -8240,8 +8456,8 @@
 "2026-12-27"
 ],
 "/zh/openings/lines/grunfeld-defence/": [
-"be439b0cd95d",
-"2026-12-27"
+"82dab4c93d67",
+"2026-12-28"
 ],
 "/zh/openings/lines/italian-game/": [
 "d520535a00d4",
@@ -8268,8 +8484,8 @@
 "2026-12-27"
 ],
 "/zh/openings/lines/scotch-game/": [
-"b3bb836dc613",
-"2026-12-27"
+"898be246199f",
+"2026-12-28"
 ],
 "/zh/openings/lines/sicilian-najdorf-variation/": [
 "65729e19c573",
@@ -8380,59 +8596,59 @@
 "2026-12-28"
 ],
 "/zh/philosophers/aristotle/": [
-"bdf237c33986",
+"fcc3c3cec187",
 "2026-12-28"
 ],
 "/zh/philosophers/arthur-schopenhauer/": [
-"fb8ee967042a",
+"61b3a11f29a3",
 "2026-12-28"
 ],
 "/zh/philosophers/confucius/": [
-"e6dad4cb9d57",
+"d8fde2cf13d7",
 "2026-12-28"
 ],
 "/zh/philosophers/friedrich-nietzsche/": [
-"9a54f34156e5",
+"d2873a26af40",
 "2026-12-28"
 ],
 "/zh/philosophers/georg-hegel/": [
-"1e6add0f9fdc",
+"10d09bfdc1c4",
 "2026-12-28"
 ],
 "/zh/philosophers/gottfried-leibniz/": [
-"3214719ee111",
+"d21370d1a0e0",
 "2026-12-28"
 ],
 "/zh/philosophers/heraclitus/": [
-"f90c69ef0d94",
+"17fbeb75f60e",
 "2026-12-28"
 ],
 "/zh/philosophers/immanuel-kant/": [
-"30129609c9ec",
+"51f402b20388",
 "2026-12-28"
 ],
 "/zh/philosophers/jean-jacques-rousseau/": [
-"6d2f7377918d",
+"5ffc468d3113",
 "2026-12-28"
 ],
 "/zh/philosophers/niccolo-machiavelli/": [
-"72c18611e4e5",
+"cf9675cbe59a",
 "2026-12-28"
 ],
 "/zh/philosophers/omar-khayyam/": [
-"4fe8f6736264",
+"833e2bfc932c",
 "2026-12-28"
 ],
 "/zh/philosophers/plato/": [
-"91a5d54c23eb",
+"447c46c181e2",
 "2026-12-28"
 ],
 "/zh/philosophers/seneca/": [
-"c14c380c51cc",
+"8fc4395678cc",
 "2026-12-28"
 ],
 "/zh/philosophers/voltaire/": [
-"485e7153fc7f",
+"e80c9d822016",
 "2026-12-28"
 ],
 "/zh/play/": [
@@ -8680,7 +8896,7 @@
 "2026-12-27"
 ],
 "/zh/puzzles/special/why-this-move/": [
-"24e9fe5aabfe",
+"07d7259ae486",
 "2026-12-28"
 ],
 "/zh/puzzles/special/your-opponent-helps/": [
