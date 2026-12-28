@@ -610,3 +610,13 @@
     height: 124px;
   }
 }
+
+.site-head .me + .lang {
+  margin-left: 0;
+}
+.avd .row {
+  justify-content: center;
+}
+.avd h2 {
+  margin: 0 0 0.6rem;
+}
