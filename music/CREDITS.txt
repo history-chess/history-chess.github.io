@@ -1,6 +1,6 @@
 MUSIC CREDITS — History Chess
 
-Every file in this folder was re-encoded to 96 kbit/s MP3 and brought to the same loudness; tracks longer than 3:35 were shortened and faded out (the Chopin recordings are complete).
+Every file in this folder was re-encoded to 96 kbit/s MP3 and brought to the same loudness; most tracks longer than 3:35 were shortened and faded out (the Chopin recordings are complete).
 
 1. Kevin MacLeod (https://incompetech.com)
    Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/
@@ -30,9 +30,75 @@ Every file in this folder was re-encoded to 96 kbit/s MP3 and brought to the sam
    cello-suite.mp3 — "Cello Suite #1" (J. S. Bach)
    jesu.mp3 — "Jesu, Joy of Man's Desiring" (J. S. Bach)
    sheep.mp3 — "Sheep May Safely Graze" (J. S. Bach)
+   dhaka.mp3 — "Dhaka"
+   virtutes-i.mp3 — "Virtutes Instrumenti"
+   virtutes-v.mp3 — "Virtutes Vocis"
+   lord-land.mp3 — "Lord of the Land"
+   teller.mp3 — "Teller of the Tales"
+   procession.mp3 — "Procession of the King"
+   danse-macabre.mp3 — "Danse Macabre" (C. Saint-Saëns)
 
 2. Musopen (https://musopen.org) — CC0 1.0
 
-   chopin-9-2.mp3 — F. Chopin, Nocturne Op. 9 No. 2
-   chopin-55-2.mp3 — F. Chopin, Nocturne Op. 55 No. 2
-   chopin-72-1.mp3 — F. Chopin, Nocturne Op. 72 No. 1
+   chopin-9-2.mp3 — "Nocturne Op. 9 No. 2" (F. Chopin)
+   chopin-55-2.mp3 — "Nocturne Op. 55 No. 2" (F. Chopin)
+   chopin-72-1.mp3 — "Nocturne Op. 72 No. 1" (F. Chopin)
+
+3. Wildfire Games (http://www.wildfiregames.com/), music of the game 0 A.D. (https://play0ad.com/)
+   Composers: Omri Lahav, Allan Brown, Sam Gossner, Boris Hansen; additional music: Jeff Willet, Mike Skalandunas, Shlomi Nogay
+   Creative Commons Attribution-ShareAlike 3.0 — http://creativecommons.org/licenses/by-sa/3.0/ ; these files are distributed under the same license
+
+   harvest.mp3 — "Harvest Festival"
+   city-state.mp3 — "Forging a City-State"
+   helen.mp3 — "Helen Leaves Sparta"
+   olympus.mp3 — "In the Shadow of Olympus"
+   hellespont.mp3 — "The Hellespont"
+   juno.mp3 — "Juno Protect You"
+   mediterranean.mp3 — "Mediterranean Waves"
+   elysian.mp3 — "Elysian Fields"
+   governor.mp3 — "The Governor"
+   ingenuity.mp3 — "Roman Ingenuity"
+   karmic.mp3 — "Karmic Confluence"
+   indus.mp3 — "Beyond the Indus"
+   two-seas.mp3 — "Land between the two Seas"
+   warhorse.mp3 — "An old Warhorse goes to Pasture"
+   sands.mp3 — "Sands of Time"
+   two-rivers.mp3 — "Land between Rivers"
+   eastern-dreams.mp3 — "Eastern Dreams"
+   red-dawn.mp3 — "Red Dawn"
+   sorrows.mp3 — "Hill of Sorrows"
+
+4. United States Navy Band — a work of the U.S. federal government, public domain (via Wikimedia Commons)
+
+   marseillaise.mp3 — "La Marseillaise" (C. J. Rouget de Lisle)
+
+5. Recorded for History Chess: old scores played by a computer (FluidSynth, MuseScore General sound bank, MIT) — CC0 1.0
+   Scores: Mutopia Project (https://www.mutopiaproject.org/, scores in the public domain) for Arbeau, Milán, Rameau, Mozart, Gottschalk, Beethoven and Méhul;
+   Aird's Airs, book 6, and O'Neill's Music of Ireland for the soldiers' tunes, in the transcriptions of Jack Campin and Bob Safranek; the Song of Seikilos after the inscription
+
+   seikilos.mp3 — "Song of Seikilos"
+   jasmine.mp3 — "Mo Li Hua (Jasmine Flower)"
+   belle.mp3 — "Belle qui tiens ma vie" (T. Arbeau)
+   milan.mp3 — "Pavana" (L. de Milán)
+   sauvages.mp3 — "Les Sauvages" (J.-P. Rameau)
+   tambourin.mp3 — "Tambourin" (J.-P. Rameau)
+   turca.mp3 — "Rondo alla Turca" (W. A. Mozart)
+   paris.mp3 — "The Fall of Paris; Bonaparte Crossing the Rhine"
+   beethoven-7.mp3 — "Symphony No. 7: Allegretto" (L. van Beethoven)
+   egmont.mp3 — "Egmont Overture" (L. van Beethoven)
+   mehul-menuet.mp3 — "Symphony No. 1: Menuet" (É. N. Méhul)
+   mehul-finale.mp3 — "Symphony No. 1: Finale" (É. N. Méhul)
+   march-29.mp3 — "March WoO 29" (L. van Beethoven)
+   dying-swan.mp3 — "The Dying Swan" (L. M. Gottschalk)
+
+6. Recorded for History Chess after the score typeset by Jay Anderson for the Mutopia Project (CC BY-SA)
+   Creative Commons Attribution-ShareAlike 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
+
+   eroica-march.mp3 — "Symphony No. 3 Eroica: Marcia funebre" (L. van Beethoven)
+   eroica-scherzo.mp3 — "Symphony No. 3 Eroica: Scherzo" (L. van Beethoven)
+
+7. Recorded for History Chess after the score typeset by Stewart Holmes for the Mutopia Project
+   Creative Commons Attribution-ShareAlike 2.5 — https://creativecommons.org/licenses/by-sa/2.5/
+
+   moonlight.mp3 — "Moonlight Sonata" (L. van Beethoven)
+
