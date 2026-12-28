@@ -27,7 +27,11 @@ def run(A,Z,n):
         if d:idle=0
         else:idle+=1;A.wait_for_timeout(15)
     A.wait_for_timeout(200);return k
-same=lambda A,Z,n:is_(n,A.evaluate("Online.b.pos&&JSON.stringify(Object.entries(Online.b.pos).sort())+Online.g.m"),Z.evaluate("JSON.stringify(Object.entries(Online.b.pos).sort())+Online.g.m"))
+def same(A,Z,n):
+    q="JSON.stringify(Object.entries(Online.b.pos||{}).sort())+Online.g.m";t=0
+    while A.evaluate(q)!=Z.evaluate(q) and t<20:A.wait_for_timeout(100);t+=1
+    if t:print('   доски сошлись через',t*100,'мс' if t<20 else 'мс: НЕ СОШЛИСЬ')
+    is_(n,A.evaluate(q),Z.evaluate(q))
 with sync_playwright() as pw:
     b=pw.chromium.launch(args=['--no-proxy-server'])
     A=ctx(b,1280,860,'ru','lion','Анна');Z=ctx(b,390,844,'en','fox')

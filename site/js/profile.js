@@ -84,7 +84,7 @@ const Prof = {
     return T.av[a] || (this.FOLK.includes(a) ? duP(duOf(a)).n : '');
   },
   pic() {
-    return this.face(S.set.av);
+    return this.face(S.set.av || 'w-pawn');
   },
   badge() {
     const e = $('#me');

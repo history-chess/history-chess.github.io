@@ -302,6 +302,7 @@ const Online = {
     if (this.c) this.c.stop();
     this.put('');
     this.root.innerHTML = `<article class="cat ol ol-c"><h1>${t.se}</h1><div class="ol-se" aria-hidden="true">${Prof.pic()}<i></i><i></i><i></i><span></span></div><p class="ol-t clock" id="ol-t">0:00</p><p id="ol-m" role="status">${q === 'any' ? t.any : q}</p><p class="row"><button type="button" class="btn btn-line" id="ol-x">${t.stop}</button></p></article>`;
+    scrollTo(0, 0);
     const faces = Prof.all(),
       sp = $('.ol-se span', this.root);
     let n = 0;
@@ -352,7 +353,8 @@ const Online = {
     if (this.c) this.c.stop();
     this.s = this.g = this.b = null;
     this.put(id);
-    this.root.innerHTML = `<article class="cat ol ol-c"><p class="msg" id="ol-m" role="status">${T.thinking}</p></article>`;
+    this.root.innerHTML = `<article class="cat ol ol-c"><p class="msg" id="ol-m" role="status">…</p></article>`;
+    scrollTo(0, 0);
     this.c = this.link(
       '/g/' + id,
       () => ({t: 'hi', k: (this.read()[id] || {}).k}),
