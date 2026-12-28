@@ -7,7 +7,7 @@ const [APK, TRIAL, OUT] = process.argv.slice(2),
   ID = 'io.github.historychess.debug',
   ACT = 'io.github.historychess.MainActivity';
 fs.mkdirSync(OUT, {recursive: true});
-const adb = (...a) => execFileSync('adb', a, {maxBuffer: 1e8}),
+const adb = (...a) => execFileSync('adb', a, {maxBuffer: 1e8, timeout: 120000}),
   sh = c => adb('shell', c).toString().trim(),
   soft = c => {
     try {
@@ -149,7 +149,7 @@ try {
 
   // 1. запуск
   sh(`am start -n ${ID}/${ACT}`);
-  await wait(700);
+  await wait(1600);
   shot('01-splash');
   stop();
   const ms = await start();
@@ -195,8 +195,9 @@ try {
   const dlg = await ev("!!document.querySelector('dialog[open]')");
   await back();
   ok(dlg && !(await ev("!!document.querySelector('dialog[open]')")), 'back closes a dialog');
-  await ev("document.querySelector('.ap').scrollIntoView({block:'center'})");
-  await wait(400);
+  await wait(600);
+  await ev("document.querySelector('.ap').scrollIntoView({block:'center',behavior:'instant'})");
+  await wait(900);
   shot('07-settings');
   ok(await ev("document.querySelector('.ap').textContent.includes('Вибрация')&&!document.querySelector('.prof').textContent.includes('браузер')"), 'app settings, no talk of browsers');
 
@@ -210,7 +211,7 @@ try {
   if (kb) await back();
   await wait(500);
 
-  // 5. «Поделиться»
+  // 5. приглашение
   await go('online');
   await wait(2500);
   shot('09-online');
@@ -220,12 +221,6 @@ try {
   ok(/^history-chess\.github\.io\/#g=[a-z2-9]{10}$/.test(link || ''), 'a game is created on the server, the link leads to the site', link);
   await wait(800);
   shot('10-invite');
-  await press('#ol-s');
-  await wait(2500);
-  shot('11-share');
-  ok(/Chooser|Resolver|intentresolver/i.test(top()), 'share sheet opens', top().slice(0, 140));
-  await back();
-  await wait(800);
   await press('#ol-x');
   await wait(1500);
 
@@ -310,8 +305,24 @@ try {
   ok(!js.length, 'no errors offline', js.slice(0, 5).join('\n   '));
   sh('cmd connectivity airplane-mode disable');
   stop();
+  await wait(8000);
 
-  // 11. проба: сжатая сборка с другим именем
+  // 11. «Поделиться»
+  await start();
+  await go('online');
+  await press('#ol-f .btn-gold');
+  await till("document.querySelector('#ol-s')", 20000);
+  await press('#ol-s');
+  await wait(2500);
+  shot('11-share');
+  ok(/Chooser|Resolver|intentresolver/i.test(top()), 'share sheet opens', top().slice(0, 140));
+  await back();
+  ok(await till("document.body.dataset.at==='online'&&!document.hidden"), 'the app is back after sharing');
+  await press('#ol-x');
+  await wait(1500);
+  stop();
+
+  // 12. проба: сжатая сборка с другим именем
   const T_ID = 'io.github.historychess.trial';
   adb('install', '-r', TRIAL);
   adb('logcat', '-c');
@@ -329,9 +340,12 @@ try {
   bad++;
   say('BAD  stopped: ' + e.stack);
   try {
-    shot('99-stopped');
+    say(execFileSync('adb', ['devices']).toString().trim());
     fs.writeFileSync(`${OUT}/logcat.txt`, adb('logcat', '-d', '-t', '1500'));
-  } catch {}
+    shot('99-stopped');
+  } catch (e) {
+    say('phone is gone: ' + String(e.message).slice(0, 200));
+  }
 }
 say(`${n - bad} of ${n}, bad: ${bad}`);
 fs.writeFileSync(`${OUT}/report.txt`, log.join('\n') + '\n');
