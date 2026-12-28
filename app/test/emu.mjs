@@ -322,11 +322,27 @@ try {
   const T_ID = 'io.github.historychess.trial';
   adb('install', '-r', TRIAL);
   adb('logcat', '-c');
-  const w = sh(`am start -W -n ${T_ID}/${ACT}`);
-  await wait(7000);
+  const w = sh(`am start -W -n ${T_ID}/${ACT}`),
+    t0 = Date.now();
+  // страницу этой сборки снаружи не спросишь, поэтому читаем экран, как это делает программа для незрячих
+  const seen = () => (soft('uiautomator dump /sdcard/t.xml'), soft('cat /sdcard/t.xml'));
+  const at = (x, t) => {
+    const m = x.match(new RegExp(`(?:text|content-desc)="(?:${t})"[^>]*?bounds="\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]"`));
+    return m && [(+m[1] + +m[3]) / 2, (+m[2] + +m[4]) / 2];
+  };
+  let x = '',
+    duels = null;
+  while (!duels && Date.now() - t0 < 60000) duels = at((x = seen()), 'Дуэли|Duels');
   shot('18-trial');
-  const crash = adb('logcat', '-d', '-s', 'AndroidRuntime:E', 'Capacitor:E').toString();
-  ok(soft(`pidof ${T_ID}`) && !/FATAL/.test(crash), 'the trial build runs', (w.match(/TotalTime: \d+/) || [''])[0] + (crash.includes('FATAL') ? crash.slice(0, 900) : ''));
+  ok(duels, 'the trial build opens the first page', `${Date.now() - t0} ms`);
+  if (duels) {
+    sh(`input tap ${duels.map(Math.round).join(' ')}`);
+    await wait(3500);
+    shot('18-trial-duels');
+    ok(/Живой соперник|Play a person/.test(seen()), 'and its bottom bar works');
+  }
+  const crash = adb('logcat', '-d', '-s', 'AndroidRuntime:E', 'Capacitor:E', 'Capacitor/Console:E').toString();
+  ok(soft(`pidof ${T_ID}`) && !/FATAL|not implemented|Unable to/.test(crash), 'no failures in it', (w.match(/TotalTime: \d+/) || [''])[0] + ' ' + crash.split('\n').filter(l => l && !l.startsWith('-')).slice(0, 6).join(' / ').slice(0, 700));
   sh('input keyevent 3');
   await wait(1200);
   sh('input swipe 250 900 250 200 200');
