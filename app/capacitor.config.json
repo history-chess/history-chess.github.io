@@ -11,9 +11,6 @@
       "launchShowDuration": 6000,
       "launchAutoHide": true,
       "launchFadeOutDuration": 250
-    },
-    "SystemBars": {
-      "initialViewportFitValueHint": "cover"
     }
   }
 }

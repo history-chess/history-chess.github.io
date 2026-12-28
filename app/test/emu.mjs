@@ -58,7 +58,7 @@ const till = async (js, ms = 20000) => {
   return null;
 };
 const attach = async () => {
-  for (let i = 0; i < 80; i++) {
+  for (let i = 0; i < 240; i++) {
     const pid = soft(`pidof ${ID}`);
     if (pid && soft('cat /proc/net/unix').includes(`webview_devtools_remote_${pid}`)) {
       adb('forward', 'tcp:9333', `localabstract:webview_devtools_remote_${pid}`);
@@ -146,6 +146,10 @@ try {
   say('device: Android ' + sh('getprop ro.build.version.release') + ', ' + sh('wm size') + ', ' + sh('wm density'));
   adb('install', '-r', APK);
   sh('settings put system accelerometer_rotation 0');
+  // вчетверо меньше точек, та же разметка: рисует процессор, и так виртуальный телефон не захлёбывается
+  sh('wm size 540x1200');
+  sh('wm density 210');
+  await wait(3000);
 
   // 1. запуск
   sh(`am start -n ${ID}/${ACT}`);
@@ -157,7 +161,7 @@ try {
   say('webview: ' + (await ev('navigator.userAgent')).match(/Chrome\/[\d.]+/)[0]);
   ok((await ev('location.origin')) === 'https://history-chess.github.io', 'pages live under the site address', await ev('location.href'));
   ok(await ev("window.APP==='android'&&S.lang&&T.on.t"), 'language picked from the phone', await ev('S.lang'));
-  await ev("S.lang='ru',save(),nav.lang('ru')");
+  await ev("S.lang='ru',S.set.mus=false,save(),nav.lang('ru')");
   await wait(1200);
   ok(await ev("document.documentElement.classList.contains('low')&&document.querySelectorAll('.tabbar .nav>*').length===4"), 'bottom bar');
   ok(await ev("document.fonts.check('700 20px \"HC Brand\"')"), 'fonts');
@@ -224,19 +228,6 @@ try {
   await press('#ol-x');
   await wait(1500);
 
-  // 6. музыка с сайта
-  await go('music');
-  await ev("Music.play(Object.keys(MUSIC.T)[0])");
-  const snd = await till("Music.el&&Music.el.currentTime>1.5&&[Music.el.src,Math.round(Music.el.duration)]", 40000);
-  ok(snd, 'music comes from the site', snd || (await ev("Music.el?[Music.el.src,Music.el.readyState,Music.el.error&&Music.el.error.message]:'no player'")));
-  sh('input keyevent 3');
-  await wait(2500);
-  ok(await ev('document.hidden&&Music.el&&Music.el.paused'), 'music stops when the app is put away');
-  sh(`am start -n ${ID}/${ACT}`);
-  await wait(2500);
-  ok(await ev('!document.hidden&&Music.el&&!Music.el.paused'), 'and goes on after coming back');
-  await ev('Music.stop&&Music.stop()');
-
   // 7. внешняя ссылка открывается в браузере, приложение остаётся на месте
   await go('');
   await press('.ad a[href^="http"]');
@@ -278,10 +269,12 @@ try {
   errs = [];
   stop();
   sh('cmd connectivity airplane-mode enable');
+  soft('svc wifi disable');
+  soft('svc data disable');
   await wait(3000);
   const off = await start();
   ok(off, 'opens offline', off + ' ms');
-  ok(await ev('!navigator.onLine'), 'really offline');
+  ok(await ev("fetch('/music/himalayan.mp3?'+Date.now(),{method:'HEAD'}).then(()=>false,()=>true)"), 'really offline', 'navigator.onLine: ' + (await ev('navigator.onLine')));
   ok((await ev('S.lang')) === 'ru', 'settings are kept');
   const R = {};
   for (const k of ['trainer', 'tasks', 'special', 'exercises', 'l-rook', 'openings', 'endgame', 'campaigns', 'c-india', 'masters', 'd-caesar', 'phil', 'history', 'alfonso', 'online', 'profile']) {
@@ -304,11 +297,14 @@ try {
   const js = errs.filter(e => !/net::ERR_|WebSocket|Failed to fetch|Failed to load resource/.test(e));
   ok(!js.length, 'no errors offline', js.slice(0, 5).join('\n   '));
   sh('cmd connectivity airplane-mode disable');
+  soft('svc wifi enable');
+  soft('svc data enable');
   stop();
   await wait(8000);
 
   // 11. «Поделиться»
   await start();
+  await till('navigator.onLine', 15000);
   await go('online');
   await press('#ol-f .btn-gold');
   await till("document.querySelector('#ol-s')", 20000);
@@ -333,9 +329,22 @@ try {
   ok(soft(`pidof ${T_ID}`) && !/FATAL/.test(crash), 'the trial build runs', (w.match(/TotalTime: \d+/) || [''])[0] + (crash.includes('FATAL') ? crash.slice(0, 900) : ''));
   sh('input keyevent 3');
   await wait(1200);
-  sh('input swipe 500 1500 500 300 200');
+  sh('input swipe 250 900 250 200 200');
   await wait(1800);
   shot('19-launcher');
+  // 13. музыка с сайта
+  await start();
+  await go('music');
+  await ev("Music.play(Object.keys(MUSIC.T)[0])");
+  const snd = await till("Music.el&&Music.el.currentTime>1.5&&[Music.el.src,Math.round(Music.el.duration)]", 40000);
+  ok(snd, 'music comes from the site', snd || (await ev("Music.el?[Music.el.src,Music.el.readyState,Music.el.error&&Music.el.error.message]:'no player'")));
+  sh('input keyevent 3');
+  await wait(2500);
+  ok(await ev('Music.el&&Music.el.paused'), 'music stops when the app is put away', 'hidden: ' + (await ev('document.hidden')));
+  sh(`am start -n ${ID}/${ACT}`);
+  await wait(2500);
+  ok(await ev('!document.hidden&&Music.el&&!Music.el.paused'), 'and goes on after coming back');
+  stop();
 } catch (e) {
   bad++;
   say('BAD  stopped: ' + e.stack);

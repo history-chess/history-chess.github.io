@@ -51,13 +51,12 @@ for (const f of [...css, ...js])
 page = page
   .replace(/<link rel="stylesheet"[^>]*>\n?/g, '')
   .replace(/<script src=[^>]*><\/script>\n?/g, '')
-  .replace('initial-scale=1"', 'initial-scale=1,viewport-fit=cover"')
   .replace(
     '</head>',
-    '<link rel="stylesheet" href="css/bundle.css">\n<script>window.APP="android";window.SITE="https://history-chess.github.io"</script>\n</head>'
+    '<link rel="icon" href="data:,">\n<link rel="stylesheet" href="css/bundle.css">\n<script>window.APP="android";window.SITE="https://history-chess.github.io"</script>\n</head>'
   )
   .replace('</body>', '<script src="js/bundle.js"></script>\n</body>');
-if (!page.includes('viewport-fit=cover') || !page.includes('js/bundle.js')) throw Error('page template');
+if (!page.includes('js/bundle.js')) throw Error('page template');
 fs.writeFileSync(path.join(OUT, 'index.html'), page);
 
 let n = 0,

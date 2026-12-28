@@ -90,6 +90,19 @@ App.addListener('backButton', () => {
   } else nav.go('');
 });
 
+// ---- приложение свернули: музыка молчит; вернулись: музыка, партия с живым соперником и сохранение продолжаются ----
+let paused = false;
+App.addListener('pause', () => {
+  if (!Music.playing || !Music.el) return;
+  paused = true;
+  Music.el.pause();
+});
+App.addListener('resume', () => {
+  if (paused && Music.playing && Music.el) quiet(Music.el.play());
+  paused = false;
+  if (Online.c) Online.c.ping(2500);
+});
+
 // ---- вибрация: ход, ошибка, победа ----
 const buzz = f => S.set.hap !== false && quiet(f()),
   after = (o, k, f) => {

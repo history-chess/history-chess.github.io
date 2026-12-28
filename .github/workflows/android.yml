@@ -52,7 +52,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [34, 35, 36]
+        api: ['34', '35', '36', '37.0']
     defaults:
       run:
         working-directory: app
@@ -70,6 +70,7 @@ jobs:
           B=$ANDROID_HOME/cmdline-tools/latest/bin; export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME
           echo "$ANDROID_HOME/platform-tools" >> $GITHUB_PATH
           I="system-images;android-${{ matrix.api }};google_apis;x86_64"
+          $B/sdkmanager --list 2>/dev/null | grep -o 'system-images;android-3[5-9][^ ]*;x86_64' | sort -u || true
           yes | $B/sdkmanager --install "platform-tools" "emulator" "$I" > /dev/null
           echo no | $B/avdmanager create avd -n phone -k "$I" -d pixel_6 --force
           printf 'hw.keyboard=no\nhw.ramSize=4096\nhw.cpu.ncore=4\ndisk.dataPartition.size=4G\n' >> $ANDROID_AVD_HOME/phone.avd/config.ini
