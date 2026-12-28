@@ -9,7 +9,7 @@ window.snap=async k=>{S.rl={india:1,shatranj:1,europe:1,china:1};const a=Ref.add
   V.querySelectorAll('[data-ad]').forEach(e=>e.replaceChildren());V.querySelectorAll('script,style,.tip').forEach(e=>e.remove());V.querySelectorAll('.ref details').forEach(e=>e.removeAttribute('open'));
   // встроенные рисунки фигур на досках страницы повторяются тысячами: оставляем текст
   V.querySelectorAll('svg').forEach(s=>{if(s.outerHTML.length>1500)s.replaceChildren()});
-  const F=c($('.foot')),H=c($('.site-head'));
+  const F=c($('.foot')),H=c($('.site-head'));const oh=H.querySelector('#owl-h');if(oh)oh.replaceChildren();
   const s=(SLUG[k]||'').split('/'),cr=[];for(let i=1;i<s.length;i++){const x=KEYOF[s.slice(0,i).join('/')];if(x)cr.push([x,titleOf(x)])}
   const own=k.startsWith('l-')?null:0;
   return{t,d,n:titleOf(k),crumb:cr,cls:view.className,view:V.innerHTML,head:H.outerHTML,foot:F.outerHTML}};

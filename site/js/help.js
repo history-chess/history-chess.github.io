@@ -10,13 +10,14 @@ const Owl={
   load(){const l=S.lang;window.HELP=window.HELP||{};return HELP[l]?Promise.resolve():(this.D[l]=this.D[l]||loadScript('lang/help-'+l+'.js').catch(e=>{delete this.D[l];throw e}))},
 
   // Кнопка в углу. Пока под ней доска, сова отходит в сторону
-  init(){const b=this.b=document.createElement('button');b.type='button';b.className='owl';b.id='owl';b.innerHTML=this.FACE;b.setAttribute('aria-expanded','false');b.onclick=()=>this.toggle();document.body.append(b);this.name();
+  init(){const b=this.b=document.createElement('button');b.type='button';b.className='owl';b.id='owl';b.innerHTML=this.FACE;b.setAttribute('aria-expanded','false');b.onclick=()=>this.toggle();document.body.append(b);const h=$('#owl-h');if(h)h.innerHTML=this.FACE;this.name();
     let q=0;const f=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;this.away()})};addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();setTimeout(f,500);setTimeout(f,1800);
     document.addEventListener('click',e=>{const a=e.target.closest('[data-owl]');if(a){e.preventDefault();this.show()}});
     addEventListener('keydown',e=>{if(e.key==='Escape'&&this.open_&&!$('dialog[open]')){this.hide();b.focus({preventScroll:true})}});
     if(!S.set.owl&&!navigator.webdriver&&!window.SNAP)this.pt=setTimeout(()=>this.pop(),26e3)},
-  name(){if(!this.b||!T.hp)return;this.b.setAttribute('aria-label',T.hp.ask);this.b.title=T.hp.ask},
-  away(){if(!this.b)return;const r=this.b.getBoundingClientRect(),hit=!this.open_&&$$('.board:not(.mini),.tools .btn').some(x=>{const q=x.getBoundingClientRect();return q.width&&q.bottom>r.top-4&&q.top<r.bottom+4&&q.right>r.left-4&&q.left<r.right+4});this.b.classList.toggle('away',hit)},
+  name(){if(!this.b||!T.hp)return;this.b.setAttribute('aria-label',T.hp.ask);this.b.title=T.hp.ask;const h=$('#owl-h');if(h)h.setAttribute('aria-label',T.hp.ask)},
+  // пока угол занят, на телефоне она сидит в шапке рядом с нотой
+  away(){if(!this.b)return;const r=this.b.getBoundingClientRect(),hit=!this.open_&&$$('.board:not(.mini),.tools .btn').some(x=>{const q=x.getBoundingClientRect();return q.width&&q.bottom>r.top-4&&q.top<r.bottom+4&&q.right>r.left-4&&q.left<r.right+4});this.b.classList.toggle('away',hit);document.documentElement.classList.toggle('owl-up',hit)},
   page(){this.name();this.away();if(this.el&&this.lang!==S.lang){const o=this.open_;this.el.remove();this.el=null;this.log=[];this.open_=false;if(o)this.show()}else if(this.open_){this.chips();if(innerWidth<700)this.hide()}},
   pop(){if(this.open_||S.set.owl||document.hidden)return;S.set.owl=1;save();if(this.b.classList.contains('away'))return;const d=document.createElement('button');d.type='button';d.className='owl-p';d.textContent=T.hp.pop;d.onclick=()=>{d.remove();this.show()};document.body.append(d);setTimeout(()=>d.remove(),9000)},
 
