@@ -1,155 +1,9 @@
 // Проверка собранного приложения на виртуальном телефоне: запуск, движок, онлайн, музыка, «Назад», «Поделиться», работа без сети.
 // Запуск: node test/emu.mjs <debug.apk> <trial.apk> <папка для снимков>; нужен включённый эмулятор и adb
-import {execFileSync} from 'node:child_process';
+import {OUT, ID, ACT, adb, sh, soft, wait, score, log, say, ok, shot, top, errs, ev, till, soon, start, stop, go, press, move, back} from './phone.mjs';
 import fs from 'node:fs';
 
-const [APK, TRIAL, OUT] = process.argv.slice(2),
-  ID = 'io.github.historychess.debug',
-  ACT = 'io.github.historychess.MainActivity';
-fs.mkdirSync(OUT, {recursive: true});
-const adb = (...a) => execFileSync('adb', a, {maxBuffer: 1e8, timeout: 120000}),
-  sh = c => adb('shell', c).toString().trim(),
-  soft = c => {
-    try {
-      return sh(c);
-    } catch (e) {
-      return String(e.stdout || '');
-    }
-  },
-  wait = ms => new Promise(r => setTimeout(r, ms));
-let bad = 0,
-  n = 0;
-const log = [],
-  say = s => (console.log(s), log.push(s)),
-  ok = (v, t, x = '') => {
-    n++;
-    if (!v) bad++;
-    say(`${v ? 'ok  ' : 'BAD '} ${t}${x === '' ? '' : ' | ' + (typeof x === 'string' ? x : JSON.stringify(x))}`);
-  };
-const shot = f => fs.writeFileSync(`${OUT}/${f}.png`, adb('exec-out', 'screencap', '-p'));
-const top = () => (soft('dumpsys activity activities').match(/(?:topResumedActivity|ResumedActivity|mResumedActivity)[^\n]*/) || [''])[0];
-
-// ---- разговор со страницей ----
-let ws,
-  id = 0,
-  ask = new Map(),
-  errs = [];
-const send = (method, params = {}) =>
-  new Promise((yes, no) => {
-    const i = ++id,
-      t = setTimeout(() => no(Error('no answer: ' + method)), 40000);
-    ask.set(i, m => (clearTimeout(t), m.error ? no(Error(m.error.message)) : yes(m.result)));
-    ws.send(JSON.stringify({id: i, method, params}));
-  });
-const ev = async js => {
-  const r = await send('Runtime.evaluate', {expression: js, awaitPromise: true, returnByValue: true, userGesture: true});
-  if (r.exceptionDetails) throw Error(js.slice(0, 80) + ' → ' + (r.exceptionDetails.exception?.description || r.exceptionDetails.text));
-  return r.result.value;
-};
-const till = async (js, ms = 20000) => {
-  const t = Date.now();
-  while (Date.now() - t < ms) {
-    try {
-      const v = await ev(js);
-      if (v) return v;
-    } catch {}
-    await wait(250);
-  }
-  return null;
-};
-// то же для самого телефона: медленный виртуальный телефон поворачивается и сворачивает окна не сразу
-const soon = async (f, ms = 15000) => {
-  const t = Date.now();
-  while (Date.now() - t < ms) {
-    if (await f()) return true;
-    await wait(400);
-  }
-  return false;
-};
-const attach = async () => {
-  for (let i = 0; i < 240; i++) {
-    const pid = soft(`pidof ${ID}`);
-    if (pid && soft('cat /proc/net/unix').includes(`webview_devtools_remote_${pid}`)) {
-      adb('forward', 'tcp:9333', `localabstract:webview_devtools_remote_${pid}`);
-      try {
-        const L = await (await fetch('http://127.0.0.1:9333/json')).json(),
-          p = L.find(x => x.type === 'page' && x.url.startsWith('http'));
-        if (p) {
-          ws = new WebSocket(p.webSocketDebuggerUrl);
-          await new Promise((y, z) => ((ws.onopen = y), (ws.onerror = z)));
-          ws.onmessage = e => {
-            const m = JSON.parse(e.data);
-            if (m.id) (ask.get(m.id)?.(m), ask.delete(m.id));
-            else if (m.method === 'Runtime.exceptionThrown')
-              errs.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);
-            else if (m.method === 'Log.entryAdded' && m.params.entry.level === 'error')
-              errs.push(`${m.params.entry.text} ${m.params.entry.url || ''}`);
-          };
-          await send('Runtime.enable');
-          await send('Log.enable');
-          return true;
-        }
-      } catch {}
-    }
-    await wait(500);
-  }
-  return false;
-};
-const start = async () => {
-  sh(`am start -W -n ${ID}/${ACT}`);
-  const t = Date.now(),
-    a = await attach();
-  await till("document.body.dataset.at!==undefined&&document.querySelector('#view').children.length>0", 40000);
-  return a && Date.now() - t;
-};
-const stop = () => {
-  try {
-    ws.close();
-  } catch {}
-  sh(`am force-stop ${ID}`);
-};
-const go = async k => {
-  await ev(`nav.go(${JSON.stringify(k)})`);
-  await till(`document.body.dataset.at===${JSON.stringify(k || 'home')}`);
-  await wait(900);
-};
-// Настоящее касание экрана. Точка страницы переводится в точки телефона; окно страницы ищем по его рамке на экране
-let box = null;
-const tap = async (x, y) => {
-  if (!box) {
-    soft('uiautomator dump /sdcard/u.xml');
-    const m = soft('cat /sdcard/u.xml').match(/class="android\.webkit\.WebView"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
-    box = m ? m.slice(1).map(Number) : [0, 0, 0, 0];
-    say('page on the screen: ' + box);
-  }
-  const d = await ev('devicePixelRatio');
-  sh(`input tap ${Math.round(box[0] + x * d)} ${Math.round(box[1] + y * d)}`);
-  await wait(350);
-};
-const press = async sel => {
-  const p = await ev(
-    `(()=>{const e=document.querySelector(${JSON.stringify(sel)});if(!e)return null;e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()`
-  );
-  if (!p) return false;
-  await wait(250);
-  const q = await ev(
-    `(()=>{const r=document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()`
-  );
-  await tap(...q);
-  return true;
-};
-const square = s =>
-  ev(
-    `(()=>{const b=document.querySelector('#view .board:not(.mini)'),r=b.getBoundingClientRect(),[x,y]=b.bd.xy('${s}');return [r.left+(x+.5)*r.width/8,r.top+(y+.5)*r.height/8]})()`
-  );
-const move = async (a, b) => {
-  await tap(...(await square(a)));
-  await tap(...(await square(b)));
-};
-const back = async () => {
-  sh('input keyevent 4');
-  await wait(1100);
-};
+const [APK, TRIAL] = process.argv.slice(2);
 
 try {
   say('device: Android ' + sh('getprop ro.build.version.release') + ', ' + sh('wm size') + ', ' + sh('wm density'));
@@ -279,7 +133,7 @@ try {
   ok(!app.length, 'no errors in the code');
 
   // 10. без сети
-  errs = [];
+  errs.length = 0;
   stop();
   sh('cmd connectivity airplane-mode enable');
   soft('svc wifi disable');
@@ -387,16 +241,16 @@ try {
   ok(await ev('!document.hidden&&Music.el&&!Music.el.paused'), 'and goes on after coming back');
   stop();
 } catch (e) {
-  bad++;
+  score.bad++;
   say('BAD  stopped: ' + e.stack);
   try {
-    say(execFileSync('adb', ['devices']).toString().trim());
+    say(adb('devices').toString().trim());
     fs.writeFileSync(`${OUT}/logcat.txt`, adb('logcat', '-d', '-t', '1500'));
     shot('99-stopped');
   } catch (e) {
     say('phone is gone: ' + String(e.message).slice(0, 200));
   }
 }
-say(`${n - bad} of ${n}, bad: ${bad}`);
+say(`${score.n - score.bad} of ${score.n}, bad: ${score.bad}`);
 fs.writeFileSync(`${OUT}/report.txt`, log.join('\n') + '\n');
-process.exit(bad ? 1 : 0);
+process.exit(score.bad ? 1 : 0);

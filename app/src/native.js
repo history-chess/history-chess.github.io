@@ -11,6 +11,15 @@ import {TEXT} from './text.js';
 const Screen = registerPlugin('Screen'),
   quiet = p => p && p.catch && p.catch(() => {}),
   text = () => TEXT[S.lang] || TEXT.en;
+const buzz = f => S.set.hap !== false && quiet(f()),
+  after = (o, k, f) => {
+    const old = o[k];
+    o[k] = function (...a) {
+      const r = old.apply(this, a);
+      f.call(this, r, ...a);
+      return r;
+    };
+  };
 
 // ---- слова про браузер в приложении звучат как слова про телефон ----
 const fix = () => {
@@ -33,8 +42,9 @@ const fix = () => {
 };
 document.addEventListener('load', e => e.target.tagName === 'SCRIPT' && fix(), true);
 
-// ---- нижняя панель на телефоне; на планшете и в лежачем положении разделы остаются в шапке ----
+// ---- разделы: внизу на телефоне, сбоку в лежачем положении, в шапке на планшете ----
 const bar = document.createElement('div'),
+  root = document.documentElement,
   head = $('.head-in'),
   tabs = $('.nav'),
   me = $('#me'),
@@ -42,10 +52,16 @@ const bar = document.createElement('div'),
 bar.className = 'tabbar';
 document.body.append(bar);
 const place = () => {
-  const low = innerWidth <= 820 && screen.height >= screen.width;
-  if (low === document.documentElement.classList.contains('low')) return;
-  document.documentElement.classList.toggle('low', low);
-  if (low) bar.append(tabs, me);
+  // клавиатура съедает пол-экрана, но это не поворот телефона
+  if (document.body.classList.contains('typing')) return;
+  const w = innerWidth,
+    h = innerHeight,
+    flat = h <= 520 && w >= 500 && w > h * 1.25,
+    low = !flat && w <= 820;
+  root.classList.toggle('flat', flat);
+  root.classList.toggle('low', low);
+  if ((low || flat) === bar.contains(tabs)) return;
+  if (low || flat) bar.append(tabs, me);
   else {
     head.insertBefore(tabs, owlIn);
     head.insertBefore(me, $('#lang'));
@@ -56,7 +72,10 @@ addEventListener('resize', place);
 // пока открыта клавиатура, панель не нужна
 const typing = e => e.target.matches && e.target.matches('input:not([type=checkbox],[type=radio],[type=range],[type=file]),textarea');
 addEventListener('focusin', e => typing(e) && document.body.classList.add('typing'));
-addEventListener('focusout', () => document.body.classList.remove('typing'));
+addEventListener('focusout', () => {
+  document.body.classList.remove('typing');
+  setTimeout(place, 400);
+});
 
 // ---- страница готова ----
 let first = true;
@@ -103,16 +122,14 @@ App.addListener('resume', () => {
   if (Online.c) Online.c.ping(2500);
 });
 
+// ---- на телефоне сова всегда сидит в шапке: в углу она закрывала бы кнопки ----
+after(Owl, 'away', () => {
+  if (!Owl.b || !root.classList.contains('low')) return;
+  Owl.b.classList.add('away');
+  root.classList.add('owl-up');
+});
+
 // ---- вибрация: ход, ошибка, победа ----
-const buzz = f => S.set.hap !== false && quiet(f()),
-  after = (o, k, f) => {
-    const old = o[k];
-    o[k] = function (...a) {
-      const r = old.apply(this, a);
-      f.call(this, r, ...a);
-      return r;
-    };
-  };
 after(Board.prototype, 'go', ok => ok && buzz(() => Haptics.impact({style: ImpactStyle.Light})));
 after(Board.prototype, 'mark', (r, m) => {
   if (m && Object.values(m).includes('bad')) buzz(() => Haptics.notification({type: NotificationType.Warning}));

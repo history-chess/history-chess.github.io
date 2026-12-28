@@ -20,6 +20,8 @@ public class MainActivity extends BridgeActivity {
         WebView web = getBridge().getWebView();
         // цвет страницы, чтобы между заставкой и сайтом не мелькало белое
         web.setBackgroundColor(ContextCompat.getColor(this, R.color.page));
+        // крупный шрифт из настроек телефона действует и здесь, но не настолько, чтобы не помещались кнопки
+        if (web.getSettings().getTextZoom() > 130) web.getSettings().setTextZoom(130);
         // Страницы приложения лежат в нём самом под адресом сайта, а музыка весит больше всего остального и звучит с сайта
         web.setWebViewClient(
             new BridgeWebViewClient(getBridge()) {
