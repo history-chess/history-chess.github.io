@@ -52,7 +52,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: ['34', '35', '36', '37.0']
+        # на 34–36 образ с обычной отрисовкой зависает целиком вместе с adb, поэтому там другой способ
+        include:
+          - {api: '34', gpu: swangle_indirect}
+          - {api: '35', gpu: swangle_indirect}
+          - {api: '36', gpu: swangle_indirect}
+          - {api: '37.0', gpu: swiftshader_indirect}
     defaults:
       run:
         working-directory: app
@@ -74,7 +79,7 @@ jobs:
           yes | $B/sdkmanager --install "platform-tools" "emulator" "$I" > /dev/null
           echo no | $B/avdmanager create avd -n phone -k "$I" -d pixel_6 --force
           printf 'hw.keyboard=no\nhw.ramSize=4096\nhw.cpu.ncore=4\ndisk.dataPartition.size=4G\n' >> $ANDROID_AVD_HOME/phone.avd/config.ini
-          nohup $ANDROID_HOME/emulator/emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -cores 4 -gpu swiftshader_indirect > /tmp/emu.log 2>&1 &
+          nohup $ANDROID_HOME/emulator/emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -cores 4 -gpu ${{ matrix.gpu }} > /tmp/emu.log 2>&1 &
           A=$ANDROID_HOME/platform-tools/adb; $A wait-for-device
           for i in $(seq 120); do [ "$($A shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 3; done
           sleep 25; $A shell input keyevent 82; $A shell settings put global window_animation_scale 0
