@@ -104,12 +104,18 @@ const go = async k => {
   await till(`document.body.dataset.at===${JSON.stringify(k || 'home')}`);
   await wait(900);
 };
-// касание по середине элемента или точки страницы
+// Настоящее касание экрана. Точка страницы переводится в точки телефона; окно страницы ищем по его рамке на экране
+let box = null;
 const tap = async (x, y) => {
-  await send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{x, y}]});
-  await wait(40);
-  await send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});
-  await wait(200);
+  if (!box) {
+    soft('uiautomator dump /sdcard/u.xml');
+    const m = soft('cat /sdcard/u.xml').match(/class="android\.webkit\.WebView"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
+    box = m ? m.slice(1).map(Number) : [0, 0, 0, 0];
+    say('page on the screen: ' + box);
+  }
+  const d = await ev('devicePixelRatio');
+  sh(`input tap ${Math.round(box[0] + x * d)} ${Math.round(box[1] + y * d)}`);
+  await wait(350);
 };
 const press = async sel => {
   const p = await ev(

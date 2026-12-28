@@ -7,7 +7,7 @@ on:
     paths: ['app/**', 'site/**', '.github/workflows/android.yml']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: android
   cancel-in-progress: true
@@ -69,3 +69,14 @@ jobs:
           path: |
             app/out/phone
             /tmp/emu.log
+      # Последняя сборка и снимки лежат в ветке builds одним коммитом: оттуда файл можно открыть прямо с телефона
+      - name: Keep the result in the builds branch
+        if: always()
+        run: |
+          [ -d out ] || exit 0
+          rm -rf /tmp/b && mkdir /tmp/b && cd /tmp/b && git init -q -b builds
+          cp $GITHUB_WORKSPACE/app/out/history-chess-*.apk history-chess.apk || true
+          cp -r $GITHUB_WORKSPACE/app/out/phone phone || true
+          printf '# History Chess для Android\n\nПробная сборка %s. Файл: history-chess.apk\n' "$APP_VERSION" > README.md
+          git add -A && git -c user.name='History Chess' -c user.email='noreply@users.noreply.github.com' commit -qm "Сборка $APP_VERSION"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" builds
