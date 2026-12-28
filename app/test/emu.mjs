@@ -242,6 +242,8 @@ try {
   await press('.ad a[href^="http"]');
   await wait(3500);
   ok(await soon(() => !top().includes('historychess')), 'banner opens outside', top().slice(0, 140));
+  await wait(3000);
+  soft('am force-stop com.android.chrome'); // его окно знакомства всплывает поверх с опозданием
   sh(`am start -n ${ID}/${ACT}`);
   await wait(1500);
   ok((await ev('document.body.dataset.at')) === 'home', 'the app keeps its page');
