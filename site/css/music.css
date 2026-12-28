@@ -190,7 +190,7 @@
   font: 600 1.06rem/1.1 var(--display);
   cursor: pointer;
 }
-@media (max-width: 820px) and (min-height: 521px) {
+@media (max-width: 820px) and (min-height: 521px), (max-width: 559px) {
   .head-in .mus {
     margin-left: auto;
   }

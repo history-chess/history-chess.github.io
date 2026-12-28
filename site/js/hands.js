@@ -254,7 +254,7 @@ const Hands = {
       a = +k;
       const [f, w, h, pts] = HANDS.art[a],
         [, n, who] = t.art[a];
-      $('#ar-f').className = 'ar-f' + (f.endsWith('.png') ? ' ink' : '');
+      $('#ar-f').className = 'ar-f' + (/^(caxton|mennel)/.test(f) ? ' ink' : '');
       $('#ar-f').innerHTML =
         `<img src="${ROOT}img/art/${f}" alt="${esc(n)}" width="${w}" height="${h}" loading="lazy" decoding="async">${pts.map(([x, z], j) => `<button type="button" style="left:${x}%;top:${z}%" aria-label="${esc(t.art[a][3][j][0])}">${j + 1}</button>`).join('')}`;
       $('#ar-c').innerHTML = `<b>${n}</b> ${who}`;

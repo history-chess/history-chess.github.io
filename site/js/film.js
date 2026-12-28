@@ -2015,41 +2015,2810 @@ window.Film = (() => {
     });
   }
 
-  // ---------- кадр ----------
-  // 0–4.7 место, 4.7–10.4 разговор; между ними круглая шторка
-  const CUT = 4.7,
-    END = 10.4;
-  const iris = k => {
-    if (k >= 1) return;
-    const R = hypot(V, 450) * k;
-    g.fillStyle = DK;
+  // ---------- живые фигуры: глаза, рот, ноги, руки ----------
+  const FACE = {p: [0, -53, 6], r: [0, -40, 6], n: [-2, -62, 5], b: [0, -67, 5.4], q: [0, -72, 5], k: [0, -78, 6]};
+  const live = (k, x, y, s, c, t, o = {}) => {
+    const z = s / 90,
+      w = o.w || 0,
+      ph = t * w + (o.ph || 0),
+      L = o.leg === 0 ? 0 : 15,
+      jump = (w ? abs(sin(ph)) * 5 : 0) + (o.j || 0) / z,
+      q = o.sq || 0.02 * sin(t * 3 + (o.ph || 0));
+    at(
+      x,
+      y,
+      z,
+      () => {
+        if (o.r) g.rotate(o.r);
+        if (L)
+          for (const m of [-1, 1]) {
+            const a = w ? sin(ph + (m > 0 ? PI : 0)) : 0,
+              fx = m * 9 + a * 11,
+              fy = -max(0, w ? cos(ph + (m > 0 ? PI : 0)) : 0) * 7 - (o.j ? jump * 0.8 : 0);
+            ln(
+              pt(p => {
+                p.moveTo(m * 9, -L - jump);
+                p.quadraticCurveTo(m * 9 + a * 9 + 3, -L * 0.5 + fy - jump * 0.4, fx, fy - 2);
+              }),
+              5
+            );
+            ink(
+              pt(p => el(p, fx + 3, fy - 2, 7, 4)),
+              o.shoe || '#8A5A34',
+              2.4
+            );
+          }
+        g.translate(0, -L - jump);
+        g.rotate((o.a || 0) + (w ? 0.05 * sin(ph) : 0));
+        g.scale(1 + q, 1 - q);
+        const arm = o.arm;
+        if (arm)
+          arm.forEach(([ax, ay], i) => {
+            const m = i ? 1 : -1;
+            ln(
+              pt(p => {
+                p.moveTo(m * 8, -30);
+                p.quadraticCurveTo((m * 14 + ax) / 2 + m * 5, (ay - 26) / 2 + 7, ax, ay);
+              }),
+              5
+            );
+            ball(ax, ay, 4.6, c, 2.4);
+          });
+        ink(pc(k), c, 4);
+        o.mid && o.mid();
+        const [X, Y, d] = FACE[k],
+          m = o.m || 'v',
+          lx = o.lx || 0,
+          ly = o.ly || 0,
+          shut = m === 'z' || mod(t + (o.ph || 0) * 1.7, 3.3) < 0.13;
+        for (const e of k === 'n' ? [0] : [-1, 1]) {
+          const ex = X + e * d;
+          if (m === 'x') ln(`M${ex - 3} ${Y - 3}l6 6M${ex + 3} ${Y - 3}l-6 6`, 2.4);
+          else if (shut) ln(`M${ex - 4} ${Y}q4 3 8 0`, 2.4);
+          else {
+            oval(ex, Y, 4.8, m === 'o' ? 6.4 : 5.6, '#FFFDF4', 2);
+            disc(ex + lx * 1.8, Y + 0.6 + ly * 2, m === 'o' ? 1.9 : 2.5, DK);
+          }
+          if (m === 'a') ln(`M${ex - 5} ${Y - 7 - e * 2.4}L${ex + 5} ${Y - 7 + e * 2.4}`, 3);
+        }
+        const my = Y + 12;
+        if (k !== 'n') {
+          if (m === 'v') ln(`M${X - 5} ${my - 1}q5 5 10 0`, 2.4);
+          else if (m === 'o' || (o.say && mod(t * 5, 2) < 1)) oval(X, my + 1, 3, 4, '#6B1F1C', 2);
+          else if (m === 'a' || m === 's') ln(`M${X - 5} ${my + 2}q5 -4 10 0`, 2.4);
+          else ln(`M${X - 4} ${my}h8`, 2.4);
+        }
+        o.hat && o.hat(Y);
+      },
+      o.fl || 1
+    );
+  };
+  // мелочи для наград и новых сцен
+  const rays = (x, y, r, n, c, a = 0, k = 0.5) => {
+    g.fillStyle = c;
     g.beginPath();
-    g.rect(-V - 90, -90, 2 * V + 180, 1080);
-    g.arc(0, 440, max(0, R), 0, TAU, true);
+    for (let i = 0; i < n; i++) {
+      const b = a + (i * TAU) / n;
+      g.moveTo(x, y);
+      g.arc(x, y, r, b, b + (TAU / n) * k);
+      g.closePath();
+    }
     g.fill();
+  };
+  const starP = (x, y, r, a = -PI / 2, k = 0.45, n = 5) =>
+    pt(p => {
+      for (let i = 0; i < n * 2; i++) {
+        const b = a + (i * PI) / n,
+          R = i % 2 ? r * k : r;
+        i ? p.lineTo(x + cos(b) * R, y + sin(b) * R) : p.moveTo(x + cos(b) * R, y + sin(b) * R);
+      }
+      p.closePath();
+    });
+  const star = (x, y, r, c = '#F2C15A', a = 0, w = 3) => ink(starP(x, y, r, -PI / 2 + a), c, w);
+  const bolt = (x, y, s, c = '#F7E08A') =>
+    ink(
+      pt(p =>
+        poly(
+          p,
+          x + 8 * s,
+          y - 46 * s,
+          x - 22 * s,
+          y + 6 * s,
+          x - 3 * s,
+          y + 6 * s,
+          x - 12 * s,
+          y + 46 * s,
+          x + 24 * s,
+          y - 10 * s,
+          x + 4 * s,
+          y - 10 * s,
+          x + 20 * s,
+          y - 46 * s
+        )
+      ),
+      c,
+      4
+    );
+  const crown = (x, y, s, c = '#F2C15A') =>
+    at(x, y, s, () => {
+      ink('M-26 0L-32 -30 -15 -16 0 -40 15 -16 32 -30 26 0Z', c, 4);
+      for (const [a, b] of [
+        [-32, -32],
+        [0, -43],
+        [32, -32]
+      ])
+        ball(a, b, 4.5, '#E4694A', 2.4);
+      ln('M-24 -6H24', 3, '#B07F2E');
+    });
+  const laurel = (x, y, r, c = '#7E9A5A', k = 1) => {
+    for (const m of [-1, 1])
+      for (let i = 0; i < 7 * k; i++) {
+        const a = PI / 2 + m * (0.28 + i * 0.32),
+          X = x + cos(a) * r,
+          Y = y + sin(a) * r;
+        ink(
+          pt(p => el(p, X, Y, r * 0.17, r * 0.075, a + m * 1.15)),
+          i % 2 ? c : '#96AF6C',
+          2.6
+        );
+      }
+  };
+  const confetti = (t, n = 40, w = 400, h = 500, sd = 5) => {
+    for (let i = 0; i < n; i++) {
+      const k = 0.6 + h2(i, sd),
+        x = (h2(i, sd + 1) - 0.5) * w + 14 * sin(t * 3 * k + i),
+        y = mod(h2(i, sd + 2) * h + t * 130 * k, h) - h / 2;
+      g.save();
+      g.translate(x, y);
+      g.rotate(t * 4 * k + i);
+      g.scale(1, cos(t * 7 * k + i));
+      rect(-5, -3, 10, 6, ['#E4694A', '#F2C15A', '#7FB3BE', '#96AF6C', '#F6EBD0'][i % 5]);
+      g.restore();
+    }
+  };
+  const mug = (x, y, s, t, c = '#F6EBD0') =>
+    at(x, y, s, () => {
+      oval(0, 4, 54, 11, '#EBD9B0', 3.5);
+      ink('M-32 -44H32Q30 -4 12 0H-12Q-30 -4 -32 -44Z', c, 4);
+      ln('M31 -36q20 0 14 16q-6 12 -20 10', 5);
+      oval(0, -44, 32, 8, '#6B3B24', 3.5);
+      for (let i = -1; i < 2; i++)
+        ln(
+          pt(p => {
+            p.moveTo(i * 13, -58);
+            p.quadraticCurveTo(i * 13 + 9 * sin(t * 2.6 + i), -74, i * 13, -88 + 4 * sin(t * 2 + i));
+          }),
+          4,
+          '#F3EDE0'
+        );
+    });
+  const book = (x, y, s, k = 1, c = '#7A2F2A') =>
+    at(x, y, s, () => {
+      ink('M-96 -12L96 -12L104 34L-104 34Z', c, 5);
+      for (const m of [-1, 1])
+        ink(
+          pt(p => {
+            p.moveTo(0, 0);
+            p.quadraticCurveTo(m * 46, -30 * k, m * 92, -12);
+            p.lineTo(m * 98, 22);
+            p.quadraticCurveTo(m * 50, 4, 0, 28);
+            p.closePath();
+          }),
+          '#F6EBD0',
+          4
+        );
+      for (const m of [-1, 1])
+        for (let i = 0; i < 3; i++)
+          ln(`M${m * 20} ${2 + i * 7}Q${m * 48} ${-12 + i * 8} ${m * 78} ${-3 + i * 8}`, 2.4, '#B9A477');
+    });
+  const scroll = (x, y, s, a = 0, seal = 1) =>
+    at(
+      x,
+      y,
+      s,
+      () => {
+        box(-46, -14, 92, 28, '#F4E7C8', 4);
+        for (const m of [-46, 46]) oval(m, 0, 7, 17, '#E2CB98', 3.5);
+        if (seal) {
+          rect(-6, -16, 12, 32, '#B0322A');
+          ball(0, 0, 9, '#B0322A', 3);
+        }
+      },
+      1,
+      a
+    );
+  const txt = (s, x, y, z, c = '#F6EBD0', w = 5) => {
+    g.font = `700 ${z}px 'Cormorant Garamond Ru','Cormorant Garamond',Georgia,serif`;
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.lineJoin = 'round';
+    if (w) {
+      g.strokeStyle = DK;
+      g.lineWidth = w * 2;
+      g.strokeText(s, x, y);
+    }
+    g.fillStyle = c;
+    g.fillText(s, x, y);
+  };
+  const lens = (x, y, r, a = 0.8) => {
+    at(
+      x,
+      y,
+      1,
+      () => {
+        box(r - 4, -9, r * 1.1, 18, '#8A5A34', 4);
+      },
+      1,
+      a
+    );
+    g.lineWidth = 22;
+    g.strokeStyle = DK;
+    g.beginPath();
+    g.arc(x, y, r, 0, TAU);
+    g.stroke();
+    g.lineWidth = 13;
+    g.strokeStyle = '#E2B64A';
+    g.stroke();
+  };
+  const hat2 = (y, s = 1) => {
+    // двууголка Наполеона
+    ink(
+      `M${-34 * s} ${y - 8}Q${-22 * s} ${y - 22 * s} ${-14 * s} ${y - 34 * s}Q0 ${y - 44 * s} ${14 * s} ${y - 34 * s}Q${22 * s} ${y - 22 * s} ${34 * s} ${y - 8}Q0 ${y - 18 * s} ${-34 * s} ${y - 8}Z`,
+      '#2B2A33',
+      3.4
+    );
+    ball(6 * s, y - 24 * s, 5 * s, '#B0322A', 2.4);
+    ball(6 * s, y - 24 * s, 2 * s, '#F6EBD0', 0);
+  };
+  const cube = (n, x, y, w, l = '#EBD9B0', d = '#A87646') => {
+    for (let i = 0; i < n; i++)
+      for (let j = 0; j < n; j++) rect(x + (i * w) / n, y + (j * w) / n, w / n + 0.5, w / n + 0.5, (i + j) % 2 ? d : l);
+    ln(`M${x} ${y}h${w}v${w}h${-w}Z`, 5);
+  };
+  const WT = '#F6EBD0',
+    BK = '#5A463C',
+    GD = '#E2B64A';
+  const bg = (a, b) => {
+    const l = g.createLinearGradient(0, -180, 0, 180);
+    l.addColorStop(0, a);
+    l.addColorStop(1, b || a);
+    g.fillStyle = l;
+    g.fillRect(-220, -220, 440, 440);
+  };
+  const land = (y, c) => {
+    rect(-220, y, 440, 240, c);
+    ln(`M-220 ${y}H220`, 5);
+  };
+  // портрет с венком: награды за кампании
+  const hero = (id, t, a, b, f) => ({
+    ids: [id],
+    f: t => {
+      bg(a, b);
+      g.globalAlpha = 0.16;
+      rays(0, 20, 300, 14, '#FFF6DC', t * 0.12);
+      g.globalAlpha = 1;
+      f(t);
+      bust(id, 0, 172, 216, t);
+      for (const m of [-1, 1])
+        for (let i = 0; i < 7; i++) {
+          const q = ez(t * 1.6 - i * 0.12),
+            A = PI / 2 + m * (0.36 + i * 0.25),
+            X = cos(A) * 146,
+            Y = 6 + sin(A) * 146;
+          if (q > 0.02)
+            ink(
+              pt(p => el(p, X, Y, 25 * q, 11 * q, A + m * 1.15)),
+              i % 2 ? '#E2B64A' : '#F2D58A',
+              3
+            );
+        }
+    },
+    k: t
+  });
+  // k — ценность: 1 бронза, 2 серебро, 3 золото
+  const AC = {
+    // задания
+    t1: {
+      k: 1,
+      f: t => {
+        bg('#8FC0CF', '#E9E2C0');
+        land(110, '#9BAE68');
+        live('p', 62, 124, 78, BK, t, {m: 'x', r: 1.45, leg: 0});
+        const j = abs(sin(t * 3)) * 16;
+        live('p', -26, 118, 170, WT, t, {
+          j,
+          arm: [
+            [-30, -52 - j * 0.4],
+            [32, -70 - j * 0.4]
+          ]
+        });
+        g.save();
+        g.translate(42, -22 - j);
+        ln('M0 20V-96', 6, '#8A5A34');
+        flag(2, -96, 74, 40, t, '#B0322A', {cut: 1});
+        g.restore();
+      }
+    },
+    p1: {
+      k: 1,
+      f: t => {
+        bg('#C9825A', '#EBC98E');
+        rays(0, 40, 300, 12, 'rgba(255,246,220,.28)', t * 0.2);
+        land(126, '#8A5A34');
+        for (const [x, y, a] of [
+          [-70, 112, 0.05],
+          [58, 114, -0.04],
+          [-6, 86, 0.02],
+          [-52, 60, 0.1],
+          [40, 58, -0.12]
+        ])
+          scroll(x, y, 1.05, a, 1);
+        live('p', -4, 38, 104, WT, t, {
+          j: abs(sin(t * 3.4)) * 14,
+          arm: [
+            [-28, -62],
+            [28, -62]
+          ]
+        });
+        txt('100', 0, -118 + 3 * sin(t * 2), 78, '#F2D58A', 6);
+      }
+    },
+    p2: {
+      k: 3,
+      f: t => {
+        bg('#4B2F45', '#9C5A4A');
+        stars(0, t);
+        rays(0, 20, 300, 16, 'rgba(242,193,90,.25)', t * 0.15);
+        land(126, '#5A3524');
+        for (let i = 0; i < 4; i++)
+          box(
+            -100 + (i % 2) * 14,
+            96 - i * 30,
+            184 - (i % 2) * 20,
+            30,
+            ['#B0322A', '#2E5E86', '#C9942F', '#4F7A4A'][i],
+            4
+          );
+        live('b', -6, 6, 118, WT, t, {
+          arm: [
+            [-30, -44],
+            [32, -66 + 5 * sin(t * 4)]
+          ]
+        });
+        txt('1000', 0, -128, 66, '#F2D58A', 6);
+      }
+    },
+    run: {
+      k: 2,
+      f: t => {
+        bg('#A9D0DA', '#E9E2C0');
+        land(118, '#8FA85E');
+        const X = 34,
+          Y = -10;
+        ln(`M${X - 50} 130L${X} -20L${X + 50} 130`, 9, '#8A5A34');
+        [
+          [104, '#F6EBD0'],
+          [80, '#B0322A'],
+          [56, '#F6EBD0'],
+          [32, '#B0322A'],
+          [12, '#F2C15A']
+        ].forEach(([r, c], i) => ball(X, Y, r, c, i ? 2.5 : 5));
+        const u = mod(t, 2.6);
+        for (let i = 0; i < 4; i++) {
+          const z = i < 3 ? 1 : cl(u * 2.6),
+            a = [-0.1, 0.16, 0.04, 0][i],
+            x = mix(-330, X + [-9, 8, 2, -2][i], z),
+            y = Y + [-8, 7, 12, 0][i] + (i === 3 ? 60 * (1 - z) : 0);
+          at(
+            x,
+            y,
+            1,
+            () => {
+              ln('M-104 0H0', 6, '#8A5A34');
+              ink('M-104 0l-20 -13h18l12 13l-12 13h-18Z', ['#2E5E86', '#C9942F', '#4F7A4A', '#E4694A'][i], 3);
+            },
+            1,
+            a + (z < 1 ? -0.16 : 0.03 * sin(t * 40) * max(0, 1 - (u - 0.4) * 3) * (i === 3 ? 1 : 0))
+          );
+        }
+      }
+    },
+    run25: {
+      k: 3,
+      f: t => {
+        bg('#2C3F63', '#8A6C8E');
+        stars(30, t, 200, 5);
+        if (mod(t, 1.7) < 0.12) {
+          g.globalAlpha = 0.35;
+          rect(-220, -220, 440, 440, '#fff');
+          g.globalAlpha = 1;
+        }
+        bolt(-104, -46 + 6 * sin(t * 5), 1.6);
+        bolt(112, -76 + 6 * sin(t * 5 + 2), 1.3);
+        puffs(-120 - 8 * sin(t), 120, 1.5, '#DAD7E4', 4);
+        puffs(110 + 8 * sin(t), 134, 1.6, '#C6C3D6', 4);
+        live('n', 2, 128 + 8 * sin(t * 4), 214, '#F2D58A', t, {w: 11, m: 'a', a: 0.12});
+        puffs(0 + 12 * sin(t * 1.3), 160, 1.7, '#F3F0F7', 4);
+      }
+    },
+    storm: {
+      k: 2,
+      f: t => {
+        bg('#4E6180', '#9AB4BE');
+        puffs(-86 + 6 * sin(t), -118, 1.4, '#6F7A8F', 4);
+        puffs(84 - 6 * sin(t), -132, 1.5, '#5E687E', 4);
+        if (mod(t, 2.1) < 0.7) bolt(70, -52, 1.1);
+        const w = (y, c, s, A) => {
+          const p = new Path2D(),
+            o = mod(t * s, 90);
+          p.moveTo(-320, 260);
+          for (let x = -320 + o - 90; x < 320; x += 90) {
+            p.lineTo(x, y);
+            p.quadraticCurveTo(x + 45, y - A, x + 90, y);
+          }
+          p.lineTo(320, 260);
+          p.closePath();
+          ink(p, c, 4.5);
+        };
+        w(84, '#6C97AB', -46, 34);
+        at(
+          0,
+          74 + 8 * sin(t * 3),
+          1,
+          () => {
+            ln('M0 0V-150', 8, '#8A5A34');
+            ink(
+              pt(p => {
+                p.moveTo(6, -142);
+                p.quadraticCurveTo(96 + 8 * sin(t * 4), -92, 6, -34);
+                p.closePath();
+              }),
+              '#F6EBD0',
+              4
+            );
+            ink(
+              pt(p => {
+                p.moveTo(-6, -132);
+                p.quadraticCurveTo(-74, -86, -6, -34);
+                p.closePath();
+              }),
+              '#E4694A',
+              4
+            );
+            live('r', -40, -8, 74, BK, t, {leg: 0, m: 'o'});
+            live('p', 48, -8, 62, WT, t, {
+              leg: 0,
+              m: 'v',
+              arm: [
+                [-18, -60],
+                [24, -66]
+              ]
+            });
+            ink('M-104 -22H104L76 36H-76Z', '#8A5A34', 5);
+            ln('M-94 -4H94', 4, '#E2B64A');
+          },
+          1,
+          0.09 * sin(t * 2.6)
+        );
+        w(118, '#4C7F99', 60, 40);
+        w(156, '#386A86', -52, 40);
+      }
+    },
+    r15: {
+      k: 2,
+      f: t => {
+        bg('#BFE0E6', '#F3E3BC');
+        ink(
+          pt(p => poly(p, -260, 180, -120, -10, -70, 40, 24, -118, 96, 4, 128, -30, 260, 180)),
+          '#8E98AC',
+          5
+        );
+        ink(
+          pt(p => poly(p, 24, -118, -14, -54, 6, -66, 22, -40, 44, -64, 62, -54)),
+          '#FFFFFF',
+          4
+        );
+        puffs(-110 + 8 * sin(t), 128, 1.3, '#FFFFFF', 4);
+        puffs(126 - 8 * sin(t), 140, 1.4, '#FFFFFF', 4);
+        ln('M24 -118V-158', 6, '#8A5A34');
+        flag(26, -158, 66, 34, t, '#E4694A', {tri: 1});
+        live('p', -34, 34, 88, WT, t, {
+          w: 5,
+          a: 0.2,
+          arm: [
+            [24, -52],
+            [30, -40]
+          ],
+          lx: 0.6,
+          ly: -0.7
+        });
+        txt('1500', 0, 124, 62, '#F2D58A', 6);
+      }
+    },
+    r20: {
+      k: 3,
+      f: t => {
+        bg('#1F2C4A', '#5C5A88');
+        stars(70, t, 330, 7);
+        g.save();
+        g.translate(0, -200);
+        stars(60, t, 330, 8);
+        g.restore();
+        disc(96, -98, 34, '#F6E9BF');
+        const z = mod(t * 0.5, 1);
+        if (z < 0.4) {
+          g.globalAlpha = 1 - z * 2.4;
+          ln(`M${-150 + z * 500} ${-150 + z * 200}l-60 -24`, 5, '#FFF6DD');
+          g.globalAlpha = 1;
+        }
+        ink('M-240 200Q-110 84 0 78Q110 84 240 200Z', '#2F4A40', 5);
+        at(26, 52, 1, () => {
+          ln('M0 0L-30 58M0 0L30 58M0 0V62', 6, '#8A5A34');
+          at(
+            0,
+            -4,
+            1,
+            () => {
+              box(-58, -15, 100, 30, '#C9942F', 4.5);
+              box(38, -21, 26, 42, '#E2B64A', 4.5);
+            },
+            1,
+            -0.55 + 0.04 * sin(t)
+          );
+        });
+        live('b', -62, 112, 122, WT, t, {m: 'o', lx: 0.8, ly: -0.6});
+        txt('2000', 0, 146, 50, '#F2D58A', 6);
+      }
+    },
+    th: {
+      k: 2,
+      f: t => {
+        bg('#C98F5E', '#F0DDB4');
+        land(126, '#7A4A2A');
+        const N = ['♞', '♟', '♜', '♝', '♛', '♚'];
+        for (let i = 0; i < 6; i++) {
+          const u = mod(t * 0.55 + i / 6, 1),
+            x = mix(74, -74, u),
+            y = -20 - sin(PI * u) * 128;
+          ball(x, y, 24, ['#E4694A', '#7FB3BE', '#F2C15A', '#96AF6C', '#8A6B9C', '#F6EBD0'][i], 4);
+          g.fillStyle = DK;
+          g.font = '28px serif';
+          g.textAlign = 'center';
+          g.textBaseline = 'middle';
+          g.fillText(N[i] + '\uFE0E', x, y + 2);
+        }
+        live('b', 0, 132, 156, WT, t, {
+          arm: [
+            [-40, -52 + 7 * sin(t * 6)],
+            [40, -52 - 7 * sin(t * 6)]
+          ],
+          ly: -0.8,
+          m: 'o'
+        });
+      }
+    },
+    od: {
+      k: 2,
+      f: t => {
+        bg('#5C4A6E', '#A98FB0');
+        cube(4, -170, -90, 260, '#D9CBE0', '#8A74A0');
+        const x = -14 + 26 * sin(t * 1.1),
+          y = -4 + 16 * cos(t * 1.4);
+        men('r', -110, 90, 90, BK);
+        men('q', 40, 40, 90, BK);
+        g.save();
+        g.beginPath();
+        g.arc(x, y, 84, 0, TAU);
+        g.clip();
+        bg('#F3E9D2', '#F3E9D2');
+        oval(x, y, 74, 46, '#FFFFFF', 5);
+        ball(x + 12 * sin(t * 2), y, 30, '#4F7A4A', 3);
+        ball(x + 12 * sin(t * 2), y, 14, DK, 0);
+        disc(x + 12 * sin(t * 2) + 7, y - 8, 5, '#fff');
+        if (mod(t, 2.8) < 0.16) {
+          oval(x, y, 74, 46, '#E2C79C', 5);
+          ln(`M${x - 70} ${y}Q${x} ${y + 40} ${x + 70} ${y}`, 5);
+        }
+        g.restore();
+        lens(x, y, 84, 0.85);
+      }
+    },
+    day: {
+      k: 1,
+      f: t => {
+        const u = 0.5 + 0.5 * sin(t * 0.7);
+        bg('#F2B95E', '#FBE3A4');
+        rays(0, 60, 320, 14, 'rgba(255,255,255,.3)', t * 0.2);
+        ball(0, 58 - 10 * u, 74, '#F7D98A', 5);
+        land(70, '#7E9A5A');
+        for (let i = 0; i < 7; i++) {
+          const x = -132 + i * 44,
+            on = mod(t * 1.6, 9) > i;
+          at(x, 138 - 18 * sin((PI * i) / 6), 1, () => {
+            box(-10, -34, 20, 36, '#F6EBD0', 3.5);
+            if (on) flame(0, -34, 0.9, t, i);
+          });
+        }
+      }
+    },
+    mon: {
+      k: 3,
+      f: t => {
+        bg('#1E2A44', '#46507A');
+        g.save();
+        g.translate(0, -190);
+        stars(70, t, 380, 3);
+        g.restore();
+        for (let i = 0; i < 5; i++) {
+          const a = PI * (1.12 + i * 0.19),
+            x = cos(a) * 136,
+            y = 30 + sin(a) * 150,
+            p = [0.1, 0.5, 1, 0.5, 0.1][i];
+          ball(x, y, 24, '#F6E9BF', 4);
+          if (p < 1) {
+            g.save();
+            g.beginPath();
+            g.arc(x, y, 22, 0, TAU);
+            g.clip();
+            disc(x + (i < 2 ? -1 : 1) * 46 * p + (i < 2 ? -4 : 4), y, 26, '#39466E');
+            g.restore();
+          }
+        }
+        ln('M-220 124Q-60 96 220 130', 18);
+        ln('M-220 124Q-60 96 220 130', 10, '#8A5A34');
+        owl(0, 122, 168, t, 0.6);
+      },
+      owl: 1
+    },
+    // упражнения
+    les: {
+      k: 1,
+      f: t => {
+        bg('#B9D3D6', '#E9E2C0');
+        land(126, '#8A5A34');
+        box(-150, -128, 214, 158, '#3F6650', 7);
+        ln('M-136 -128V-128', 2);
+        cube(4, -126, -104, 110, '#CFE0D6', '#5C8A6C');
+        men('n', -98, -52, 34, '#F6EBD0');
+        ln('M-4 -92h48M-4 -68h36M-4 -44h44', 4, '#CFE0D6');
+        const k = sin(t * 2);
+        live('p', 86, 136, 138, WT, t, {
+          m: 'v',
+          lx: -0.6,
+          arm: [
+            [-46, -58 + 8 * k],
+            [26, -20]
+          ],
+          hat: y => {
+            ink(`M-26 ${y - 18}L0 ${y - 30}L26 ${y - 18}L0 ${y - 6}Z`, '#2B2A33', 3);
+            ln(`M22 ${y - 18}v16`, 3, '#E2B64A');
+          }
+        });
+        ln(`M${86 - 71} ${136 - 23 - 89 + 12 * k}L-46 ${-46 + 10 * k}`, 5, '#8A5A34');
+      }
+    },
+    mate: {
+      k: 2,
+      f: t => {
+        bg('#8A3B34', '#C9825A');
+        land(120, '#5A3524');
+        for (let i = -4; i < 5; i++)
+          ln(`M${i * 46} -200Q${i * 34 + 6 * sin(t * 2 + i)} -40 ${i * 40} 112`, 4, '#F0DDB4');
+        for (let j = 0; j < 7; j++)
+          ln(`M-200 ${-160 + j * 42}Q0 ${-140 + j * 42 + 8 * sin(t * 2 + j)} 200 ${-160 + j * 42}`, 4, '#F0DDB4');
+        live('k', 0, 128, 178, BK, t, {
+          m: 'o',
+          a: 0.05 * sin(t * 9),
+          arm: [
+            [-32, -62],
+            [32, -62]
+          ]
+        });
+        const s = 6 * sin(t * 3);
+        live('r', -122 + s, 134, 108, WT, t, {
+          m: 'a',
+          lx: 0.8,
+          arm: [
+            [-20, -30],
+            [34, -50]
+          ]
+        });
+        live('r', 122 - s, 134, 108, WT, t, {
+          m: 'a',
+          lx: -0.8,
+          arm: [
+            [-34, -50],
+            [20, -30]
+          ]
+        });
+      }
+    },
+    pawn: {
+      k: 2,
+      f: t => {
+        bg('#F2C98A', '#F9E8BE');
+        rays(0, 40, 320, 16, 'rgba(228,105,74,.22)', t * 0.15);
+        ball(0, 46, 66, '#F7D98A', 5);
+        ink('M-240 220Q-120 70 0 66Q120 70 240 220Z', '#9BAE68', 5);
+        live('k', -46, 116, 142, WT, t, {
+          w: 5,
+          arm: [
+            [-24, -24],
+            [34, -34 + 3 * sin(t * 5)]
+          ]
+        });
+        live('p', 52, 116, 104, WT, t, {
+          w: 6,
+          ph: 1,
+          arm: [
+            [-34, -44],
+            [22, -56]
+          ],
+          hat: y => crown(0, y - 15 - abs(sin(t * 6)) * 3, 0.5)
+        });
+      }
+    },
+    rook: {
+      k: 2,
+      f: t => {
+        bg('#7E9CAF', '#DCE0C8');
+        ink('M-240 220V96Q-60 72 240 110V220Z', '#7E9A5A', 5);
+        for (const [x, h, w] of [
+          [-104, 150, 62],
+          [104, 150, 62]
+        ]) {
+          box(x - w / 2, 110 - h, w, h, '#C9A877', 5);
+          for (let i = 0; i < 3; i++) box(x - w / 2 + (i * (w - 16)) / 2, 94 - h, 16, 18, '#C9A877', 4);
+          box(x - 8, 40, 16, 34, '#5A3E2A', 3);
+        }
+        ln('M-104 -56V-104M104 -56V-104', 5);
+        flag(-104, -104, 48, 28, t, '#B0322A', {cut: 1});
+        flag(104, -104, 48, 28, t + 1, '#2E5E86', {cut: 1});
+        live('r', 0, 138, 190, '#E9D7A8', t, {
+          m: 'v',
+          arm: [
+            [-40, -36],
+            [42, -66]
+          ]
+        });
+        at(
+          62,
+          6,
+          1,
+          () => {
+            ln('M0 60V-86', 6, '#8A5A34');
+            ink('M0 -112L11 -84L0 -76L-11 -84Z', '#D8E0E6', 3.5);
+          },
+          1,
+          0.06 * sin(t * 2)
+        );
+      }
+    },
+    coord: {
+      k: 2,
+      f: t => {
+        bg('#2E5E86', '#8FC0CF');
+        const b = mod(t, 3) < 0.18 ? 0.08 : 1,
+          x = 22 * sin(t * 1.3);
+        ink('M-168 0Q0 -128 168 0Q0 128 -168 0Z', '#FFFDF4', 6);
+        g.save();
+        g.clip(pa('eye', () => P2('M-168 0Q0 -128 168 0Q0 128 -168 0Z')));
+        ball(x, 0, 62, '#E2B64A', 5);
+        g.save();
+        g.beginPath();
+        g.arc(x, 0, 52, 0, TAU);
+        g.clip();
+        cube(4, x - 52, -52, 104, '#F0DDB4', '#8A5A34');
+        g.restore();
+        ball(x, 0, 20, DK, 0);
+        disc(x + 14, -16, 8, '#fff');
+        if (b < 1) rect(-180, -130, 360, 260, '#E2C79C');
+        g.restore();
+        ln('M-168 0Q0 -128 168 0Q0 128 -168 0Z', 6);
+        if (b < 1) ln('M-168 0Q0 60 168 0', 6);
+        for (let i = 0; i < 5; i++)
+          ln(`M${-110 + i * 55} ${-86 - 24 * sin((PI * (i + 0.5)) / 5)}l${(i - 2) * 7} -24`, 7);
+        txt('a b c d', 0, 126, 46, '#F6EBD0', 4);
+      }
+    },
+    mid: {
+      k: 2,
+      f: t => {
+        bg('#C8B98A', '#F3E6C4');
+        land(118, '#8A5A34');
+        cube(6, -132, -64, 264, '#EAD9B0', '#B98A5A');
+        const a = t * 1.1,
+          P = [
+            [-88, 156],
+            [-88, 68],
+            [0, 68],
+            [0, -20],
+            [88, -20]
+          ],
+          u = mod(t * 0.7, 5),
+          i = min(3, floor(u)),
+          z = ez(u - i);
+        for (let q = 0; q < 4; q++) ln(`M${P[q][0]} ${P[q][1] - 24}L${P[q + 1][0]} ${P[q + 1][1] - 24}`, 6, '#B0322A');
+        ink(starP(88, -44, 20, a, 0.45), '#E4694A', 3.5);
+        men('n', mix(P[i][0], P[i + 1][0], z), mix(P[i][1], P[i + 1][1], z) - sin(PI * z) * 22, 104, WT);
+        at(-96, -112, 1, () => {
+          ball(0, 0, 44, '#E2B64A', 5);
+          ball(0, 0, 34, '#F6EBD0', 3);
+          at(
+            0,
+            0,
+            1,
+            () => {
+              ink('M0 -30L9 0L-9 0Z', '#B0322A', 2.5);
+              ink('M0 30L9 0L-9 0Z', '#6B7488', 2.5);
+            },
+            1,
+            0.4 * sin(t * 2)
+          );
+        });
+      }
+    },
+    op: {
+      k: 1,
+      f: t => {
+        bg('#4F7A5A', '#C9D3A0');
+        rays(0, 90, 330, 14, 'rgba(255,246,220,.25)', t * 0.12);
+        const u = [0, 1, 2].map(i => sin(t * 2.2 + i * 2));
+        live('n', -74, 66 + 8 * u[0], 96, WT, t, {leg: 0, a: -0.16});
+        live('p', 0, 40 + 8 * u[1], 88, WT, t, {
+          leg: 0,
+          m: 'o',
+          arm: [
+            [-26, -56],
+            [26, -56]
+          ]
+        });
+        live('b', 74, 66 + 8 * u[2], 100, WT, t, {leg: 0, a: 0.16});
+        book(0, 116, 1.5, 1.1);
+        for (let i = 0; i < 4; i++) star(-108 + i * 72, -118 + 10 * sin(t * 2 + i), 12, '#F2D58A', t + i, 2.6);
+      }
+    },
+    era: {
+      k: 1,
+      f: t => {
+        bg('#D9A45E', '#F6E8C6');
+        ball(0, -86, 46, '#F7D98A', 4);
+        ink('M-240 220V92H240V220Z', '#B07F45', 5);
+        const p = pt(p => {
+          p.rect(-150, 20, 78, 76);
+          dome(p, -111, 22, 38);
+        });
+        ink(p, '#E9D7A8', 4.5);
+        ink(
+          pt(p => arch(p, -111, 94, 30, 50)),
+          '#5A3E2A',
+          3
+        );
+        ink(
+          pt(p => pagoda(p, 0, 96, 0.92, 4)),
+          '#B0432F',
+          4
+        );
+        box(72, 4, 78, 90, '#A9B0B8', 4.5);
+        for (let i = 0; i < 4; i++) box(72 + i * 21, -12, 14, 18, '#A9B0B8', 4);
+        box(102, 52, 20, 42, '#5A3E2A', 3);
+        const X = mix(-150, 150, mod(t * 0.16, 1));
+        live('p', X, 160, 74, WT, t, {
+          w: 8,
+          lx: 0.7,
+          hat: y => {
+            ink(`M-20 ${y - 8}Q0 ${y - 34} 20 ${y - 8}Z`, '#C9942F', 2.6);
+          }
+        });
+      }
+    },
+    // кампании
+    s100: {
+      k: 2,
+      f: t => {
+        bg('#1E2A44', '#3E4A78');
+        g.save();
+        g.translate(0, -200);
+        stars(90, t, 400, 4);
+        g.restore();
+        const N = [
+            [-46, 96],
+            [52, 96],
+            [36, 42],
+            [48, -20],
+            [20, -92],
+            [-14, -112],
+            [-24, -80],
+            [-70, -34],
+            [-52, -12],
+            [-10, -30],
+            [-34, 34]
+          ],
+          n = min(11, floor(mod(t * 3, 18)));
+        for (let i = 0; i < 11; i++)
+          if (i < n || n >= 11) ln(`M${N[i][0]} ${N[i][1]}L${N[(i + 1) % 11].join(' ')}`, 4, '#B9BEE0');
+        N.forEach(([x, y], i) => star(x, y, 15 + 3 * sin(t * 4 + i), '#F7E08A', 0, 3));
+      }
+    },
+    gold: {
+      k: 3,
+      f: t => {
+        bg('#5C2A3C', '#B0563A');
+        rays(0, -6, 320, 18, 'rgba(242,193,90,.34)', t * 0.2);
+        box(-78, 104, 156, 32, '#EBD9B0', 5);
+        box(-104, 132, 208, 70, '#D8BC86', 5);
+        men('q', 0, 104, 214, '#E9B93E');
+        g.save();
+        g.translate(0, 104);
+        g.scale(214 / 90, 214 / 90);
+        g.clip(pc('q'));
+        g.globalAlpha = 0.55;
+        const u = mod(t * 0.7, 2) * 120 - 70;
+        ink(
+          pt(p => poly(p, u, 0, u + 12, 0, u + 34, -110, u + 22, -110)),
+          '#FFF6D8',
+          0
+        );
+        g.restore();
+        [
+          [-92, -70],
+          [96, -36],
+          [70, -120],
+          [-76, 30]
+        ].forEach(([x, y], i) => ink(starP(x, y, 20 * abs(sin(t * 2.4 + i * 1.7)) + 0.1, 0, 0.22, 4), '#FFF6D8', 2.4));
+      }
+    },
+    all: {
+      k: 3,
+      f: t => {
+        bg('#8FC0CF', '#F6E3BC');
+        ink('M-240 220V40Q-120 -20 0 26Q120 -30 240 10V220Z', '#9BAE68', 5);
+        ink(
+          'M-60 220Q-150 150 -30 116Q90 84 6 50Q-20 34 26 10L44 12Q14 36 46 54Q140 92 30 132Q-50 160 90 220Z',
+          '#EAD9B0',
+          5
+        );
+        at(36, 16, 1, () => {
+          box(-46, -90, 92, 92, '#C9A877', 5);
+          box(-66, -122, 34, 124, '#C9A877', 5);
+          box(32, -122, 34, 124, '#C9A877', 5);
+          for (const x of [-66, -44, 32, 54]) box(x, -136, 12, 16, '#C9A877', 3.5);
+          ink(
+            pt(p => arch(p, 0, 2, 32, 52)),
+            '#5A3E2A',
+            3.5
+          );
+          ln('M0 -90V-146', 5);
+          flag(2, -146, 58, 32, t, '#E2B64A', {cut: 1});
+        });
+        const u = mod(t * 0.18, 1),
+          y = mix(190, 74, u);
+        live('p', mix(-46, 20, u) + 26 * sin(u * 7), y, mix(96, 46, u), WT, t, {
+          w: 9,
+          arm: [
+            [-22, -40],
+            [26, -58]
+          ]
+        });
+      }
+    },
+    // партии
+    nap: {
+      k: 2,
+      f: t => {
+        bg('#9CCBE0', '#E9E2C0');
+        land(104, '#8FA85E');
+        smoke(-120, 60, t, 5, 24, '#EFEAE0', 0.9);
+        smoke(130, 66, t + 0.5, 5, -24, '#EFEAE0', 0.9);
+        live('k', 66, 134, 120, BK, t, {m: 'x', r: 1.35, leg: 0});
+        live('p', -28, 134, 178, WT, t, {
+          j: abs(sin(t * 3)) * 9,
+          arm: [
+            [-28, -34],
+            [20, -28]
+          ],
+          hat: y => hat2(y + 2, 0.95)
+        });
+      }
+    },
+    phil: {
+      k: 2,
+      f: t => {
+        bg('#C9B98A', '#F6E8C6');
+        land(116, '#D8C79C');
+        for (let i = 0; i < 5; i++) {
+          const x = -128 + i * 64,
+            h = [110, 150, 180, 150, 110][i];
+          box(x - 15, 116 - h, 30, h, '#F1E6CC', 4.5);
+          box(x - 22, 104 - h, 44, 14, '#F1E6CC', 4);
+          men('pbqnr'[i], x, 106 - h, 54, ['#7FB3BE', '#E4694A', '#E2B64A', '#96AF6C', '#8A6B9C'][i]);
+        }
+        owl(0, 176, 116, t, 0.7);
+      },
+      owl: 1
+    },
+    old: {
+      k: 2,
+      f: t => {
+        bg('#E9B77A', '#F3DDB0');
+        land(98, '#C98247');
+        at(-46, 118, 1.15, () => {
+          ink(elephant(t * 4), '#9AA0A6', 3);
+          disc(56, -116, 3, DK);
+          ink('M58 -84C66 -78 78 -78 86 -86 78 -70 62 -70 54 -76Z', '#F6EBD0', 2);
+          ink(
+            pt(p => p.rect(-38, -146, 60, 36)),
+            '#B0322A',
+            3
+          );
+        });
+        men('p', -56, -52, 52, WT);
+        const f = mod(t, 2.2);
+        at(
+          92,
+          132,
+          0.78,
+          () => {
+            ink(
+              pt(p => poly(p, -60, 0, -44, -42, 70, -84, 80, -52, -10, 14)),
+              '#6B6F76',
+              5
+            );
+            wheel(-6, 8, 34, 0);
+          },
+          -1
+        );
+        if (f < 0.5) puffs(8, 48, 0.8 * (1 - f * 2) + 0.05, '#F3EDE0', 4);
+      }
+    },
+    bot: {
+      k: 3,
+      f: t => {
+        bg('#33405C', '#6B7488');
+        for (let i = 0; i < 5; i++)
+          txt(
+            ['+0.3', 'Nf6', 'e5', '0–0', 'Qh5'][i],
+            -140 + i * 70,
+            mod(-160 + i * 90 + t * 40, 420) - 210,
+            26,
+            '#8FB3D6',
+            0
+          );
+        land(120, '#30384A');
+        comp(t, 0, 132, 0.56, 1, 0);
+        at(
+          -94,
+          90,
+          1,
+          () => {
+            ln('M0 40V-108', 6, '#8A5A34');
+            flag(2, -108, 66, 46, t, '#FFFFFF');
+          },
+          1,
+          -0.1 + 0.08 * sin(t * 3)
+        );
+        live('p', 112, 142, 104, WT, t, {
+          m: 'v',
+          j: abs(sin(t * 3.4)) * 14,
+          arm: [
+            [-28, -60],
+            [26, -62]
+          ]
+        });
+      }
+    },
+    great: {
+      k: 3,
+      f: t => {
+        bg('#7C4A5E', '#C98F5E');
+        rays(0, -20, 320, 16, 'rgba(242,213,138,.3)', t * 0.16);
+        for (const m of [-1, 1])
+          ink(
+            pt(p => {
+              p.moveTo(m * 230, -220);
+              p.lineTo(m * 96, -220);
+              p.bezierCurveTo(m * 110, -80, m * 150, 20, m * 176, 60);
+              p.bezierCurveTo(m * 160, 130, m * 170, 180, m * 230, 220);
+              p.closePath();
+            }),
+            '#B0322A',
+            5
+          );
+        land(128, '#5A3524');
+        const k = ez(mod(t, 4) * 1.2);
+        live('p', 0, 138, 176, WT, t, {
+          m: k > 0.9 ? 'v' : 'o',
+          ly: k > 0.9 ? 0 : -0.9,
+          arm: [
+            [-32, -40],
+            [32, -40]
+          ]
+        });
+        crown(0, mix(-150, -12, k), 1.35);
+      }
+    },
+    ms: {
+      k: 2,
+      f: t => {
+        bg('#8A5A34', '#C98F5E');
+        ink('M-140 -132L112 -148L146 134L-122 146Z', '#F4E7C8', 5);
+        at(
+          -14,
+          -20,
+          1,
+          () => {
+            cube(6, -62, -62, 124, '#F6EBD0', '#A9582F');
+            ln('M-62 -62h124v124h-124Z', 7, '#B0322A');
+          },
+          1,
+          -0.04
+        );
+        men('n', -34, 14, 40, WT);
+        men('k', 26, -24, 44, BK);
+        const u = mod(t * 0.6, 1);
+        for (let i = 0; i < 3; i++)
+          ln(
+            `M-100 ${76 + i * 22}H${i < 2 || u > 0.98 ? 104 - i * 14 : mix(-100, 60, u)}`,
+            5,
+            i ? '#9A8466' : '#B0322A'
+          );
+        const X = mix(-100, 60, u),
+          Y = 118 + 3 * sin(t * 20);
+        at(X, Y, 1, () => {
+          ink('M0 0Q14 -70 96 -146Q104 -72 34 -34Z', '#7FB3BE', 4);
+          ln('M0 0Q26 -60 82 -124', 3.4);
+        });
+      }
+    }
+  };
+  Object.assign(AC, {
+    'c-india': hero('akbar', 1, '#F6C66B', '#E0995A', t =>
+      at(-6, 96, 1.25, () => {
+        ink(elephant(t * 3), '#9AA0A6', 3);
+        disc(56, -116, 3, DK);
+      })
+    ),
+    'c-baghdad': hero('suli', 1, '#27406B', '#8A6C8E', t => {
+      disc(86, -96, 40, '#F6E9BF');
+      disc(102, -106, 36, '#304A78');
+      const p = pt(p => {
+        dome(p, -96, 60, 54);
+        p.rect(-146, 60, 100, 140);
+        minaret(p, 122, 180, 220, 18);
+      });
+      ink(p, '#D9A46E', 4);
+      for (let i = 0; i < 5; i++) star(-120 + i * 34, -130 + 26 * h1(i), 6 + 2 * sin(t * 3 + i), '#F7E08A', 0, 0);
+    }),
+    'c-china': hero('wen', 1, '#CFE0D6', '#EFE3C2', t => {
+      disc(-92, -92, 40, '#E4694A');
+      ink(
+        pt(p => pagoda(p, 94, 90, 1, 5)),
+        '#B0432F',
+        4
+      );
+    }),
+    'c-spain': hero('alfonso', 1, '#7C4A5E', '#C98F5E', t => {
+      for (const x of [-126, 78]) {
+        box(x, -70, 48, 220, '#C9A877', 5);
+        for (let i = 0; i < 3; i++) box(x + i * 17, -84, 13, 16, '#C9A877', 3.5);
+      }
+      ln('M-102 -84V-132M102 -84V-132', 5);
+      flag(-102, -132, 44, 28, t, '#B0322A', {cut: 1});
+      flag(102, -132, 40, 28, t + 1, '#E2B64A', {cut: 1});
+    }),
+    'c-renaissance': hero('greco', 1, '#8FC0CF', '#EFE0B8', t => {
+      for (const x of [-120, 120])
+        ink(
+          pt(p => cypress(p, x, 150, 230)),
+          '#5C7F4E',
+          4
+        );
+      men('q', 0, -40 + 6 * sin(t * 2), 90, GD);
+    }),
+    'c-enlight': hero('philidor', 1, '#9CCBE0', '#F6E3BC', t => {
+      for (const [x, y, c] of [
+        [-100, -70, '#2E5E86'],
+        [104, -96, '#B0322A']
+      ])
+        at(x, y + 6 * sin(t * 1.6 + x), 0.52, () => {
+          ln('M-40 60L-20 116M40 60L20 116', 4);
+          ink('M-20 92C-150 20 -120 -130 0 -130C120 -130 150 20 20 92Z', c, 7);
+          ink('M-9 92C-60 20 -50 -122 0 -130C50 -122 60 20 9 92Z', '#F1E4CB', 4);
+          box(-26, 114, 52, 34, '#A5763F', 6);
+        });
+    }),
+    'c-romantic': hero('morphy', 1, '#5C2A3C', '#9C5A4A', t => {
+      for (const m of [-1, 1])
+        ink(
+          pt(p => {
+            p.moveTo(m * 230, -220);
+            p.lineTo(m * 40, -220);
+            p.bezierCurveTo(m * 60, -90, m * 120, -10, m * 150, 20);
+            p.bezierCurveTo(m * 140, 110, m * 150, 170, m * 230, 220);
+            p.closePath();
+          }),
+          '#B0322A',
+          5
+        );
+      ink(
+        pt(p => {
+          p.moveTo(-220, -220);
+          p.lineTo(-220, -150);
+          for (let x = -220; x < 220; x += 88) p.quadraticCurveTo(x + 44, -96, x + 88, -150);
+          p.lineTo(220, -220);
+          p.closePath();
+        }),
+        GD,
+        4.5
+      );
+    }),
+    'c-vienna': hero('steinitz', 1, '#2C3F63', '#6F7FA6', t => {
+      mug(-104, 34, 0.95, t);
+      mug(106, 10, 0.8, t + 1);
+      bits(26, t, 6, 40, 4, '#FFFFFF', 0.95, 3, 12, -200, 200);
+    }),
+    'c-golden': hero('alekhine', 1, '#C98F5E', '#F0DDB4', t => {
+      box(-150, -120, 96, 120, '#F6EBD0', 5);
+      rect(-148, -118, 92, 26, '#B0322A');
+      txt('' + (1 + floor(mod(t * 6, 34))), -102, -52, 54, DK, 0);
+      at(108, 10, 1, () => {
+        box(-50, 0, 100, 18, '#8A5A34', 4.5);
+        ln('M-34 0V-30M34 0V-20', 6);
+        at(0, -26 + 3 * (mod(t * 4, 1) < 0.5 ? 1 : -1), 1, () => {
+          box(-46, -5, 92, 10, GD, 4);
+          ball(44, -10, 9, DK, 0);
+        });
+      });
+    }),
+    'c-coldwar': hero('tal', 1, '#2F4A40', '#7F9A66', t => {
+      for (const [x, h] of [
+        [-128, 200],
+        [128, 220],
+        [-74, 170],
+        [82, 180]
+      ])
+        ink(
+          pt(p => {
+            for (let k = 0; k < 3; k++)
+              poly(
+                p,
+                x - 46 + k * 9,
+                140 - h * (0.1 + k * 0.26),
+                x,
+                140 - h * (0.5 + k * 0.24),
+                x + 46 - k * 9,
+                140 - h * (0.1 + k * 0.26)
+              );
+          }),
+          '#4F7A5A',
+          4
+        );
+      txt('2×2=5', 0, -122 + 4 * sin(t * 2), 42, '#F6EBD0', 4);
+    }),
+    'c-machines': hero('philidor', 1, '#2A3140', '#5F7391', t => comp(t, 0, 40, 0.46, 1, 0)),
+    'c-phil': hero('plato', 1, '#8FB9CF', '#F6E8C6', () =>
+      at(0, 60, 0.82, () =>
+        ink(
+          pt(p => {
+            p.rect(-160, 40, 320, 200);
+            for (let i = 0; i < 6; i++) p.rect(-150 + i * 55, -104, 24, 146);
+            p.rect(-168, -128, 336, 24);
+            poly(p, -182, -126, 0, -204, 182, -126);
+          }),
+          '#F1E6CC',
+          6
+        )
+      )
+    )
+  });
+  // удачный миг для неподвижной картинки
+  for (const [k, s] of Object.entries({od: 1.2, s100: 5, run: 1.9, 'c-golden': 5.6, day: 4.8})) AC[k].s = s;
+  AC['c-golden'].k = AC['c-coldwar'].k = AC['c-machines'].k = AC['c-phil'].k = 2;
+  const RIM = {
+    1: ['#8A5233', '#D9A06A', '#F0C796'],
+    2: ['#7C858F', '#C9D0D6', '#F1F4F6'],
+    3: ['#A8792B', '#E9BF5A', '#FBE9AE']
+  };
+  const badge = (c, id, t) => {
+    const a = AC[id],
+      s = c.width / 400;
+    g = c.getContext('2d');
+    V = 220;
+    SH = 1;
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.clearRect(0, 0, c.width, c.height);
+    g.setTransform(s, 0, 0, s, c.width / 2, c.height / 2);
+    g.globalAlpha = 1;
+    g.lineJoin = g.lineCap = 'round';
+    const [d, m, l] = RIM[a.k];
+    disc(0, 0, 198, DK);
+    disc(0, 0, 192, m);
+    g.save();
+    g.beginPath();
+    g.arc(0, 0, 192, 0, TAU);
+    g.clip();
+    rays(0, 0, 200, 3, l, 0.5 + 0.5 * sin(t * 0.8), 0.24);
+    g.restore();
+    for (let i = 0; i < 40; i++) disc(cos((i * TAU) / 40) * 181, sin((i * TAU) / 40) * 181, 3.6, d);
+    disc(0, 0, 171, DK);
+    g.save();
+    g.beginPath();
+    g.arc(0, 0, 166, 0, TAU);
+    g.clip();
+    a.f(t);
+    g.restore();
+  };
+  const readyB = (id, px = 420) =>
+    Promise.all([...(AC[id].ids || []).map(i => load(i, px)), ...(AC[id].owl ? [loadOwl()] : [])]);
+  // ---------- средняя сцена: у каждой кампании своё происшествие ----------
+  const dust = (x, y, k, s = 1, c = '#E9D3A2') => {
+    if (k <= 0 || k >= 1) return;
+    for (let i = 0; i < 13; i++) {
+      const a = (i / 13) * TAU + h1(i),
+        r = (40 + 210 * ez(k * 1.3)) * s * (0.35 + 0.8 * h1(i + 5)),
+        q = cl(k * 6) * (1 - ez((k - 0.25 - 0.3 * h1(i + 2)) / 0.45));
+      if (q > 0.03)
+        puffs(
+          x + cos(a) * r,
+          y + sin(a) * r * 0.42 - 90 * k * s,
+          (0.7 + 0.7 * h1(i + 3)) * s * q,
+          i % 3 ? c : '#F6EBD0',
+          3.5
+        );
+    }
+  };
+  const boom = (x, y, k, s = 1, c = '#F7E08A') => {
+    if (k <= 0 || k >= 1) return;
+    g.globalAlpha = 1 - k;
+    ink(starP(x, y, 190 * s * ez(k * 2), k, 0.5, 9), c, 5);
+    ink(starP(x, y, 110 * s * ez(k * 2), -k, 0.5, 8), '#FFFDF4', 3);
+    g.globalAlpha = 1;
+  };
+  // тело летит по дуге и кувыркается: k от 0 до 1
+  const fly = (k, x0, y0, x1, y1, h) => [mix(x0, x1, k), mix(y0, y1, k) - sin(PI * cl(k)) * h];
+  const shake = (t, a, b, p = 14) => {
+    const k = t > a && t < b ? 1 - (t - a) / (b - a) : 0;
+    g.translate(sin(t * 61) * p * k, cos(t * 53) * p * k);
+  };
+  const ACT = {
+    india: t => {
+      shake(t, 2.1, 2.9);
+      sky([0, '#F2A95A'], [1, '#FBE3A4']);
+      ball(0, 330, 120, '#FBEBB8', 0);
+      hill(610, 50, 1.6, '#E0995A', -t * 14);
+      hill(690, 34, 4, '#C98247', -t * 26);
+      rect(-V - 80, 740, 2 * V + 160, 240, '#B06C38');
+      ln(`M${-V - 80} 740H${V + 80}`, 5);
+      const k = ez(t / 2.2),
+        W = V + 260;
+      if (t < 2.6)
+        for (const m of [-1, 1]) {
+          const X = m * mix(W, 150, k),
+            c = m < 0 ? '#F1DDB0' : '#7A2F2A';
+          at(
+            X + m * 250,
+            800,
+            1.35,
+            () => {
+              ink(horse(t * 13), m < 0 ? '#8E5A34' : '#3E2E2A', 3);
+              disc(68, -116, 2.4, DK);
+            },
+            -m
+          );
+          live('n', X + m * 262, 690, 90, c, t, {leg: 0, m: 'a', fl: m, a: 0.1 * sin(t * 13)});
+          at(
+            X,
+            812,
+            1.7,
+            () => {
+              ink(elephant(t * 9), m < 0 ? '#B4B9BE' : '#70757C', 3);
+              disc(56, -116, 3, DK);
+              ink('M58 -84C66 -78 78 -78 86 -86 78 -70 62 -70 54 -76Z', '#F6EBD0', 2.2);
+              ink(
+                pt(p => p.rect(-40, -146, 62, 40)),
+                m < 0 ? '#B0322A' : '#2E5E86',
+                3
+              );
+            },
+            -m
+          );
+          live('k', X + m * 14, 570, 130, c, t, {
+            leg: 0,
+            m: 'a',
+            arm: [
+              [-24, -40],
+              [30, -70 + 6 * sin(t * 12)]
+            ],
+            fl: -m
+          });
+          for (let i = 0; i < 4; i++)
+            live('p', X - m * (150 + i * 62), 850 + (i % 2) * 20, 92, c, t, {
+              w: 15,
+              ph: i,
+              m: 'a',
+              fl: -m,
+              arm: [
+                [-18, -30],
+                [30, -46]
+              ]
+            });
+        }
+      const z = t - 2.15;
+      if (z > 0) {
+        for (let i = 0; i < 7; i++) {
+          const q = cl(z / 1.5 - i * 0.05),
+            m = i % 2 ? 1 : -1,
+            [x, y] = fly(q, 0, 760, m * (160 + i * 74), 850, 380 - i * 20);
+          if (q > 0 && q < 1)
+            live('prnpbpr'[i], x, y, 96, m < 0 ? '#F1DDB0' : '#7A2F2A', t, {m: 'o', r: m * q * 9, leg: 0});
+        }
+        boom(0, 700, z / 0.6, 1.5);
+        dust(0, 790, z / 1.9, 2.2);
+      }
+      if (t > 3.1) {
+        const e = ez((t - 3.1) / 0.6);
+        at(0, 830 + 260 * (1 - e), 1.9, () => {
+          ink(elephant(t * 2), '#B4B9BE', 3);
+          disc(56, -116, 3, DK);
+          ink('M58 -84C66 -78 78 -78 86 -86 78 -70 62 -70 54 -76Z', '#F6EBD0', 2.2);
+        });
+        live('p', -10, 590 + 260 * (1 - e), 160, '#F1DDB0', t, {
+          j: abs(sin(t * 7)) * 18,
+          arm: [
+            [-30, -56],
+            [30, -76]
+          ]
+        });
+        g.save();
+        g.translate(48, 408 + 260 * (1 - e));
+        ln('M0 70V-90', 8, '#8A5A34');
+        flag(2, -90, 110, 62, t, '#B0322A', {cut: 1});
+        g.restore();
+      }
+    },
+    baghdad: t => {
+      sky([0, '#16233F'], [0.7, '#4A4A78'], [1, '#B07A7A']);
+      stars(130, t, 700, 3);
+      const mx = V * 0.45;
+      glow(mx, 230, 260, '#f6e9bf', 0.35);
+      ball(mx, 230, 92, '#F6E9BF', 0);
+      disc(mx - 24, 212, 12, '#E2D2A0');
+      disc(mx + 26, 256, 17, '#E2D2A0');
+      for (const [sp, y, c, s, w] of [
+        [50, 760, '#3A3A66', 0.8, 620],
+        [130, 850, '#2A2A4E', 1.25, 760]
+      ]) {
+        g.fillStyle = c;
+        const p = new Path2D(),
+          o = mod(t * sp, w);
+        for (let i = -2; i < 4; i++) {
+          const x = i * w - o;
+          p.rect(x - 260, y, w, 240);
+          dome(p, x, y + 2, 84 * s);
+          dome(p, x + 230 * s, y + 2, 54 * s);
+          minaret(p, x - 150 * s, y + 20, 230 * s, 16 * s);
+          minaret(p, x + 380 * s, y + 20, 190 * s, 14 * s);
+        }
+        g.fill(p);
+      }
+      const X = mix(-V - 200, 0, ez(t / 1.6)) + (t > 3.7 ? (t - 3.7) ** 2 * 900 : 0),
+        Y = 560 + 34 * sin(t * 2.1),
+        a = 0.07 * sin(t * 2.1 + 1);
+      for (let i = 0; i < 12; i++)
+        star(X - 260 - i * 46 - mod(t * 160, 46), Y + 40 + 26 * sin(t * 3 + i), 11 - i * 0.7, '#F7E08A', t * 3 + i, 0);
+      at(
+        X,
+        Y,
+        1,
+        () => {
+          live('r', -190, 26 + 10 * sin(t * 6), 118, '#7A2F2A', t, {
+            m: 'o',
+            leg: 0,
+            a: -0.2,
+            arm: [
+              [-26, -60],
+              [26, -60]
+            ]
+          });
+          bust('suli', -20, 40, 270, t, {still: 1});
+          live('p', 178, 22 + 10 * sin(t * 6 + 2.6), 116, '#F1DDB0', t, {
+            leg: 0,
+            arm: [
+              [-30, -60],
+              [30, -66]
+            ],
+            hat: y => {
+              ink(`M-19 ${y - 7}Q-22 ${y - 27} 0 ${y - 28}Q22 ${y - 27} 19 ${y - 7}Z`, '#F6EBD0', 2.6);
+              ball(0, y - 16, 3.6, '#B0322A', 2);
+            }
+          });
+          const F = x => 24 + 16 * sin(x * 0.017 - t * 6),
+            p = new Path2D();
+          p.moveTo(-290, F(-290));
+          for (let x = -290; x <= 290; x += 20) p.lineTo(x, F(x));
+          for (let x = 290; x >= -290; x -= 20) p.lineTo(x, F(x) + 44);
+          p.closePath();
+          ink(p, '#B0322A', 5);
+          for (let i = 0; i < 14; i++)
+            for (let j = 0; j < 2; j++)
+              if ((i + j) % 2) {
+                const x = -268 + i * 39;
+                g.fillStyle = '#F2D79A';
+                g.beginPath();
+                g.moveTo(x, F(x) + 5 + j * 17);
+                g.lineTo(x + 39, F(x + 39) + 5 + j * 17);
+                g.lineTo(x + 39, F(x + 39) + 22 + j * 17);
+                g.lineTo(x, F(x) + 22 + j * 17);
+                g.fill();
+              }
+          for (const m of [-1, 1])
+            for (let i = 0; i < 4; i++)
+              ln(`M${m * 290} ${F(m * 290) + 4 + i * 12}l${m * 24} ${7 + 6 * sin(t * 9 + i)}`, 4, '#E2B64A');
+        },
+        1,
+        a
+      );
+    },
+    china: t => {
+      sky([0, '#3B2A4E'], [0.6, '#A8432F'], [1, '#F2B95E']);
+      stars(60, t, 380, 6);
+      peaks(720, 300, 5, '#5E2E44', 6);
+      for (const [x, s] of [
+        [-V + 90, 1.5],
+        [V - 80, 1.25]
+      ])
+        ink(
+          pt(p => pagoda(p, x, 830, s, 5)),
+          '#7E2F22',
+          5
+        );
+      hill(820, 18, 3, '#3E2A2E', 0, 1, 5);
+      for (let i = 0; i < 7; i++) {
+        const x = (h1(i + 2) - 0.5) * 1.7 * V + 14 * sin(t + i),
+          y = mod(900 - t * 70 * (0.6 + 0.6 * h1(i)) - h1(i + 9) * 900, 980) - 40,
+          s = 0.7 + 0.5 * h1(i + 5);
+        glow(x, y, 90 * s, '#ffb65a', 0.5);
+        at(x, y, s, () => {
+          ink('M-24 -28Q-32 0 -20 28H20Q32 0 24 -28Z', '#F2954A', 3.5);
+          ln('M-22 -28H22M-18 28H18', 5, '#7E2F22');
+        });
+      }
+      for (let i = 0; i < 3; i++) {
+        const z = mod(t * 0.8 + i * 0.37, 1.1),
+          x = [-0.5, 0.55, 0.1][i] * V,
+          y = [230, 180, 120][i];
+        if (z < 1) {
+          g.globalAlpha = 1 - z;
+          for (let a = 0; a < 14; a++) {
+            const r = 130 * ez(z * 1.4);
+            disc(
+              x + cos((a * TAU) / 14) * r,
+              y + sin((a * TAU) / 14) * r + 60 * z * z,
+              6 * (1 - z) + 2,
+              ['#F7E08A', '#7FD08A', '#8FC0E0'][i]
+            );
+          }
+          g.globalAlpha = 1;
+        }
+      }
+      // дракон: голова ведёт, кольца повторяют её путь
+      const P = u => [sin(u * 1.35) * min(V * 0.78, 520), 420 + 190 * sin(u * 2.1 + 0.6) - 40 * cos(u)],
+        u = t * 1.25 + 0.4,
+        N = 30;
+      const pe = P(u + 0.3);
+      glow(pe[0], pe[1], 110, '#fff2b0', 0.7);
+      ball(pe[0], pe[1], 24, '#FFF6D8', 4);
+      for (let i = N; i > 0; i--) {
+        const [x, y] = P(u - i * 0.062),
+          [X, Y] = P(u - i * 0.062 + 0.03),
+          a = atan2(Y - y, X - x),
+          r = 50 * (1 - (i / N) ** 2 * 0.75);
+        at(
+          x,
+          y,
+          1,
+          () => {
+            ink(
+              pt(p => poly(p, -14, -r * 0.8, 4, -r * 1.55, 16, -r * 0.8)),
+              '#F2C15A',
+              3.5
+            );
+            ball(0, 0, r, i % 2 ? '#3F8A5E' : '#4FA070', 4);
+            oval(0, r * 0.45, r * 0.62, r * 0.36, '#F2D79A', 0);
+          },
+          1,
+          a
+        );
+        if (i === 9 || i === 20)
+          at(
+            x,
+            y,
+            1,
+            () => {
+              ln('M0 30Q-20 70 10 86', 14);
+              ln('M0 30Q-20 70 10 86', 7, '#4FA070');
+              for (const q of [-14, 0, 14]) ln(`M10 86l${10 + q} 14`, 5, '#F6EBD0');
+            },
+            1,
+            a + 0.3 * sin(t * 5 + i)
+          );
+      }
+      const [hx, hy] = P(u),
+        [nx, ny] = P(u + 0.03),
+        ha = atan2(ny - hy, nx - hx),
+        fl = cos(ha) < 0 ? -1 : 1;
+      at(
+        hx,
+        hy,
+        1.15,
+        () => {
+          ln(`M-30 -40Q-70 -90 -96 ${-86 + 8 * sin(t * 6)}M-16 -48Q-44 -110 -66 -116`, 13);
+          ln(`M-30 -40Q-70 -90 -96 ${-86 + 8 * sin(t * 6)}M-16 -48Q-44 -110 -66 -116`, 6, '#F2C15A');
+          ink('M-58 -30Q-30 -64 14 -48L84 -26Q102 -14 88 2L30 8 92 22Q90 44 60 44L0 50Q-60 50 -58 -30Z', '#4FA070', 5);
+          ink('M34 8l10 13 10 -10 11 12 9 -9', '#FFFDF4', 3);
+          ball(20, -30, 14, '#FFFDF4', 4);
+          disc(25, -30, 6, DK);
+          ln('M2 -50L34 -44', 6);
+          ln(
+            `M80 -14Q120 ${-30 + 14 * sin(t * 4)} 140 ${10 + 20 * sin(t * 4 + 1)}M80 -8Q110 20 128 ${46 + 16 * sin(t * 4 + 2)}`,
+            4,
+            '#F2C15A'
+          );
+          ink(`M-58 -20Q-110 -30 -118 ${10 * sin(t * 7)}Q-96 6 -104 34Q-70 20 -54 30Z`, '#E4694A', 4);
+        },
+        fl,
+        fl > 0 ? ha : PI - ha
+      );
+      ['p', 'r', 'b', 'p', 'n'].forEach((k, i) =>
+        live(k, (i - 2) * min(150, V * 0.36), 890, 116, i % 2 ? '#4A3A33' : '#F1DDB0', t, {
+          m: 'o',
+          ph: i,
+          j: abs(sin(t * 6 + i)) * 16,
+          ly: -0.9,
+          lx: hx / 500,
+          arm: [
+            [-28, -62],
+            [28, -62]
+          ]
+        })
+      );
+    },
+    spain: t => {
+      shake(t, 2.2, 2.8, 16);
+      sky([0, '#F1E2BC'], [1, '#E6D0A0']);
+      for (const s of [-1, 1]) {
+        box(s * (V + 6) - (s > 0 ? 70 : 0), -10, 70, 920, '#B0322A', 5);
+        for (let i = 0; i < 9; i++) ball(s * (V - 28), 50 + i * 100, 17, i % 2 ? '#E2B64A' : '#2E5E86', 4);
+      }
+      ln('M0 0V900', 26, 'rgba(120,80,40,.18)');
+      box(-V + 90, 60, 2 * V - 180, 180, '#8FB3C6', 6);
+      for (let i = 0; i < 5; i++)
+        live(
+          'pbpqp'[i],
+          (i - 2) * min(130, V * 0.3),
+          236,
+          106,
+          ['#F6EBD0', '#E4694A', '#E2B64A', '#F6EBD0', '#96AF6C'][i],
+          t,
+          {
+            leg: 0,
+            ph: i,
+            m: t > 2.2 ? 'o' : 'v',
+            j: abs(sin(t * 8 + i)) * (t > 2.2 ? 22 : 8),
+            arm: [
+              [-26, -62],
+              [26, -62]
+            ]
+          }
+        );
+      box(-V + 80, 236, 2 * V - 160, 34, '#B0322A', 5);
+      rect(-V + 70, 800, 2 * V - 140, 100, '#9BAE68');
+      ln(`M${-V + 70} 800H${V - 70}`, 5);
+      const k = ez(t / 2.25),
+        z = t - 2.25;
+      for (const m of [-1, 1]) {
+        const lose = m > 0,
+          X = z < 0 ? m * mix(V + 160, 130, k) : m * (130 - min(1, z) * (lose ? -10 : 330)),
+          c = m < 0 ? '#F6EBD0' : '#4A3A33',
+          col = m < 0 ? '#2E5E86' : '#B0322A';
+        at(
+          X,
+          836,
+          1.9,
+          () => {
+            ink(horse(t * 14), m < 0 ? '#D9CFC0' : '#5A3E2A', 3);
+            ink('M-44 -92Q-10 -84 24 -92L30 -52Q-8 -40 -50 -52Z', col, 3);
+            disc(68, -116, 2.4, DK);
+          },
+          -m
+        );
+        if (z < 0 || !lose) {
+          at(
+            X,
+            668 + 8 * sin(t * 14),
+            1,
+            () => {
+              live('r', 0, 0, 150, c, t, {
+                leg: 0,
+                m: 'a',
+                arm: [
+                  [-26, -30],
+                  [36, -34]
+                ]
+              });
+              ln('M-40 -58L300 -44', 12);
+              ln('M-40 -58L300 -44', 6, '#C9942F');
+              ink('M-52 -86l34 -6 4 40q-8 22 -20 28q-16 -8 -20 -30Z', col, 4);
+            },
+            -m,
+            m * 0.04
+          );
+        } else {
+          const q = cl(z / 1.3),
+            [x, y] = fly(q, 130, 620, V - 130, 850, 330);
+          live('r', x, y, 150, c, t, {
+            leg: 0,
+            m: q < 1 ? 'o' : 'x',
+            r: q < 1 ? q * 7 : 1.5,
+            arm: [
+              [-30, -60],
+              [30, -60]
+            ]
+          });
+        }
+      }
+      if (z > 0) {
+        boom(40, 600, z / 0.55, 1.4);
+        for (let i = 0; i < 8; i++) {
+          const q = cl(z / 1.1),
+            a = i * 0.8;
+          if (q < 1)
+            at(
+              40 + cos(a) * 330 * q,
+              600 + sin(a) * 260 * q + 380 * q * q,
+              1,
+              () => rect(-26, -4, 52, 8, '#C9942F'),
+              1,
+              a + q * 9
+            );
+        }
+        dust(90, 830, z / 1.4, 1.2, '#D9C79A');
+      }
+    },
+    renaissance: t => {
+      shake(t, 1.0, 3.6, 7);
+      sky([0, '#EFE0B8'], [1, '#C9D3A0']);
+      rays(0, 300, 1300, 20, 'rgba(255,255,255,.28)', t * 0.2);
+      const Q = board(0, 890, min(2 * V * 1.15, 1300), 560, 0.9, {l: '#F0E2BE', d: '#7E9C6A', edge: DK});
+      const T0 = [
+          [1.2, 1, 6, 'r'],
+          [1.55, 4, 6.4, 'n'],
+          [1.95, 6.4, 5.4, 'b'],
+          [2.3, 5, 3.6, 'p'],
+          [2.6, 2, 3.2, 'r'],
+          [2.95, 0.8, 1.8, 'p'],
+          [3.3, 4, 1.6, 'n']
+        ],
+        path = [[0.5, 3, 0.2], ...T0];
+      let i = 0;
+      while (i < path.length - 1 && t > path[i + 1][0]) i++;
+      const A = path[i],
+        B = path[min(i + 1, path.length - 1)],
+        z = A === B ? 1 : ez((t - A[0]) / (B[0] - A[0])),
+        qu = mix(A[1], B[1], z),
+        qv = mix(A[2], B[2], z),
+        [X, Y, s] = Q(qu, qv);
+      const L = T0.map(([a, u, v, k]) => ({a, u, v, k, y: Q(u, v)[1]})).sort((a, b) => a.y - b.y);
+      const dq = () => {
+        const run = t > 0.6 && t < 3.5,
+          a = run ? t * 22 : 0;
+        if (run)
+          for (let j = 1; j < 6; j++) {
+            g.globalAlpha = 0.22 - j * 0.035;
+            const zz = max(0, z - j * 0.12),
+              [x, y, q] = Q(mix(A[1], B[1], zz), mix(A[2], B[2], zz));
+            men('q', x, y, 220 * q, GD);
+          }
+        g.globalAlpha = 1;
+        at(X, Y, 1, () => {
+          g.scale(run ? 0.55 + 0.45 * abs(cos(a)) : 1, 1);
+          live('q', 0, 0, 220 * s * (t < 0.6 ? 0.5 + 0.5 * ez(t / 0.6) : 1), GD, t, {
+            leg: 0,
+            m: t < 0.6 ? 'v' : run ? 'a' : 'v',
+            arm: run
+              ? [
+                  [-34, -40],
+                  [34, -40]
+                ]
+              : [
+                  [-26, -34],
+                  [32, -76]
+                ]
+          });
+        });
+        if (run)
+          for (let j = 0; j < 3; j++)
+            ln(
+              pt(p => p.ellipse(X, Y - 50 * j - 24, 80 - j * 12, 18, 0, a + j, a + j + 4)),
+              5,
+              '#FFFDF4'
+            );
+      };
+      let done = 0;
+      for (const o of L) {
+        if (!done && Y < o.y) {
+          dq();
+          done = 1;
+        }
+        const q = (t - o.a) / 1.1,
+          [x, y, f] = Q(o.u, o.v);
+        if (q < 0)
+          live(o.k, x, y, 170 * f, '#4A3A33', t, {
+            m: t > o.a - 0.5 ? 'o' : '-',
+            ph: o.u,
+            arm:
+              t > o.a - 0.5
+                ? [
+                    [-28, -60],
+                    [28, -60]
+                  ]
+                : null
+          });
+        else if (q < 1) {
+          const m = o.u < 4 ? -1 : 1,
+            [a, b] = fly(q, x, y, x + m * (V + 200), y - 300, 330);
+          live(o.k, a, b, 170 * f * (1 + q * 0.5), '#4A3A33', t, {
+            m: 'x',
+            leg: 0,
+            r: m * q * 12,
+            arm: [
+              [-30, -50],
+              [30, -50]
+            ]
+          });
+          boom(x, y - 80 * f, q * 2.6, 0.8 * f);
+        }
+      }
+      if (!done) dq();
+      if (t > 3.5) {
+        rays(X, Y - 120, 220, 10, 'rgba(242,193,90,.5)', t);
+        confetti(t, 50, 2 * V, 1000);
+      }
+    },
+    enlight: t => {
+      sky([0, '#5E3A4A'], [1, '#3E2A38']);
+      for (const s of [-1, 1]) {
+        const x = s * min(V - 40, 560);
+        ink(
+          pt(p => {
+            p.moveTo(x + s * 220, 0);
+            p.lineTo(x - s * 60, 0);
+            p.bezierCurveTo(x - s * 40, 300, x + s * 10, 500, x - s * 20, 900);
+            p.lineTo(x + s * 220, 900);
+            p.closePath();
+          }),
+          '#B0322A',
+          6
+        );
+      }
+      glow(0, 300, 520, '#ffcf8a', 0.35);
+      rect(-V - 80, 840, 2 * V + 160, 80, '#2A1C22');
+      const op = ez((t - 0.9) / 0.6) * (1 - ez((t - 3.5) / 0.3)),
+        w = min(2 * V - 90, 640),
+        arm = seg(t, 2.3, 2.9);
+      bust('turk', 0, 470, 400, t, {a: 0.02 * sin(t * 6)});
+      box(-w / 2, 470, w, 370, '#8A5A34', 6);
+      box(-w / 2 - 16, 452, w + 32, 34, '#A5763F', 5);
+      rect(-w / 2 + 22, 506, w - 44, 312, '#241712');
+      // шестерни
+      const gear = (x, y, r, a, c) =>
+        at(
+          x,
+          y,
+          1,
+          () => {
+            ink(
+              pt(p => {
+                const n = 10;
+                for (let i = 0; i < n * 2; i++) {
+                  const b = (i * PI) / n,
+                    R = i % 2 ? r : r * 0.78;
+                  p.lineTo(cos(b - 0.1) * R, sin(b - 0.1) * R);
+                  p.lineTo(cos(b + 0.1) * R, sin(b + 0.1) * R);
+                }
+                p.closePath();
+              }),
+              c,
+              4
+            );
+            ball(0, 0, r * 0.4, '#5A3524', 3.5);
+            disc(0, 0, r * 0.1, DK);
+          },
+          1,
+          a
+        );
+      g.save();
+      g.beginPath();
+      g.rect(-w / 2 + 22, 506, w - 44, 312);
+      g.clip();
+      gear(-w * 0.3, 600, 74, t * 2, '#E2B64A');
+      gear(-w * 0.3 + 104, 690, 56, -t * 2.7, '#C9942F');
+      gear(-w * 0.34, 754, 48, t * 3.2, '#B0764A');
+      glow(w * 0.24, 690, 180, '#ffb65a', 0.7);
+      flame(w * 0.38, 770, 1.3, t);
+      box(w * 0.38 - 8, 770, 16, 40, '#F6EBD0', 3);
+      live('p', w * 0.18, 812, 190, '#F6EBD0', t, {
+        m: t < 1.8 ? 'v' : 'o',
+        lx: t < 1.8 ? 0 : -0.9,
+        arm: [
+          [-34, -44 + 12 * sin(t * 7)],
+          [26, -64]
+        ]
+      });
+      g.restore();
+      for (const m of [-1, 1]) {
+        const q = (w / 2 - 22) * (1 - op * 0.86),
+          x = m > 0 ? w / 2 - 22 - q : -w / 2 + 22;
+        box(x, 506, q, 312, '#7A4A2A', 5);
+        if (q > 60) {
+          box(x + 18, 530, q - 36, 264, '#8A5A34', 4);
+          ball(m > 0 ? x + 24 : x + q - 24, 662, 9, '#E2B64A', 3);
+        }
+      }
+      // рука переставляет фигуру
+      men('k', -60, 452, 96, '#4A3A33');
+      men('r', 130, 452, 80, '#4A3A33');
+      const hx = mix(170, 20, arm),
+        hy = 400 - sin(PI * arm) * 110;
+      men('q', hx, hy + 52, 100, WT);
+      ln(`M150 360Q${hx + 90} ${hy - 60} ${hx} ${hy - 20}`, 40);
+      ln(`M150 360Q${hx + 90} ${hy - 60} ${hx} ${hy - 20}`, 30, '#B0322A');
+      ball(hx, hy - 22, 20, '#C98F62', 4);
+      const nx = -min(V - 110, 440);
+      bust('napoleon', nx, 850, 330, t, {a: 0.05 * sin(t * 2), talk: t > 3});
+      if (t > 1.3 && t < 3.4) txt('?', nx + 90, 500 + 10 * sin(t * 5), 110, '#F2D58A', 6);
+    },
+    romantic: t => {
+      sky([0, '#5C2A3C'], [1, '#8A3B44']);
+      g.fillStyle = 'rgba(255,230,180,.16)';
+      for (const m of [-1, 1]) {
+        g.beginPath();
+        g.moveTo(m * V, -40);
+        g.lineTo(-m * 60, 900);
+        g.lineTo(m * 320, 900);
+        g.fill();
+      }
+      const Q = board(0, 880, min(2 * V * 1.05, 1080), 420, 0.8, {l: '#F0E2BE', d: '#8A5A46', edge: DK});
+      const D = [],
+        put = (y, f) => D.push([y, f]);
+      // жертвы: слон, ладья, ладья, ферзь прыгают в темноту
+      [
+        ['b', 0.3, 1.5, 2.6, -1],
+        ['r', 0.8, 0.5, 1.6, -1],
+        ['r', 1.3, 7.3, 1.2, 1],
+        ['q', 1.9, 5.6, 2.8, 1]
+      ].forEach(([k, a, u, v, m]) => {
+        const q = (t - a) / 1.0,
+          [x, y, s] = Q(u, v),
+          h = 200 * s;
+        if (q < 0)
+          put(y, () =>
+            live(k, x, y, h, WT, t, {
+              ph: u,
+              m: 'v',
+              arm:
+                t > a - 0.4
+                  ? [
+                      [-22, -20],
+                      [30, -80]
+                    ]
+                  : [
+                      [-24, -28],
+                      [24, -28]
+                    ]
+            })
+          );
+        else if (q < 1) {
+          const [X, Y] = fly(q, x, y, x + m * (V * 0.9), 980, 300);
+          put(2000, () =>
+            live(k, X, Y, h * (1 + 0.3 * q), WT, t, {
+              leg: 0,
+              m: 'v',
+              r: m * q * 2.4,
+              arm: [
+                [-34, -64],
+                [34, -64]
+              ]
+            })
+          );
+        }
+      });
+      const fall = ez((t - 3.35) / 0.4),
+        [kx, ky, ks] = Q(4, 6.8);
+      put(ky, () =>
+        live('k', kx + fall * 40, ky, 230 * ks, '#4A3A33', t, {
+          m: t > 3.3 ? 'x' : t > 2.6 ? 'o' : 'v',
+          r: fall * 1.5,
+          leg: t > 3.3 ? 0 : 1,
+          a: t > 2.7 && t < 3.3 ? 0.06 * sin(t * 40) : 0,
+          arm:
+            t > 2.6
+              ? [
+                  [-32, -62],
+                  [32, -62]
+                ]
+              : [
+                  [-22, -40],
+                  [22, -40]
+                ]
+        })
+      );
+      for (const [k, u, v] of [
+        ['r', 1.2, 7.2],
+        ['b', 6.6, 7.2],
+        ['q', 0.4, 5.6]
+      ]) {
+        const [x, y, s] = Q(u, v);
+        put(y, () => live(k, x, y, 180 * s, '#4A3A33', t, {ph: u, m: t > 3.4 ? 'o' : '-'}));
+      }
+      [
+        ['n', 2.6, 2.4, 2.9, 5.6],
+        ['n', 5.6, 1.6, 5.4, 5.8],
+        ['b', 4, 0.8, 4.1, 5]
+      ].forEach(([k, u, v, U, W], i) => {
+        const z = seg(t, 2.5 + i * 0.25, 3.1 + i * 0.12),
+          [x, y, s] = Q(mix(u, U, z), mix(v, W, z));
+        put(y, () => live(k, x, y - sin(PI * z) * 80, 180 * s, WT, t, {ph: i, m: 'a', lx: 0.2, ly: -0.5}));
+      });
+      D.sort((a, b) => a[0] - b[0]).forEach(x => x[1]());
+      if (t > 3.5)
+        for (let i = 0; i < 16; i++) {
+          const q = cl((t - 3.5 - i * 0.04) / 0.8),
+            m = i % 2 ? 1 : -1,
+            [x, y] = fly(q, m * V, 200, (h1(i) - 0.5) * V * 1.2, 780 + 90 * h1(i + 4), 200);
+          if (q > 0)
+            at(
+              x,
+              y,
+              1.1,
+              () => {
+                ln('M0 0L0 40', 5, '#4F7A4A');
+                ball(0, 0, 13, '#E4694A', 3.5);
+                ball(0, 0, 5, '#B0322A', 2);
+              },
+              1,
+              q * 5 + i
+            );
+        }
+      ink(
+        pt(p => {
+          p.moveTo(-V - 80, -20);
+          p.lineTo(-V - 80, 60);
+          for (let x = -V - 80; x < V + 80; x += 120) p.quadraticCurveTo(x + 60, 140, x + 120, 60);
+          p.lineTo(V + 80, -20);
+          p.closePath();
+        }),
+        GD,
+        5
+      );
+    },
+    vienna: t => {
+      sky([0, '#C9A877'], [1, '#EAD9B0']);
+      for (const x of [-540, -180, 180, 540]) {
+        ink(
+          pt(p => arch(p, x, 560, 210, 430)),
+          '#33476E',
+          6
+        );
+        g.save();
+        g.beginPath();
+        arch(g, x, 560, 206, 426);
+        g.clip();
+        disc(x + 40, 260, 24, '#F6EFD4');
+        g.translate(x, 0);
+        bits(26, t, 10, 60, 5, '#FFFFFF', 0.95, 3 + (x > 0 ? 1 : 0), 14, 100, 600);
+        g.restore();
+        ln(`M${x} 130V560M${x - 105} 360H${x + 105}`, 6, '#F1E4CB');
+      }
+      for (const x of [-360, 0, 360]) box(x - 18, 60, 36, 520, '#F1E4CB', 5);
+      ink(
+        pt(p => poly(p, -V - 80, 580, V + 80, 580, V + 80, 980, -V - 80, 980)),
+        '#A5763F',
+        5
+      );
+      for (let i = -9; i < 10; i++) ln(`M${i * 90} 580L${i * 210} 900`, 3, '#8A5A34');
+      at(
+        0,
+        0,
+        1,
+        () => {
+          ln('M0 -20V120', 6);
+          ink('M-130 150Q0 220 130 150L100 120H-100Z', GD, 5);
+          for (let i = -2; i < 3; i++) flame(i * 52, 134, 1, t, i);
+        },
+        1,
+        0.04 * sin(t * 1.6)
+      );
+      // пары кружат по залу: дальние мельче
+      const C = [0, 1, 2]
+        .map(i => {
+          const a = t * 0.95 + (i * TAU) / 3;
+          return [cos(a) * min(V * 0.62, 470), 740 + sin(a) * 90, 0.86 + 0.24 * sin(a), i];
+        })
+        .sort((a, b) => a[1] - b[1]);
+      for (const [x, y, s, i] of C) {
+        const a = t * 4.2 + i * 2,
+          d = cos(a),
+          z = sin(a),
+          c = [
+            ['#F6EBD0', '#E4694A'],
+            ['#4A3A33', '#E2B64A'],
+            ['#96AF6C', '#F6EBD0']
+          ][i],
+          P = [
+            ['k', c[0], d, z],
+            ['q', c[1], -d, -z]
+          ].sort((p, q) => p[3] - q[3]);
+        g.globalAlpha = 0.22;
+        oval(x, y + 4, 120 * s, 24 * s, DK, 0);
+        g.globalAlpha = 1;
+        for (const [k, cc, dx, dz] of P)
+          live(k, x + dx * 52 * s, y + dz * 12, 236 * s, cc, t, {
+            m: 'v',
+            w: 8.4,
+            ph: i,
+            lx: -dx,
+            arm:
+              dx < 0
+                ? [
+                    [-20, -34],
+                    [46, -60]
+                  ]
+                : [
+                    [-46, -60],
+                    [20, -34]
+                  ],
+            r: 0.07 * dx
+          });
+      }
+      for (let i = 0; i < 9; i++) {
+        const u = mod(t * 0.35 + h1(i), 1);
+        g.globalAlpha = sin(PI * u);
+        txt(i % 2 ? '♪' : '♫', (h1(i + 3) - 0.5) * 1.6 * V + 20 * sin(t * 2 + i), 760 - u * 560, 58, '#7A2F2A', 0);
+        g.globalAlpha = 1;
+      }
+    },
+    golden: t => {
+      const d = cl(t / 3.7),
+        n = 1 + floor(d * 33),
+        day = 0.5 + 0.5 * cos(t * 7);
+      sky([0, '#7E5A46'], [1, '#5A3E34']);
+      const mixc = (a, b, k) =>
+        '#' +
+        [1, 3, 5]
+          .map(i =>
+            Math.round(mix(parseInt(a.slice(i, i + 2), 16), parseInt(b.slice(i, i + 2), 16), k))
+              .toString(16)
+              .padStart(2, '0')
+          )
+          .join('');
+      box(-190, 60, 380, 330, mixc('#1F2C4A', '#9CCBE0', day), 9);
+      g.save();
+      g.beginPath();
+      g.rect(-190, 60, 380, 330);
+      g.clip();
+      const a = t * 7;
+      ball(sin(a) * 220, 400 - cos(a) * 260, 36, '#F7D98A', 4);
+      ball(-sin(a) * 220, 400 + cos(a) * 260, 30, '#F6EFD4', 4);
+      for (let i = 0; i < 6; i++)
+        box(-200 + i * 70, 390 - 60 - 70 * h1(i + 2), 62, 200, mixc('#2A3140', '#B98A5A', day), 4);
+      g.restore();
+      ln('M0 60V390M-190 225H190', 7);
+      const cx = -min(V - 120, 380);
+      box(cx - 100, 130, 200, 230, '#F6EBD0', 6);
+      rect(cx - 97, 133, 194, 46, '#B0322A');
+      ln(`M${cx - 100} 180H${cx + 100}`, 5);
+      txt('' + n, cx, 276, 130, DK, 0);
+      for (let i = 0; i < 6; i++) {
+        const u = mod(t * 1.1 + i / 6, 1);
+        if (d < 1)
+          at(
+            cx + u * V * 1.5,
+            250 - sin(PI * u) * 200 + u * 560,
+            0.7,
+            () => box(-60, -74, 120, 148, '#F6EBD0', 5),
+            1,
+            u * 7 + i
+          );
+      }
+      const e = d < 0.35 ? 0 : d < 0.7 ? 1 : 2,
+        w = d >= 1,
+        fall = ez((t - 3.75) / 0.5),
+        W = min(V - 90, 250),
+        sw = (e === 2 ? 0.07 : 0.03) * sin(t * (e === 2 ? 5 : 2));
+      const beard = y => {
+        if (e)
+          ink(
+            `M-15 ${y + 9}Q0 ${y + 14} 15 ${y + 9}Q${14 + e * 3} ${y + 24 + e * 14} 0 ${y + 34 + e * 18}Q${-14 - e * 3} ${y + 24 + e * 14} -15 ${y + 9}Z`,
+            '#D9D3C7',
+            2.6
+          );
+      };
+      live('k', -W, 730, 330, WT, t, {
+        leg: 0,
+        m: w ? 'v' : e === 2 ? '-' : 'a',
+        lx: 0.8,
+        a: sw,
+        hat: beard,
+        arm: w
+          ? [
+              [-36, -76],
+              [36, -76]
+            ]
+          : [
+              [-20, -20],
+              [38, -34]
+            ]
+      });
+      live('k', W, 730, 330, '#4A3A33', t, {
+        leg: 0,
+        m: w ? 'z' : e === 2 ? '-' : 'a',
+        lx: -0.8,
+        a: -sw,
+        r: fall * 0.95,
+        ph: 1,
+        hat: beard,
+        arm: [
+          [-38, -34],
+          [20, -20]
+        ]
+      });
+      const L = [
+        ['k', 6, 0, 1],
+        ['r', 2, 1, 1],
+        ['p', 5, 1, 1],
+        ['k', 6, 7, 0],
+        ['r', 2, 6, 0],
+        ['p', 5, 6, 0]
+      ];
+      if (d < 1)
+        for (let i = 0; i < 4; i++)
+          L.push(['npbq'[i], mod(floor(t * 5) * 3 + i * 2, 8), 2 + mod(floor(t * 5) + i, 4), i % 2]);
+      table(L, {l: '#EFE0BC', d: '#A5763F', c: '#6B3B24'});
+      if (w) confetti(t, 60, 2 * V, 1000);
+    },
+    coldwar: t => {
+      sky([0, '#1E2A3A'], [1, '#2F4A5A']);
+      for (let i = -8; i < 9; i++) ln(`M${i * 120} 0V760`, 3, '#33506A');
+      for (let j = 0; j < 7; j++) ln(`M${-V - 80} ${j * 120}H${V + 80}`, 3, '#33506A');
+      rect(-V - 80, 760, 2 * V + 160, 200, '#46566A');
+      ln(`M${-V - 80} 760H${V + 80}`, 5);
+      const sc = t < 3 ? 0.5 - 0.5 * cos(t * 2.1) : 0.5,
+        bx = mix(-240, 240, sc),
+        on = t < 3.3;
+      const chair = (c, l) => {
+        ink('M-120 -470Q0 -520 120 -470L104 -210H-104Z', c, 7);
+        ink('M-136 -220H136L150 -130H-150Z', c, 7);
+        ln('M-140 -150V-290H-186M140 -150V-290H186', 24);
+        ln('M-140 -150V-290H-186M140 -150V-290H186', 12, c);
+        ln('M0 -130V-50M0 -50L-110 0M0 -50L110 0M0 -50V4', 24);
+        ln('M0 -130V-50M0 -50L-110 0M0 -50L110 0M0 -50V4', 12, l);
+      };
+      at(0, 800, 1, () => chair('#7A2F2A', '#B9C0C8'));
+      if (on) {
+        g.save();
+        g.beginPath();
+        g.rect(bx - 95, 200, 190, 640);
+        g.clip();
+        rect(-V, 200, 2 * V, 640, '#0E2A2A');
+        at(0, 800, 1, () => {
+          g.strokeStyle = '#8FF0C8';
+          for (const [q, w] of [
+            ['M-110 -466L-94 -214M-60 -486L-52 -214M0 -494V-214M60 -486L52 -214M110 -466L94 -214', 8],
+            ['M-116 -400H116M-110 -330H110M-106 -262H106', 8],
+            ['M-140 -176H140M0 -130V-50M0 -50L-110 0M0 -50L110 0', 12]
+          ])
+            ln(q, w, '#8FF0C8');
+          for (let i = 0; i < 9; i++)
+            (ball(-104 + i * 26, -152, 9, '#0E2A2A', 0),
+              ln(
+                pt(p => el(p, -104 + i * 26, -152, 10, 14)),
+                3.5,
+                '#8FF0C8'
+              ));
+        });
+        g.restore();
+        ln(`M${bx - 95} 200V840M${bx + 95} 200V840`, 7, '#8FF0C8');
+        glow(bx, 520, 260, '#5ae0b0', 0.25);
+        box(bx - 120, 130, 240, 76, '#8E98AC', 6);
+        for (let i = 0; i < 4; i++)
+          ball(bx - 72 + i * 48, 168, 12, h2(floor(t * 8) + i, 2) > 0.5 ? '#E4694A' : '#5A3E3A', 3);
+      }
+      const S1 = min(V - 70, 400);
+      for (const m of [-1, 1])
+        live(m < 0 ? 'b' : 'r', m * S1, 860, 210, m < 0 ? WT : '#7A2F2A', t, {
+          m: t > 3.3 ? 'o' : 'a',
+          lx: t > 3.3 ? 0 : (bx / 240 - m) * 0.7,
+          arm:
+            m < 0
+              ? [
+                  [-26, -30],
+                  [40, -60]
+                ]
+              : [
+                  [-40, -60],
+                  [26, -30]
+                ]
+        });
+      for (const m of [-1, 1])
+        at(m * (S1 - 104), 690, 1, () => {
+          g.lineWidth = 13;
+          g.strokeStyle = DK;
+          g.beginPath();
+          g.arc(0, 0, 34, 0, TAU);
+          g.stroke();
+          g.lineWidth = 6;
+          g.strokeStyle = GD;
+          g.stroke();
+          g.fillStyle = 'rgba(200,230,240,.3)';
+          g.fill();
+          ln(`M${m * 26} 26L${m * 54} 56`, 11);
+        });
+      if (t > 3.05)
+        for (let i = 0; i < 2; i++) {
+          const q = t - 3.05,
+            x = (i ? 1 : -1) * (30 + 70 * sin(q * 3 + i)),
+            y = 470 - 150 * ez(q) + 40 * sin(q * 5 + i * 2);
+          at(x, y, 1.9, () => {
+            const f = abs(sin(t * 50));
+            for (const m of [-1, 1])
+              ink(
+                pt(p => el(p, m * 14, -10 - 8 * f, 15, 8, m * (0.5 + 0.5 * f))),
+                '#CFE0E6',
+                2.4
+              );
+            oval(0, 0, 9, 14, '#33383F', 2.6);
+            ball(-5, -13, 5, '#E4694A', 2);
+            ball(5, -13, 5, '#E4694A', 2);
+          });
+        }
+      if (t > 3.4) txt('× 2', 0, 190 + 6 * sin(t * 4), 130, '#F2D58A', 7);
+    },
+    machines: t => {
+      shake(t, 3.25, 3.7, 12);
+      sky([0, '#1C2436'], [1, '#33405C']);
+      for (let i = 0; i < 26; i++) {
+        const x = (i / 25 - 0.5) * 2 * V;
+        for (let j = 0; j < 9; j++) {
+          g.globalAlpha = 0.12 + 0.3 * h2(i, j + floor(t * 5));
+          g.fillStyle = '#7FD08A';
+          g.font = '600 26px monospace';
+          g.textAlign = 'center';
+          g.fillText(h2(i + floor(t * 9), j) > 0.5 ? '1' : '0', x, mod(j * 80 + t * 160 * (0.5 + h1(i)), 720));
+        }
+      }
+      g.globalAlpha = 1;
+      const Q = table(
+        [
+          ['k', 6, 6, 0],
+          ['r', 5, 6, 0],
+          ['p', 6, 5, 0],
+          ['p', 1, 5, 0],
+          ['b', 1, 3, 0],
+          ['k', 1, 0, 1],
+          ['r', 3, 0, 1],
+          ['p', 2, 1, 1]
+        ]
+          .map(x => x)
+          .filter(x => t < 3.25 || !(x[0] === 'p' && x[1] === 6)),
+        {l: '#EFE0BC', d: '#5F7391', c: '#3E4A5E', w: min(2 * V - 60, 860)}
+      );
+      const sw = t < 3.3 ? 0.03 * sin(t * 3) : 0.07 * sin(t * 26),
+        kx = -min(V - 130, 420);
+      live('k', kx, 720, 380, WT, t, {
+        leg: 0,
+        m: t < 2.2 ? '-' : 'o',
+        lx: 0.7,
+        ly: 0.4,
+        a: sw,
+        arm:
+          t < 3.3
+            ? [
+                [-24, -28],
+                [28, -44]
+              ]
+            : [
+                [-34, -70],
+                [34, -70]
+              ]
+      });
+      for (let i = 0; i < 3; i++) {
+        const u = mod(t * 0.9 + i / 3, 1);
+        if (t > 1.2) {
+          g.globalAlpha = 1 - u;
+          ink(`M${kx + 60 + i * 16} ${330 + u * 120}q-10 16 0 22q10 -6 0 -22Z`, '#8FC0E0', 3);
+          g.globalAlpha = 1;
+        }
+      }
+      // рука из двух звеньев
+      const S0 = [min(V + 40, 640), 250],
+        k1 = seg(t, 0.5, 1.4),
+        k2 = seg(t, 1.7, 2.9),
+        k3 = seg(t, 3.0, 3.3),
+        A = Q(1.5, 1.4),
+        B = Q(6.5, 5.4),
+        hx = mix(mix(S0[0] - 200, A[0], k1), B[0], k2),
+        hy = mix(mix(300, A[1] - 150, k1), B[1] - 330, k2) - sin(PI * k2) * 120 + k3 * 180,
+        L1 = 330,
+        L2 = 380,
+        dx = hx - S0[0],
+        dy = hy - S0[1],
+        R = min(L1 + L2 - 4, hypot(dx, dy)),
+        al = atan2(dy, dx) + Math.acos(cl((L1 * L1 + R * R - L2 * L2) / (2 * L1 * R), -1, 1)),
+        ex = S0[0] + cos(al) * L1,
+        ey = S0[1] + sin(al) * L1;
+      const seg2 = (a, b, c, d, w) => {
+        ln(`M${a} ${b}L${c} ${d}`, w + 12);
+        ln(`M${a} ${b}L${c} ${d}`, w, '#8E98AC');
+      };
+      if (t < 3.35) men('n', hx, hy + 150, 150, WT);
+      else {
+        const [x, y, s] = Q(6.5, 5.4);
+        men('n', x, y, 140 * s, WT);
+        boom(x, y - 40, (t - 3.3) / 0.7, 0.9);
+      }
+      const up = t > 3.4 ? ez((t - 3.4) / 0.6) * 260 : 0;
+      seg2(S0[0], S0[1], ex, ey - up, 44);
+      seg2(ex, ey - up, hx, hy - up, 34);
+      ball(ex, ey - up, 32, '#5E687E', 5);
+      ball(S0[0], S0[1], 60, '#5E687E', 6);
+      for (const m of [-1, 1]) {
+        ln(`M${hx} ${hy - up}l${m * 34} 26l${-m * 8} 40`, 20);
+        ln(`M${hx} ${hy - up}l${m * 34} 26l${-m * 8} 40`, 10, GD);
+      }
+      ball(hx, hy - up, 24, '#5E687E', 5);
+      if (t > 3.5) txt('1997', 0, 130, 150, '#F2D58A', 7);
+    },
+    phil: t => {
+      sky([0, '#9FCBE0'], [1, '#F6E8C6']);
+      ball(V * 0.5, 210, 70, '#FBF0CB', 0);
+      puffs(mod(300 - t * 30, 2 * V + 400) - V - 200, 180, 1.5, '#FFFFFF', 0);
+      hill(600, 60, 2.8, '#C9B98A', t * 60);
+      for (let i = -1; i < 5; i++) {
+        const x = i * 360 - mod(t * 150, 360) - 360;
+        ink(
+          pt(p => {
+            p.rect(x - 60, 420, 120, 18);
+            p.rect(x - 44, 436, 26, 230);
+            p.rect(x + 18, 436, 26, 230);
+          }),
+          '#F1E6CC',
+          4.5
+        );
+        ink(
+          pt(p => cypress(p, x + 180, 670, 220)),
+          '#5C7F4E',
+          4
+        );
+      }
+      rect(-V - 80, 660, 2 * V + 160, 320, '#9BAE68');
+      ln(`M${-V - 80} 660H${V + 80}`, 5);
+      ink(
+        pt(p => poly(p, -V - 80, 730, V + 80, 730, V + 80, 880, -V - 80, 880)),
+        '#EAD9B0',
+        5
+      );
+      const o = mod(t * 520, 200);
+      for (let i = -6; i < 8; i++) ln(`M${i * 200 - o} 806h90`, 7, '#C9B27E');
+      // расстояние каждый раз вдвое меньше, но не ноль
+      const s = t / 0.72,
+        n = floor(s),
+        z = ez(s - n),
+        G = min(V * 1.05, 620),
+        gap = mix(G / 2 ** n, G / 2 ** (n + 1), z) + 96,
+        X = min(V - 170, 330);
+      ln(`M${X - gap} 545h${gap}`, 6, '#B0322A');
+      for (const x of [X - gap, X]) ln(`M${x} 526v38`, 6, '#B0322A');
+      const f = ['1', '½', '¼', '⅛', '1/16', '1/32', '1/64'][min(6, n)];
+      txt(f, X - gap / 2, 478, 76, '#B0322A', 5);
+      const b = 5 * sin(t * 7);
+      at(X, 830 + b * 0.4, 1.45, () => {
+        for (const [x, p] of [
+          [-46, 0],
+          [36, 2]
+        ])
+          ink(
+            pt(q => cap(q, x, -10, x + 10 * sin(t * 7 + p), 14, 10)),
+            '#7E9A5A',
+            3
+          );
+        ln('M-72 -14l-22 6', 9);
+        ink(`M56 -22Q86 -70 108 -58Q126 -44 108 -28Q90 -16 62 -8Z`, '#96AF6C', 3.4);
+        disc(105, -46, 3.4, DK);
+        ln('M96 -32q8 5 14 -1', 2.6);
+        ink('M-76 -8Q-70 -88 0 -92Q68 -88 72 -8Z', '#8A5A34', 4);
+        ln('M-40 -10L-28 -52L0 -88M40 -10L28 -52L0 -88M-28 -52H28M-28 -52L-62 -44M28 -52L60 -44', 3, '#5A3524');
+      });
+      live('p', X - 6, 700 + b, 104, WT, t, {
+        leg: 0,
+        m: 'v',
+        lx: -0.8,
+        arm: [
+          [-30, -58],
+          [26, -34]
+        ]
+      });
+      live('n', X - gap - 90, 838, 236, '#E2B64A', t, {
+        w: 17,
+        m: 'a',
+        lx: -0.8,
+        a: -0.2,
+        fl: -1,
+        hat: y => {
+          ink(
+            `M-14 ${y - 14}Q-34 ${y - 46} 4 ${y - 44}Q26 ${y - 40} 16 ${y - 8}Q0 ${y - 22} -14 ${y - 14}Z`,
+            '#B0322A',
+            3
+          );
+        }
+      });
+      for (let i = 0; i < 4; i++) {
+        const u = mod(t * 2.4 + i / 4, 1);
+        g.globalAlpha = 1 - u;
+        ball(X - gap - 170 - u * 130, 830 - u * 26, 12 + 22 * u, '#F4EAD0', 3);
+        g.globalAlpha = 1;
+      }
+    },
+    home: t => {
+      sky([0, '#8FC0CF'], [1, '#F6E3BC']);
+      rays(0, 760, 1400, 22, 'rgba(255,255,255,.25)', t * 0.1);
+      hill(640, 40, 2.2, '#A9BE82', t * 40);
+      for (let i = -1; i < 7; i++) {
+        const x = i * 300 - mod(t * 110, 300) - 750,
+          k = mod(i + floor((t * 110) / 300), 5);
+        if (k === 0)
+          ink(
+            pt(p => pagoda(p, x, 700, 1.3, 4)),
+            '#B0432F',
+            4
+          );
+        else if (k === 1) {
+          const p = pt(p => {
+            p.rect(x - 70, 590, 140, 110);
+            dome(p, x, 592, 66);
+            minaret(p, x + 96, 700, 200, 16);
+          });
+          ink(p, '#E9D7A8', 4);
+        } else if (k === 2) {
+          box(x - 70, 560, 140, 140, '#A9B0B8', 5);
+          for (let j = 0; j < 4; j++) box(x - 70 + j * 39, 540, 22, 24, '#A9B0B8', 4);
+        } else if (k === 3)
+          ink(
+            pt(p => {
+              for (let j = 0; j < 5; j++) p.rect(x - 78 + j * 35, 560, 16, 140);
+              p.rect(x - 90, 540, 180, 22);
+              poly(p, x - 100, 542, x, 480, x + 100, 542);
+            }),
+            '#F1E6CC',
+            4
+          );
+        else house(x, 700, 130, 170, 60, '#D9C7A6', '#6C7484', 3);
+      }
+      ink(
+        pt(p => poly(p, -V - 80, 700, V + 80, 700, V + 80, 980, -V - 80, 980)),
+        '#EBD9B0',
+        5
+      );
+      const o = mod(t * 170, 240);
+      for (let r = 0; r < 3; r++)
+        for (let i = -8; i < 9; i++)
+          if ((i + r) % 2) {
+            const f = 1 + r * 0.22,
+              x = i * 120 - o + (r % 2 ? 0 : 0);
+            g.fillStyle = '#A87646';
+            g.beginPath();
+            g.moveTo(x * f, 708 + r * 62);
+            g.lineTo((x + 120) * f, 708 + r * 62);
+            g.lineTo((x + 120) * (f + 0.22), 770 + r * 62);
+            g.lineTo(x * (f + 0.22), 770 + r * 62);
+            g.fill();
+          }
+      const E = [
+        [
+          'p',
+          '#F1DDB0',
+          y => {
+            ink(`M-19 ${y - 7}Q-22 ${y - 27} 0 ${y - 28}Q22 ${y - 27} 19 ${y - 7}Z`, '#F6EBD0', 2.6);
+            ball(0, y - 16, 3.6, '#B0322A', 2);
+          }
+        ],
+        ['r', '#B0432F', y => ink(`M-26 ${y - 34}L0 ${y - 56}L26 ${y - 34}Z`, '#E2B64A', 3)],
+        ['n', '#C9CED4', y => ink(`M-18 ${y - 12}Q-20 ${y - 50} 14 ${y - 34}L18 ${y - 6}Z`, '#8E98AC', 3)],
+        ['q', '#E2B64A', 0],
+        ['p', '#F6EBD0', y => hat2(y + 2, 0.9)],
+        [
+          'b',
+          '#4A3A33',
+          y => {
+            ink(`M-22 ${y - 18}h44v-8h-10v-34h-24v34h-10Z`, '#2B2A33', 3);
+          }
+        ],
+        [
+          'r',
+          '#8E98AC',
+          y => {
+            ln(`M0 ${y - 40}v-16`, 4);
+            ball(0, y - 60, 6, floor(t * 4) % 2 ? '#E4694A' : '#7FD08A', 2.6);
+          }
+        ]
+      ];
+      E.forEach(([k, c, h], i) => {
+        const x = mix(-V - 200 - i * 190, V + 1240 - i * 190, t / 4.8);
+        live(k, x, 850 + (i % 2) * 14, 190, c, t, {
+          w: 9,
+          ph: i * 0.8,
+          lx: 0.5,
+          arm: [
+            [-26, -34 + 8 * sin(t * 9 + i)],
+            [28, -44 - 8 * sin(t * 9 + i)]
+          ],
+          fl: k === 'n' ? -1 : 1,
+          hat: h || null
+        });
+      });
+      const X = mix(V + 200, -V - 200, t / 4.4),
+        Y = 260 + 50 * sin(t * 2.2);
+      at(X, Y, 1, () => {
+        const f = sin(t * 13) * 46;
+        for (const m of [-1, 1])
+          ink(
+            pt(p => {
+              p.moveTo(m * 50, -60);
+              p.quadraticCurveTo(m * 150, -130 - f, m * 210, -60 - f * 1.4);
+              p.quadraticCurveTo(m * 130, -40 - f * 0.4, m * 54, 0);
+              p.closePath();
+            }),
+            '#8A6A44',
+            4.5
+          );
+      });
+      owl(X, Y + 60, 190, t, 0);
+      confetti(t, 60, 2 * V, 1000);
+    }
+  };
+  // дополнительные портреты для средних сцен
+  const MORE = {enlight: ['turk']};
+  // ---------- кадр ----------
+  // 0–4.6 место, 4.6–9.2 происшествие, 9.2–15.2 разговор; переходы у каждой кампании свои
+  const CUT = 4.6,
+    CUT2 = 9.2,
+    END = 15.2;
+  // k: 1 — открыто, 0 — закрыто
+  const WIPE = {
+    iris(k) {
+      const R = hypot(V, 450) * k;
+      g.fillStyle = DK;
+      g.beginPath();
+      g.rect(-V - 90, -90, 2 * V + 180, 1080);
+      g.arc(0, 440, max(0, R), 0, TAU, true);
+      g.fill();
+    },
+    // клетки доски закрывают кадр по диагонали
+    chess(k) {
+      const n = Math.ceil((2 * V) / 150),
+        w = (2 * V) / n;
+      for (let i = 0; i < n; i++)
+        for (let j = 0; j < 6; j++) {
+          const z = cl((1 - k) * 2.2 - ((i + j) / (n + 6)) * 1.2);
+          if (z > 0) {
+            const s = ez(z);
+            g.fillStyle = (i + j) % 2 ? '#8A5A34' : '#EBD9B0';
+            g.fillRect(-V + i * w + (w * (1 - s)) / 2, j * 150 + 75 * (1 - s), w * s + 1, 150 * s + 1);
+          }
+        }
+    },
+    // занавес
+    drape(k) {
+      for (const m of [-1, 1]) {
+        const x = m * mix(0, V + 90, ez(k));
+        ink(
+          pt(p => {
+            p.moveTo(m * (V + 120), -40);
+            p.lineTo(x, -40);
+            for (let y = 0; y <= 900; y += 150) p.quadraticCurveTo(x + m * 26, y + 60, x + m * 4, y + 150);
+            p.lineTo(m * (V + 120), 980);
+            p.closePath();
+          }),
+          '#B0322A',
+          7
+        );
+        for (let i = 1; i < 6; i++)
+          ln(`M${x + m * i * 90} -40Q${x + m * (i * 90 + 24)} 450 ${x + m * i * 90} 960`, 5, '#7E2F22');
+      }
+    },
+    // страница перелистывается
+    page(k) {
+      const x = mix(-V - 200, V + 200, 1 - k);
+      ink(
+        pt(p => {
+          p.moveTo(-V - 260, -60);
+          p.lineTo(x + 90, -60);
+          p.quadraticCurveTo(x - 70, 450, x + 60, 960);
+          p.lineTo(-V - 260, 960);
+          p.closePath();
+        }),
+        '#F4E7C8',
+        8
+      );
+      for (let i = 0; i < 9; i++)
+        ln(`M${-V - 40} ${120 + i * 84}H${min(V, x) - 130}`, 5, i % 4 ? '#D3BF92' : '#B0322A');
+    },
+    // облака сходятся
+    cloud(k) {
+      for (let i = 0; i < 14; i++) {
+        const m = i % 2 ? 1 : -1,
+          y = i * 70,
+          x = m * mix(V * 0.3 * h1(i), V + 420, ez(k));
+        puffs(x, y, 4.6, i % 3 ? '#F6EBD0' : '#E9D3A2', 5);
+      }
+      if (k < 0.08) rect(-V - 90, -90, 2 * V + 180, 1080, '#F6EBD0');
+    }
+  };
+  const TR = {
+    india: ['cloud', 'chess'],
+    baghdad: ['cloud', 'iris'],
+    china: ['chess', 'drape'],
+    spain: ['page', 'page'],
+    renaissance: ['iris', 'chess'],
+    enlight: ['drape', 'iris'],
+    romantic: ['drape', 'drape'],
+    vienna: ['iris', 'drape'],
+    golden: ['page', 'chess'],
+    coldwar: ['chess', 'iris'],
+    machines: ['chess', 'chess'],
+    phil: ['cloud', 'iris'],
+    home: ['drape', 'chess']
+  };
+  const wipe = (n, k) => k < 1 && WIPE[n](k);
+  // камера в разговоре: общий план, ход на доске, лицо говорящего
+  const look = (t, id) => {
+    const a = seg(t, 0.9, 1.5) * (1 - seg(t, 2.5, 3.1)),
+      b = seg(t, 2.6, 3.3) * (1 - seg(t, 5.2, 6)),
+      k = 1 + 0.55 * a + 0.42 * b + 0.015 * t,
+      // где лицо говорящего: у машин герой сидит сбоку, на главной говорит сова
+      [X, Y] = id === 'machines' ? [-min(V - 150, 260), 430] : [0, id === 'home' ? 640 : 430];
+    cam(k, a + b > 0 ? (b * X) / (a + b) : 0, a + b > 0 ? (a * 830 + b * Y) / (a + b) : 450);
   };
   const frame = (c, id, t) => {
     const w = c.width,
       h = c.height,
       s = h / 900,
-      x = SC[id];
+      x = SC[id],
+      [w1, w2] = TR[id];
     g = c.getContext('2d');
     V = w / s / 2;
     SH = 1;
     g.setTransform(s, 0, 0, s, w / 2, 0);
     g.globalAlpha = 1;
     g.lineJoin = g.lineCap = 'round';
+    g.save();
     if (t < CUT) {
+      cam(1 + 0.12 * ez(t / CUT), 0, 560);
       x.a(t);
-      iris(t < 0.6 ? ez(t / 0.6) : t > CUT - 0.45 ? ez((CUT - t) / 0.45) : 1);
-    } else {
-      x.b(t - CUT);
-      iris(ez((t - CUT) / 0.5));
+    } else if (t < CUT2) ACT[id](t - CUT);
+    else {
+      look(t - CUT2, id);
+      x.b(t - CUT2);
     }
+    g.restore();
+    g.globalAlpha = 1;
+    if (t < CUT) t < 0.6 ? wipe('iris', ez(t / 0.6)) : wipe(w1, cl((CUT - t) / 0.5));
+    else if (t < CUT2) wipe(w1, 1) || (t < CUT + 0.5 ? wipe(w1, cl((t - CUT) / 0.5)) : wipe(w2, cl((CUT2 - t) / 0.5)));
+    else wipe(w2, cl((t - CUT2) / 0.5));
   };
   const ready = async (id, px = 520) => {
     const q = SC[id];
-    await Promise.all([...q.ids.map(i => load(i, px)), ...(id === 'home' ? [loadOwl()] : [])]);
+    await Promise.all([...q.ids.concat(MORE[id] || []).map(i => load(i, px)), ...(id === 'home' ? [loadOwl()] : [])]);
   };
-  return {SC, CUT, END, frame, ready};
+  return {SC, CUT, CUT2, END, frame, ready, AC, badge, readyB};
 })();

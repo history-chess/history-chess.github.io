@@ -1,4 +1,4 @@
-// Профиль: рейтинг, звёзды, награды, карточка для друзей и перенос на другое устройство. Всё лежит в браузере посетителя.
+// Кабинет: звание, дневной список, достижения, сохранение по коду, цифры, карточка для друзей и перенос.
 const Prof = {
   // ссылка «бросает вызов» запоминается до того, как адрес приведут в порядок
   chal: (() => {
@@ -14,6 +14,7 @@ const Prof = {
     const m = /^#p=([\w-]{8,})$/.exec(location.hash);
     return m && m[1];
   })(),
+  code: (/^#k=([\w-]{8,24})$/.exec(location.hash) || [])[1],
   name: s =>
     String(s || '')
       .normalize('NFC')
@@ -45,65 +46,96 @@ const Prof = {
   },
   stars: () => CAMPS.map(c => Camp.sum(c)).reduce((s, x) => [s[0] + x[0], s[1] + x[1]], [0, 0]),
   won: f => DUELS.concat(MASTERS, PHIL).filter((d, i, a) => a.indexOf(d) === i && S.du.w[d.id] && (!f || f(d))),
-  AW: {
-    p1: ['p', () => [S.pn, 100]],
-    p2: ['b', () => [S.pn, 1000]],
-    run: ['n', () => [S.best, 10]],
-    s100: ['★', () => [Prof.stars()[0], 100]],
-    gold: [
-      'q',
-      () => [
-        CAMPS.some(c => {
-          const [a, b] = Camp.sum(c);
-          return a === b;
-        })
-          ? 1
-          : 0,
-        1
-      ]
-    ],
-    nap: ['@napoleon', () => [S.du.w.napoleon ? 1 : 0, 1]],
-    phil: ['@plato', () => [Prof.won(d => d.ph).length, 5]],
-    old: ['@akbar', () => [['india', 'shatranj', 'china'].filter(r => Prof.won(d => d.r === r).length).length, 3]],
-    bot: ['r', () => [Object.entries(S.wins).some(([l, c]) => +l >= 2000 && c) ? 1 : 0, 1]],
-    great: ['k', () => [Prof.won(d => d.m && S.du.w[d.id] > 1).length ? 1 : 0, 1]],
-    ms: ['@alfonso', () => [LEAVES.filter(x => S.cp.d[x[0]]).length, 5]],
-    day: ['7', () => [Prof.run()[1], 7]],
-    op: ['10', () => [Object.keys(S.op).length, 10]],
-    all: ['∞', () => [CAMPS.filter(c => Camp.over(c)).length, CAMPS.length]]
-  },
   boss: c => (c.rows[c.rows.length - 1][0].startsWith('d-') ? c.rows[c.rows.length - 1][0].slice(2) : 'philidor'),
-  leave() {},
+  date: k => {
+    const [y, m, d] = String(k).split('-').map(Number);
+    return new Date(y, m - 1, d).toLocaleDateString(T.loc, {day: 'numeric', month: 'long', year: 'numeric'});
+  },
+  // ---- сегодня: сколько сделано с начала дня ----
+  tally() {
+    const sum = (o, f) => Object.values(o || {}).reduce((n, v) => n + (+f(v) || 0), 0);
+    return {
+      p: S.ps ?? S.pn,
+      g: S.tn + sum(S.du.n, v => v),
+      e: sum(S.ex, v => (v && v.n) || 1) + sum(S.u, v => v.n) + sum(S.od, v => v.n) + Object.keys(S.op).length
+    };
+  },
+  morning() {
+    if (!S.td || S.td.d !== today()) S.td = {d: today(), ...this.tally()};
+  },
+  // ---- портрет ----
+  FACES: [
+    'caesar',
+    'plato',
+    'akbar',
+    'harsha',
+    'suli',
+    'khayyam',
+    'suntzu',
+    'wen',
+    'alfonso',
+    'teresa',
+    'greco'
+  ].concat(['philidor', 'napoleon', 'franklin', 'voltaire', 'nietzsche', 'morphy', 'steinitz', 'menchik', 'tal']),
+  PAWN: '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 33v-3c4-2 5-6 5-10h-3l3-3a6.500 6.500 0 1 1 6 0l3 3h-3c0 4 1 8 5 10v3z" fill="#F6EBD0" stroke="#241c16" stroke-width="1.800" stroke-linejoin="round"/><circle cx="17.800" cy="11.500" r="1.200" fill="#241c16"/><circle cx="22.200" cy="11.500" r="1.200" fill="#241c16"/></svg>',
+  pic() {
+    const a = S.set.av;
+    return this.FACES.includes(a) ? `<img src="${ROOT}img/${a}.svg" alt="" width="120" height="123">` : this.PAWN;
+  },
+  badge() {
+    const e = $('#me');
+    if (!e) return;
+    e.innerHTML = this.pic();
+    e.setAttribute('aria-label', T.pf.nav);
+    e.title = T.pf.nav;
+  },
+  // ---- кабинет ----
+  leave() {
+    this.root = null;
+  },
   open_(root) {
     const t = T.pf,
+      c = T.cb,
       s = t.s,
       [a, b] = this.stars(),
       ex = Object.keys(S.ex).filter(k => S.ex[k]).length,
       over = CAMPS.filter(c => Camp.over(c)),
       [run] = this.run();
     if (navigator.storage && navigator.storage.persist && !window.SNAP) navigator.storage.persist().catch(() => {});
+    Awards.check(true);
     const tile = (n, v, x = '') => `<div><dt>${n}</dt><dd>${v}</dd>${x ? `<small>${x}</small>` : ''}</div>`;
     root.innerHTML = `<article class="cat prof"><h1>${t.t}</h1><p class="lede">${t.l}</p><div id="pf-come"></div>
-      <dl class="pf-n">${tile(s.pr, S.pn ? Math.round(S.pr) : '—', S.pn ? t.sn(S.pn) : '')}${tile(s.tr, S.tn ? Math.round(S.tr) : '—', S.tn ? `${t.gn(S.tn)}${dot()} ${rank(S.tr)}` : '')}${tile(s.st, a, t.of(a, b))}${tile(s.cp, over.length, t.of(over.length, CAMPS.length))}${tile(s.du, this.won().length)}${tile(s.ex, ex)}${tile(s.best, S.best)}${tile(s.run, run)}</dl>
+      <section class="cb-h"><button type="button" class="cb-av" id="cb-av" aria-label="${c.av}">${this.pic()}</button><div class="cb-w"><input id="cb-n" maxlength="24" autocomplete="nickname" aria-label="${c.nm}" placeholder="${c.nm}" value="${esc(this.name(S.set.nm))}"><div id="cb-r"></div></div></section>
+      <div class="cb-2"><section class="cb-t"><h2>${c.td}</h2><ul id="cb-d"></ul><h2>${c.go}</h2><ul class="cb-g" id="cb-g"></ul></section><section class="cb-s" id="cb-s"></section></div>
+      <h2>${t.aw}</h2><p class="note">${c.pts}</p><div id="cb-a"></div>
+      <h2>${c.st}</h2><dl class="pf-n">${tile(s.pr, S.pn ? Math.round(S.pr) : '—', S.pn ? t.sn(S.ps ?? S.pn) : '')}${tile(s.tr, S.tn ? Math.round(S.tr) : '—', S.tn ? `${t.gn(S.tn)}${dot()} ${rank(S.tr)}` : '')}${tile(s.st, a, t.of(a, b))}${tile(s.cp, over.length, t.of(over.length, CAMPS.length))}${tile(s.du, this.won().length)}${tile(s.ex, ex)}${tile(s.best, S.best)}${tile(s.run, run)}</dl>
+      <div class="pf-2"><section><h2>${t.ch}</h2><div id="pf-g"></div></section><section><h2>${t.th}</h2>${this.themes()}</section></div>
       <h2>${t.camps}</h2><ul class="pf-c">${CAMPS.map(c => {
         const [x, y] = Camp.sum(c),
           o = Camp.over(c);
         return `<li class="${o ? 'won' : x ? '' : 'dim'}"><a href="#c-${c.id}">${face(duOf(this.boss(c)))}<b>${T.cp.n[c.id][0]}</b><span>${T.cp.stars(x, y)}</span></a>${x ? `<button type="button" class="pf-s" data-sh="${c.id}">${t.share}</button>` : ''}</li>`;
       }).join('')}</ul>
-      <h2>${t.aw}</h2><ul class="pf-a">${Object.entries(this.AW)
-        .map(([k, [g, f]]) => {
-          const [x, y] = f(),
-            ok = x >= y;
-          return `<li class="${ok ? 'on' : ''}"><span class="md" aria-hidden="true">${g[0] === '@' ? face(duOf(g.slice(1))) : /^[a-z]$/.test(g) ? `<i class="pc-g">${{p: '♟', n: '♞', b: '♝', r: '♜', q: '♛', k: '♚'}[g]}\uFE0E</i>` : `<i>${g}</i>`}</span><b>${t.a[k][0]}</b><span>${t.a[k][1]}</span>${ok || y < 2 ? '' : `<em>${t.of(Math.min(x, y), y)}</em>`}</li>`;
-        })
-        .join('')}</ul>
-      <div class="pf-2"><section><h2>${t.ch}</h2><div id="pf-g"></div></section><section><h2>${t.th}</h2>${this.themes()}</section></div>
-      <section class="pf-m" id="pf-m"><h2>${t.mv}</h2><p>${t.mvd}</p><p class="row">${btn('pf-l', t.ml, 'btn-gold')}${btn('pf-f', t.mf, 'btn-line')}<label class="btn btn-line">${t.mo}<input type="file" id="pf-o" accept=".json,application/json" class="sr"></label></p><p id="pf-r" role="status"></p></section></article>`;
+      <details class="pf-m" id="pf-m"><summary><h2>${t.mv}</h2></summary><p>${t.mvd}</p><p class="row">${btn('pf-l', t.ml, 'btn-gold')}${btn('pf-f', t.mf, 'btn-line')}<label class="btn btn-line">${t.mo}<input type="file" id="pf-o" accept=".json,application/json" class="sr"></label></p><p id="pf-r" role="status"></p></details></article>`;
+    this.root = root;
+    this.live();
+    this.box();
     this.graph($('#pf-g'));
     const say = (m, c = '') => {
       const e = $('#pf-r');
       e.className = c;
       e.textContent = m;
+    };
+    $('#cb-n').oninput = e => {
+      S.set.nm = this.name(e.target.value);
+      save();
+    };
+    $('#cb-n').onkeydown = e => {
+      if (e.key === 'Enter') e.target.blur();
+    };
+    $('#cb-av').onclick = () => this.faces();
+    $('#cb-a').onclick = e => {
+      const b = e.target.closest('[data-ac]');
+      if (b) Awards.show(b.dataset.ac);
     };
     $$('[data-sh]', root).forEach(b => (b.onclick = () => this.share(campOf(b.dataset.sh))));
     $('#pf-l').onclick = async () => {
@@ -127,29 +159,221 @@ const Prof = {
         ok = f.size < 5e6 && this.merge(JSON.parse(await f.text()));
       } catch {}
       if (ok) {
-        this.open_(root);
-        linkify(root);
+        this.again();
+        $('#pf-m').open = true;
         $('#pf-r').textContent = t.ok;
         $('#pf-r').className = 'ok';
       } else say(t.no, 'bad');
     };
-    if (this.come) {
-      const c = this.come,
-        e = $('#pf-come');
-      this.unpack(c)
+    this.visit();
+  },
+  again() {
+    if (!this.root) return;
+    this.open_(this.root);
+    linkify(this.root);
+  },
+  // всё, что меняется по ходу дела: звание, дневной список, полка
+  live() {
+    if (!this.root) return;
+    const c = T.cb,
+      r = Awards.rank(),
+      n = this.tally(),
+      d = S.td || {p: 0, g: 0, e: 0},
+      it = (k, t, a, b, x = '') =>
+        `<li class="${a >= b ? 'ok' : ''}"><a href="#${k}"${x}><i aria-hidden="true"></i>${t}${b > 1 ? `<em>${Math.min(a, b)} / ${b}</em>` : ''}</a></li>`;
+    $('#cb-r').innerHTML =
+      `<p class="cb-k"><i class="pc-g" aria-hidden="true">${'♟♞♝♜♛♚'[r.i]}\uFE0E</i><b>${c.rk[r.i]}</b></p><p class="cb-b" title="${esc(c.pts)}"><i style="--w:${r.b ? ((r.p - r.a) / (r.b - r.a)) * 100 : 100}%"></i></p><p class="note">${r.b ? c.nx(c.rk[r.i + 1], r.b - r.p) : c.top}</p>`;
+    $('#cb-d').innerHTML =
+      it('', c.dy, S.day === today() ? 1 : 0, 1) +
+      it('tasks', c.p5, n.p - d.p, 5) +
+      it('trainer', c.g1, n.g - d.g, 1) +
+      it('exercises', c.e1, n.e - d.e, 1);
+    // на чём остановились
+    const L = [],
+      cp = campOf(S.cp.at),
+      go = cp && Camp.open(cp) && Camp.goal(cp),
+      ls = LESSONS.find(l => !S.ex[l.id]),
+      ms = Object.values(S.miss).filter(m => m.due <= Date.now()).length;
+    if (go)
+      L.push([go, c.cp, T.cp.n[cp.id][0], `<img src="${Cine.img(cp.id, '-s')}" alt="" width="480" height="270">`]);
+    if (ls && !(go && S.pn > 30))
+      L.push([ls.id, c.ls, T.les[ls.id][0], `<img src="${Awards.img('les')}" alt="" width="256" height="256">`]);
+    if (ms) L.push(['tasks', c.ms, ms, `<img src="${Awards.img('od')}" alt="" width="256" height="256">`, 1]);
+    if (!go)
+      L.push([
+        'campaigns',
+        T.cp.t,
+        T.cp.go || T.fm.go,
+        `<img src="${Cine.img('home', '-s')}" alt="" width="480" height="270">`
+      ]);
+    $('#cb-g').innerHTML = L.slice(0, 3)
+      .map(
+        ([k, h, x, i, m]) =>
+          `<li><a href="#${k}"${m ? ' data-rep' : ''}>${i}<span><small>${h}</small><b>${x}</b></span></a></li>`
+      )
+      .join('');
+    const rep = $('[data-rep]', this.root);
+    if (rep) rep.addEventListener('click', () => (Tasks.want = 'repeat'), true);
+    $('#cb-a').innerHTML = Awards.shelf();
+    linkify(this.root);
+  },
+  faces() {
+    const d = document.createElement('dialog');
+    d.className = 'avd';
+    d.innerHTML = `<form method="dialog"><h2 tabindex="-1" autofocus>${T.cb.av}</h2><div class="avs"><button type="button" data-f="">${this.PAWN}</button>${this.FACES.map(f => `<button type="button" data-f="${f}" aria-label="${esc(duP(duOf(f)).n)}"><img src="${ROOT}img/${f}.svg" alt="" width="120" height="123"></button>`).join('')}</div><button class="btn btn-line">${T.fm.close}</button></form>`;
+    document.body.append(d);
+    $$('[data-f]', d).forEach(b => {
+      b.setAttribute('aria-pressed', b.dataset.f === (S.set.av || ''));
+      b.onclick = () => {
+        S.set.av = b.dataset.f;
+        save();
+        this.badge();
+        if ($('#cb-av')) $('#cb-av').innerHTML = this.pic();
+        d.close();
+      };
+    });
+    d.onclose = () => d.remove();
+    d.onclick = e => {
+      if (e.target === d) d.close();
+    };
+    d.showModal();
+    Flow.dlg(d);
+  },
+  // ---- сохранение ----
+  when(t) {
+    const m = (Date.now() - t) / 6e4;
+    if (m < 1) return T.cb.now;
+    const f = new Intl.RelativeTimeFormat(T.loc, {numeric: 'auto'});
+    return m < 60
+      ? f.format(-Math.round(m), 'minute')
+      : m < 1440
+        ? f.format(-Math.round(m / 60), 'hour')
+        : new Date(t).toLocaleDateString(T.loc, {day: 'numeric', month: 'long'});
+  },
+  box(note = '', bad = '') {
+    const e = $('#cb-s'),
+      c = T.cb;
+    if (!e) return;
+    const m = Cloud.m;
+    if (!Cloud.can() && !window.SNAP) {
+      e.innerHTML = `<h2>${c.t}</h2><p>${c.dead}</p>`;
+      return;
+    }
+    if (!m) {
+      e.innerHTML = `<h2>${c.t}</h2><p>${c.l}</p><p class="row">${btn('cs-mk', c.mk, 'btn-gold')}${btn('cs-hv', c.hv, 'btn-line')}</p><form id="cs-f" hidden><input id="cs-i" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" aria-label="${c.en}" placeholder="XXXX-XXXX-XXXX"><button class="btn btn-gold">${c.ok}</button></form><p id="cs-m" role="status" class="${bad}">${note || (Cloud.st === 'gone' ? c.gone : '')}</p><p class="note">${c.pr}</p>`;
+      $('#cs-mk').onclick = async () => {
+        $('#cs-mk').disabled = true;
+        await Cloud.start();
+        this.box();
+        $('#cb-s h2').scrollIntoView({block: 'start', behavior: Flow.calm() ? 'auto' : 'smooth'});
+      };
+      $('#cs-hv').onclick = () => {
+        $('#cs-f').hidden = false;
+        $('#cs-i').focus();
+      };
+      $('#cs-f').onsubmit = async ev => {
+        ev.preventDefault();
+        const s = $('#cs-m');
+        s.className = '';
+        s.textContent = '…';
+        const r = await Cloud.enter($('#cs-i').value);
+        if (r) {
+          s.className = 'bad';
+          s.textContent = r === 'bad' ? c.bad : c.off;
+        } else {
+          this.again();
+          this.badge();
+          this.box(c.hi, 'ok');
+        }
+      };
+      return;
+    }
+    e.innerHTML = `<h2>${c.t}</h2><p id="cs-m" role="status" class="${bad}">${note || c.auto}</p><p class="cs-c"><small>${c.cd}</small><b translate="no">${Cloud.nice(m.c)}</b></p><p>${c.w}</p><div class="cs-q" id="cs-q"></div><p class="row">${btn('cs-cp', c.cpy, 'btn-gold')}${btn('cs-im', c.im, 'btn-line')}</p><p class="cs-t" id="cs-t"></p><p class="note">${c.pr}</p><p class="cs-x"><button type="button" id="cs-o">${c.out}</button><button type="button" id="cs-d">${c.del}</button></p>`;
+    this.mark();
+    Cloud.qr(m.c)
+      .then(q => {
+        if (!$('#cs-q')) return;
+        q.setAttribute('role', 'img');
+        q.setAttribute('aria-label', c.qr);
+        $('#cs-q').replaceChildren(q, Object.assign(document.createElement('p'), {textContent: c.qr}));
+      })
+      .catch(() => {});
+    const say = (x, k = '') => {
+      $('#cs-m').className = k;
+      $('#cs-m').textContent = x;
+    };
+    $('#cs-cp').onclick = async () => (await this.copy(Cloud.nice(m.c))) && say(c.cpd, 'ok');
+    $('#cs-im').onclick = async () => this.save(await Cloud.card(m.c), 'history-chess-code.png');
+    $('#cs-o').onclick = async () => {
+      await Cloud.sync();
+      Cloud.write(null);
+      this.box();
+    };
+    $('#cs-d').onclick = () => {
+      const d = document.createElement('dialog');
+      d.className = 'avd';
+      d.innerHTML = `<form method="dialog"><h2 tabindex="-1" autofocus>${c.del}</h2><p>${c.dq}</p><p class="row">${btn('cs-y', c.dy2, 'btn-gold')}<button class="btn btn-line">${c.can}</button></p></form>`;
+      document.body.append(d);
+      d.onclose = () => d.remove();
+      d.showModal();
+      Flow.dlg(d);
+      $('#cs-y').onclick = async () => {
+        d.close();
+        try {
+          await Cloud.drop();
+          this.box();
+        } catch {
+          say(c.off, 'bad');
+        }
+      };
+    };
+  },
+  mark() {
+    const e = $('#cs-t'),
+      c = T.cb,
+      m = Cloud.m;
+    if (e)
+      e.textContent =
+        Cloud.st === 'wait' ? c.wait : Cloud.st === 'off' ? c.off : m && m.t ? c.saved(this.when(m.t)) : '';
+  },
+  // пришли по ссылке: с кодом кабинета или с самим прогрессом
+  visit() {
+    const e = $('#pf-come'),
+      t = T.pf,
+      c = T.cb,
+      ask = (q, yes) => {
+        e.innerHTML = `<div class="msg"><p>${q}</p><p class="row">${btn('pf-y', t.yes, 'btn-gold')}${btn('pf-no', t.nope, 'btn-line')}</p></div>`;
+        $('#pf-no').onclick = () => {
+          this.come = this.code = null;
+          e.innerHTML = '';
+        };
+        $('#pf-y').onclick = yes;
+      };
+    if (this.code) {
+      const k = Cloud.norm(this.code);
+      if (!k) e.innerHTML = `<p class="msg bad">${c.bad}</p>`;
+      else if (Cloud.m && Cloud.m.c === k) this.code = null;
+      else
+        ask(`${c.ask} <b translate="no">${Cloud.nice(k)}</b>`, async () => {
+          $('#pf-y').disabled = true;
+          const r = await Cloud.enter(k);
+          this.code = null;
+          if (!r) this.again();
+          this.badge();
+          $('#pf-come').innerHTML =
+            `<p class="msg ${r ? 'bad' : 'ok'}">${r ? (r === 'bad' ? c.bad : c.off) : c.hi}</p>`;
+        });
+    } else if (this.come) {
+      const z = this.come;
+      this.unpack(z)
         .then(x => {
           if (!x || !e.isConnected) return;
-          e.innerHTML = `<div class="msg"><p>${t.ask}</p><p class="row">${btn('pf-y', t.yes, 'btn-gold')}${btn('pf-no', t.nope, 'btn-line')}</p></div>`;
-          $('#pf-no').onclick = () => {
-            this.come = null;
-            e.innerHTML = '';
-          };
-          $('#pf-y').onclick = () => {
+          ask(t.ask, () => {
             this.come = null;
             const ok = this.merge(x);
-            this.open_(root);
+            this.again();
             $('#pf-come').innerHTML = `<p class="msg ${ok ? 'ok' : 'bad'}">${ok ? t.ok : t.no}</p>`;
-          };
+          });
         })
         .catch(() => {
           e.innerHTML = `<p class="msg bad">${t.no}</p>`;
@@ -240,8 +464,7 @@ const Prof = {
           i.src = u;
         }),
       n = this.name(S.set.nm),
-      F = (w, s, f = '"Cormorant Garamond","EB Garamond",Georgia,serif') =>
-        `${w} ${s}px ${getComputedStyle(document.body).getPropertyValue('--display') || f}`;
+      F = (w, s) => `${w} ${s}px ${getComputedStyle(document.body).getPropertyValue('--display')}`;
     g.fillStyle = '#1E1A16';
     g.fillRect(0, 0, 1080, 1350);
     try {
@@ -358,11 +581,13 @@ const Prof = {
 
   // ---- перенос ----
   data() {
-    const {pr, pn, tr, tn, best, storm, th, ex, op, wins, since, rh} = S;
+    const {pr, pn, ps, tr, tn, best, storm, th, ex, op, wins, since, rh, u, od, ac} = S,
+      vis = {coord: S.vis.coord || 0};
     return {
       hc: 1,
       pr,
       pn,
+      ps,
       tr,
       tn,
       best,
@@ -373,6 +598,12 @@ const Prof = {
       wins,
       since,
       rh,
+      u,
+      od,
+      ac,
+      vis,
+      av: S.set.av,
+      day: S.day,
       du: {w: S.du.w, n: S.du.n},
       cp: {d: S.cp.d, at: S.cp.at, o: S.cp.o || {}},
       nm: this.name(S.set.nm)
@@ -418,6 +649,7 @@ const Prof = {
         if (n != null && n > (+to[k] || 0)) to[k] = n;
       }
     };
+    S.ps = Math.max(S.ps ?? S.pn, num(x.ps) || 0);
     if (num(x.pn) > S.pn) {
       S.pn = Math.round(num(x.pn));
       S.pr = num(x.pr, 100, 3200);
@@ -437,7 +669,32 @@ const Prof = {
         v[1] > ((S.th[k] || [])[1] || 0)
       )
         S.th[k] = [num(v[0]), num(v[1])];
-    up(S.ex, x.ex);
+    // пройденные упражнения: число или {n: сколько раз, clean: чисто}
+    for (const [k, v] of K(x.ex)) {
+      const n = v === true ? 1 : num(v && typeof v === 'object' ? v.n : v),
+        o = S.ex[k];
+      if (!n) continue;
+      if (v && typeof v === 'object') S.ex[k] = {n: Math.max(n, (o && o.n) || 0), clean: !!(v.clean || (o && o.clean))};
+      else if (!o) S.ex[k] = v === true ? true : n;
+    }
+    // необычные задания, дебютная книга и достижения
+    S.u = S.u || {};
+    S.od = S.od || {};
+    S.ac = S.ac || {};
+    for (const [to, from, f] of [
+      [S.u, x.u, ['i', 'n', 'ok']],
+      [S.od, x.od, ['n', 'best']]
+    ])
+      for (const [k, v] of K(from))
+        if (v && typeof v === 'object') {
+          const o = to[k] || {};
+          for (const q of f) o[q] = Math.max(num(o[q]) || 0, num(v[q]) || 0);
+          to[k] = o;
+        }
+    for (const [k, v] of K(x.ac)) if (!S.ac[k] && /^\d{4}-\d{1,2}-\d{1,2}$/.test(v)) S.ac[k] = v;
+    if (x.vis) S.vis.coord = Math.max(S.vis.coord || 0, num(x.vis.coord, 0, 200) || 0);
+    if (x.day === today()) S.day = x.day;
+    if (!S.set.av && this.FACES.includes(x.av)) S.set.av = x.av;
     up(S.op, x.op, 1);
     up(S.wins, x.wins);
     if (x.du) {
@@ -459,3 +716,13 @@ const Prof = {
     return true;
   }
 };
+Prof.morning();
+addEventListener('saved', () => {
+  Prof.morning();
+  if (Prof.root) Prof.live();
+});
+addEventListener('cloud', () => {
+  if (!Prof.root) return;
+  Prof.mark();
+  if (Cloud.st === 'gone') Prof.box();
+});

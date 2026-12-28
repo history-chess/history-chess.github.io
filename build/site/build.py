@@ -10,7 +10,7 @@ rd=lambda p:open(p,encoding='utf8').read()
 def wr(p,s):os.makedirs(os.path.dirname(p),exist_ok=True);open(p,'w',encoding='utf8').write(s)
 # 1. файлы
 if not only:
-    for d in L+['js','css','lang','data']:shutil.rmtree(f'{R}/{d}',ignore_errors=True)
+    for d in L+['js','css','lang','data','fonts']:shutil.rmtree(f'{R}/{d}',ignore_errors=True)
 for d,_,F in os.walk(S):
     for f in F:
         r=os.path.relpath(os.path.join(d,f),S)
@@ -19,7 +19,7 @@ for d,_,F in os.walk(S):
 h=lambda p:hashlib.sha256(open(f'{R}/{p}','rb').read()).hexdigest()[:8]
 T=rd(f'{S}/index.html');T=re.sub(r'<meta name="claude:search".*?>\n?','',T)
 JS=re.findall(r'<script src="([^"]+)"></script>',T);CSS=re.findall(r'<link rel="stylesheet" href="([^"]+)">',T)
-p=f'{R}/css/fonts.css';wr(p,re.sub(r'\.\./fonts/([\w-]+\.woff2)',lambda m:f'../fonts/{m[1]}?v={h("fonts/"+m[1])}',rd(p)))
+for p in(f'{R}/css/fonts.css',f'{R}/css/zh.css'):wr(p,re.sub(r'\.\./fonts/([\w-]+\.woff2)',lambda m:f'../fonts/{m[1]}?v={h("fonts/"+m[1])}',rd(p)))
 # 2. один скрипт и одни стили вместо тридцати файлов; ads.js остаётся отдельным, его правят руками
 esb=lambda a,ext:subprocess.run([f'{HERE}/node_modules/.bin/esbuild',f'--loader={ext}','--minify-whitespace','--minify-syntax','--charset=utf8'],input=a,capture_output=True,text=True,check=True).stdout
 app=[f for f in JS if f!='ads.js'];wr(f'{R}/js/app.js',''.join(esb(rd(f'{R}/{f}'),'js').rstrip().rstrip(';')+';\n' for f in app));wr(f'{R}/css/app.css',esb('\n'.join(rd(f'{R}/{f}') for f in CSS),'css'))
@@ -37,7 +37,7 @@ V=h('js/app.js')+h('css/app.css')+hashlib.sha256(FV.encode()).hexdigest()[:4]
 # 3. шаблон
 T=re.sub(r'<link rel="stylesheet"[^>]*>\n?','',T);T=re.sub(r'<script src=[^>]*></script>\n?','',T)
 T=T.replace('</body>','@@END@@</body>') if '</body>' in T else T+'@@END@@'
-HEAD=f'''<link rel="icon" href="/icon.png" type="image/png">
+HEAD=f'''<link rel="icon" href="/icon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#1A1611">
@@ -50,8 +50,8 @@ SCR=f'''<script defer src="/ads.js?v={h('ads.js')}"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token":"934d8a75c13848fd820594295ddda074"}}'></script>
 '''
 # шрифты первого экрана запрашиваются сразу, чтобы текст не перерисовывался
-FONT={'ru':['ebg-cyrillic','cg7-cyrillic','cg6-cyrillic','uni-latin'],'hi':['tiro-hi','uni-latin'],'zh':['uni-latin']}
-fonts=lambda l:''.join(f'<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/{f}.woff2?v={h("fonts/"+f+".woff2")}">\n' for f in FONT.get(l,['ebg-latin','cg7-latin','cg6-latin','uni-latin']))
+FONT={'ru':['ebg-ru','cg-ru','brand'],'hi':['tiro-hi','brand'],'zh':['sc4-0','sc7-0','brand']}
+fonts=lambda l:''.join(f'<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/{f}.woff2?v={h("fonts/"+f+".woff2")}">\n' for f in FONT.get(l,['ebg-la','cg-la','brand']))
 esc=lambda s:s.replace('&','&amp;').replace('"','&quot;').replace('<','&lt;')
 NL='\n'
 # картинка для ссылки: у кампаний и рукописи своя, у остальных страниц общая на язык
@@ -72,11 +72,11 @@ def page(l,k,q,root=False):
 <meta property="og:image" content="{B}/{ogi(l,k)}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld(l,k,q,own),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')}</script>
-{fonts(l)}'''+HEAD+f'<link rel="preload" as="script" fetchpriority="low" href="/lang/{l}.js?v={h(f"lang/{l}.js")}">\n'
+{fonts(l)}'''+HEAD+(f'<link id="css-zh" rel="stylesheet" href="/css/zh.css?v={h("css/zh.css")}">\n' if l=='zh' else '')+f'<link rel="preload" as="script" fetchpriority="low" href="/lang/{l}.js?v={h(f"lang/{l}.js")}">\n'
     if k=='history' or k.startswith('hi-'):m+=f'<link rel="preload" as="script" href="/lang/hist-{l}.js?v={h(f"lang/hist-{l}.js")}">\n'
     if root:m+=f"<script>try{{var s=JSON.parse(localStorage['caissa-1']||'{{}}').lang,g=s||(navigator.language||'en').slice(0,2);if(g!=='en'){{var c=document.documentElement.classList;c.add('wait-lang');setTimeout(function(){{c.remove('wait-lang')}},3500)}}}}catch(e){{}}</script>\n"
     s=s.replace('</head>',m+'</head>',1)
-    s=re.sub(r'<header class="site-head">.*?</header>',lambda _:q['head'],s,count=1,flags=re.S);s=re.sub(r'<main id="view"[^>]*></main>',lambda _:f'<main id="view" tabindex="-1" class="{q["cls"]}">{q["view"]}</main>',s,count=1)
+    s=s.replace('>К содержанию</a>',f'>{SKIP[l]}</a>',1);s=re.sub(r'<header class="site-head">.*?</header>',lambda _:q['head'],s,count=1,flags=re.S);s=re.sub(r'<main id="view"[^>]*></main>',lambda _:f'<main id="view" tabindex="-1" class="{q["cls"]}">{q["view"]}</main>',s,count=1)
     s=re.sub(r'<footer class="foot">.*?</footer>',lambda _:q['foot'],s,count=1,flags=re.S);s=s.replace('@@END@@',SCR)
     return s
 def ld(l,k,q,own):
@@ -103,13 +103,14 @@ class H(http.server.SimpleHTTPRequestHandler):
             b=(re.sub(r'<html[^>]*>','<html lang="ru">',T,count=1).replace('</head>',HEAD+'</head>').replace('@@END@@',re.sub(r'<script defer src="https:.*?</script>\n','',SCR))).encode();s.send_response(200);s.send_header('Content-Type','text/html; charset=utf-8');s.send_header('Content-Length',str(len(b)));s.end_headers();s.wfile.write(b)
         else:super().do_GET()
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',8140),H);threading.Thread(target=srv.serve_forever,daemon=True).start()
-SNAP=rd(f'{HERE}/snap.js');OUT={}
+SNAP=rd(f'{HERE}/snap.js');OUT={};SKIP={}
 with sync_playwright() as pw:
     b=pw.chromium.launch();E=[];first=True
     for l in L:
         c=b.new_context(locale=l,viewport={'width':1280,'height':900},reduced_motion='reduce');g=c.new_page();g.on('pageerror',lambda e:E.append(f'{l} {e}'));g.on('response',lambda r:r.status>=400 and E.append(f'{l} {r.status} {r.url}'))
         g.goto(f'http://127.0.0.1:8140/{l}/');g.wait_for_function("window.LANG&&document.querySelector('#view').children.length");g.wait_for_timeout(500);g.add_script_tag(content=SNAP)
         if first:SL=g.evaluate('SLUGS');KK=['']+list(SL);first=False
+        SKIP[l]=g.evaluate('T.skip')
         for k in (only or KK):OUT[l,k]=g.evaluate('k=>snap(k)',k)
         c.close();print(l,len([1 for x in OUT if x[0]==l]),flush=True)
     b.close()
@@ -133,5 +134,5 @@ for l in L:
 wr(f'{R}/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<sitemap><loc>{B}/sitemap-{l}.xml</loc><lastmod>{max(v[1] for a,v in LM.items() if a.startswith(f"/{l}/"))}</lastmod></sitemap>\n' for l in L)+'</sitemapindex>\n')
 wr(f'{R}/robots.txt',f'User-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: {B}/sitemap.xml\n');wr(f'{R}/{KEY}.txt',KEY)
 N={'ru':'Такой страницы нет','en':'Page not found','de':'Diese Seite gibt es nicht','it':'Pagina non trovata','hi':'यह पेज नहीं मिला','zh':'找不到页面'};M={l:[(OUT[l,k]['n'],u(l,k)) for k in('trainer','tasks','openings','masters','history')] for l in L} if not only else None
-if M:wr(f'{R}/404.html',f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>404 | History Chess</title><link rel="icon" href="/icon.png"><link rel="stylesheet" href="/css/app.css?v={h('css/app.css')}"></head><body><header class="site-head"><div class="head-in"><a class="brand" href="/"><span class="seal" aria-hidden="true">H</span><span class="brand-name">History Chess</span></a></div></header><main class="cat"><h1 class="brand-name" style="font-size:4rem">404</h1>'''+''.join(f'<section lang="{HL.get(l,l)}" style="margin-top:1.4rem"><h2 style="font-size:1.35rem"><a href="/{l}/">{N[l]}</a></h2><p>'+' · '.join(f'<a href="{a}">{n}</a>' for n,a in M[l])+'</p></section>' for l in L)+'</main></body></html>')
+if M:wr(f'{R}/404.html',f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>404 | History Chess</title><link rel="icon" href="/icon-48.png"><link rel="stylesheet" href="/css/app.css?v={h('css/app.css')}"></head><body><header class="site-head"><div class="head-in"><a class="brand" href="/"><span class="seal" aria-hidden="true">H</span><span class="brand-name">History Chess</span></a></div></header><main class="cat"><h1 class="brand-name" style="font-size:4rem">404</h1>'''+''.join(f'<section lang="{HL.get(l,l)}" style="margin-top:1.4rem"><h2 style="font-size:1.35rem"><a href="/{l}/">{N[l]}</a></h2><p>'+' · '.join(f'<a href="{a}">{n}</a>' for n,a in M[l])+'</p></section>' for l in L)+'</main></body></html>')
 print('страниц',len(OUT),'изменилось',new,'вес',round(size/1e6,1),'МБ, в среднем',round(size/len(OUT)/1e3),'КБ')

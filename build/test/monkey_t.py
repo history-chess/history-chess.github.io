@@ -6,7 +6,7 @@ N=int(sys.argv[1]) if len(sys.argv)>1 else 60
 P=sys.argv[2:] or ['trainer','tasks','d-napoleon','d-tal','d-akbar','old-china','m-q','ob-italian','op-ruy','l-rook','u-thr','cl-ms38','l-china','mid-iqp','kpk','u-old','d-plato']
 JS="""async([k,N,seed])=>{let s=seed;const R=()=>(s=(s*16807)%2147483647)/2147483647,out=[];Rules.first=()=>{};
  const bd=()=>{const e=$('.play .board');return e&&e.bd},rand=a=>a[Math.floor(R()*a.length)];
- const settle=async()=>{for(let i=0;i<500;i++){const b=bd();if(!b)return 'нет доски';if(b.movable||(k==='trainer'&&G&&G.over)||$('.play .row .btn')||$('.play .opts button:not([disabled])')||$('#x-undo,[data-undo]')||$('.board .promo')||$('dialog[open]')||$('#t-stop button'))return '';await W(60)}return 'зависло: '+tx('.play .msg').slice(0,120)};
+ const settle=async()=>{for(let i=0;i<500;i++){const b=bd();if(!b)return 'нет доски';if(b.movable||(typeof G!=='undefined'&&G&&G.over)||$('#k-n')||tx('.play .msg').startsWith(T.z.none||'На сегодня всё')||$('.play .row .btn')||$('.play .opts button:not([disabled])')||$('#x-undo,[data-undo]')||$('.board .promo')||$('dialog[open]')||$('#t-stop button'))return '';await W(60)}return 'зависло: '+tx('.play .msg').slice(0,120)};
  location.hash='x';await W(20);location.hash=k;await W(500);
  const log=[];
  for(let i=0;i<N;i++){const b=bd(),x=R();if(!b){location.hash='x';await W(30);location.hash=k;await W(300);continue}

@@ -3,7 +3,7 @@ const Cine = {
   PLAY: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
   img: (id, s = '') => `${ROOT}img/film/${id}${s}.webp`,
   box: (id, lazy) =>
-    `<figure class="film" data-film="${id}"><button type="button" class="fm-p"><img src="${Cine.img(id)}" width="960" height="540" alt=""${lazy ? ' loading="lazy"' : ''}><span class="fm-b">${Cine.PLAY}${T.fm.intro}</span></button></figure>`,
+    `<figure class="film" data-film="${id}"><button type="button" class="fm-p"><img src="${Cine.img(id)}" srcset="${Cine.img(id, '-m')} 800w, ${Cine.img(id)} 1200w" sizes="(max-width: 860px) 100vw, 860px" width="960" height="540" alt=""${lazy ? ' loading="lazy"' : ''}><span class="fm-b">${Cine.PLAY}${T.fm.intro}</span></button></figure>`,
   who: id => (id === 'home' ? T.hp.t : duP(duOf({machines: 'philidor'}[id] || Film.SC[id].ids[0])).n),
   async play(fig) {
     const id = fig.dataset.film,
@@ -50,11 +50,12 @@ const Cine = {
         cv.height = Math.round(cv.width * (tall ? 1.25 : 0.5625));
       };
       size();
-      const draw = () => Film.frame(cv, id, calm ? (t < Film.CUT ? 2.9 : 7.4) : t);
+      const scene = () => (t < Film.CUT ? 0 : t < Film.CUT2 ? 1 : 2),
+        draw = () => Film.frame(cv, id, calm ? [2.9, 8.6, 11.6][scene()] : t);
       const text = n => {
         if (n === shot) return;
         shot = n;
-        cap.innerHTML = n ? `<b>${this.who(id)}${T.loc === 'zh' ? '：' : ':'}</b> ${L[1]}` : L[0];
+        cap.innerHTML = n > 1 ? `<b>${this.who(id)}${T.loc === 'zh' ? '：' : ':'}</b> ${L[1]}` : L[n && 2];
         if (!calm)
           cap.animate(
             [
@@ -88,7 +89,7 @@ const Cine = {
         last = n;
         if (t < Film.END + 5 || (calm && t < Film.END + 1)) draw();
         else cancelAnimationFrame(raf);
-        text(t < Film.CUT ? 0 : 1);
+        text(scene());
         if (t >= Film.END) end();
       };
       if (typeof Owl !== 'undefined') Owl.away();

@@ -376,13 +376,13 @@
   font: 700 1.7rem/1.1 var(--display);
 }
 .wd bdi {
-  font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  font-family: 'World Names', Georgia, 'Times New Roman', serif;
 }
 .wd bdi:lang(zh) {
-  font-family: 'Noto Serif SC', 'Songti SC', SimSun, serif;
+  font-family: 'World Names', 'Songti SC', SimSun, serif;
 }
 .wd bdi:lang(hi) {
-  font-family: 'Tiro Devanagari Hindi', 'Noto Serif Devanagari', 'Nirmala UI', serif;
+  font-family: 'World Names', 'Noto Serif Devanagari', 'Nirmala UI', serif;
 }
 .wd-g {
   display: grid;
@@ -554,13 +554,13 @@
   padding: 0;
   border: 0;
   background: var(--sq-l);
-  color: rgba(45, 37, 30, 0.62);
+  color: #5a4c3c;
   font: 600 clamp(0.86rem, 2.6vw, 1.1rem)/1 var(--display);
   cursor: pointer;
 }
 .wh-b .d {
   background: var(--sq-d);
-  color: rgba(30, 20, 8, 0.75);
+  color: #2c1d0a;
 }
 .wh-b .on {
   background: color-mix(in oklab, #e9c25e calc((1 - var(--h)) * 100%), #7a2a14);

@@ -310,6 +310,7 @@ function chrome() {
   $('.ad-footer').setAttribute('aria-label', T.ad);
   footNav();
   Music.show();
+  Prof.badge();
   $('#mus-btn').setAttribute('aria-label', T.mu.btn);
   let m = $('#foot-m');
   if (!m) {

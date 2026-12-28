@@ -1,5 +1,5 @@
 /* шапка с пятью разделами: на телефоне в две строки, прилипает только нижняя */
-@media (max-width: 820px) and (min-height: 521px) {
+@media (max-width: 820px) and (min-height: 521px), (max-width: 559px) {
   .head-in {
     flex-wrap: wrap;
     min-height: 0;

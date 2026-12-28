@@ -37,3 +37,11 @@ film.js + cine.js (мультики), leaf.js (рукопись, страниц�
 - `site/lang/hist-{l}.js` (пишутся руками, inject их не трогает): четыре эпохи, 21 остановка карты, правила, даты, чемпионы, наборы фигур, картины, названия, графики.
 - `Story` в js/history.js подгружает файл языка; карта `Hist` с вкладками эпох и кнопкой «Дальше».
 - Проверка: `test/history_t.py`.
+
+## 28.12.2026 (ночь) — скорость, достижения, кабинет, мультики
+- Шрифты: `fonts.py` заново. Русским страницам один файл на начертание (кириллица + латиница), китайский порезан на части по частоте (`zh-order.json`, `css/zh.css` только на китайских страницах), названия языков и фигур на чужих языках — отдельные крошечные файлы. Исходные ttf: github.com/google/fonts → /home/claude/fonts/gf.
+- Достижения: `js/awards.js` (условия), рисунки — `Film.AC` в `js/film.js`, готовые картинки делает `ach.py` → `site/img/ach`.
+- Кабинет: `js/profile.js`, `css/cabinet.css`, тексты `new10/cab.js`.
+- Сохранение по коду: `js/cloud.js` и `cloud/worker.js` (Cloudflare Worker `progress`, база D1 `history-chess`, адрес progress.history-chess.workers.dev). Локальная копия: `node cloud/dev.mjs`. В боевой версии в ORIGINS только history-chess.github.io. При переезде на свой домен адрес нужно добавить туда.
+- Мультики: три сцены (`SC.a`, `ACT`, `SC.b`), переходы `WIPE`/`TR`, раскадровка — `filmsheet.py`.
+- Проверки: `test/crawl.py`, `speed.py`, `texts_t.js`, `film_t.py`, `cloud_t.py`.

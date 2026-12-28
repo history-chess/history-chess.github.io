@@ -181,9 +181,8 @@
 .foot-l a:hover {
   border-color: currentColor;
 }
-.foot-l :lang(hi),
-.foot-l :lang(zh) {
-  font-family: 'EB Garamond', 'Lang Names', Georgia, serif;
+.foot-l a {
+  font-family: 'Lang Names', 'EB Garamond', Georgia, serif;
 }
 @media (max-width: 560px) {
   .ref-x {

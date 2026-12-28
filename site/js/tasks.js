@@ -218,6 +218,8 @@ const Tasks = {
       if (!(ok && (this.run.hint || this.run.tip))) {
         S.pr = clamp(elo(S.pr, r.rating, ok ? 1 : 0, S.pn < 20 ? 40 : 20), 300, 2900);
       }
+      // S.pn — сколько задач сыграно, S.ps — сколько решено
+      S.ps = (S.ps ?? S.pn) + (ok ? 1 : 0);
       S.pn++;
       this.saw(r.id);
       S.streak = ok ? S.streak + 1 : 0;

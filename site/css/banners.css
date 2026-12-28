@@ -28,7 +28,7 @@
   align-content: center;
 }
 .ne b {
-  font: 700 1.9rem/1 var(--gothic);
+  font: 700 1.9rem/1 var(--brand);
   background: linear-gradient(100deg, #c4a467, #f0dca6 45%, #c79f55);
   -webkit-background-clip: text;
   background-clip: text;

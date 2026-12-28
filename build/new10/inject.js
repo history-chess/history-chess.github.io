@@ -1,5 +1,5 @@
 // Собирает словари из base/: короткие сведения о соперниках остаются в основном файле языка, реплики уходят в lang/lines-*.js, который грузится вместе с партией
-const fs=require('fs'),vm=require('vm'),P='/home/claude/site/lang/',H=__dirname,UI=require('./ui.js'),MU=require('./mu.js'),PL=require('./play.json'),PF=require('./pf.js'),UP=require('./up.js');const HP=fs.existsSync(H+'/help.js')?require('./help.js'):{};
+const fs=require('fs'),vm=require('vm'),P='/home/claude/site/lang/',H=__dirname,UI=require('./ui.js'),MU=require('./mu.js'),PL=require('./play.json'),PF=require('./pf.js'),UP=require('./up.js'),CB=require('./cab.js');const HP=fs.existsSync(H+'/help.js')?require('./help.js'):{};
 const q=s=>"'"+s.replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/\n/g,'\\n')+"'";
 const js=v=>typeof v==='string'?q(v):typeof v==='function'?v.toString():typeof v==='number'?''+v:Array.isArray(v)?'['+v.map(js).join(',')+']':'{'+Object.entries(v).map(([k,x])=>(/^[a-zA-Z_$][\w$]*$/.test(k)?k:q(k))+':'+js(x)).join(',')+'}';
 // конец блока, который открывается скобкой в позиции i
@@ -20,8 +20,8 @@ for(const l of ['ru','en','de','it','hi','zh']){
   const N={};vm.runInNewContext(s,{window:N.w={LANG:{}}});const A=N.w.LANG[l];
   const V2={...V.ph,qt:u.qt,qtf:u.qtf};const seo=V2.seo;delete V2.seo;
   // остальное дописываем после словаря: порядок ключей не важен
-  s+=`\n{const T=window.LANG.${l};T.ph=${js(V2)};T.cp.n.phil=${js(V.cp)};T.cp.l=${js(u.cpl)};T.cp.seo[1]=${js(u.seo1(A.cp.seo[1]))};T.h5[1]=${js(u.h5)};T.seo.p.phil=${js(seo)};T.seo.f.ph=${u.f};${u.fl?`T.fl.play=${js(u.fl)};`:''}${HP[l]?`T.hp=${js({...HP[l],say:MU[l].say})};`:''}Object.assign(T.mu,${js(MU[l].mu)});T.seo.p.music=${js(MU[l].seo)};T.seo.play=${js(PL[l])};${PF.block(l,js)}Object.assign(T.t,${js(UP[l].t)});T.nv=${js(UP[l].nv)};}\n`;
-  {let H;eval(fs.readFileSync(`${__dirname}/help/${l}.js`,'utf8'));PF.help(l,H);fs.writeFileSync(`${P}help-${l}.js`,`// Ответы помощника. Загружаются, когда его открывают.\nwindow.HELP=window.HELP||{};HELP.${l}=${js(H)};\n`)}
+  s+=`\n{const T=window.LANG.${l};T.ph=${js(V2)};T.cp.n.phil=${js(V.cp)};T.cp.l=${js(u.cpl)};T.cp.seo[1]=${js(u.seo1(A.cp.seo[1]))};T.h5[1]=${js(u.h5)};T.seo.p.phil=${js(seo)};T.seo.f.ph=${u.f};${u.fl?`T.fl.play=${js(u.fl)};`:''}${HP[l]?`T.hp=${js({...HP[l],say:MU[l].say})};`:''}Object.assign(T.mu,${js(MU[l].mu)});T.seo.p.music=${js(MU[l].seo)};T.seo.play=${js(PL[l])};${PF.block(l,js)}${CB.block(l,js)}Object.assign(T.t,${js(UP[l].t)});T.nv=${js(UP[l].nv)};}\n`;
+  {let H;eval(fs.readFileSync(`${__dirname}/help/${l}.js`,'utf8'));PF.help(l,H);CB.help(l,H);fs.writeFileSync(`${P}help-${l}.js`,`// Ответы помощника. Загружаются, когда его открывают.\nwindow.HELP=window.HELP||{};HELP.${l}=${js(H)};\n`)}
   if(u.seo1(A.cp.seo[1])===A.cp.seo[1])console.log(l,'описание кампаний не изменилось');
   s=s.replace(/\b0 A\.D\./g,'0\u00a0A.D.');fs.writeFileSync(`${P}${l}.js`,s);const Z={LANG:{}};vm.runInNewContext(s,{window:Z});const f=x=>(fs.statSync(x).size/1e3).toFixed(0);
   console.log(l,'основной',f(`${H}/base/${l}.js`),'→',f(`${P}${l}.js`),'КБ, реплики',f(`${P}lines-${l}.js`),'КБ, строк',Object.values(O).reduce((n,o)=>n+Object.values(o).reduce((m,x)=>m+(Array.isArray(x)?x.length:1),0),0))}

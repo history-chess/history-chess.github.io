@@ -46,6 +46,8 @@ const save = () => {
   try {
     localStorage.setItem(KEY, JSON.stringify(S));
   } catch {}
+  // достижения (js/awards.js) и сохранение по коду (js/cloud.js) узнают о новом отсюда
+  dispatchEvent(new Event('saved'));
 };
 // Сайт открыт в двух вкладках: сделанное в одной сразу видит другая и не затирает при своём сохранении
 addEventListener('storage', e => {
@@ -92,6 +94,7 @@ function useLang(l) {
   T = LANG[l];
   S.lang = l;
   document.documentElement.lang = l === 'zh' ? 'zh-Hans' : l;
+  if (l === 'zh') css('zh');
   for (const c in THG) THEMES[c] = [...T.th[c], T.thg[THG[c]], THG[c]];
   for (const e of EXERCISES) {
     [e.t, e.idea] = T.ex[e.id];
@@ -498,15 +501,15 @@ function fillAds(root = document) {
 
 // Наборы фигур (css/set-*.css) и доски к ним (js/boards.js). Выбор спрятан в свёрнутой подвкладке под доской.
 const SKINS = SET_GROUPS.flat();
-const skinCss = k => {
-  if (k !== 'classic' && !$('#set-' + k)) {
-    const l = document.createElement('link');
-    l.id = 'set-' + k;
-    l.rel = 'stylesheet';
-    l.href = ver(`css/set-${k}.css`);
-    document.head.append(l);
-  }
+const css = k => {
+  if ($('#css-' + k)) return;
+  const l = document.createElement('link');
+  l.id = 'css-' + k;
+  l.rel = 'stylesheet';
+  l.href = ver(`css/${k}.css`);
+  document.head.append(l);
 };
+const skinCss = k => k !== 'classic' && css('set-' + k);
 const boardNo = k => clamp((S.set.bd || {})[k] | 0, 0, BOARDS[k].length - 1);
 const BVARS = ['--sq-l', '--sq-d', '--co-l', '--co-d', '--hl', '--tex'];
 const boardVars = b =>
