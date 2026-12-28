@@ -14,7 +14,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     env:
       APP_VERSION: 0.1.${{ github.run_number }}
       APP_BUILD: ${{ github.run_number }}
@@ -42,42 +42,63 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: history-chess-android
-          path: app/out/history-chess-*.apk
+          path: app/out/*.apk
           compression-level: 0
+
+  phone:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [34, 35, 36]
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: app/test}
+      - uses: actions/setup-node@v4
+        with: {node-version: 24}
+      - uses: actions/download-artifact@v4
+        with: {name: history-chess-android, path: app/out}
       - name: Virtual phone
-        env:
-          API: 36
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           B=$ANDROID_HOME/cmdline-tools/latest/bin; export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME
           echo "$ANDROID_HOME/platform-tools" >> $GITHUB_PATH
-          yes | $B/sdkmanager --install "platform-tools" "emulator" "system-images;android-$API;google_apis;x86_64" > /dev/null
-          echo no | $B/avdmanager create avd -n phone -k "system-images;android-$API;google_apis;x86_64" -d pixel_6 --force
-          printf 'hw.keyboard=no\nhw.ramSize=4096\ndisk.dataPartition.size=4G\n' >> $ANDROID_AVD_HOME/phone.avd/config.ini
-          nohup $ANDROID_HOME/emulator/emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > /tmp/emu.log 2>&1 &
-          $ANDROID_HOME/platform-tools/adb wait-for-device
-          for i in $(seq 120); do [ "$($ANDROID_HOME/platform-tools/adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 3; done
-          sleep 20; $ANDROID_HOME/platform-tools/adb shell input keyevent 82
-          $ANDROID_HOME/platform-tools/adb shell settings put global window_animation_scale 0
+          I="system-images;android-${{ matrix.api }};google_apis;x86_64"
+          yes | $B/sdkmanager --install "platform-tools" "emulator" "$I" > /dev/null
+          echo no | $B/avdmanager create avd -n phone -k "$I" -d pixel_6 --force
+          printf 'hw.keyboard=no\nhw.ramSize=4096\nhw.cpu.ncore=4\ndisk.dataPartition.size=4G\n' >> $ANDROID_AVD_HOME/phone.avd/config.ini
+          nohup $ANDROID_HOME/emulator/emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -cores 4 -gpu swiftshader_indirect > /tmp/emu.log 2>&1 &
+          A=$ANDROID_HOME/platform-tools/adb; $A wait-for-device
+          for i in $(seq 120); do [ "$($A shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 3; done
+          sleep 25; $A shell input keyevent 82; $A shell settings put global window_animation_scale 0
       - name: Check
-        run: timeout 1200 node test/emu.mjs out/debug.apk out/history-chess-$APP_VERSION.apk out/phone
+        run: timeout 1200 node test/emu.mjs out/debug.apk out/history-chess-*.apk out/phone
+      - run: tail -100 /tmp/emu.log > out/phone/emulator.txt
+        if: always()
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: phone-check
-          path: |
-            app/out/phone
-            /tmp/emu.log
-      # Последняя сборка и снимки лежат в ветке builds одним коммитом: оттуда файл можно открыть прямо с телефона
-      - name: Keep the result in the builds branch
-        if: always()
-        run: |
-          [ -d out ] || exit 0
-          rm -rf /tmp/b && mkdir /tmp/b && cd /tmp/b && git init -q -b builds
-          cp $GITHUB_WORKSPACE/app/out/history-chess-*.apk history-chess.apk || true
-          cp -r $GITHUB_WORKSPACE/app/out/phone phone || true
-          tail -200 /tmp/emu.log > phone/emulator.txt || true
-          printf '# History Chess для Android\n\nПробная сборка %s. Файл: history-chess.apk\n' "$APP_VERSION" > README.md
-          git add -A && git -c user.name='History Chess' -c user.email='noreply@users.noreply.github.com' commit -qm "Сборка $APP_VERSION"
+          name: phone-${{ matrix.api }}
+          path: app/out/phone
+
+  # Последняя сборка и снимки лежат в ветке builds одним коммитом: оттуда файл можно открыть прямо с телефона
+  keep:
+    needs: [build, phone]
+    if: always() && needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: in}
+      - run: |
+          mkdir b && cd b && git init -q -b builds
+          cp ../in/history-chess-android/history-chess-*.apk history-chess.apk
+          for d in ../in/phone-*; do [ -d "$d" ] && cp -r "$d" .; done
+          printf '# History Chess для Android\n\nПробная сборка 0.1.%s. Файл: history-chess.apk\n' "$GITHUB_RUN_NUMBER" > README.md
+          git add -A && git -c user.name='History Chess' -c user.email='noreply@users.noreply.github.com' commit -qm "Сборка 0.1.$GITHUB_RUN_NUMBER"
           git push -q --force "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" builds
