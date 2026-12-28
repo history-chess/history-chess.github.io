@@ -1,0 +1,232 @@
+/* просмотр ходов: кнопки под доской */
+.stp {
+  display: grid;
+  grid-template-columns: 46px 52px minmax(0, 1fr) 52px 46px;
+  align-items: stretch;
+  margin-top: 0.35rem;
+  border-block: 1px solid var(--line);
+}
+.stp button {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+.stp svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.stp button:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+.stp-n {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font: 600 1.16rem/1.1 var(--display);
+  color: var(--muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.back .stp-n {
+  color: var(--ink);
+  font-weight: 700;
+}
+.stp.new [data-go='last'] {
+  color: #241a0b;
+  background: var(--sheen);
+}
+@media (hover: hover) {
+  .stp button:not(:disabled):hover {
+    background: var(--bg-2);
+  }
+}
+/* пока листают, вместо подсказок партии стоит пояснение к ходу */
+.play.back:not(.ol) :is(.msg, .tools, .sp) {
+  display: none;
+}
+.stp-w {
+  min-height: 5.6rem;
+  margin-bottom: 0.9rem;
+}
+.stp-w[hidden] {
+  display: none;
+}
+.stp-w p {
+  margin: 0 0 0.45rem;
+}
+.stp-h b {
+  font: 700 1.36rem/1.15 var(--display);
+}
+.stp-h i {
+  margin-left: 0.6rem;
+  font-style: normal;
+  color: var(--muted);
+}
+.stp-h :is(.blun, .mist) {
+  color: var(--bad);
+  font-weight: 600;
+}
+.stp-h :is(.inac, .best) {
+  color: var(--gold-lo);
+  font-weight: 600;
+}
+
+/* запись партии: каждый ход можно нажать */
+.moves button {
+  min-height: 34px;
+  margin: 0;
+  padding: 0 0.4rem;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.moves li {
+  align-items: center;
+}
+.moves li > span {
+  padding: 0 0.4rem;
+}
+.moves [aria-current] {
+  background: var(--sheen);
+  color: #241a0b;
+}
+@media (hover: hover) {
+  .moves button:not([aria-current]):hover {
+    background: var(--bg-2);
+  }
+}
+
+/* разбор партии */
+.sd-g {
+  position: relative;
+  height: 104px;
+  margin: 0.7rem 0 0.9rem;
+  background: #2b241c;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.sd-g svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sd-g path {
+  fill: #efe4cc;
+}
+.sd-g line {
+  stroke: #b08d4c;
+  stroke-width: 1px;
+  stroke-dasharray: 3 4;
+  vector-effect: non-scaling-stroke;
+}
+.sd-g > i {
+  position: absolute;
+  inset: 0 auto 0 100%;
+  width: 2px;
+  margin-left: -1px;
+  background: #b98a2e;
+  pointer-events: none;
+}
+.sd-g > b {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border: 2px solid #efe4cc;
+  border-radius: 50%;
+  background: #a23b2a;
+  box-shadow: 0 0 0 1px #2b241c;
+  pointer-events: none;
+}
+.sd-g > b.mist {
+  background: #c8842b;
+}
+.sd-b progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  accent-color: var(--gold);
+}
+.sd-b h3 {
+  margin: 1.1rem 0 0.3rem;
+}
+.sd-t {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: center;
+}
+.sd-t thead th {
+  padding-bottom: 0.3rem;
+  font: 700 1.16rem/1.15 var(--display);
+  overflow-wrap: anywhere;
+}
+.sd-t tbody th {
+  width: 44%;
+  color: var(--muted);
+  font-weight: 400;
+}
+.sd-t :is(td, tbody th) {
+  padding: 0.28rem 0.2rem;
+  border-top: 1px solid var(--line);
+}
+.sd-t td b {
+  font: 700 1.9rem/1.1 var(--display);
+}
+
+@media (max-width: 899px) {
+  .play-side > .stp-w {
+    order: -3;
+  }
+}
+@media (max-width: 599px) {
+  .play-main > .stp {
+    margin-top: 0;
+    border-top: 0;
+  }
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  .play-main > .stp {
+    margin-inline: auto;
+    max-width: max(420px, calc(100dvh - 230px));
+  }
+}
+/* телефон набок: кнопки стоят справа, над пояснением */
+.play-side > .stp {
+  order: -4;
+  margin: 0 0 0.6rem;
+}
+
+.sd-t thead td {
+  border: 0;
+}
+.play.back .evb {
+  visibility: hidden;
+}
+
+.play .bd {
+  scroll-margin-top: 10px;
+}
+.stp-w {
+  scroll-margin: 80px 0 20px;
+}
+.play-main > .sd-g {
+  height: 72px;
+  margin: 0.45rem 0 0;
+}

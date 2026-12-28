@@ -155,6 +155,7 @@ try {
   say('device: Android ' + sh('getprop ro.build.version.release') + ', ' + sh('wm size') + ', ' + sh('wm density'));
   adb('install', '-r', APK);
   sh('settings put system accelerometer_rotation 0');
+  sh('settings put global hide_error_dialogs 1'); // окна «не отвечает» самого виртуального телефона перехватывают касания
   // вчетверо меньше точек, та же разметка: рисует процессор, и так виртуальный телефон не захлёбывается
   sh('wm size 540x1200');
   sh('wm density 210');
@@ -258,11 +259,13 @@ try {
   // 9. лежачее положение и тёмная тема
   await go('trainer');
   sh('settings put system user_rotation 1');
+  soft('cmd window user-rotation lock 1');
   const flat = await till("innerWidth>innerHeight");
   await wait(1200);
   shot('12-landscape');
   ok(flat && await ev("!document.documentElement.classList.contains('low')&&!!document.querySelector('.head-in .nav')"), 'landscape: menu in the header', await ev('[innerWidth,innerHeight,document.documentElement.scrollWidth]'));
   sh('settings put system user_rotation 0');
+  soft('cmd window user-rotation lock 0');
   ok(await till("innerWidth<innerHeight&&!!document.querySelector('.tabbar .nav')"), 'portrait: bar is back');
   sh('cmd uimode night yes');
   ok(await till("matchMedia('(prefers-color-scheme:dark)').matches"), 'dark theme follows the phone');
@@ -298,6 +301,18 @@ try {
   await go('tasks');
   ok(await till("document.querySelectorAll('#view .board .pcs>*').length>2"), 'puzzles offline');
   shot('15-offline-puzzle');
+  // листаем ходы и разбираем партию движком, тоже без сети
+  await go('trainer');
+  await wait(1200);
+  await press('.stp [data-go=prev]');
+  ok(await till("Step.now.i===Step.now.L.length-1&&!document.querySelector('.stp-w').hidden"), 'moves can be stepped through', await ev("document.querySelector('.stp-w').textContent.slice(0,90)"));
+  shot('15-step');
+  await ev("localStorage['caissa-ga']=JSON.stringify([{v:'c',c:'0',m:'e2e4 e7e5 g1f3 b8c6 f1c4 c6d4 f3e5 d8g5 e5f7 g5g2 h1f1 g2e4 c4e2 d4f3',me:'w',w:{n:'Anna',a:'owl'},b:{n:'Bob',a:'tiger'},r:'b',t:Date.now()}])");
+  await go('online');
+  await ev('Online.past(Online.games()[0])');
+  ok(await till('Study.d&&Study.d.ok', 90000), 'free analysis works offline', await ev("(document.querySelector('.sd-t')||{innerText:''}).innerText.replace(/\\s+/g,' ')"));
+  await wait(600);
+  shot('15-study');
   await go('d-caesar');
   await wait(1500);
   shot('16-offline-duel');

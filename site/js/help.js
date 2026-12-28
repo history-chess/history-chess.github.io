@@ -39,6 +39,7 @@ const Owl = {
     quote: ['phil', 'duels'],
     phil: ['phil', 'c-phil'],
     two: ['online', 'trainer', 'duels'],
+    an: ['trainer', 'online'],
     skin: ['trainer'],
     music: ['music']
   },
@@ -413,6 +414,7 @@ const Owl = {
       skins: T.skins,
       talk: T.ph.talk,
       auto: T.mu.auto,
+      an: T.sd.go,
       bug: '<a href="https://github.com/history-chess/history-chess.github.io/issues" target="_blank" rel="noopener">github.com/history-chess</a>'
     };
     return s.replace(/\{(\w+)\}/g, (z, k) => m[k] || z);

@@ -129,6 +129,7 @@ const Online = {
     clearTimeout(this.lt);
     this.title();
     if (G) G.dead = true;
+    Study.stop();
     ['t', 'on'].forEach(Engine.cancel);
   },
   // адрес партии: без языка, чтобы у друга страница открылась на его языке
@@ -224,7 +225,7 @@ const Online = {
         o.sd,
         T.t.col
       )}<p class="row"><button class="btn btn-gold">${t.mk}</button></p></form></div>
-      <p class="note">${t.note}</p></article>`;
+      ${this.shelf()}<p class="note">${t.note}</p></article>`;
     fillAds();
     this.cardOn();
     const f = $('#ol-f'),
@@ -264,6 +265,7 @@ const Online = {
       this.enter(r.id);
     };
     $$('[data-g]', this.root).forEach(b => (b.onclick = () => this.enter(b.dataset.g)));
+    $$('[data-old]', this.root).forEach(b => (b.onclick = () => this.past(this.games()[b.dataset.old])));
     if (window.SNAP) return;
     const now = async () => {
       const e = $('#ol-w');
@@ -449,14 +451,14 @@ const Online = {
     this.g = {n: m.g, me, v: m.v, C, E, m: null, mine: m.i >= 0};
     this.root.innerHTML = playView(
       strip(me === 'w' ? 'b' : 'w'),
-      `<div class="msg" id="t-msg" aria-live="polite"></div><div class="tools" id="ol-a"></div>
+      `${stepNote}<div class="msg" id="t-msg" aria-live="polite"></div><div class="tools" id="ol-a"></div>
        ${m.i >= 0 ? `<details class="rules ol-say"><summary><h2>${t.say}</h2></summary><div class="filters">${t.ph.map((x, i) => `<button type="button" class="chip" data-p="${i}">${x}</button>`).join('')}</div></details>` : ''}
        <ol class="moves" id="t-moves" aria-label="${T.t.rec}"></ol><div id="t-rev"></div>
        ${C ? '' : Rules.box(m.v)}
        <div class="ol-o">${m.i >= 0 ? `<label class="sw"><input type="checkbox" id="ol-mu"><span>${t.mute}</span></label>` : ''}<label class="sw"><input type="checkbox" id="ol-sn"><span>${t.snd}</span></label></div>
        <p class="crumb"><a href="#online" id="ol-back">${t.all}</a></p>`,
       'exercises',
-      strip(me)
+      strip(me) + stepBar()
     );
     $('.play', this.root).classList.add('ol');
     if (xq) Era.signs(this.root);
@@ -471,6 +473,20 @@ const Online = {
             .map(x => this.g.p.mv(x))
             .filter(x => x.from === s);
     b.onMove = (f, to, pr) => this.move(f, to, pr);
+    // пока партия идёт, можно листать ходы, но без пояснений: подсказок в ней нет ни у кого
+    this.step = new Step({
+      root: this.root,
+      b,
+      start: C ? START : VARS[m.v].fen,
+      items: () => this.g.F,
+      off: () => !!this.g.wait,
+      why: i => (this.g.over ? `<p>${Study.why0(this.step, m.v, this.g.m.split(' '), i)}</p>` : ''),
+      took: f => this.took(f),
+      back: () => {
+        this.draw(false);
+        this.free();
+      }
+    });
     if (!C) {
       const mv = m.v === 'shatranj' ? {...E.mv, p: T.era.india.mv.p} : E.mv,
         base = b.pick.bind(b);
@@ -542,6 +558,19 @@ const Online = {
       });
     }
     g.m = U.join(' ');
+    g.F = Study.moves(g.v, U);
+  },
+  took(f) {
+    const g = this.g;
+    g.C ? Took.draw(this.b, START, f) : Took.draw(this.b, VARS[g.v].fen, f, Era.val(g.v), g.E.nm);
+  },
+  // ходить можно только в настоящей позиции и в свою очередь
+  free() {
+    const g = this.g,
+      me = this.s.me;
+    this.b.movable = this.live() && this.turn() === me && !g.wait && this.step.i == null ? me : '';
+    this.b.paint();
+    this.step.mark();
   },
   turn() {
     const g = this.g;
@@ -571,10 +600,10 @@ const Online = {
         if (document.hidden) this.title(true);
       }
     }
-    if (news || fresh) this.draw(!fresh);
+    // кто листает ходы, того новый ход не сбивает: кнопка «к последнему» загорается
+    if (news || fresh) this.step.i == null || s.st !== 'play' ? this.draw(!fresh) : this.step.draw(true);
     if (s.st === 'over') g.over ? this.end() : this.over(fresh);
-    this.b.movable = this.live() && this.turn() === s.me && !g.wait ? s.me : '';
-    this.b.paint();
+    this.free();
     this.strips();
     this.status();
     this.tools();
@@ -584,14 +613,8 @@ const Online = {
       b = this.b,
       l = g.L[g.L.length - 1];
     b.set(g.C ? g.ch.fen() : g.p.fen(), {last: l && [l.from, l.to], check: g.C ? g.ch.inCheck() : g.p.check(), anim});
-    g.C ? Took.draw(b, START, g.ch.fen()) : Took.draw(b, VARS[g.v].fen, g.p.fen(), Era.val(g.v), g.E.nm);
-    let h = '';
-    const tx = m => (m ? `<span>${g.C ? nt(m.san) : m.from + '–' + m.to}</span>` : '<span></span>');
-    for (let i = 0; i < g.L.length; i += 2) h += `<li><i>${i / 2 + 1}.</i>${tx(g.L[i])}${tx(g.L[i + 1])}</li>`;
-    const e = $('#t-moves');
-    e.innerHTML = h;
-    e.hidden = !h;
-    e.scrollTop = 1e6;
+    this.took(g.C ? g.ch.fen() : g.p.fen());
+    this.step.draw();
   },
   move(f, to, pr) {
     const g = this.g,
@@ -790,12 +813,14 @@ const Online = {
       c: won ? 'ok' : r.w && g.mine ? 'bad' : ''
     };
     this.title();
+    this.step.live();
     this.b.mark();
     // учитываем один раз, даже если страницу обновили
     if (g.mine && r.k !== 'void') {
       const L = this.read()[s.id] || {};
       if ((L.f || 0) < s.g) {
         this.note(s.id, {f: s.g});
+        if (g.L.length > 1) this.keep(s);
         const o = (S.on = S.on || {n: 0, w: 0, d: 0});
         o.n++;
         if (!g.C) o.o = (o.o || 0) + 1;
@@ -813,7 +838,7 @@ const Online = {
       g = this.g,
       t = T.on,
       o = this.foe(),
-      long = g.C && g.L.length > 7;
+      long = g.L.length > 5;
     if (extra != null) g.ex = extra;
     let q = '',
       b = '';
@@ -826,8 +851,8 @@ const Online = {
           ? `<button type="button" class="btn btn-gold" id="ol-re" ${mine ? 'disabled' : ''}>${his ? t.yes : s.r.k === 'void' ? T.t.go : t.re}</button>`
           : '') +
         (s.q ? btn('ol-nx', t.nx, o.on ? 'btn-line' : 'btn-gold') : '') +
-        (long && !g.rv ? btn('ol-rv', t.rv, 'btn-line') : '');
-    } else if (long && !g.rv) b = btn('ol-rv', t.rv, 'btn-line');
+        (long && !g.rv ? btn('ol-rv', T.sd.go, o.on || s.q ? 'btn-line' : 'btn-gold') : '');
+    } else if (long && !g.rv) b = btn('ol-rv', T.sd.go, 'btn-gold');
     const h = `<p><b>${g.over.hd}</b> ${g.over.k}</p>${g.ex || (q ? `<p>${q}</p>` : '')}`,
       e = $('#ol-a');
     if (g.eh !== h) say($('#t-msg'), h, g.over.c);
@@ -844,63 +869,112 @@ const Online = {
     on('ol-nx', () => this.find(s.c));
     on('ol-rv', () => this.review());
   },
-  // разбор движком: те же ошибки и работа над ними, что в тренажёре
-  async review() {
+  // бесплатный разбор: считает устройство посетителя (js/study.js)
+  review() {
     const g = this.g,
-      me = g.me,
-      U = g.m.split(' '),
-      c = new Chess(),
-      F = [START],
-      R = [];
+      s = this.s,
+      n = c => esc(this.who(s[c], g.mine && S.set.mute && c !== s.me));
     g.rv = true;
-    U.forEach(u => {
-      c.move(uci(u));
-      F.push(c.fen());
-    });
-    const dead = () => this.g !== g || this.away;
-    try {
-      for (let i = 0; i <= U.length; i++) {
-        if (dead()) return;
-        if (i % 2 === 0)
-          this.end(`<p>${T.on.rvw(Math.min(i / 2 + 1, Math.ceil(U.length / 2)), Math.ceil(U.length / 2))}</p>`);
-        R.push(
-          i === U.length && c.isGameOver()
-            ? null
-            : await Engine.search(START + (i ? ' moves ' + U.slice(0, i).join(' ') : ''), {
-                go: 'movetime 160',
-                tag: 'on'
-              })
-        );
-      }
-    } catch (e) {
-      if (!dead()) this.end(e.message === 'cancel' ? '' : `<p>${T.t.noeng}</p>`);
-      return;
-    }
-    if (dead()) return;
-    const L = [];
-    U.forEach((u, i) => {
-      if ((i % 2 ? 'b' : 'w') !== me || !R[i] || !R[i].lines[0]) return;
-      const w0 = Engine.win(Engine.score(R[i].lines[0])),
-        z = R[i + 1],
-        w1 = z && z.lines[0] ? 100 - Engine.win(Engine.score(z.lines[0])) : c.isCheckmate() ? 100 : 50,
-        loss = R[i].best === u ? 0 : Math.max(0, w0 - w1);
-      L.push({
-        ply: i,
-        fen: F[i],
-        u,
-        best: R[i].best,
-        loss: Math.round(loss * 10) / 10,
-        k: loss >= 25 ? 'blun' : loss >= 14 ? 'mist' : loss >= 8 ? 'inac' : ''
-      });
-    });
     this.end('');
-    const H = $$('#t-moves li>span');
-    L.forEach(l => l.k && H[l.ply] && H[l.ply].classList.add(l.k));
-    G = {ch: c, fen0: START, me, lvl: 0, log: L, help: 0, over: true};
-    Trainer.b = this.b;
-    this.b.movable = '';
-    Trainer.review();
+    Study.run({
+      step: this.step,
+      v: g.v,
+      U: g.m.split(' '),
+      end: this.last(g, s.r.w),
+      box: $('#t-rev'),
+      names: [n('w'), n('b')],
+      me: s.me || ''
+    });
     $('#t-rev').scrollIntoView({block: 'nearest', behavior: Flow.calm() ? 'auto' : 'smooth'});
+  },
+  // итог, если он стоит на самой доске; сдача и время позицию не решают
+  last: (g, w) => ((g.C ? g.ch.isGameOver() : verdict(g.p)) ? w || '' : null),
+
+  // ---- сыгранные партии: хранятся в браузере, разобрать можно в любой день ----
+  LG: 'caissa-ga',
+  games() {
+    try {
+      return JSON.parse(localStorage.getItem(this.LG)) || [];
+    } catch {
+      return [];
+    }
+  },
+  keep(s) {
+    const p = c => ({n: s[c].n || '', a: s[c].a || ''}),
+      L = [{v: s.v, c: s.c, m: s.m, me: s.me, w: p('w'), b: p('b'), r: s.r.w || '', t: Date.now()}, ...this.games()];
+    try {
+      localStorage.setItem(this.LG, JSON.stringify(L.slice(0, 40)));
+    } catch {}
+  },
+  shelf() {
+    const L = this.games(),
+      D = new Intl.DateTimeFormat(T.loc, {day: 'numeric', month: 'long'});
+    if (!L.length) return '';
+    return `<h2>${T.sd.old}</h2><ul class="ol-l">${L.slice(0, 12)
+      .map((g, i) => {
+        const o = g[g.me === 'w' ? 'b' : 'w'];
+        return `<li><button type="button" data-old="${i}">${Prof.face(o.a)}<b>${esc(this.who(o))}, ${T.sd.res[g.r ? (g.r === g.me ? 0 : 1) : 2]}</b><span>${D.format(g.t)}. ${this.kind(g.v, g.c)}</span></button></li>`;
+      })
+      .join('')}</ul>`;
+  },
+  // сыгранная партия на доске, разбор начинается сам
+  past(g) {
+    const t = T.on,
+      xq = g.v === 'china',
+      C = g.v === 'c',
+      E = T.era[g.v] || T.era.europe,
+      U = g.m.split(' '),
+      top = g.me === 'w' ? 'b' : 'w',
+      n = c => esc(this.who(g[c])),
+      strip = c =>
+        `<div class="ol-p on"><span class="ol-f">${Prof.face(g[c].a)}</span><b class="ol-n">${n(c)}</b></div>`;
+    if (this.c) this.c.stop();
+    this.c = this.s = this.g = null;
+    clearInterval(this.nw);
+    this.root.innerHTML = playView(
+      strip(top),
+      `${stepNote}<div class="msg" id="t-msg" aria-live="polite"></div><ol class="moves" id="t-moves" aria-label="${T.t.rec}"></ol><div id="t-rev"></div><p class="crumb"><a href="#online" id="ol-back">${t.all}</a></p>`,
+      'exercises',
+      strip(g.me) + stepBar()
+    );
+    $('.play', this.root).classList.add('ol', 'past');
+    if (xq) Era.signs(this.root);
+    else if (!C) Era.dress(this.root, g.v === 'india' ? ERAS[0] : ERAS[2]);
+    const b = (this.b = new Board($('.bd', this.root), xq ? {nc: 9, nr: 10} : {})),
+      L = Study.moves(g.v, U),
+      took = f => (C ? Took.draw(b, START, f) : Took.draw(b, VARS[g.v].fen, f, Era.val(g.v), E.nm)),
+      z = L[L.length - 1],
+      s = (this.step = new Step({root: this.root, b, start: C ? START : VARS[g.v].fen, items: () => L, took}));
+    b.flip(g.me === 'w');
+    b.set(z.a, {last: z.m, check: z.k, anim: false});
+    took(z.a);
+    s.draw();
+    const say_ = `<p><b>${g.r ? (g.r === g.me ? T.old.won : T.old.lost) : T.old.draw}</b> ${this.kind(g.v, g.c)}</p>`;
+    say($('#t-msg'), say_);
+    $('#ol-back').addEventListener(
+      'click',
+      e => {
+        e.preventDefault();
+        e.stopPropagation();
+        this.lobby();
+        scrollTo(0, 0);
+      },
+      true
+    );
+    const c = C ? new Chess(z.a) : new VPos(g.v, z.a);
+    if (U.length < 6) $('#t-rev').innerHTML = `<p>${T.sd.few}</p>`;
+    else
+      Study.run({
+        step: s,
+        v: g.v,
+        U,
+        end: this.last({C, ch: c, p: c}, g.r),
+        box: $('#t-rev'),
+        names: [n('w'), n('b')],
+        me: g.me
+      });
+    fillAds();
+    scrollTo(0, 0);
   },
   // ---- помощник и соседние страницы ----
   // партия идёт в соседнем разделе: напомнить и вернуть

@@ -149,9 +149,22 @@ const AW = {
   hi: [['हाथ मिलाइए', 'असली इंसान से एक बाज़ी खेलिए'], ['क्लब का शेर', 'असली प्रतिद्वंद्वियों को पाँच बार हराइए'], ['पुराना अंदाज़', 'असली इंसान से पुराने नियमों पर खेलिए']],
   zh: [['握手', '和真人下一盘棋'], ['棋社高手', '战胜真人对手五次'], ['老派棋手', '按古代规则和真人下一盘棋']]
 };
+// просмотр ходов и разбор партии
+const SD = require('./sd.js');
+for (const l in SD) if (shape(SD[l]) !== shape(SD.ru)) throw Error(l + ': строки разбора не совпадают с русскими');
 const inner = exports.block;
-exports.block = (l, js) => inner(l, js) + `Object.assign(T.pf.a,${js({on1: AW[l][0], on5: AW[l][1], onh: AW[l][2]})});`;
+exports.block = (l, js) => inner(l, js) + `Object.assign(T.pf.a,${js({on1: AW[l][0], on5: AW[l][1], onh: AW[l][2]})});T.sd=${js(SD[l])};`;
+// «Как разобрать партию» и «как посмотреть прошлые ходы»
+const AN = {
+  ru: ['разбор парт|разобрать|разбери|анализ|проанализ|листать|прошл ход|посмотреть ходы|просмотр ход|предыдущ ход', 'Под доской есть стрелки: ими можно листать ходы, и к каждому найдётся пояснение. После партии нажмите «{an}», и я покажу график, точность и ошибки обеих сторон. Сыгранные онлайн-партии ждут в «Дуэлях», на вкладке «Онлайн».'],
+  en: ['analys|analyz|review|previous move|past move|look back|step through|go through', 'There are arrows under the board: step through the moves and read what each one is for. After a game press “{an}” and I’ll show a graph, the accuracy and the mistakes of both sides. Your online games are kept in “Duels”, on the “Online” tab.'],
+  de: ['analys|auswert|frühere züge|letzte züge|vorige züge|blättern|durchgehen', 'Unter dem Brett sind Pfeile: Damit blättern Sie durch die Züge, und jeder wird erklärt. Nach der Partie drücken Sie „{an}“, dann zeige ich den Verlauf, die Genauigkeit und die Fehler beider Seiten. Ihre Online-Partien liegen unter „Duelle“ im Reiter „Online“.'],
+  it: ['analis|analizz|rivedere|mosse precedent|mossa precedente|mosse passate|sfogli', 'Sotto la scacchiera ci sono le frecce: sfoglia le mosse e leggi a che cosa serve ognuna. Dopo la partita premi «{an}» e ti mostro il grafico, la precisione e gli errori di entrambi. Le partite online restano in «Duelli», scheda «Online».'],
+  hi: ['विश्लेषण|पिछली चाल|पुरानी चाल|चालें देख', 'बोर्ड के नीचे तीर हैं: उनसे चालें देखिए, हर चाल समझाई गई है। बाज़ी के बाद «{an}» दबाइए, मैं ग्राफ़, सटीकता और दोनों पक्षों की ग़लतियाँ दिखाऊँगी। ऑनलाइन बाज़ियाँ «मुक़ाबले» के «ऑनलाइन» टैब में रहती हैं।'],
+  zh: ['分析|复盘|上一步|之前的着法|回看', '棋盘下面有箭头，可以一步步看着法，每一步都有讲解。下完以后点“{an}”，我会给出走势图、准确度和双方的错误。下过的在线棋局保存在“对决”的“在线”里。']
+};
 exports.help = (l, H) => {
   H.q.two[1] = TWO[l];
+  H.q.an = AN[l];
   return H;
 };

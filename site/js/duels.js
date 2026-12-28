@@ -618,14 +618,16 @@ const Duel = {
     root.innerHTML = playView(
       `<div class="bar-top"><h1>${p.n}</h1><p id="x-cnt"></p></div>`,
       `<div class="sp">${face(d)}<div><div id="d-say" aria-live="polite"></div><button type="button" class="tk-b" id="x-talk"><svg viewBox="0 0 20 18" aria-hidden="true"><path d="M3 2h14v10H9l-4 4v-4H3z"/></svg>${T.ph.talk}</button></div></div>
-       <div class="msg" id="x-msg" aria-live="polite"></div><div class="tools">${btn('x-hint', T.hint, 'btn-line')}${btn('x-back', T.back, 'btn-line')}${btn('x-res', T.t.resign, 'btn-line')}</div>
+       ${stepNote}<div class="msg" id="x-msg" aria-live="polite"></div><div class="tools">${btn('x-hint', T.hint, 'btn-line')}${btn('x-back', T.back, 'btn-line')}${btn('x-res', T.t.resign, 'btn-line')}</div>
+       <ol class="moves" id="x-moves" aria-label="${T.t.rec}" hidden></ol><div id="t-rev"></div>
        <details class="rules who-is" open><summary><h2>${T.du.who}</h2></summary><p class="who-r">${p.y}${S.lang === 'zh' ? '，' : ', '}${p.r}${dot()}</p><p>${p.b}</p><dl><dt>${T.du.str}</dt><dd>${Q ? `${d.lv}. ${T.ma.rec(d.rec[0].toLocaleString(T.loc), ...d.rec.slice(1))}` : p.l}</dd><dt>${T.du.man}</dt><dd>${p.s}</dd>${Q ? `<dt>${T.ma.first}</dt><dd class="fm">${d.f.map(([m, x]) => `<span>${nt(m)}</span><i style="--w:${x}%"></i><span>${x} %</span>`).join('')}</dd><dt>${T.ma.game}</dt><dd><a href="#mg-${d.id}">${T.gm['mg-' + d.id][0]}</a>, ${T.gm['mg-' + d.id][1]}</dd>` : ''}</dl></details>
        <details class="rules who-q" id="d-q" hidden><summary><h2>${d.id === 'teresa' || d.id === 'menchik' ? T.ph.qtf : T.ph.qt}</h2></summary><div></div></details>
        ${Rules.box(d.r)}
        <form class="setup" id="d-set"><h2>${T.t.nu}</h2><fieldset class="seg"><legend>${T.du.mode}</legend>${T.du.md.map((x, i) => `<label><input type="radio" name="md" value="${i}"><span>${i || duReal(d) ? x : T.du.md0}<small>${duStr(d, i)}</small></span></label>`).join('')}</fieldset>
        <fieldset class="seg"><legend>${T.t.col}</legend>${['w', 'b'].map((c, i) => `<label><input type="radio" name="me" value="${c}"><span>${(xq ? U.red : U.white)[i]}</span></label>`).join('')}</fieldset><button class="btn btn-gold">${T.t.go}</button></form>
        <p class="crumb"><a href="#${HM}">${T.du.map}</a></p>`,
-      'exercises'
+      'exercises',
+      stepBar()
     );
     if (xq) this.signs(root);
     else if (!C) this.dress(root, d.r === 'india' ? ERAS[0] : ERAS[2]);
@@ -713,6 +715,17 @@ const Duel = {
           bot: () => this.ask(d.r, g, lv(), g.md ? '' : d.st).then(m => m && m.from + m.to),
           best: () => this.ask(d.r, g, 2).then(m => m && [m.from, m.to])
         };
+    // просмотр ходов (js/step.js): объяснения те же, что и под доской
+    const taken = f => (C ? Took.draw(b, START, f) : Took.draw(b, VARS[d.r].fen, f, Era.val(d.r), E.nm)),
+      st = (this.step = new Step({
+        root,
+        b,
+        start: C ? START : VARS[d.r].fen,
+        items: () => Study.moves(d.r, g.mv),
+        why: i => `<p>${Study.why0(st, d.r, g.mv, i)}</p>`,
+        took: taken,
+        back: () => draw(false)
+      }));
     const lv = () => (C ? (g.md ? myLv() : d.lv) : g.md ? d.lv - 1 : d.lv),
       live = (G0, n) => !dead.v && g === G0 && !g.over && G.n() === n;
 
@@ -815,6 +828,8 @@ const Duel = {
 
     const start = (md, me, mv = [], help = 0, was = null) => {
       clearTimeout(this.sl);
+      st.reset();
+      $('#t-rev').innerHTML = '';
       g = {
         md,
         me,
@@ -854,7 +869,8 @@ const Duel = {
     };
     const draw = (a = true) => {
       G.show(a);
-      C ? Took.draw(b, START, g.ch.fen()) : Took.draw(b, VARS[d.r].fen, g.p.fen(), Era.val(d.r), E.nm);
+      taken(C ? g.ch.fen() : g.p.fen());
+      st.draw();
       b.movable = !g.over && G.turn() === g.me ? g.me : '';
       b.paint();
       $('#x-cnt').textContent = Q ? `${T.du.str}: ${duStr(d, g.md)}` : `${T.du.rl[d.r]}, ${duStr(d, g.md)}`;
@@ -898,6 +914,15 @@ const Duel = {
         won ? 'ok' : r.w ? 'bad' : ''
       );
       $('#x-again').onclick = () => start(g.md, g.me);
+      Study.offer({
+        step: st,
+        v: d.r,
+        U: g.mv,
+        end: G.over() ? r.w : null,
+        box: $('#t-rev'),
+        names: xq ? U.red : U.white,
+        me: g.me
+      });
       if (won) Flow.win(b, 3, {king: g.me === 'w' ? 'b' : 'w', t: Camp.boss('d-' + d.id) ? T.fl.camp : ''});
     };
     const wake = () => {

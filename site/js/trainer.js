@@ -6,7 +6,7 @@ const Trainer = {
   render(root) {
     root.innerHTML = playView(
       `${subTabs(0)}<div class="bar-top"><h1>${T.tabs[0]}</h1><p id="t-who"></p></div>`,
-      `<div class="msg" id="t-msg" aria-live="polite"></div>
+      `${stepNote}<div class="msg" id="t-msg" aria-live="polite"></div>
        <div class="tools q">${btn('t-hint', T.hint, 'btn-line')}${btn('t-back', T.back, 'btn-line')}${btn('t-flip', T.t.flip, 'btn-line')}${btn('t-res', T.t.resign, 'btn-line')}</div>
        <ol class="moves" id="t-moves" aria-label="${T.t.rec}"></ol>
        <div id="t-rev"></div>
@@ -27,9 +27,20 @@ const Trainer = {
          <button class="btn btn-gold" id="t-new">${T.t.go}</button>
        </form>`,
       'trainer',
-      `<div class="evb" id="t-evb" hidden><i></i><span></span></div>`
+      `<div class="evb" id="t-evb" hidden><i></i><span></span></div>${stepBar()}`
     );
     const b = (this.b = new Board($('.bd', root)));
+    this.step = new Step({
+      root,
+      b,
+      start: START,
+      items: () => G.ch.history({verbose: true}).map(Study.c),
+      off: () => !!G.ask,
+      cls: i => (G.log.find(l => l.ply === i) || {}).k,
+      why: i => this.told(i),
+      took: f => Took.draw(b, G.fen0, f),
+      back: () => this.draw(false)
+    });
     const lv = $('#t-lvl');
     lv.value = clamp(Math.round(S.tr / 50) * 50, 300, 2500);
     const out = () => ($('#t-out').textContent = `${lv.value} · ${rank(+lv.value)}`);
@@ -56,7 +67,7 @@ const Trainer = {
     $('#t-back').onclick = () => this.back();
     $('#t-flip').onclick = () => {
       b.flip(!b.white);
-      Took.draw(b, G.fen0, G.ch.fen());
+      Took.draw(b, G.fen0, this.step.i == null ? G.ch.fen() : (this.step.L[this.step.i - 1] || {a: G.fen0}).a);
     };
     $('#t-res').onclick = () => this.resign();
     const j = this.pending;
@@ -103,6 +114,8 @@ const Trainer = {
     const b = this.b,
       g = G;
     b.onTap = null;
+    this.step.reset();
+    this.step.start = g.fen0;
     b.flip(g.me === 'w');
     b.mark();
     b.legal = legal(() => g.ch);
@@ -120,7 +133,7 @@ const Trainer = {
     }
   },
   msg(h, c) {
-    say($('#t-msg'), h, c);
+    say($('#t-msg') || $('#x-msg'), h, c);
   },
   draw(anim = true) {
     const h = G.ch.history({verbose: true});
@@ -128,37 +141,30 @@ const Trainer = {
     Took.draw(this.b, G.fen0, G.ch.fen());
     this.b.movable = !G.over && G.ch.turn() === G.me ? G.me : '';
     this.b.paint();
-    this.list();
+    this.step.draw();
     this.tools();
   },
   tools() {
     const g = G,
       off = g.over || g.ch.turn() !== g.me;
     $('.tools').hidden = !!g.ask;
+    this.step.mark();
     $('#t-hint').disabled = off;
     $('#t-back').disabled = off || g.ch.history().length < 2;
     $('#t-res').disabled = g.over || !g.ch.history().length;
   },
   list() {
+    this.step.draw(true);
+  },
+  // пояснение к ходу, который листают
+  told(i) {
     const h = G.ch.history({verbose: true}),
-      first = +G.fen0.split(' ')[5],
-      bl = G.fen0.split(' ')[1] === 'b';
-    let out = '',
-      n = first;
-    const bad = {};
-    G.log.forEach(l => {
-      if (l.k) bad[l.ply] = l.k;
-    });
-    const cell = i => (h[i] ? `<span class="${bad[i] || ''}">${nt(h[i].san)}</span>` : '<span></span>');
-    let i = 0;
-    if (bl) {
-      out += `<li><i>${n++}.</i><span>…</span>${cell(i++)}</li>`;
-    }
-    for (; i < h.length; i += 2) out += `<li><i>${n++}.</i>${cell(i)}${cell(i + 1)}</li>`;
-    const el = $('#t-moves');
-    el.innerHTML = out;
-    el.hidden = !h.length;
-    el.scrollTop = 1e6;
+      m = h[i],
+      l = G.log.find(l => l.ply === i),
+      t = `<p>${whyC(m.before, uci(m.lan), h[i - 1])}</p>`;
+    return l && l.k
+      ? `${t}<p>${T.sd.bt(`<b>${sanOf(l.fen, l.best)}</b>`)} ${whyC(l.fen, uci(l.best), h[i - 1])}</p>`
+      : t;
   },
   bar(cp) {
     const el = $('#t-evb');
@@ -453,6 +459,21 @@ const Trainer = {
   review() {
     const g = G,
       L = g.log;
+    $('#t-rev').innerHTML = '';
+    if (g.fen0 === START) {
+      const c = g.ch;
+      Study.offer(
+        (g.an = {
+          step: this.step,
+          v: 'c',
+          U: c.history({verbose: true}).map(m => m.lan),
+          end: c.isGameOver() ? (c.isCheckmate() ? (c.turn() === 'w' ? 'b' : 'w') : '') : null,
+          box: $('#t-rev'),
+          names: T.old.white,
+          me: g.me
+        })
+      );
+    }
     if (!L.length) return;
     const acc = L.reduce((s, l) => s + clamp(103.1668 * Math.exp(-0.04354 * l.loss) - 3.1669, 0, 100), 0) / L.length,
       E = L.filter(l => l.k && l.k !== 'inac')
@@ -461,7 +482,7 @@ const Trainer = {
         .sort((a, b) => a.ply - b.ply);
     const no = l => l.fen.split(' ')[5] + (l.fen.split(' ')[1] === 'w' ? '. ' : '… ');
     $('#t-rev').innerHTML =
-      `<h2>${T.t.rev}</h2><p class="acc"><b>${Math.round(acc)}%</b> ${T.t.acc}</p>${E.length ? `<ul class="errs">${E.map((l, i) => `<li><button type="button" data-i="${i}"><span class="${l.k}">${no(l)}${sanOf(l.fen, l.u)}</span><span>${T.t.better(sanOf(l.fen, l.best))}</span></button></li>`).join('')}</ul>${btn('t-fix', T.t.fix, 'btn-gold')}` : `<p>${T.t.none}</p>`}`;
+      `${$('#t-rev').innerHTML}<h2>${T.t.rev}</h2><p class="acc"><b>${Math.round(acc)}%</b> ${T.t.acc}</p>${E.length ? `<ul class="errs">${E.map((l, i) => `<li><button type="button" data-i="${i}"><span class="${l.k}">${no(l)}${sanOf(l.fen, l.u)}</span><span>${T.t.better(sanOf(l.fen, l.best))}</span></button></li>`).join('')}</ul>${btn('t-fix', T.t.fix, 'btn-gold')}` : `<p>${T.t.none}</p>`}`;
     $$('.errs button').forEach(
       x =>
         (x.onclick = () => {
@@ -490,6 +511,12 @@ const Trainer = {
     );
     const f = $('#t-fix');
     if (f) f.onclick = () => this.fix(E, 0);
+    const a = $('[data-an]');
+    if (a)
+      a.onclick = () => {
+        Study.run(g.an);
+        $('#t-rev').scrollIntoView({block: 'nearest'});
+      };
   },
   // Работа над ошибками: найти сильный ход в позиции, где ошиблись
   fix(E, i) {

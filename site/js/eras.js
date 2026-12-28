@@ -430,11 +430,13 @@ const Era = {
       U = T.old;
     root.innerHTML = playView(
       `<div class="bar-top"><h1>${t.play}</h1><p id="x-cnt"></p></div>`,
-      `${this.crumb(e.play)}<div class="msg" id="x-msg" aria-live="polite"></div><div class="tools">${btn('x-hint', T.hint, 'btn-line')}${btn('x-back', T.back, 'btn-line')}${btn('x-res', T.t.resign, 'btn-line')}</div>
+      `${this.crumb(e.play)}${stepNote}<div class="msg" id="x-msg" aria-live="polite"></div><div class="tools">${btn('x-hint', T.hint, 'btn-line')}${btn('x-back', T.back, 'btn-line')}${btn('x-res', T.t.resign, 'btn-line')}</div>
+       <ol class="moves" id="x-moves" aria-label="${T.t.rec}" hidden></ol><div id="t-rev"></div>
        ${Rules.box(v)}
        <form class="setup" id="o-set"><h2>${T.t.nu}</h2><fieldset class="seg"><legend>${T.t.pow}</legend>${U.lv.map((x, i) => `<label><input type="radio" name="lv" value="${i}"><span>${x}</span></label>`).join('')}</fieldset>
        <fieldset class="seg"><legend>${T.t.col}</legend>${[1, -1].map((c, i) => `<label><input type="radio" name="me" value="${c}"><span>${(xq ? U.red : U.white)[i]}</span></label>`).join('')}</fieldset><button class="btn btn-gold">${T.t.go}</button></form>`,
-      'exercises'
+      'exercises',
+      stepBar()
     );
     if (xq) this.signs(root);
     else this.dress(root, e);
@@ -449,7 +451,19 @@ const Era = {
         form.lv.value = String(g.lv);
         form.me.value = String(g.me);
       };
+    const taken = f => Took.draw(b, VARS[v].fen, f, this.val(v), t.nm),
+      st = (this.step = new Step({
+        root,
+        b,
+        start: VARS[v].fen,
+        items: () => Study.moves(v, g.mv),
+        why: i => `<p>${Study.why0(st, v, g.mv, i)}</p>`,
+        took: taken,
+        back: () => draw(false)
+      }));
     const start = (lv, me, mv = []) => {
+      st.reset();
+      $('#t-rev').innerHTML = '';
       g = {p: new VPos(v), lv, me, h: [], mv: [], over: null, help: 0};
       b.flip(me === 1);
       for (const m of mv) {
@@ -482,7 +496,8 @@ const Era = {
     const draw = (anim = true) => {
       const l = g.h[g.h.length - 1];
       b.set(g.p.fen(), {last: l && l.m, check: g.p.check(), anim});
-      Took.draw(b, VARS[v].fen, g.p.fen(), this.val(v), t.nm);
+      taken(g.p.fen());
+      st.draw();
       b.movable = !g.over && g.p.t === g.me ? (g.me === 1 ? 'w' : 'b') : '';
       b.paint();
       $('#x-cnt').textContent = U.lv[g.lv];
@@ -496,6 +511,8 @@ const Era = {
           T.he
         ),
       fact = () => (g.h.length > 2 && g.h.length % 6 < 2 ? factP(T.fx[v][(fx + Math.floor(g.h.length / 6)) % 8]) : '');
+    const offer = end =>
+      Study.offer({step: st, v, U: g.mv, end, box: $('#t-rev'), names: xq ? U.red : U.white, me: ''});
     const fin = () => {
       const r = verdict(g.p, g.h);
       if (!r) return false;
@@ -509,6 +526,7 @@ const Era = {
         won ? 'ok' : r.w ? 'bad' : ''
       );
       $('#x-again').onclick = () => start(g.lv, g.me);
+      offer(r.w ? (r.w > 0 ? 'w' : 'b') : '');
       if (won) Flow.win(b, 3, {king: g.me === 1 ? 'b' : 'w'});
       return true;
     };
@@ -584,6 +602,7 @@ const Era = {
       keep();
       this.msg(`<p><b>${T.t.eRes}</b></p><div class="row">${btn('x-again', T.again, 'btn-gold')}</div>`);
       $('#x-again').onclick = () => start(g.lv, g.me);
+      offer(null);
     };
     form.onsubmit = x => {
       x.preventDefault();

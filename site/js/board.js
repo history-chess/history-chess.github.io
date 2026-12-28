@@ -193,6 +193,9 @@ class Board {
     const s = this.at(e);
     if (!s || e.button) return;
     this.kb = false;
+    this.ms = true;
+    // листают ходы: касание доски возвращает к партии
+    if (this.view) return void this.view();
     if (this.onTap) {
       this.mt = Date.now();
       this.onTap(s);
@@ -335,7 +338,11 @@ class Board {
   }
   key(e) {
     const k = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1]}[e.key];
+    // доску выбрали мышью: влево и вправо листают ходы (js/step.js), курсор появляется по остальным клавишам
+    if (this.ms && this.step && !this.kb && k && k[0]) return;
+    if (this.view && !k) return;
     if (k) {
+      this.ms = false;
       e.preventDefault();
       const w = this.white ? 1 : -1,
         f = Math.max(0, Math.min(this.nc - 1, FL.indexOf(this.cur[0]) + k[0] * w)),
