@@ -483,9 +483,14 @@ ol {
 }
 .sk-bd .board {
   display: block;
-  background-size:
-    200% 200%,
-    50% 50%;
+  background-size: 50% 50%;
+}
+@supports (mask-composite: exclude) {
+  .sk-bd .board {
+    background-size:
+      200% 200%,
+      50% 50%;
+  }
 }
 .sk-row {
   display: grid;
@@ -724,13 +729,19 @@ input[type='range']::-moz-range-thumb {
   user-select: none;
   -webkit-user-select: none;
   touch-action: pan-y;
-  background:
-    var(--tex) 0 0/100% 100%,
-    conic-gradient(var(--sq-d) 25%, var(--sq-l) 0 50%, var(--sq-d) 0 75%, var(--sq-l) 0) 0 0/25% 25%;
-  background-blend-mode: hard-light, normal;
+  background: conic-gradient(var(--sq-d) 25%, var(--sq-l) 0 50%, var(--sq-d) 0 75%, var(--sq-l) 0) 0 0/25% 25%;
 }
-.board.mini {
-  background-image: var(--txs), conic-gradient(var(--sq-d) 25%, var(--sq-l) 0 50%, var(--sq-d) 0 75%, var(--sq-l) 0);
+/* фактура дерева и камня; условие отсекает браузеры старше 2023 года: на слабых телефонах наложение их подвешивало */
+@supports (mask-composite: exclude) {
+  .board {
+    background:
+      var(--tex) 0 0/100% 100%,
+      conic-gradient(var(--sq-d) 25%, var(--sq-l) 0 50%, var(--sq-d) 0 75%, var(--sq-l) 0) 0 0/25% 25%;
+    background-blend-mode: hard-light, normal;
+  }
+  .board.mini {
+    background-image: var(--txs), conic-gradient(var(--sq-d) 25%, var(--sq-l) 0 50%, var(--sq-d) 0 75%, var(--sq-l) 0);
+  }
 }
 .board > div,
 .arr {

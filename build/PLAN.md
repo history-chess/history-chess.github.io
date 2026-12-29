@@ -69,3 +69,9 @@ film.js + cine.js (мультики), leaf.js (рукопись, страниц�
 - `js/study.js`: `Study` разбирает партию на устройстве посетителя: график, точность сторон, ошибки, лучший ход. Современные шахматы считает Stockfish, старинные правила — `vscan` из `variants.js`.
 - Сыгранные онлайн-партии лежат в браузере, ключ `caissa-ga`, до 40 штук.
 - Тексты `new10/sd.js` (T.sd), ответ совы `an` в `new10/on.js`. Проверка `test/step_t.py [solo|online]`.
+
+## Фигуры, доски, сова, уведомления (29 декабря 2026)
+- Картинки фигур и фактуры досок делает `build/tex`: `raw.py` (svg → png), `celtic.py`, `toon.py`, `xq.py`, `board.py`, потом `put.py` кладёт всё в `site/img/pc`, `site/img/tx` и пишет `css/pieces.css`, `css/xiangqi.css`. Исходные рисунки лежат в `build/tex/svg`.
+- Фактура ложится на цвет клеток наложением hard-light под условием `@supports (mask-composite: exclude)`: движок Chrome 113 на Android 14 от неё зависал.
+- Сова: `js/wear.js` (наряды, глаза, счётчики `S.cn`, списки `S.cs`), тексты в `build/new10/ow.js`. Награды рисует `js/film.js`, картинки снимает `build/ach.py`.
+- Уведомления: решает `app/src/notify.js`, тексты в `app/src/note.js`, показывают `NotifyPlugin`, `ShowWorker`, `TurnsWorker`. За партиями без часов телефон следит сам раз в 15 минут, заходя зрителем; сервис для этого не меняли. Проверка: `app/test/emu-note.mjs`.
