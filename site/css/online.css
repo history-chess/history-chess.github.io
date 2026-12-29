@@ -1,6 +1,7 @@
 /* Партии с живым соперником: поиск, приглашение, доска с часами */
 @media (max-width: 640px) {
   .subs.three.four a {
+    flex: 1 1 auto;
     font-size: 0.95rem;
     padding-inline: 0.15rem;
   }

@@ -105,6 +105,14 @@ const calm = async () => {
 };
 // размер экрана сменили: рамку страницы ищем заново
 export const resized = () => (box = null);
+// повернуть экран: n — 0 стоя, 1 лёжа
+export const turn = async n => {
+  const at = () => ev('innerWidth>innerHeight').then(v => v === !!n);
+  sh(`settings put system user_rotation ${n}`);
+  if (await soon(at, 9000)) return true;
+  soft(`cmd window user-rotation lock ${n}`);
+  return soon(at, 9000);
+};
 export const start = async () => {
   sh(`am start -W -n ${ID}/${ACT}`);
   const t = Date.now(),

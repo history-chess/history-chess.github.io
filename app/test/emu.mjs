@@ -1,6 +1,6 @@
 // Проверка собранного приложения на виртуальном телефоне: запуск, движок, онлайн, музыка, «Назад», «Поделиться», работа без сети.
 // Запуск: node test/emu.mjs <debug.apk> <trial.apk> <папка для снимков>; нужен включённый эмулятор и adb
-import {OUT, ID, ACT, adb, sh, soft, wait, score, log, say, ok, shot, top, errs, ev, till, soon, start, stop, go, press, move, back} from './phone.mjs';
+import {OUT, ID, ACT, adb, sh, soft, wait, score, log, say, ok, shot, top, errs, ev, till, soon, start, stop, go, press, move, back, turn} from './phone.mjs';
 import fs from 'node:fs';
 
 const [APK, TRIAL] = process.argv.slice(2);
@@ -112,15 +112,11 @@ try {
 
   // 9. лежачее положение и тёмная тема
   await go('trainer');
-  sh('settings put system user_rotation 1');
-  soft('cmd window user-rotation lock 1');
-  const flat = await till("innerWidth>innerHeight");
+  const flat = await turn(1);
   await wait(1200);
   shot('12-landscape');
-  ok(flat && await ev("!document.documentElement.classList.contains('low')&&!!document.querySelector('.head-in .nav')"), 'landscape: menu in the header', await ev('[innerWidth,innerHeight,document.documentElement.scrollWidth]'));
-  sh('settings put system user_rotation 0');
-  soft('cmd window user-rotation lock 0');
-  ok(await till("innerWidth<innerHeight&&!!document.querySelector('.tabbar .nav')"), 'portrait: bar is back');
+  ok(flat && (await ev("document.documentElement.classList.contains('flat')&&!!document.querySelector('.tabbar .nav')")), 'landscape: menu on the side', await ev('[innerWidth,innerHeight,document.documentElement.scrollWidth]'));
+  ok((await turn(0)) && (await ev("document.documentElement.classList.contains('low')")), 'portrait: bar is back at the bottom');
   sh('cmd uimode night yes');
   ok(await till("matchMedia('(prefers-color-scheme:dark)').matches"), 'dark theme follows the phone');
   await go('campaigns');

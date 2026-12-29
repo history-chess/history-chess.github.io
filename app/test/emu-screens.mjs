@@ -1,6 +1,6 @@
 // То же приложение на экранах разных телефонов: виртуальному телефону меняют размер и плотность экрана.
 // Точки уменьшены вдвое вместе с плотностью, поэтому разметка та же, что на самой модели. Запуск: node test/emu-screens.mjs <debug.apk> <папка>
-import {adb, sh, soft, wait, score, say, ok, log, shot, errs, ev, till, start, stop, go, resized, OUT} from './phone.mjs';
+import {adb, sh, soft, wait, score, say, ok, log, shot, errs, ev, till, start, stop, go, resized, turn, OUT} from './phone.mjs';
 import fs from 'node:fs';
 
 const CHECK = fs.readFileSync(new URL('./check.js', import.meta.url), 'utf8').split('\n').slice(1).join('\n').trim();
@@ -30,7 +30,7 @@ try {
     sh(`wm size ${w}x${h}`);
     sh(`wm density ${d}`);
     sh(`settings put system font_scale ${font}`);
-    sh(`settings put system user_rotation ${flat}`);
+    sh('settings put system user_rotation 0');
     await wait(2500);
     resized();
     if (!(await start())) {
@@ -38,7 +38,7 @@ try {
       continue;
     }
     await ev("S.lang='ru',S.set.mus=false,save(),nav.lang('ru')");
-    if (flat) await till('innerWidth>innerHeight', 9000);
+    if (flat && !(await turn(1))) say('  did not turn');
     await wait(900);
     const bad = [];
     let fit = '';
@@ -47,7 +47,7 @@ try {
       await ev("document.querySelectorAll('dialog[open]').forEach(d=>d.close())");
       await wait(500);
       const [R, v] = await ev(`(${CHECK})()`);
-      if (R.length) bad.push(`${k || 'home'}: ${R.slice(0, 4).join('; ')}`);
+      if (R.length) bad.push(`${k || 'home'}: ${R.slice(0, 5).join('; ')}`);
       if (k === 'trainer') fit = v;
       if (k === 'trainer' || (k === 'd-caesar' && name.startsWith('x')) || (k === '' && font > 1)) shot(`${name}-${k || 'home'}`);
     }
@@ -60,6 +60,7 @@ try {
   say('BAD  stopped: ' + e.stack);
 }
 soft('settings put system font_scale 1');
+soft('settings put system user_rotation 0');
 soft('wm size reset');
 soft('wm density reset');
 say(`${score.n - score.bad} of ${score.n}, bad: ${score.bad}`);

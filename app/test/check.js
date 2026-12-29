@@ -10,6 +10,7 @@
  }
  // подписи нижней панели не налезают друг на друга
  const T=[...document.querySelectorAll('.low .tabbar .nav>a,.low .tabbar .nv-b')];for(const e of T){const g=document.createRange();g.selectNodeContents(e);const w=g.getBoundingClientRect().width;if(w>e.clientWidth+1)R.push('подпись шире кнопки '+nm(e)+' '+Math.round(w)+'>'+e.clientWidth)}
+ for(const e of document.querySelectorAll('.subs a')){const g=document.createRange();g.selectNodeContents(e);const w=g.getBoundingClientRect().width;if(w>e.clientWidth+1)R.push('вкладка шире места '+nm(e)+' '+Math.round(w)+'>'+e.clientWidth)}
  const b=document.querySelector('.play .board:not(.mini)');let v=null;if(b){const r=b.getBoundingClientRect(),y=scrollY,tb=document.querySelector('.tabbar'),h=innerHeight-(tb&&getComputedStyle(tb).display!=='none'&&tb.getBoundingClientRect().top>innerHeight/2?tb.offsetHeight:0),s=document.querySelector('.stp'),m=document.querySelector('.play .msg');
   v={доска:Math.round(r.width),низ:Math.round(h-r.bottom),кнопки:s?Math.round(h-s.getBoundingClientRect().bottom):null,текст:m?Math.round(h-m.getBoundingClientRect().top):null}}
  return [[...new Set(R)],v]}

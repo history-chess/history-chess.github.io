@@ -68,7 +68,22 @@ const place = () => {
   }
 };
 place();
-addEventListener('resize', place);
+addEventListener('resize', () => {
+  place();
+  fit();
+});
+// крупный системный шрифт: подписи разделов ужимаются ровно настолько, чтобы не налезать друг на друга
+const fit = () => {
+  bar.style.removeProperty('--fs');
+  let k = 1;
+  for (const e of $$('.nav>a,.nv-b,.me', bar)) {
+    const g = document.createRange();
+    g.selectNodeContents(e);
+    const w = e === me ? me.scrollWidth : g.getBoundingClientRect().width;
+    if (w && w > e.clientWidth - 4) k = Math.min(k, (e.clientWidth - 4) / w);
+  }
+  if (k < 1) bar.style.setProperty('--fs', k.toFixed(3));
+};
 // пока открыта клавиатура, панель не нужна
 const typing = e => e.target.matches && e.target.matches('input:not([type=checkbox],[type=radio],[type=range],[type=file]),textarea');
 addEventListener('focusin', e => typing(e) && document.body.classList.add('typing'));
@@ -85,6 +100,7 @@ addEventListener('page', e => {
   me.dataset.t = text().me;
   h === 'profile' ? me.setAttribute('aria-current', 'page') : me.removeAttribute('aria-current');
   if (h === 'profile') settings();
+  fit();
   if (first) {
     first = false;
     requestAnimationFrame(() => setTimeout(() => quiet(SplashScreen.hide()), 60));
