@@ -37,12 +37,22 @@ let ws,
 const send = (method, params = {}) =>
   new Promise((yes, no) => {
     const i = ++id,
-      t = setTimeout(() => no(Error('no answer: ' + method)), 40000);
+      t = setTimeout(() => no(Error('no answer: ' + method)), 25000);
     ask.set(i, m => (clearTimeout(t), m.error ? no(Error(m.error.message)) : yes(m.result)));
     ws.send(JSON.stringify({id: i, method, params}));
   });
 export const ev = async js => {
-  const r = await send('Runtime.evaluate', {expression: js, awaitPromise: true, returnByValue: true, userGesture: true});
+  const q = {expression: js, awaitPromise: true, returnByValue: true, userGesture: true};
+  let r;
+  try {
+    r = await send('Runtime.evaluate', q);
+  } catch (e) {
+    // приложение живо, а связь с ним иногда теряется: подключаемся заново
+    if (!/^no answer/.test(e.message)) throw e;
+    say('  connected again');
+    await attach();
+    r = await send('Runtime.evaluate', q);
+  }
   if (r.exceptionDetails) throw Error(js.slice(0, 80) + ' → ' + (r.exceptionDetails.exception?.description || r.exceptionDetails.text));
   return r.result.value;
 };

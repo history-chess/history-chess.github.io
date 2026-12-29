@@ -90,6 +90,8 @@ const fit = () => {
   root.classList.remove('snug', 'snugger');
   for (const c of ['snug', 'snugger']) if (line.scrollWidth > line.clientWidth) root.classList.add(c);
 };
+// пока шрифты грузятся, ширина букв другая
+if (document.fonts) document.fonts.addEventListener('loadingdone', fit);
 // пока открыта клавиатура, панель не нужна
 const typing = e =>
   e.target.matches && e.target.matches('input:not([type=checkbox],[type=radio],[type=range],[type=file]),textarea');

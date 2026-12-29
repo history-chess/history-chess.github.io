@@ -223,7 +223,13 @@ try {
     shot('18-trial-duels');
     ok(/Живой соперник|Play a person/.test(seen()), 'and its bottom bar works');
   }
-  const crash = adb('logcat', '-d', '-s', 'AndroidRuntime:E', 'Capacitor:E', 'Capacitor/Console:E').toString();
+  // падения чужих программ телефона не наши: смотрим только на свой процесс
+  const mine = soft(`pidof ${T_ID}`);
+  const crash = adb('logcat', '-d', '-s', 'AndroidRuntime:E', 'Capacitor:E', 'Capacitor/Console:E')
+    .toString()
+    .split('\n')
+    .filter(l => l.includes(T_ID) || (mine && l.includes(` ${mine} `)))
+    .join('\n');
   ok(soft(`pidof ${T_ID}`) && !/FATAL|not implemented|Unable to/.test(crash), 'no failures in it', (w.match(/TotalTime: \d+/) || [''])[0] + ' ' + crash.split('\n').filter(l => l && !l.startsWith('-')).slice(0, 6).join(' / ').slice(0, 700));
   sh('input keyevent 3');
   await wait(1200);
