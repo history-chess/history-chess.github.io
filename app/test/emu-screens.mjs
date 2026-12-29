@@ -38,7 +38,7 @@ try {
       continue;
     }
     await ev("S.lang='ru',S.set.mus=false,save(),nav.lang('ru')");
-    if (flat && !(await turn(1))) say('  did not turn');
+    if (!(await turn(flat ? 1 : 0))) say('  did not turn: ' + name);
     await wait(900);
     const bad = [];
     let fit = '';

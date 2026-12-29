@@ -142,9 +142,14 @@ export const go = async k => {
 // Настоящее касание экрана. Точка страницы переводится в точки телефона; окно страницы ищем по его рамке на экране
 const tap = async (x, y) => {
   if (!box) {
-    soft('uiautomator dump /sdcard/u.xml');
-    const m = soft('cat /sdcard/u.xml').match(/class="android\.webkit\.WebView"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
-    box = m ? m.slice(1).map(Number) : [0, 0, 0, 0];
+    // сразу после запуска рамка бывает нулевой: спрашиваем, пока не появится
+    for (let i = 0; i < 12 && !(box && box[2] > box[0] && box[3] > box[1]); i++) {
+      if (i) await wait(1500);
+      soft('rm -f /sdcard/u.xml; uiautomator dump /sdcard/u.xml');
+      const m = soft('cat /sdcard/u.xml').match(/class="android\.webkit\.WebView"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
+      box = m && m.slice(1).map(Number);
+    }
+    if (!box) box = [0, 0, 0, 0];
     say('page on the screen: ' + box);
   }
   const d = await ev('devicePixelRatio');
