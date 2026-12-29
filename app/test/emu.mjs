@@ -116,7 +116,7 @@ try {
   await wait(1200);
   shot('12-landscape');
   ok(flat && (await ev("document.documentElement.classList.contains('flat')&&!!document.querySelector('.tabbar .nav')")), 'landscape: menu on the side', await ev('[innerWidth,innerHeight,document.documentElement.scrollWidth]'));
-  ok((await turn(0)) && (await ev("document.documentElement.classList.contains('low')")), 'portrait: bar is back at the bottom');
+  ok((await turn(0)) && (await till("document.documentElement.classList.contains('low')", 8000)), 'portrait: bar is back at the bottom');
   sh('cmd uimode night yes');
   ok(await till("matchMedia('(prefers-color-scheme:dark)').matches"), 'dark theme follows the phone');
   await go('campaigns');

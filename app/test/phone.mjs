@@ -115,8 +115,15 @@ export const turn = async n => {
 };
 export const start = async () => {
   sh(`am start -W -n ${ID}/${ACT}`);
-  const t = Date.now(),
+  const t = Date.now();
+  let a = await attach();
+  // виртуальный телефон сразу после включения бывает занят своими делами
+  if (!a) {
+    soft(`am force-stop ${ID}`);
+    await wait(3000);
+    sh(`am start -W -n ${ID}/${ACT}`);
     a = await attach();
+  }
   await till("document.body.dataset.at!==undefined&&document.querySelector('#view').children.length>0", 40000);
   await calm();
   return a && Date.now() - t;
