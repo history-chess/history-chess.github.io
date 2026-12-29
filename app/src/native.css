@@ -459,3 +459,9 @@ body[data-at='profile'] .foot {
 #ap-n .bad .btn {
   margin-top: 0.5rem;
 }
+
+.old-web .board:not(.xq) {
+  background-image: conic-gradient(var(--sq-d) 25%, var(--sq-l) 0 50%, var(--sq-d) 0 75%, var(--sq-l) 0);
+  background-size: 25% 25%;
+  background-blend-mode: normal;
+}

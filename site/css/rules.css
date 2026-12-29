@@ -136,6 +136,7 @@
 }
 .ru-go {
   position: sticky;
+  z-index: 2;
   bottom: calc(-1 * clamp(1.1rem, 3vw, 1.9rem));
   margin: 1.2rem calc(-1 * clamp(1.1rem, 3vw, 1.9rem)) calc(-1 * clamp(1.1rem, 3vw, 1.9rem));
   padding: 0.8rem clamp(1.1rem, 3vw, 1.9rem);

@@ -50,6 +50,8 @@ const bar = document.createElement('div'),
   tabs = $('.nav'),
   me = $('#me'),
   owlIn = $('#owl-h');
+// старому движку Android (телефон годами без обновлений) наложение фактуры не по силам: ему доска без неё
+if (+(/Chrome\/(\d+)/.exec(navigator.userAgent) || [])[1] < 120) root.classList.add('old-web');
 bar.className = 'tabbar';
 document.body.append(bar);
 const place = () => {
