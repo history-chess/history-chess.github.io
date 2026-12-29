@@ -85,9 +85,14 @@ const fit = () => {
     if (w && w > e.clientWidth - 4) k = Math.min(k, (e.clientWidth - 4) / w);
   }
   if (k < 1) bar.style.setProperty('--fs', k.toFixed(3));
+  // крупный шрифт в настройках телефона: шапка ужимается, пока не поместится
+  const line = $('.site-head .head-in');
+  root.classList.remove('snug', 'snugger');
+  for (const c of ['snug', 'snugger']) if (line.scrollWidth > line.clientWidth) root.classList.add(c);
 };
 // пока открыта клавиатура, панель не нужна
-const typing = e => e.target.matches && e.target.matches('input:not([type=checkbox],[type=radio],[type=range],[type=file]),textarea');
+const typing = e =>
+  e.target.matches && e.target.matches('input:not([type=checkbox],[type=radio],[type=range],[type=file]),textarea');
 addEventListener('focusin', e => typing(e) && document.body.classList.add('typing'));
 addEventListener('focusout', () => {
   document.body.classList.remove('typing');

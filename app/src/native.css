@@ -1,4 +1,3 @@
-
 /* ---- только в приложении ---- */
 :root {
   --bar: 0px;
@@ -29,6 +28,20 @@ body {
 }
 .low .site-head .mus {
   margin-left: auto;
+}
+/* крупный системный шрифт на узком экране */
+.snug .site-head .lang-btn {
+  min-width: 44px;
+  padding-inline: 0.5rem;
+}
+.snug .site-head .lang-btn svg {
+  display: none;
+}
+.snug .site-head .brand-name {
+  font-size: 1.15rem;
+}
+.snugger .site-head .brand-name {
+  display: none !important;
 }
 .low.owl-up .site-head .owl-h + .mus {
   margin-left: 0;
@@ -350,11 +363,8 @@ body[data-at='profile'] .foot {
   grid-template-columns: calc((100dvh - 92px) * 0.9) minmax(0, 1fr);
 }
 
-/* самый узкий экран: в шапке остаётся монета, чтобы хватило места сове */
+/* самый узкий экран: сова остаётся в шапке */
 @media (max-width: 349px) {
-  .low .site-head .brand-name {
-    display: none;
-  }
   .low.owl-up .owl-h {
     display: block;
     margin-left: auto;

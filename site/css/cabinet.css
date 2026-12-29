@@ -391,6 +391,7 @@
 }
 .ac button {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   align-content: start;
   gap: 0.15rem;
@@ -420,6 +421,9 @@
 }
 .ac b {
   font: 700 1.1rem/1.15 var(--display);
+  max-width: 100%;
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
 .ac button:not(.on) b {
   color: var(--muted);

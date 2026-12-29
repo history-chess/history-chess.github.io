@@ -1880,7 +1880,7 @@ summary::-webkit-details-marker {
 }
 .next {
   display: grid;
-  grid-template-columns: minmax(96px, 150px) minmax(0, 1fr);
+  grid-template-columns: clamp(80px, 100% - 10.5rem, 150px) minmax(0, 1fr);
   gap: clamp(1rem, 3vw, 2rem);
   align-items: center;
   max-width: 760px;
