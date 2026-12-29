@@ -224,6 +224,11 @@ body[data-at='profile'] .foot {
 .low .bar-top h1 {
   font-size: 1.5rem;
   line-height: 1.15;
+  flex: 0 1 auto;
+  min-width: min-content;
+}
+.low .bar-top > * {
+  hyphens: manual;
 }
 .low .play {
   padding-top: 0.45rem;

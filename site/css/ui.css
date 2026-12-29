@@ -314,7 +314,7 @@
 
 /* длинное слово в заголовке переносится, а не вылезает за край */
 @media (max-width: 480px) {
-  :is(h1, h2, h3) {
+  :is(h1, h2, h3):not(.bar-top > *) {
     hyphens: auto;
     hyphenate-limit-chars: 14 5 5;
     overflow-wrap: break-word;

@@ -423,6 +423,7 @@
   font: 700 1.1rem/1.15 var(--display);
   max-width: 100%;
   hyphens: auto;
+  hyphenate-limit-chars: 10 4 4;
   overflow-wrap: anywhere;
 }
 .ac button:not(.on) b {
