@@ -76,7 +76,7 @@ try {
   // 2. своё расписание приложения дошло до системы
   await ev('dispatchEvent(new Event("saved"))');
   await wait(6000);
-  const jobs = (soft('dumpsys jobscheduler').match(new RegExp(`JOB #\\S+ \\S+ (?:\\S+ )?${ID}/androidx\\.work`, 'g')) || []).length;
+  const jobs = (soft('dumpsys jobscheduler').match(new RegExp(`JOB [^\\n]*${ID}/androidx\\.work`, 'g')) || []).length;
   ok(jobs >= 3, 'reminders are scheduled', jobs);
 
   // 3. напоминание приходит в свёрнутом приложении
@@ -126,6 +126,14 @@ try {
   sh('input keyevent 3');
   await wait(20000);
   ok(!shown().length, 'the same move is not announced twice', shown());
+  // сдача на первом ходу партией не считается, поэтому сначала ответ чёрных
+  const h = new WebSocket(`wss://${HOST}/g/${f.id}`, {headers: {Origin}});
+  await new Promise(y => (h.onopen = y));
+  h.send(JSON.stringify({t: 'hi', k: f.k}));
+  await wait(1500);
+  h.send('{"t":"m","n":1,"u":"e7e5"}');
+  await until(() => f.st().m === 'e2e4 e7e5', 10000);
+  h.close();
   f.res();
   sh(`am start -n ${ID}/${ACT}`);
   await wait(2000);

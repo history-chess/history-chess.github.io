@@ -224,13 +224,10 @@ try {
     ok(/Живой соперник|Play a person/.test(seen()), 'and its bottom bar works');
   }
   // падения чужих программ телефона не наши: смотрим только на свой процесс
-  const mine = soft(`pidof ${T_ID}`);
-  const crash = adb('logcat', '-d', '-s', 'AndroidRuntime:E', 'Capacitor:E', 'Capacitor/Console:E')
-    .toString()
-    .split('\n')
-    .filter(l => l.includes(T_ID) || (mine && l.includes(` ${mine} `)))
-    .join('\n');
-  ok(soft(`pidof ${T_ID}`) && !/FATAL|not implemented|Unable to/.test(crash), 'no failures in it', (w.match(/TotalTime: \d+/) || [''])[0] + ' ' + crash.split('\n').filter(l => l && !l.startsWith('-')).slice(0, 6).join(' / ').slice(0, 700));
+  const all = adb('logcat', '-d', '-s', 'AndroidRuntime:E', 'Capacitor:E', 'Capacitor/Console:E').toString().split('\n'),
+    mine = new Set([soft(`pidof ${T_ID}`), ...all.filter(l => l.includes(T_ID)).map(l => (l.match(/PID: (\d+)/) || [])[1])].filter(Boolean)),
+    crash = all.filter(l => mine.has(l.trim().split(/\s+/)[2])).join('\n');
+  ok(soft(`pidof ${T_ID}`) && !/FATAL|not implemented|Unable to/.test(crash), 'no failures in it', (w.match(/TotalTime: \d+/) || [''])[0] + ' ' + crash.split('\n').filter(l => l && !l.startsWith('-')).slice(0, 12).map(l => l.slice(31)).join(' / ').slice(0, 1200));
   sh('input keyevent 3');
   await wait(1200);
   sh('input swipe 250 900 250 200 200');

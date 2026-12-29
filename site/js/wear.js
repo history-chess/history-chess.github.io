@@ -270,7 +270,7 @@ const Wear = (() => {
         t = T.ow,
         one = (id, svg, name) =>
           `<li><button type="button" data-h="${id}" aria-pressed="${c === id}">${svg}<b>${name}</b></button></li>`;
-      return `<p class="note">${t.l}</p><ul class="wd">${one('', face(this.auto('')), t.auto)}${one('none', face(), t.none)}${IDS.map(
+      return `<p class="note">${t.l}</p><ul class="wrd">${one('', face(this.auto('')), t.auto)}${one('none', face(), t.none)}${IDS.map(
         i =>
           g[i]
             ? one(i, face(i), t.h[i][0])

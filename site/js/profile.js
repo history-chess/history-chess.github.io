@@ -112,7 +112,7 @@ const Prof = {
       <section class="cb-h"><button type="button" class="cb-av" id="cb-av" aria-label="${c.av}">${this.pic()}</button><div class="cb-w"><input id="cb-n" maxlength="24" autocomplete="nickname" aria-label="${c.nm}" placeholder="${c.nm}" value="${esc(this.name(S.set.nm))}"><div id="cb-r"></div></div></section>
       <div class="cb-2"><section class="cb-t"><h2>${c.td}</h2><ul id="cb-d"></ul><h2>${c.go}</h2><ul class="cb-g" id="cb-g"></ul></section><section class="cb-s" id="cb-s"></section></div>
       <h2>${t.aw}</h2><p class="note">${c.pts}</p><div id="cb-a"></div>
-      <h2 id="wd">${T.ow.t}</h2><div id="cb-o">${Wear.shelf()}</div>
+      <h2 id="wrd">${T.ow.t}</h2><div id="cb-o">${Wear.shelf()}</div>
       <h2>${c.st}</h2><dl class="pf-n">${tile(s.pr, S.pn ? Math.round(S.pr) : '—', S.pn ? t.sn(S.ps ?? S.pn) : '')}${tile(s.tr, S.tn ? Math.round(S.tr) : '—', S.tn ? `${t.gn(S.tn)}${dot()} ${rank(S.tr)}` : '')}${tile(s.st, a, t.of(a, b))}${tile(s.cp, over.length, t.of(over.length, CAMPS.length))}${tile(s.du, this.won().length)}${S.on ? tile(T.on.st, S.on.n, T.on.won(S.on.w)) : ''}${tile(s.ex, ex)}${tile(s.best, S.best)}${tile(s.run, run)}</dl>
       <div class="pf-2"><section><h2>${t.ch}</h2><div id="pf-g"></div></section><section><h2>${t.th}</h2>${this.themes()}</section></div>
       <h2>${t.camps}</h2><ul class="pf-c">${CAMPS.map(c => {
