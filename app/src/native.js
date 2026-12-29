@@ -54,8 +54,9 @@ document.body.append(bar);
 const place = () => {
   // клавиатура съедает пол-экрана, но это не поворот телефона
   if (document.body.classList.contains('typing')) return;
-  const w = innerWidth,
-    h = innerHeight,
+  // не innerWidth: в миг поворота страница ещё сжата под старую раскладку, и он врёт
+  const w = root.clientWidth,
+    h = root.clientHeight,
     flat = h <= 520 && w >= 500 && w > h * 1.25,
     low = !flat && w <= 820;
   root.classList.toggle('flat', flat);
@@ -71,6 +72,7 @@ place();
 addEventListener('resize', () => {
   place();
   fit();
+  setTimeout(place, 250);
 });
 // крупный системный шрифт: подписи разделов ужимаются ровно настолько, чтобы не налезать друг на друга
 const fit = () => {
