@@ -175,7 +175,7 @@ body {
 .low .owl {
   bottom: calc(var(--bar) + 10px);
 }
-.low .owl-p {
+.low .owl-p:not(.up) {
   bottom: calc(var(--bar) + 12px);
 }
 .low :is(.mu-t, #ol-chip) {
@@ -222,11 +222,11 @@ body[data-at='profile'] .foot {
   /* доска во всю ширину, но не выше, чем остаётся место для хода и подсказки под ней */
   .low .play :is(.bd, .evb) {
     width: min(100vw, max(272px, calc(100dvh - 262px)));
-    margin-inline: max(-16px, calc((100% - min(100vw, max(272px, 100dvh - 262px))) / 2));
+    margin-inline: max(-1 * clamp(16px, 4vw, 40px), calc((100% - min(100vw, max(272px, 100dvh - 262px))) / 2));
   }
   .low .play:has(.bd.xq) :is(.bd, .evb) {
     width: min(100vw, max(256px, calc((100dvh - 262px) * 0.9)));
-    margin-inline: max(-16px, calc((100% - min(100vw, max(256px, (100dvh - 262px) * 0.9))) / 2));
+    margin-inline: max(-1 * clamp(16px, 4vw, 40px), calc((100% - min(100vw, max(256px, (100dvh - 262px) * 0.9))) / 2));
   }
 }
 @media (max-height: 760px) and (max-width: 599px) {

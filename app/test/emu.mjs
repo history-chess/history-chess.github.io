@@ -84,6 +84,11 @@ try {
   await wait(2500);
   shot('09-online');
   ok(!(await ev("document.querySelector('#view').textContent.includes('Без часов·')")), 'online page');
+  // подсказка совы: маленькая и не закрывает страницу
+  const owl = await ev(
+    "(()=>{document.querySelectorAll('.owl-p').forEach(e=>e.remove());Owl.knock();const d=document.querySelector('.owl-p');if(!d)return 0;const h=d.getBoundingClientRect().height;d.remove();return Math.round(h)})()"
+  );
+  ok(owl > 0 && owl < 160, 'the owl bubble is small', owl);
   await press('#ol-f .btn-gold');
   const link = await till("(document.querySelector('#ol-u')||{}).textContent", 20000);
   ok(/^history-chess\.github\.io\/#g=[a-z2-9]{10}$/.test(link || ''), 'a game is created on the server, the link leads to the site', link);
