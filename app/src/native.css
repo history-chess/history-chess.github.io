@@ -413,6 +413,9 @@ body[data-at='profile'] .foot {
 .nta form {
   text-align: center;
 }
+.nta h2 {
+  outline: 0;
+}
 .nta .nta-f {
   display: block;
   width: 104px;

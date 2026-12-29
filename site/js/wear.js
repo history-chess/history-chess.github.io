@@ -230,7 +230,7 @@ const Wear = (() => {
     },
     draw() {
       const s = face(this.hat, this.mood_);
-      for (const e of [Owl.b, $('#owl-h'), $('.owl-w header .ow-f')]) if (e) e.innerHTML = s;
+      for (const e of [Owl.b, $('#owl-h'), $('.owl-w header .ow-hd')]) if (e) e.innerHTML = s;
       dispatchEvent(new Event('owl'));
     },
     // выражение держится недолго и само проходит

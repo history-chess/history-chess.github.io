@@ -37,7 +37,7 @@ for k,src,ax,w,st in(('ebg',EB,{'wght':(400,400,700)},'400 700','normal'),('ebgi
     a=make(src,RU,k+'-ru.woff2',ax);b=make(src,LA,k+'-la.woff2',ax)
     css+=face(fam,w,st,k+'-la.woff2',rng(b))+face(fam,w,st,k+'-ru.woff2',rng(a&CYR))+face(fam+' Ru',w,st,k+'-ru.woff2',rng(a))
 # 2. редкие буквы: чешские, польские, литовские, греческие
-al={ord(c) for f in glob.glob(W+'lang/*.js')+[W+'data/hands.js'] for c in rd(f)}
+al={ord(c) for f in glob.glob(W+'lang/*.js')+glob.glob(W+'../app/src/*.js')+[W+'data/hands.js'] for c in rd(f)}
 for k,lo,hi in(('ext',0x100,0x24f),('greek',0x370,0x3ff)):
     U={u for u in al if lo<=u<=hi}-LA;css+=face('EB Garamond','400 700','normal',f'ebg-{k}.woff2',rng(make(EB,U,f'ebg-{k}.woff2',{'wght':(400,400,700)})))
 # 3. хинди
@@ -54,7 +54,7 @@ def sc(U,w,out):
 SRC,CM={},{}
 # у кого в телефоне или компьютере уже есть такой же шрифт, тот ничего не загружает
 LOC={'400':"local('STSongti-SC-Regular'),local('NotoSerifCJKsc-Regular'),local('Noto Serif CJK SC'),local('NotoSerifSC-Regular'),",'700':"local('STSongti-SC-Bold'),local('NotoSerifCJKsc-Bold'),local('Noto Serif CJK SC Bold'),local('NotoSerifSC-Bold'),"}
-used={c for f in glob.glob(W+'lang/*zh.js')+[W+'js/'+x+'.js' for x in('home','banners','help')]+[W+'index.html'] for c in rd(f) if ord(c)>0x2e7f}
+used={c for f in glob.glob(W+'lang/*zh.js')+[W+'js/'+x+'.js' for x in('home','banners','help')]+glob.glob(W+'../app/src/*.js')+[W+'index.html'] for c in rd(f) if ord(c)>0x2e7f}
 ORD=json.load(open('/home/claude/build/zh-order.json'));zh='';miss=set()
 for w in('400','700'):
     o=[c for c in ORD[w] if c in used];o+=sorted(used-set(o));cuts=[o[:200]]+[o[i:i+100] for i in range(200,len(o),100)];n=0

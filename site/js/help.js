@@ -319,7 +319,7 @@ const Owl = {
       d.id = 'owl-w';
       d.setAttribute('role', 'dialog');
       d.setAttribute('aria-label', T.hp.t);
-      d.innerHTML = `<header><span class="ow-f">${Wear.face(Wear.hat)}</span><b>${T.hp.t}</b><button type="button" class="ow-x" aria-label="${T.hp.close}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></header><div class="ow-l" role="log" aria-live="polite" tabindex="0"></div><div class="ow-c"></div><form><label class="sr" for="ow-i">${U.ph}</label><input id="ow-i" autocomplete="off" enterkeyhint="send" maxlength="200" placeholder="${U.ph}"><button aria-label="${U.send}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.500L16.500 10 11 15.500"/></svg></button></form>`;
+      d.innerHTML = `<header><span class="ow-hd">${Wear.face(Wear.hat)}</span><b>${T.hp.t}</b><button type="button" class="ow-x" aria-label="${T.hp.close}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></header><div class="ow-l" role="log" aria-live="polite" tabindex="0"></div><div class="ow-c"></div><form><label class="sr" for="ow-i">${U.ph}</label><input id="ow-i" autocomplete="off" enterkeyhint="send" maxlength="200" placeholder="${U.ph}"><button aria-label="${U.send}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.500L16.500 10 11 15.500"/></svg></button></form>`;
       document.body.append(d);
       $('.ow-x', d).onclick = () => {
         this.hide();

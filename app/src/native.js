@@ -93,6 +93,11 @@ const fit = () => {
 };
 // пока шрифты грузятся, ширина букв другая
 if (document.fonts) document.fonts.addEventListener('loadingdone', fit);
+// и всё остальное, от чего шапка меняет ширину: крупный шрифт, язык, наряд совы
+if (window.ResizeObserver) {
+  const o = new ResizeObserver(() => fit());
+  $$('.site-head .brand,.site-head .lang-btn,.site-head .mus').forEach(e => o.observe(e));
+}
 // пока открыта клавиатура, панель не нужна
 const typing = e =>
   e.target.matches && e.target.matches('input:not([type=checkbox],[type=radio],[type=range],[type=file]),textarea');

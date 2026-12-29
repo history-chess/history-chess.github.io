@@ -320,3 +320,14 @@
     overflow-wrap: break-word;
   }
 }
+
+/* длинные слова в словарике фигур и в главных датах при крупном шрифте */
+.wd-g section {
+  min-width: 0;
+}
+.wd-g h3,
+.ln-t button b {
+  hyphens: auto;
+  hyphenate-limit-chars: 10 4 4;
+  overflow-wrap: anywhere;
+}
