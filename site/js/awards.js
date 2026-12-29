@@ -59,6 +59,22 @@ const Awards = {
         ['bot', 3, one(() => Object.entries(S.wins).some(([l, c]) => +l >= 2000 && c))],
         ['great', 3, one(() => Prof.won(d => d.m && S.du.w[d.id] > 1).length)],
         ['ms', 2, () => [LEAVES.filter(x => S.cp.d[x[0]]).length, 5]]
+      ],
+      [
+        ['ep', 1, one(() => Deeds.n('ep'))],
+        ['under', 2, one(() => Deeds.n('under'))],
+        ['short', 2, one(() => Deeds.n('short'))],
+        ['mara', 2, one(() => Deeds.n('mara'))],
+        ['phx', 3, one(() => Deeds.n('phx'))],
+        ['g100', 3, () => [Prof.tally().g, 100]],
+        ['d100', 3, () => [Prof.days().length, 100]],
+        ['paper', 2, () => [Deeds.n('paper'), 30]],
+        ['rev', 2, () => [Deeds.n('rev'), 5]],
+        ['hat', 2, () => [Deeds.size('hat'), 10]],
+        ['owl', 1, () => [Deeds.n('owl'), 10]],
+        ['sk', 1, () => [Deeds.size('sk'), 8]],
+        ['mus', 1, () => [Deeds.size('mus'), 6]],
+        ['night', 1, one(() => Deeds.n('night'))]
       ]
     ];
   })(),

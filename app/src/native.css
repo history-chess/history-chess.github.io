@@ -408,3 +408,51 @@ body[data-at='profile'] .foot {
     grid-template-columns: 1fr;
   }
 }
+
+/* согласие на уведомления и их настройки */
+.nta form {
+  text-align: center;
+}
+.nta .nta-f {
+  display: block;
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 0.9rem;
+  padding: 11px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  background: var(--night);
+}
+.nta svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.nta .row {
+  justify-content: center;
+}
+#ap-n h3 {
+  margin: 1.4rem 0 0.4rem;
+}
+.nt-l {
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--line);
+}
+.nt-t {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 48px;
+}
+.nt-t select {
+  min-height: 44px;
+  padding: 0 0.6rem;
+  border: 1px solid var(--gold-lo);
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+}
+#ap-n .bad .btn {
+  margin-top: 0.5rem;
+}

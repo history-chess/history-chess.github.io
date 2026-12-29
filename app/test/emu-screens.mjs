@@ -37,7 +37,7 @@ try {
       ok(false, name + ' opens');
       continue;
     }
-    await ev("S.lang='ru',S.set.mus=false,save(),nav.lang('ru')");
+    await ev("S.lang='ru',S.set.mus=false,S.set.nt={on:0},save(),nav.lang('ru')");
     if (!(await turn(flat ? 1 : 0))) say('  did not turn: ' + name);
     await wait(900);
     const bad = [];

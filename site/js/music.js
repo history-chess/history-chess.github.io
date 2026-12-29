@@ -95,6 +95,12 @@ const Music = {
     a.src = ROOT + 'music/' + id + '.mp3';
     this.el = a;
     this.id = id;
+    // эпоха засчитана, если её слушали хотя бы двадцать секунд
+    clearTimeout(this.ht);
+    this.ht = setTimeout(() => {
+      const l = this.id === id && this.playing && MUSIC.L.find(x => x[1].includes(id));
+      if (l) Deeds.put('mus', l[0]);
+    }, 2e4);
     this.hist = [...this.hist, id].slice(-Math.max(1, this.list().length - 1));
     if (this.ctx)
       try {

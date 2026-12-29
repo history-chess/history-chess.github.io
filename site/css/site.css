@@ -18,10 +18,16 @@
   --bad: #9b3b32;
   --ok-sq: rgba(98, 132, 58, 0.62);
   --bad-sq: rgba(178, 62, 48, 0.6);
-  --sq-l: #efe3ca;
-  --sq-d: #b8945f;
-  --co-l: #8a6a37;
-  --co-d: #fbf2dd;
+  --c-l: #efe3ca;
+  --c-d: #b8945f;
+  --c-cl: #8a6a37;
+  --c-cd: #fbf2dd;
+  --sq-l: var(--c-l);
+  --sq-d: var(--c-d);
+  --co-l: var(--c-cl);
+  --co-d: var(--c-cd);
+  --tex: url('/img/tx/wood.webp');
+  --txs: url('/img/tx/wood-s.webp');
   --gilt: linear-gradient(100deg, #8c6c35 0%, #c4a467 22%, #e6d3a5 40%, #bf9d5e 58%, #dbc38e 76%, #9a7a41 100%);
   --sheen: linear-gradient(120deg, #a28147 0%, #c8ad76 30%, #e2d0a3 50%, #c5a76c 70%, #a6864c 100%);
   --serif: 'EB Garamond', 'Cormorant Garamond', Garamond, 'Times New Roman', serif;
@@ -45,10 +51,10 @@
     --night-2: #1c1814;
     --ok: #a9c27f;
     --bad: #e08a7c;
-    --sq-l: #dccba6;
-    --sq-d: #93713f;
-    --co-l: #75572a;
-    --co-d: #f3e6c8;
+    --c-l: #dccba6;
+    --c-d: #93713f;
+    --c-cl: #75572a;
+    --c-cd: #f3e6c8;
   }
 }
 :root[data-theme='dark'] {
@@ -66,10 +72,10 @@
   --night-2: #1c1814;
   --ok: #a9c27f;
   --bad: #e08a7c;
-  --sq-l: #dccba6;
-  --sq-d: #93713f;
-  --co-l: #75572a;
-  --co-d: #f3e6c8;
+  --c-l: #dccba6;
+  --c-d: #93713f;
+  --c-cl: #75572a;
+  --c-cd: #f3e6c8;
 }
 *,
 *::before,
@@ -477,15 +483,9 @@ ol {
 }
 .sk-bd .board {
   display: block;
-  background-size: 50% 50%;
-}
-.board:not(.mini)::before,
-.tx::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--tex, none);
-  pointer-events: none;
+  background-size:
+    200% 200%,
+    50% 50%;
 }
 .sk-row {
   display: grid;
@@ -724,7 +724,13 @@ input[type='range']::-moz-range-thumb {
   user-select: none;
   -webkit-user-select: none;
   touch-action: pan-y;
-  background: conic-gradient(var(--sq-d) 25%, var(--sq-l) 0 50%, var(--sq-d) 0 75%, var(--sq-l) 0) 0 0/25% 25%;
+  background:
+    var(--tex) 0 0/100% 100%,
+    conic-gradient(var(--sq-d) 25%, var(--sq-l) 0 50%, var(--sq-d) 0 75%, var(--sq-l) 0) 0 0/25% 25%;
+  background-blend-mode: hard-light, normal;
+}
+.board.mini {
+  background-image: var(--txs), conic-gradient(var(--sq-d) 25%, var(--sq-l) 0 50%, var(--sq-d) 0 75%, var(--sq-l) 0);
 }
 .board > div,
 .arr {

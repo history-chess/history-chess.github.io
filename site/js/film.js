@@ -3383,6 +3383,429 @@ window.Film = (() => {
       )
     )
   });
+  // вторая полка: редкие случаи и привычки
+  const HATS = ['santa', 'crown', 'bico', 'turban', 'top', 'grad', 'robot', 'laurel'];
+  const hatOwl = async () => {
+    IM.hats = IM.hats || {};
+    for (const h of HATS)
+      IM.hats[h] =
+        IM.hats[h] ||
+        (await svgImg(
+          Wear.face(h)
+            .replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" ')
+            .replace(
+              /(<svg[^>]*>)/,
+              '$1<g stroke="#241c16" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">'
+            )
+            .replace('</svg>', '</g></svg>'),
+          480,
+          480
+        ));
+  };
+  Object.assign(AC, {
+    ep: {
+      k: 1,
+      f: t => {
+        bg('#9CC3CE', '#EFE3C2');
+        cube(4, -168, -40, 336, '#EBD9B0', '#A87646');
+        const u = mod(t, 3.4),
+          a = ez(u * 1.5),
+          b = ez((u - 1.1) * 1.7);
+        live('p', 42, mix(-60, 76, a), 104, BK, t, {
+          m: b > 0.6 ? 'x' : 'v',
+          r: b > 0.6 ? 0.35 * ez((u - 1.5) * 3) : 0,
+          w: a < 1 ? 9 : 0
+        });
+        live('p', mix(-52, 40, b), mix(96, 34, b), 116, WT, t, {
+          j: sin(PI * b) * 34,
+          arm: [
+            [-30, -40],
+            [32, -58]
+          ]
+        });
+        if (b > 0.1 && b < 0.95) ln(`M-70 60Q-40 -10 ${mix(-52, 30, b)} ${mix(96, 20, b)}`, 4, '#B0322A');
+      }
+    },
+    under: {
+      k: 2,
+      f: t => {
+        bg('#5B3F66', '#B98A8E');
+        rays(0, -10, 300, 14, 'rgba(255,246,220,.16)', t * 0.15);
+        land(120, '#6B4526');
+        box(-52, 84, 104, 40, '#C9A877', 5);
+        live('n', 4, 88, 150, WT, t, {j: abs(sin(t * 3)) * 9});
+        crown(-104, 112 + 2 * sin(t * 2), 1);
+        crown(104, 116, 0.8, '#C9D0D6');
+        live('p', -92, 74, 62, BK, t, {m: 'o', leg: 0});
+      }
+    },
+    short: {
+      k: 2,
+      f: t => {
+        bg('#D98A4E', '#F4D79B');
+        rays(0, 0, 300, 12, 'rgba(255,255,255,.22)', t * 0.25);
+        land(122, '#8A5A34');
+        const u = mod(t, 2.4);
+        // песочные часы едва начали сыпаться
+        ink('M-34 -66H34Q34 -30 6 -2Q34 26 34 62H-34Q-34 26 -6 -2Q-34 -30 -34 -66Z', '#DCEBEE', 5);
+        ink('M-26 -48H26Q22 -26 0 -6Q-22 -26 -26 -48Z', '#E2B64A', 0);
+        ink(`M-22 60Q0 ${50 - 6 * u} 22 60Z`, '#E2B64A', 0);
+        ln(`M0 -4V52`, 3, '#E2B64A');
+        box(-46, -80, 92, 16, '#8E2F3C', 5);
+        box(-46, 60, 92, 16, '#8E2F3C', 5);
+        live('k', 104, 120, 118, BK, t, {m: 'x', r: 0.5, leg: 0});
+        live('q', -98, 122, 128, WT, t, {
+          arm: [
+            [-28, -40],
+            [34, -74 + 5 * sin(t * 6)]
+          ]
+        });
+        txt('10', 0, -122, 58, '#F6EBD0', 6);
+      }
+    },
+    mara: {
+      k: 2,
+      f: t => {
+        bg('#8FC0CF', '#F2E2B4');
+        for (let i = 0; i < 3; i++) puffs(mod(i * 150 - t * 16, 460) - 230, -96 + 24 * (i % 2), 0.7, '#F6F1E4', 3);
+        ink('M-220 90Q-120 20 -30 78T220 56V220H-220Z', '#9BAE68', 5);
+        ink('M-220 112H220V220H-220Z', '#C98F5E', 5);
+        for (let i = 0; i < 6; i++) rect(mod(i * 90 - t * 120, 540) - 270, 148, 46, 8, '#F6EBD0');
+        live('r', -6, 128, 150, WT, t, {
+          w: 9,
+          m: 'a',
+          arm: [
+            [-32, -36 + 9 * sin(t * 9)],
+            [32, -36 - 9 * sin(t * 9)]
+          ],
+          hat: () => 0
+        });
+        ln('M-24 -4H26', 9, '#B0322A');
+        for (let i = 0; i < 3; i++)
+          ink(
+            pt(p => el(p, 50 + i * 12, -22 + mod(t * 60 + i * 26, 60), 3.5, 6)),
+            '#7FB3BE',
+            2
+          );
+        flag(98, -66, 60, 42, t, '#F6EBD0', {cut: 1});
+        ln('M98 -66V112', 6, '#6B4526');
+        txt('80', -96, -86, 54, '#F2D58A', 6);
+      }
+    },
+    phx: {
+      k: 3,
+      f: t => {
+        bg('#3A1F2C', '#B4532F');
+        rays(0, 30, 320, 18, 'rgba(255,214,120,.2)', t * 0.3);
+        for (const m of [-1, 1])
+          for (let i = 0; i < 6; i++) {
+            const a = -0.2 - i * 0.2 + 0.07 * sin(t * 4 + i * 0.5),
+              L = 142 - i * 11;
+            ink(
+              pt(p => el(p, m * cos(a) * L * 0.62, 24 + sin(a) * L * 0.62, L * 0.5, 15, m * a)),
+              ['#E4694A', '#E98A3E', '#F2B95E'][i % 3],
+              3.5
+            );
+          }
+        for (let i = 0; i < 5; i++) flame(-88 + i * 44, 146, 2 + 0.5 * h1(i), t, i);
+        live('k', 0, 112 - 5 * abs(sin(t * 2.4)), 168, GD, t, {leg: 0});
+        for (let i = 0; i < 9; i++) disc(-120 + i * 30, 120 - mod(t * 50 + i * 37, 240), 3, '#F7E08A');
+      }
+    },
+    g100: {
+      k: 3,
+      f: t => {
+        bg('#2E4A3E', '#7E9A5A');
+        rays(0, 0, 300, 16, 'rgba(255,246,220,.12)', t * 0.15);
+        land(118, '#6B4526');
+        const P = [-120, -72, 72, 120];
+        P.forEach((x, i) =>
+          live(['p', 'n', 'b', 'p'][i], x, 128, [84, 104, 108, 84][i], i % 2 ? BK : WT, t, {
+            ph: i,
+            j: abs(sin(t * 3 + i)) * 9
+          })
+        );
+        cube(8, -56, 6, 112, '#EBD9B0', '#A87646');
+        txt('100', 0, -76 + 4 * sin(t * 2), 96, '#F2D58A', 7);
+        laurel(0, 58, 78, '#E2B64A');
+      }
+    },
+    d100: {
+      k: 3,
+      f: t => {
+        bg('#27406B', '#D9A46E');
+        disc(0, 60, 74, '#F7D98A');
+        rays(0, 60, 320, 18, 'rgba(255,240,200,.2)', t * 0.16);
+        ink('M-220 96Q-90 66 0 92T220 84V220H-220Z', '#7E9A5A', 5);
+        live('p', 0, 128, 170, WT, t, {
+          w: 5,
+          arm: [
+            [-28, -34],
+            [20, -36]
+          ],
+          hat: Y => hat2(Y, 0.92)
+        });
+        for (const [x, y, a] of [
+          [-104, 118, -0.12],
+          [106, 118, 0.1]
+        ])
+          at(
+            x,
+            y,
+            1,
+            () => {
+              box(-32, -62, 64, 62, '#F6EBD0', 4);
+              box(-32, -62, 64, 17, '#B0322A', 4);
+              for (let i = 0; i < 9; i++)
+                disc(
+                  -19 + (i % 3) * 19,
+                  -34 + floor(i / 3) * 13,
+                  3.4,
+                  i / 9 < mod(t * 0.3, 1.2) ? '#B0322A' : '#C9B78E'
+                );
+            },
+            1,
+            a
+          );
+        txt('100', 0, -118, 66, '#F2D58A', 6);
+      }
+    },
+    paper: {
+      k: 2,
+      f: t => {
+        bg('#F2C878', '#FBE9BE');
+        ball(-88, -86, 36, '#F6A94A', 5);
+        rays(-88, -86, 280, 14, 'rgba(255,255,255,.28)', t * 0.2);
+        land(108, '#8A5A34');
+        mug(104, 122, 0.95, t);
+        at(
+          -14,
+          36,
+          1,
+          () => {
+            box(-84, -92, 168, 190, '#F6EFDC', 5);
+            ln('M-84 -56H84', 3);
+            txt('CHESS', 0, -73, 28, DK, 0);
+            cube(4, -70, -44, 76, '#EBD9B0', '#8A6A44');
+            men('n', -42, 28, 40, WT);
+            men('k', 12 - 28, -8, 34, BK);
+            for (let i = 0; i < 5; i++) ln(`M22 ${-38 + i * 15}H${i === 4 ? 48 : 70}`, 4, '#B9A477');
+            for (let i = 0; i < 3; i++) ln(`M-70 ${50 + i * 15}H${i === 2 ? 10 : 70}`, 4, '#B9A477');
+          },
+          1,
+          -0.07 + 0.02 * sin(t * 1.6)
+        );
+      }
+    },
+    rev: {
+      k: 2,
+      f: t => {
+        bg('#3C5A66', '#A9C4B4');
+        cube(6, -132, -92, 210, '#EBD9B0', '#A87646');
+        men('p', -80, 88, 38, WT);
+        men('q', 24, -20, 44, BK);
+        const u = 0.5 + 0.5 * sin(t * 1.1),
+          x = mix(-60, 26, u),
+          y = mix(52, -28, u);
+        g.save();
+        g.beginPath();
+        g.arc(x, y, 58, 0, TAU);
+        g.clip();
+        g.translate(x, y);
+        g.scale(1.6, 1.6);
+        g.translate(-x, -y);
+        cube(6, -132, -92, 210, '#F6EBD0', '#B9824E');
+        men('p', -80, 88, 38, WT);
+        men('q', 24, -20, 44, BK);
+        g.restore();
+        lens(x, y, 58, 0.8);
+        ink('M70 112L132 22L150 34L88 124L64 134Z', '#B0322A', 4);
+        ink('M70 112L88 124L64 134Z', '#F1D9B0', 3.5);
+        txt('!?', 112, -88, 66, '#F2D58A', 6);
+      }
+    },
+    hat: {
+      k: 2,
+      pre: hatOwl,
+      f: t => {
+        bg('#5A2F3C', '#C98A5E');
+        for (const m of [-1, 1])
+          ink(
+            pt(p => {
+              p.moveTo(m * 220, -200);
+              p.lineTo(m * 96, -200);
+              p.quadraticCurveTo(m * 100, 0, m * 146, 30);
+              p.quadraticCurveTo(m * 116, 90, m * 128, 200);
+              p.lineTo(m * 220, 200);
+              p.closePath();
+            }),
+            '#8E2F3C',
+            5
+          );
+        land(130, '#6B4526');
+        const n = floor(t / 1.1) % HATS.length,
+          u = mod(t, 1.1),
+          k = 1 + 0.09 * sin(PI * cl(u * 5)),
+          i = IM.hats && IM.hats[HATS[n]],
+          s = 262;
+        oval(0, 134, 74, 13, 'rgba(36,28,22,.35)', 0);
+        if (i) {
+          g.save();
+          g.translate(0, 138);
+          g.scale(1 / k, k);
+          g.drawImage(i, -s / 2, -s * 0.97, s, s);
+          g.restore();
+        }
+        for (let i = 0; i < 4; i++)
+          star([-100, 98, -84, 92][i], [-70, -84, 34, 30][i], 9 + 3 * sin(t * 4 + i), '#F7E08A', 0, 2.5);
+      }
+    },
+    owl: {
+      k: 1,
+      owl: 1,
+      f: t => {
+        bg('#1F3A4A', '#5F8A8E');
+        stars(40, t, 380, 6);
+        land(118, '#6B4526');
+        owl(-64, 128, 150, t, 0.8);
+        live('p', 88, 126, 124, WT, t, {
+          fl: -1,
+          say: mod(t, 4) > 2,
+          arm: [
+            [-26, -40],
+            [30, -56 + 6 * sin(t * 5)]
+          ]
+        });
+        const a = mod(t, 4) < 2;
+        const X = a ? -26 : 34;
+        ink(
+          pt(p => {
+            p.moveTo(X - 66, -132);
+            p.quadraticCurveTo(X, -154, X + 66, -132);
+            p.quadraticCurveTo(X + 84, -96, X + 60, -66);
+            p.lineTo(X + (a ? -14 : 40), -62);
+            p.lineTo(X + (a ? -44 : 60), -34);
+            p.lineTo(X + (a ? -40 : 14), -62);
+            p.quadraticCurveTo(X - 84, -70, X - 66, -132);
+            p.closePath();
+          }),
+          '#F6EBD0',
+          4.5
+        );
+        for (let i = 0; i < 3; i++) disc(X - 26 + i * 26, -98 - 5 * max(0, sin(t * 6 - i)), 7.5, '#8A5A34');
+      }
+    },
+    sk: {
+      k: 1,
+      f: t => {
+        bg('#C9B78E', '#F1E4C4');
+        for (const y of [-34, 96]) {
+          box(-170, y, 340, 16, '#8A5A34', 5);
+        }
+        const C = ['#F6EBD0', '#D9A0B4', '#93B9D8', '#5A463C', '#E2B64A', '#7E9A5A', '#A391BB', '#B0322A'];
+        'nqkbprkn'.split('').forEach((k, i) => {
+          const x = -108 + (i % 4) * 72,
+            y = i < 4 ? -36 : 94,
+            j = abs(sin(t * 2.2 + i * 0.8)) > 0.97 ? 5 : 0;
+          live(k, x, y - j, k === 'p' ? 74 : 88, C[i], t, {ph: i, leg: 0});
+        });
+        lens(mix(-90, 90, 0.5 + 0.5 * sin(t * 0.9)), 10, 34, 0.9);
+      }
+    },
+    mus: {
+      k: 1,
+      f: t => {
+        bg('#7C4A5E', '#E0A66A');
+        rays(-20, 40, 300, 12, 'rgba(255,246,220,.16)', t * 0.2);
+        land(120, '#5A3524');
+        box(-104, 66, 132, 56, '#8A5A34', 5);
+        oval(-38, 66, 60, 13, '#2B2A33', 4);
+        g.save();
+        g.translate(-38, 66);
+        g.scale(1, 0.22);
+        g.rotate(t * 2.4);
+        disc(0, 0, 18, '#B0322A');
+        disc(9, 0, 4, '#F6EBD0');
+        g.restore();
+        ln('M-14 62Q10 44 -6 6', 7, '#C9D0D6');
+        ink(
+          pt(p => {
+            p.moveTo(-10, 10);
+            p.quadraticCurveTo(-30, -60, -118, -104);
+            p.quadraticCurveTo(-40, -150, 66, -112);
+            p.quadraticCurveTo(20, -50, 6, 10);
+            p.closePath();
+          }),
+          '#E2B64A',
+          5
+        );
+        ink(
+          pt(p => el(p, -26, -110, 94, 20, 0.02)),
+          '#A8792B',
+          5
+        );
+        live('p', 104, 126, 112, WT, t, {
+          w: 0,
+          j: abs(sin(t * 4)) * 12,
+          a: 0.12 * sin(t * 4),
+          arm: [
+            [-28, -52],
+            [28, -52]
+          ]
+        });
+        for (let i = 0; i < 3; i++) {
+          const u = mod(t * 0.45 + i / 3, 1),
+            x = 30 + 96 * u + 10 * sin(t * 3 + i),
+            y = -60 - 90 * u;
+          g.globalAlpha = sin(PI * u);
+          ln(`M${x + 8} ${y}V${y - 34}l14 8`, 5, '#F6EBD0');
+          ink(
+            pt(p => el(p, x, y, 9, 6.5, -0.3)),
+            '#F6EBD0',
+            3
+          );
+          g.globalAlpha = 1;
+        }
+      }
+    },
+    night: {
+      k: 1,
+      f: t => {
+        bg('#141C33', '#3B4668');
+        g.save();
+        g.translate(0, -190);
+        stars(60, t, 380, 9);
+        g.restore();
+        disc(92, -98, 38, '#F6E9BF');
+        disc(76, -108, 34, '#1B2540');
+        land(116, '#5A3524');
+        cube(5, -92, 36, 82, '#EBD9B0', '#A87646');
+        men('k', -70, 74, 30, WT);
+        men('q', -28, 98, 30, BK);
+        g.globalAlpha = 0.18 + 0.03 * sin(t * 9);
+        disc(30, 40, 112, '#F7D98A');
+        g.globalAlpha = 1;
+        box(18, 70, 24, 50, '#F6EBD0', 4);
+        flame(30, 70, 1.7, t, 1);
+        live('p', 100, 126, 120, WT, t, {
+          m: mod(t, 5) > 3.6 ? 'z' : 'v',
+          fl: -1,
+          arm: [
+            [-24, -34],
+            [18, -50]
+          ],
+          hat: Y => {
+            ink(
+              `M-19 ${Y - 9}Q-10 ${Y - 40} 20 ${Y - 34}Q36 ${Y - 28} 36 ${Y - 6}Q28 ${Y - 20} 17 ${Y - 9}Z`,
+              '#3E5C92',
+              3
+            );
+            ball(36, Y - 4, 4.5, '#F2D58A', 2.4);
+          }
+        });
+      }
+    }
+  });
   // удачный миг для неподвижной картинки
   for (const [k, s] of Object.entries({od: 1.2, s100: 5, run: 1.9, 'c-golden': 5.6, day: 4.8})) AC[k].s = s;
   AC['c-golden'].k = AC['c-coldwar'].k = AC['c-machines'].k = AC['c-phil'].k = 2;
@@ -3421,7 +3844,11 @@ window.Film = (() => {
     g.restore();
   };
   const readyB = (id, px = 420) =>
-    Promise.all([...(AC[id].ids || []).map(i => load(i, px)), ...(AC[id].owl ? [loadOwl()] : [])]);
+    Promise.all([
+      ...(AC[id].ids || []).map(i => load(i, px)),
+      ...(AC[id].owl ? [loadOwl()] : []),
+      ...(AC[id].pre ? [AC[id].pre()] : [])
+    ]);
   // ---------- средняя сцена: у каждой кампании своё происшествие ----------
   const dust = (x, y, k, s = 1, c = '#E9D3A2') => {
     if (k <= 0 || k >= 1) return;

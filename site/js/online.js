@@ -390,7 +390,8 @@ const Online = {
     if (m.st === 'wait') return this.wait_(m);
     if (m.i >= 0) {
       const o = m.me === 'w' ? m.b : m.w;
-      this.note(m.id, {v: m.v, c: m.c, st: m.st, n: o.n, a: o.a});
+      // me, g и mv нужны приложению: по ним оно узнаёт, что соперник сходил
+      this.note(m.id, {v: m.v, c: m.c, st: m.st, n: o.n, a: o.a, me: m.me, g: m.g, mv: m.m ? m.m.split(' ').length : 0});
     }
     if (!this.g || this.g.n !== m.g || this.g.me !== (m.me || 'w')) this.table(m);
     this.sync(was);
@@ -824,6 +825,7 @@ const Online = {
         const o = (S.on = S.on || {n: 0, w: 0, d: 0});
         o.n++;
         if (!g.C) o.o = (o.o || 0) + 1;
+        if (g.C) Deeds.game(g.m.split(' '), s.me, r.w);
         if (won) o.w++;
         else if (!r.w) o.d++;
         save();

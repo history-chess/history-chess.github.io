@@ -499,7 +499,7 @@ function fillAds(root = document) {
   });
 }
 
-// Наборы фигур (css/set-*.css) и доски к ним (js/boards.js). Выбор спрятан в свёрнутой подвкладке под доской.
+// Наборы фигур (css/pieces.css, img/pc) и доски к ним (js/boards.js). Выбор спрятан в свёрнутой подвкладке под доской.
 const SKINS = SET_GROUPS.flat();
 const css = k => {
   if ($('#css-' + k)) return;
@@ -509,9 +509,28 @@ const css = k => {
   l.href = ver(`css/${k}.css`);
   document.head.append(l);
 };
-const skinCss = k => k !== 'classic' && css('set-' + k);
+// картинки набора запрашиваются заранее, чтобы фигуры встали на доску разом
+const skinCss = k => {
+  if (skinCss[k]) return;
+  skinCss[k] = [];
+  for (const c of 'wb')
+    for (const p of 'kqrbnp') {
+      const i = new Image();
+      i.src = `/img/pc/${k}/${c + p}.webp`;
+      skinCss[k].push(i);
+    }
+};
 const boardNo = k => clamp((S.set.bd || {})[k] | 0, 0, BOARDS[k].length - 1);
-const BVARS = ['--sq-l', '--sq-d', '--co-l', '--co-d', '--hl', '--tex'];
+const BVARS = ['--sq-l', '--sq-d', '--co-l', '--co-d', '--hl', '--tex', '--txs'];
+const SITE_BOARD = {
+  '--sq-l': 'var(--c-l)',
+  '--sq-d': 'var(--c-d)',
+  '--co-l': 'var(--c-cl)',
+  '--co-d': 'var(--c-cd)',
+  '--hl': 'rgba(214, 178, 74, 0.48)',
+  '--tex': TEX('wood'),
+  '--txs': TEX('wood', 1)
+};
 const boardVars = b =>
   b
     ? {
@@ -520,9 +539,10 @@ const boardVars = b =>
         '--co-l': shade(b.d),
         '--co-d': b.l,
         '--hl': b.h || '',
-        '--tex': b.t ? TEX[b.t] : ''
+        '--tex': TEX(b.t),
+        '--txs': TEX(b.t, 1)
       }
-    : {};
+    : SITE_BOARD;
 const shade = h =>
   '#' +
   [1, 3, 5]
@@ -586,8 +606,10 @@ document.addEventListener('change', e => {
   const t = e.target;
   if (t.name !== 'skin' && t.name !== 'bd') return;
   const d = t.closest('.skins');
-  if (t.name === 'skin') S.set.skin = t.value;
-  else (S.set.bd || (S.set.bd = {}))[S.set.skin || 'classic'] = +t.value;
+  if (t.name === 'skin') {
+    S.set.skin = t.value;
+    Deeds.put('sk', t.value);
+  } else (S.set.bd || (S.set.bd = {}))[S.set.skin || 'classic'] = +t.value;
   useSkin(S.set.skin || 'classic');
   save();
   $('em', d).textContent = T.skin[S.set.skin][0];

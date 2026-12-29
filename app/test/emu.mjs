@@ -25,7 +25,7 @@ try {
   say('webview: ' + (await ev('navigator.userAgent')).match(/Chrome\/[\d.]+/)[0]);
   ok((await ev('location.origin')) === 'https://history-chess.github.io', 'pages live under the site address', await ev('location.href'));
   ok(await ev("window.APP==='android'&&S.lang&&T.on.t"), 'language picked from the phone', await ev('S.lang'));
-  await ev("S.lang='ru',S.set.mus=false,save(),nav.lang('ru')");
+  await ev("S.lang='ru',S.set.mus=false,S.set.nt={on:0},save(),nav.lang('ru')");
   await wait(1200);
   ok(await ev("document.documentElement.classList.contains('low')&&document.querySelectorAll('.tabbar .nav>*').length===4"), 'bottom bar');
   ok(await ev("document.fonts.check('700 20px \"HC Brand\"')"), 'fonts');

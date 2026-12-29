@@ -112,6 +112,7 @@ const Prof = {
       <section class="cb-h"><button type="button" class="cb-av" id="cb-av" aria-label="${c.av}">${this.pic()}</button><div class="cb-w"><input id="cb-n" maxlength="24" autocomplete="nickname" aria-label="${c.nm}" placeholder="${c.nm}" value="${esc(this.name(S.set.nm))}"><div id="cb-r"></div></div></section>
       <div class="cb-2"><section class="cb-t"><h2>${c.td}</h2><ul id="cb-d"></ul><h2>${c.go}</h2><ul class="cb-g" id="cb-g"></ul></section><section class="cb-s" id="cb-s"></section></div>
       <h2>${t.aw}</h2><p class="note">${c.pts}</p><div id="cb-a"></div>
+      <h2 id="wd">${T.ow.t}</h2><div id="cb-o">${Wear.shelf()}</div>
       <h2>${c.st}</h2><dl class="pf-n">${tile(s.pr, S.pn ? Math.round(S.pr) : '—', S.pn ? t.sn(S.ps ?? S.pn) : '')}${tile(s.tr, S.tn ? Math.round(S.tr) : '—', S.tn ? `${t.gn(S.tn)}${dot()} ${rank(S.tr)}` : '')}${tile(s.st, a, t.of(a, b))}${tile(s.cp, over.length, t.of(over.length, CAMPS.length))}${tile(s.du, this.won().length)}${S.on ? tile(T.on.st, S.on.n, T.on.won(S.on.w)) : ''}${tile(s.ex, ex)}${tile(s.best, S.best)}${tile(s.run, run)}</dl>
       <div class="pf-2"><section><h2>${t.ch}</h2><div id="pf-g"></div></section><section><h2>${t.th}</h2>${this.themes()}</section></div>
       <h2>${t.camps}</h2><ul class="pf-c">${CAMPS.map(c => {
@@ -140,6 +141,12 @@ const Prof = {
     $('#cb-a').onclick = e => {
       const b = e.target.closest('[data-ac]');
       if (b) Awards.show(b.dataset.ac);
+    };
+    $('#cb-o').onclick = e => {
+      const b = e.target.closest('[data-h]');
+      if (!b) return;
+      Wear.pick(b.dataset.h);
+      $$('[data-h]', $('#cb-o')).forEach(x => x.setAttribute('aria-pressed', x === b));
     };
     $$('[data-sh]', root).forEach(b => (b.onclick = () => this.share(campOf(b.dataset.sh))));
     $('#pf-l').onclick = async () => {
@@ -612,6 +619,9 @@ const Prof = {
       ac,
       vis,
       av: S.set.av,
+      oh: S.set.oh,
+      cn: S.cn,
+      cs: S.cs,
       on: S.on,
       day: S.day,
       du: {w: S.du.w, n: S.du.n},
@@ -705,6 +715,10 @@ const Prof = {
     if (x.vis) S.vis.coord = Math.max(S.vis.coord || 0, num(x.vis.coord, 0, 200) || 0);
     if (x.day === today()) S.day = x.day;
     if (!S.set.av && this.all().includes(x.av)) S.set.av = x.av;
+    if (!S.set.oh && (x.oh === 'none' || Wear.IDS.includes(x.oh))) S.set.oh = x.oh;
+    up((S.cn = S.cn || {}), x.cn);
+    S.cs = S.cs || {};
+    for (const [k, v] of K(x.cs)) up((S.cs[k] = S.cs[k] || {}), v, 1);
     if (x.on && num(x.on.n) > ((S.on || {}).n || 0))
       S.on = {
         n: num(x.on.n),

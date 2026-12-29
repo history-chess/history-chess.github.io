@@ -48,7 +48,7 @@ jobs:
   phone:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
@@ -85,6 +85,9 @@ jobs:
           sleep 25; $A shell input keyevent 82; $A shell settings put global window_animation_scale 0
       - name: Check
         run: timeout 1200 node test/emu.mjs out/debug.apk out/history-chess-*.apk out/phone
+      - name: Notifications
+        if: always()
+        run: timeout 900 node test/emu-note.mjs out/debug.apk out/phone
       - name: Screens of different phones
         if: always() && matrix.api != '34' && matrix.api != '36'
         run: timeout 900 node test/emu-screens.mjs out/debug.apk out/phone

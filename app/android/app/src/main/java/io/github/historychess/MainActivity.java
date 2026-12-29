@@ -11,9 +11,25 @@ import com.getcapacitor.BridgeWebViewClient;
 
 public class MainActivity extends BridgeActivity {
 
+    /** Приложение сейчас на экране: уведомления не нужны. */
+    static volatile boolean front;
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        front = true;
+    }
+
+    @Override
+    public void onPause() {
+        front = false;
+        super.onPause();
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(ScreenPlugin.class);
+        registerPlugin(NotifyPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
 

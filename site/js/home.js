@@ -134,6 +134,7 @@ const Home = {
       step: () => m(g.good, 'ok'),
       wrong: (s, n, x, f) => g.wrong(x, f),
       end: () => {
+        if (S.day !== today() && !run.gave) Deeds.add('paper');
         S.day = today();
         save();
         g.ended = true;

@@ -115,6 +115,7 @@ const Flow = {
   // Вызывается из say(): верный ход человека даёт вспышку на поле, конец задания запускает переход
   said(el, c) {
     this.stop();
+    if (c === 'bad' && typeof Wear !== 'undefined') Wear.mood('oops', 3);
     if (c !== 'ok') return;
     const b = el.closest('.play,.day') && $('.board', el.closest('.play,.day'));
     const B = b && b.bd;
@@ -138,6 +139,7 @@ const Flow = {
 
   // Победа. n: 1 — задача, 2 — урок, упражнение, 3 — ступень, поединок, партия
   win(b, n, {stars = 0, king = '', t = ''} = {}) {
+    Wear.mood('joy', n > 2 ? 6 : 3);
     if (!b || !b.el || this.calm()) return;
     if (king) this.fall(b, king);
     if (typeof Music !== 'undefined') Music.chime(n);

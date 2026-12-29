@@ -66,13 +66,14 @@ const Owl = {
     b.type = 'button';
     b.className = 'owl';
     b.id = 'owl';
-    b.innerHTML = this.FACE;
+    b.innerHTML = Wear.face(Wear.hat);
     b.setAttribute('aria-expanded', 'false');
     b.onclick = () => this.toggle();
     document.body.append(b);
     const h = $('#owl-h');
-    if (h) h.innerHTML = this.FACE;
+    if (h) h.innerHTML = Wear.face(Wear.hat);
     this.name();
+    if (!window.SNAP) Wear.nap();
     let q = 0;
     const f = () => {
       if (!q)
@@ -131,6 +132,7 @@ const Owl = {
   },
   page() {
     $$('.owl-p').forEach(e => e.remove());
+    if (!window.SNAP) Wear.page(nav.here);
     this.name();
     this.away();
     if (this.el && this.lang !== S.lang) {
@@ -191,6 +193,12 @@ const Owl = {
       kind = this.kind(k),
       A = [...(Y[kind] || []), ...Y.all].filter(x => x[0] !== this.said);
     if (!S.set.owl && kind === 'home') return [T.hp.pop, 'start'];
+    // о новом наряде она рассказывает сама, но только один раз
+    const w = T.ow.h[Wear.hat];
+    if (w && S.set.kn && !(S.set.hs || {})[Wear.hat]) {
+      (S.set.hs = S.set.hs || {})[Wear.hat] = 1;
+      return [w[2], 'wear'];
+    }
     if (!S.set.kn) return Y.all[0];
     return Math.random() < 0.5 && Y[kind] && Y[kind].some(x => x[0] !== this.said)
       ? rnd(A.slice(0, A.length - Y.all.filter(x => x[0] !== this.said).length))
@@ -212,7 +220,7 @@ const Owl = {
     this.said = t;
     const d = document.createElement('div');
     d.className = 'owl-p' + (up ? ' up' : '');
-    d.innerHTML = `<button type="button" class="op-m">${this.FACE}<span><b>${T.hp.t}</b><span role="status"></span></span></button><button type="button" class="op-x" aria-label="${T.hp.close}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>`;
+    d.innerHTML = `<button type="button" class="op-m">${Wear.face(Wear.hat)}<span><b>${T.hp.t}</b><span role="status"></span></span></button><button type="button" class="op-x" aria-label="${T.hp.close}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>`;
     document.body.append(d);
     if (up) {
       const q = h.getBoundingClientRect();
@@ -311,7 +319,7 @@ const Owl = {
       d.id = 'owl-w';
       d.setAttribute('role', 'dialog');
       d.setAttribute('aria-label', T.hp.t);
-      d.innerHTML = `<header>${this.FACE}<b>${T.hp.t}</b><button type="button" class="ow-x" aria-label="${T.hp.close}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></header><div class="ow-l" role="log" aria-live="polite" tabindex="0"></div><div class="ow-c"></div><form><label class="sr" for="ow-i">${U.ph}</label><input id="ow-i" autocomplete="off" enterkeyhint="send" maxlength="200" placeholder="${U.ph}"><button aria-label="${U.send}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.500L16.500 10 11 15.500"/></svg></button></form>`;
+      d.innerHTML = `<header><span class="ow-f">${Wear.face(Wear.hat)}</span><b>${T.hp.t}</b><button type="button" class="ow-x" aria-label="${T.hp.close}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></header><div class="ow-l" role="log" aria-live="polite" tabindex="0"></div><div class="ow-c"></div><form><label class="sr" for="ow-i">${U.ph}</label><input id="ow-i" autocomplete="off" enterkeyhint="send" maxlength="200" placeholder="${U.ph}"><button aria-label="${U.send}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.500L16.500 10 11 15.500"/></svg></button></form>`;
       document.body.append(d);
       $('.ow-x', d).onclick = () => {
         this.hide();
@@ -347,6 +355,7 @@ const Owl = {
     this.open_ = true;
     this.b.setAttribute('aria-expanded', 'true');
     this.b.classList.add('on');
+    if (Wear.mood_ === 'doze') Wear.mood('');
     this.chips();
     if (!Flow.calm())
       this.el.animate(
@@ -652,6 +661,7 @@ const Owl = {
   },
   async ask(q) {
     this.fit(null);
+    Deeds.add('owl');
     this.el.classList.remove('fresh');
     this.say(
       q.replace(/[<>&]/g, c => ({'<': '&lt;', '>': '&gt;', '&': '&amp;'})[c]),
@@ -708,6 +718,7 @@ const Owl = {
     return L[this.jq.pop()];
   },
   async told(id, q = '') {
+    if (id === 'wear') return `<p>${T.ow.a}</p>${this.links(['profile'])}`;
     const [, a] = HELP[S.lang].q[id];
     if (a === '{jk}')
       return `<p>${this.joke()}</p><p class="ow-n"><button type="button" class="ow-a q" data-do="fun">${T.hp.jm}</button></p>`;

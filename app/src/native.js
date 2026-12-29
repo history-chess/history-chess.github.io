@@ -7,6 +7,7 @@ import {Haptics, ImpactStyle, NotificationType} from '@capacitor/haptics';
 import {Share} from '@capacitor/share';
 import {SplashScreen} from '@capacitor/splash-screen';
 import {TEXT} from './text.js';
+import {noteSet} from './notify.js';
 
 const Screen = registerPlugin('Screen'),
   quiet = p => p && p.catch && p.catch(() => {}),
@@ -199,8 +200,9 @@ const settings = () => {
   const t = text(),
     s = document.createElement('section');
   s.className = 'ap';
-  s.innerHTML = `<h2>${t.app}</h2><label class="sw"><input type="checkbox" id="ap-h"${S.set.hap === false ? '' : ' checked'}><span>${t.hap}</span></label><p class="note">History Chess ${APP_VERSION}</p>`;
+  s.innerHTML = `<h2>${t.app}</h2><label class="sw"><input type="checkbox" id="ap-h"${S.set.hap === false ? '' : ' checked'}><span>${t.hap}</span></label><div id="ap-n"></div><p class="note">History Chess ${APP_VERSION}</p>`;
   $('#view .prof').append(s);
+  noteSet($('#ap-n'));
   $('#ap-h').onchange = e => {
     S.set.hap = e.target.checked;
     save();

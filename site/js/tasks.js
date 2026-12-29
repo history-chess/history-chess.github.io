@@ -277,6 +277,7 @@ const Tasks = {
   },
   // Штурм
   async storm() {
+    Wear.page('storm');
     this.leave();
     const st = (this.st = {n: 0, err: 0, t: Date.now() + 18e4, r: clamp(S.pr - 350, 600, 2300)});
     $('#z-next').disabled = true;

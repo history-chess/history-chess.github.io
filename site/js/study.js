@@ -56,6 +56,8 @@ const Study = {
   },
   // кнопка «Бесплатный разбор» после партии
   offer(o) {
+    if (o.v === 'c') Deeds.game(o.U, o.me, o.end);
+    if (o.me && o.end && o.end !== o.me) Wear.mood('sad', 7);
     if (o.U.length < 6) return;
     o.box.innerHTML = `<p class="row"><button type="button" class="btn btn-line" data-an>${T.sd.go}</button></p>`;
     $('[data-an]', o.box).onclick = () => {
@@ -172,6 +174,7 @@ const Study = {
       return;
     }
     if (dead()) return;
+    if (o.me) Deeds.add('rev');
     this.rate(d);
     this.line(d);
     d.ok = true;
