@@ -1,0 +1,28 @@
+# Записывает переходы между страницами сайта на виртуальном iPhone (Safari). Кадры лежат в ветке ios
+name: ios
+on:
+  push:
+    branches: [source]
+    paths: ['build/ios/**', '.github/workflows/ios.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ios
+  cancel-in-progress: true
+jobs:
+  film:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: main, path: pages}
+      - name: Film
+        run: bash build/ios/film.sh
+      - name: Keep the videos
+        if: always()
+        run: |
+          mkdir -p out && cd out && git init -q -b ios && git add -A
+          git -c user.name='History Chess' -c user.email='noreply@users.noreply.github.com' commit -qm "Переходы на виртуальном iPhone"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ios
