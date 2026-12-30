@@ -4,7 +4,7 @@ const Music = {
   set: 'salon',
   id: '',
   el: null,
-  ctx: null,
+  no: 0, // номер запуска: всё, что относится к прежним, отменяется
   hist: [],
   want: () =>
     S.set.mus == null
@@ -67,124 +67,129 @@ const Music = {
       (f.length === L.length && this.set !== 'salon' ? L[0] : f.length ? rnd(f) : L.find(x => x !== this.id)) || L[0]
     );
   },
-  // звук идёт через регулятор громкости: на айфоне громкость самой записи менять нельзя
+  // два проигрывателя по очереди: один стихает, другой вступает; третий — для перебора струн
   boot() {
-    if (this.ctx || this.ctx === false) return;
-    try {
-      const C = window.AudioContext || window.webkitAudioContext;
-      this.ctx = new C();
-      this.out = this.ctx.createGain();
-      this.out.gain.value = this.vol();
-      this.out.connect(this.ctx.destination);
-    } catch {
-      this.ctx = false;
-    }
+    if (!this.deck) [this.bell, ...this.deck] = Sound.deck(3);
   },
   play(id) {
     this.boot();
-    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
-    const old = this.el;
-    if (old)
-      this.fade(old, 0, 1.6, () => {
-        old.pause();
-        old.removeAttribute('src');
-        old.load();
-      });
-    const a = new Audio();
-    a.preload = 'auto';
-    a.src = ROOT + 'music/' + id + '.mp3';
+    const old = this.el,
+      a = this.deck.find(x => x !== old),
+      n = ++this.no,
+      live = () => this.no === n,
+      url = ROOT + 'music/' + id + '.mp3';
+    clearInterval(a.tm);
     this.el = a;
     this.id = id;
+    this.playing = true;
+    this.hist = [...this.hist, id].slice(-Math.max(1, this.list().length - 1));
     // эпоха засчитана, если её слушали хотя бы двадцать секунд
     clearTimeout(this.ht);
     this.ht = setTimeout(() => {
-      const l = this.id === id && this.playing && MUSIC.L.find(x => x[1].includes(id));
+      const l = live() && this.playing && MUSIC.L.find(x => x[1].includes(id));
       if (l) Deeds.put('mus', l[0]);
     }, 2e4);
-    this.hist = [...this.hist, id].slice(-Math.max(1, this.list().length - 1));
-    if (this.ctx)
-      try {
-        a.g = this.ctx.createGain();
-        a.g.gain.value = 0;
-        this.ctx.createMediaElementSource(a).connect(a.g);
-        a.g.connect(this.out);
-      } catch {
-        a.g = null;
-      }
-    if (!a.g) a.volume = 0;
-    a.onended = () => {
-      if (this.el === a && this.playing) this.play(this.pick());
-    };
-    a.onerror = () => {
-      if (this.el === a) {
-        this.el = null;
-        if ((this.bad = (this.bad || 0) + 1) < 3) this.play(this.pick());
-        else this.stop();
-      }
-    };
-    this.playing = true;
-    const p = a.play();
-    if (p)
-      p.then(
+    const start = () => {
+      a.onended = () => live() && a.ended && this.play(this.pick());
+      a.onerror = () => live() && this.fail();
+      this.card(id);
+      // пока файл грузился, страницу свернули: музыка вступит, когда вернутся
+      if (document.hidden) return void this.show();
+      a.play().then(
         () => {
+          if (!live()) return;
           this.bad = 0;
+          if (old) this.fade(old, 0, 1.6, this.free);
           this.fade(a, 1, 2.6);
           this.show();
-          if ('mediaSession' in navigator)
-            try {
-              const t = MUSIC.T[id];
-              navigator.mediaSession.metadata = new MediaMetadata({
-                title: this.nm(id),
-                artist: t[2] || MUSIC.BY[t[1]].split(',')[0],
-                album: 'History Chess'
-              });
-              navigator.mediaSession.setActionHandler('pause', () => this.turn(false));
-              navigator.mediaSession.setActionHandler('nexttrack', () => this.play(this.pick()));
-            } catch {}
         },
         e => {
-          if (this.el === a && e.name === 'NotAllowedError') {
-            this.playing = false;
-            this.el = null;
-            this.arm();
-            this.show();
-          }
+          if (!live() || e.name !== 'NotAllowedError') return;
+          // браузер ждёт нажатия; проигрыватели разбудим заново уже в нём
+          this.stop();
+          this.deck = null;
+          this.arm();
         }
       );
+    };
+    if (Sound.fixed)
+      fetch(url)
+        .then(r => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
+        .then(b => {
+          if (!live()) return;
+          a.raw = b;
+          this.pour(a, 0);
+          start();
+        })
+        .catch(() => live() && this.fail());
+    else {
+      a.k = 0;
+      this.level(a);
+      a.src = url;
+      start();
+    }
+  },
+  // iPhone: громкость записана в самом файле, поэтому на новую громкость он готовится заново и продолжает с того же места
+  pour(a, at) {
+    URL.revokeObjectURL(a.url);
+    a.k = 1;
+    this.level(a);
+    a.src = a.url = URL.createObjectURL(new Blob([Sound.soften(a.raw, this.vol())], {type: 'audio/mpeg'}));
+    if (at) a.addEventListener('loadedmetadata', () => (a.currentTime = at), {once: true});
+  },
+  level(a) {
+    if (Sound.fixed) a.muted = !this.vol();
+    else a.volume = clamp(a.k * this.vol(), 0, 1);
   },
   fade(a, to, s, end) {
-    if (a.g) {
-      const t = this.ctx.currentTime,
-        g = a.g.gain;
-      g.cancelScheduledValues(t);
-      g.setValueAtTime(g.value, t);
-      g.linearRampToValueAtTime(to, t + s);
-    } else {
-      const f = a.volume,
-        t0 = Date.now(),
-        v = to * this.vol();
-      clearInterval(a.tm);
-      a.tm = setInterval(() => {
-        const k = Math.min(1, (Date.now() - t0) / s / 1e3);
-        try {
-          a.volume = clamp(f + (v - f) * k, 0, 1);
-        } catch {}
-        if (k >= 1) clearInterval(a.tm);
-      }, 60);
-    }
-    if (end) setTimeout(end, s * 1e3 + 80);
+    clearInterval(a.tm);
+    const from = a.k,
+      t0 = performance.now(),
+      step = () => {
+        const k = Sound.fixed ? 1 : Math.min(1, (performance.now() - t0) / s / 1e3);
+        a.k = from + (to - from) * k;
+        this.level(a);
+        if (k < 1) return;
+        clearInterval(a.tm);
+        if (end) end(a);
+      };
+    a.tm = setInterval(step, 40);
+    step();
+  },
+  // отпустить запись: память и соединение
+  free(a) {
+    a.onended = a.onerror = a.raw = null;
+    a.pause();
+    a.removeAttribute('src');
+    a.load();
+    URL.revokeObjectURL(a.url);
+    a.url = '';
+  },
+  fail() {
+    if ((this.bad = (this.bad || 0) + 1) < 3) this.play(this.pick());
+    else this.stop();
   },
   stop() {
     this.playing = false;
-    const a = this.el;
+    this.no++;
     this.el = null;
-    if (a)
-      this.fade(a, 0, 0.5, () => {
-        a.pause();
-        a.removeAttribute('src');
-        a.load();
-      });
+    (this.deck || []).forEach(a => this.fade(a, 0, 0.5, this.free));
     this.show();
+  },
+  // название на экране блокировки
+  card(id) {
+    if (!('mediaSession' in navigator)) return;
+    try {
+      const m = navigator.mediaSession,
+        t = MUSIC.T[id];
+      m.metadata = new MediaMetadata({
+        title: this.nm(id),
+        artist: t[2] || MUSIC.BY[t[1]].split(',')[0],
+        album: 'History Chess'
+      });
+      m.setActionHandler('pause', () => this.turn(false));
+      m.setActionHandler('nexttrack', () => this.play(this.pick()));
+    } catch {}
   },
   turn(on) {
     S.set.mus = on;
@@ -225,29 +230,19 @@ const Music = {
   },
   // короткий перебор струн за верное решение
   chime(n) {
-    if (!this.playing || !this.ctx || this.ctx.state !== 'running') return;
-    const t = this.ctx.currentTime + 0.05,
-      N = n > 2 ? [261.6, 392, 523.3, 659.3, 784, 1046.5] : n > 1 ? [392, 523.3, 659.3, 784] : [523.3, 784];
-    N.forEach((f, i) => {
-      const o = this.ctx.createOscillator(),
-        h = this.ctx.createOscillator(),
-        g = this.ctx.createGain(),
-        s = t + i * 0.085;
-      o.type = 'triangle';
-      o.frequency.value = f;
-      h.type = 'sine';
-      h.frequency.value = f * 2;
-      g.gain.setValueAtTime(0, s);
-      g.gain.linearRampToValueAtTime(0.2, s + 0.012);
-      g.gain.exponentialRampToValueAtTime(0.0008, s + 1.5);
-      o.connect(g);
-      h.connect(g);
-      g.connect(this.out);
-      o.start(s);
-      h.start(s);
-      o.stop(s + 1.6);
-      h.stop(s + 1.6);
-    });
+    const b = this.bell,
+      vol = this.vol();
+    if (!this.playing || !b || !vol) return;
+    const N = n > 2 ? [261.6, 392, 523.3, 659.3, 784, 1046.5] : n > 1 ? [392, 523.3, 659.3, 784] : [523.3, 784],
+      v = Sound.fixed ? vol : 1,
+      key = N.length + '/' + v;
+    if (b.key !== key) {
+      URL.revokeObjectURL(b.url);
+      b.key = key;
+      b.src = b.url = Sound.wav(Sound.strum(N, v));
+    } else b.currentTime = 0;
+    if (!Sound.fixed) b.volume = vol;
+    b.play().catch(() => {});
   },
 
   nm: id => T.mu.n[id] || MUSIC.T[id][0],
@@ -349,10 +344,18 @@ const Music = {
   loud(v) {
     S.set.vol = v;
     save();
-    if (this.ctx) this.out.gain.value = this.vol();
-    else if (this.el) this.el.volume = this.vol();
+    (this.deck || []).forEach(a => this.level(a));
+    clearTimeout(this.lt);
+    if (Sound.fixed)
+      this.lt = setTimeout(() => {
+        const a = this.el;
+        if (!a || !a.raw || !a.url) return;
+        this.pour(a, a.currentTime);
+        if (!document.hidden) a.play().catch(() => {});
+      }, 250);
   },
   init() {
+    Sound.probe();
     const box = $('#mus'),
       b = $('#mus-btn'),
       p = $('#mus-p'),
@@ -377,10 +380,8 @@ const Music = {
       true
     );
     document.addEventListener('visibilitychange', () => {
-      const a = this.el;
-      if (!a) return;
-      if (document.hidden) a.pause();
-      else if (this.playing) a.play().catch(() => {});
+      if (document.hidden) (this.deck || []).forEach(a => a.pause());
+      else if (this.playing && this.el.src) this.el.play().catch(() => {});
     });
     if (this.want()) this.arm();
   }

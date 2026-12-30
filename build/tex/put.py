@@ -1,12 +1,17 @@
 # Готовые картинки -> сайт: img/pc/<набор>/<фигура>.webp, img/tx/<фактура>.webp и -s (для маленьких досок), стили
-import os,re,shutil
+import os,re,shutil,sys
 from PIL import Image
 S='/home/claude/site'
-for d in('pc','tx'):shutil.rmtree(f'{S}/img/{d}',ignore_errors=True);os.makedirs(f'{S}/img/{d}')
+def fresh(d):shutil.rmtree(f'{S}/img/{d}',ignore_errors=True);os.makedirs(f'{S}/img/{d}')
+fresh('tx')
+for f in sorted(os.listdir('out/tx')):
+    shutil.copy(f'out/tx/{f}',f'{S}/img/tx/{f}');im=Image.open(f'out/tx/{f}')
+    # маленькие доски до 200 точек шириной: хватает 600 точек даже на экране с тройной плотностью
+    if f!='xq.webp':im.resize((600,600),Image.LANCZOS).save(f'{S}/img/tx/{f[:-5]}-s.webp',quality=82,method=6)
+if sys.argv[1:]==['tx']:sys.exit()                    # только фактуры, фигуры и стили не трогаем
+fresh('pc')
 N='classic medieval greece egypt china india arena alchemy forge orbit rose sky candy'.split()
 for n in N+['xq']:shutil.copytree(f'out/{n}',f'{S}/img/pc/{n}')
-for f in os.listdir('out/tx'):
-    shutil.copy(f'out/tx/{f}',f'{S}/img/tx/{f}');im=Image.open(f'out/tx/{f}');im.resize((im.width//2,im.height//2),Image.LANCZOS).save(f'{S}/img/tx/{f[:-5]}-s.webp',quality=72,method=6)
 P=[c+p for c in 'wb' for p in 'kqrbnp']
 o='/* Фигуры: картинки с объёмом, их делает build/tex. Классический набор и его цветные варианты сделаны по рисункам Celtic (Maurizio Monge, MIT). Наборы задают переменные, доска их читает. */\n'
 for n in N:

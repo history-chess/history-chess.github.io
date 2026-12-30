@@ -1,10 +1,12 @@
-# Записывает переходы между страницами сайта на виртуальном iPhone (Safari). Кадры лежат в ветке ios
+# Проверяет сайт на виртуальном iPhone (Safari): музыку (sound) или запись переходов между страницами (film). Результат лежит в ветке ios
 name: ios
 on:
   push:
     branches: [source]
     paths: ['build/ios/**', '.github/workflows/ios.yml']
   workflow_dispatch:
+    inputs:
+      what: {type: choice, options: [sound, film], default: sound}
 permissions:
   contents: write
 concurrency:
@@ -18,11 +20,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with: {ref: main, path: pages}
-      - name: Film
-        run: bash build/ios/film.sh
+      - name: Check
+        run: bash build/ios/film.sh ${{ inputs.what || 'sound' }}
       - name: Keep the videos
         if: always()
         run: |
           mkdir -p out && cd out && git init -q -b ios && git add -A
-          git -c user.name='History Chess' -c user.email='noreply@users.noreply.github.com' commit -qm "Переходы на виртуальном iPhone"
+          git -c user.name='History Chess' -c user.email='noreply@users.noreply.github.com' commit -qm "Виртуальный iPhone"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ios

@@ -2,7 +2,6 @@
 from rel import *
 from celtic import shadow
 from PIL import Image
-import board as bd
 def rsv(v):
     r=subprocess.run(['rsvg-convert','-w',str(N),'-h',str(N)],input=v.encode(),capture_output=True,check=True).stdout
     return cv2.cvtColor(cv2.imdecode(np.frombuffer(r,np.uint8),cv2.IMREAD_UNCHANGED),cv2.COLOR_BGRA2RGBA).astype(np.float32)/255
@@ -23,14 +22,16 @@ for sel,k,u in re.findall(r'^(\.xq|\.han \.xq) \.pc\.([wb][a-z])(?:,[^{]*)?\{bac
     C,Al=shadow(c,cor,.42);pre=np.dstack([C*Al[...,None],Al]).astype(np.float32);s=cv2.resize(pre,(264,264),interpolation=cv2.INTER_AREA);al=np.maximum(s[...,3:],1e-5)
     f=f"out/xq/{'h' if 'han' in sel else ''}{k}.webp";Image.fromarray((np.dstack([np.clip(s[...,:3]/al,0,1),s[...,3]])*255+.5).astype(np.uint8),'RGBA').save(f,quality=86,method=6);tot+=os.path.getsize(f)
 print('шашки',tot//1024)
-# доска: широкие ламели
-H,Wd=1200,1080;Y,X=np.mgrid[0:H,0:Wd].astype(np.float32);B=np.ones((H,Wd,3),np.float32)*hexc('#EBCF9B');o=np.zeros((H,Wd),np.float32);pl=(X//216).astype(int)
+# доска: пять широких ламелей с тем же рисунком дерева, что у шахматной доски
+H,Wd=1800,1620;k=Wd/1080;Y,X=np.mgrid[0:H,0:Wd].astype(np.float32);B=np.ones((H,Wd,3),np.float32)*hexc('#EBCF9B');o=np.zeros((H,Wd),np.float32);PL=Wd//5;pl=np.minimum(X//PL,4).astype(int)
 for i in range(5):
-    sd=70+i*9;v=X+noise((H,Wd),300,1500,sd,3)*60+noise((H,Wd),60,700,sd+1,2)*5;r=(v/27)%1;ring=g(np.where(r<.8,r/.8,(1-r)/.2),1.2)-.5
-    t1=ring*.75+noise((H,Wd),2.4,170,sd+2,3)*.2+np.random.default_rng(sd).normal()*.12;o=np.where(pl==i,t1,o)
-B=over(B,hexc('#B4823F')*np.ones_like(B),np.clip(o,0,1)*.5);B=over(B,hexc('#FBEBC6')*np.ones_like(B),np.clip(-o,0,1)*.45)
-e=np.minimum(X%216,216-X%216);e[:, :3]=9;e[:,-3:]=9;B=over(B,hexc('#5B3A16')*np.ones_like(B),np.exp(-(e/1.1)**2)*.45);s=1-.10*np.clip(np.hypot(X/Wd-.45,Y/H-.4)*1.5-.3,0,1);B*=s[...,None]
-Image.fromarray((np.clip(B,0,1)*255).astype(np.uint8)).save('out/tx/xq.webp',quality=74,method=6);print('доска',os.path.getsize('out/tx/xq.webp')//1024)
+    sd=70+i*9;v=X/k+noise((H,Wd),300*k,1500*k,sd,2)*46+noise((H,Wd),110*k,900*k,sd+1,2)*6;r=(v/21)%1
+    ring=g(np.where(r<.78,(r/.78)**1.7,1-(r-.78)/.22),1.6*k)-.33
+    t1=ring*.42+g(noise((H,Wd),2*k,190*k,sd+2,2),.6*k)*.09+noise((H,Wd),160*k,900*k,sd+3,2)*.10+np.random.default_rng(sd).uniform(-1,1)*.10;o=np.where(pl==i,t1,o)
+B=over(B,hexc('#B4823F')*np.ones_like(B),np.clip(o,0,1)*.42);B=over(B,hexc('#FBEBC6')*np.ones_like(B),np.clip(-o,0,1)*.42)
+e=np.minimum(X%PL,PL-X%PL)/k;e[:,:4]=9;e[:,-4:]=9;B=over(B,hexc('#5B3A16')*np.ones_like(B),np.exp(-(e/1.3)**2)*.26);s=1-.08*np.clip(np.hypot(X/Wd-.45,Y/H-.4)*1.5-.3,0,1);B*=s[...,None]
+B=np.clip(B*255+.5+np.random.default_rng(9).uniform(-.5,.5,(H,Wd,1)),0,255)          # шум в полшага: без ступеней на переходах
+Image.fromarray(B.astype(np.uint8)).save('out/tx/xq.webp',quality=86,method=6);print('доска',os.path.getsize('out/tx/xq.webp')//1024)
 W=Image.new('RGB',(7*264,528));bg=Image.open('out/tx/xq.webp').resize((7*264,2050)).crop((0,0,7*264,528));W.paste(bg)
 for i,k in enumerate('wk wa wb wn wr wc wp'.split()):
     a=Image.open(f'out/xq/{k}.webp');W.paste(a,(i*264,0),a);a=Image.open(f'out/xq/hb{k[1]}.webp');W.paste(a,(i*264,264),a)

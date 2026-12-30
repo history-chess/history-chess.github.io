@@ -1,3 +1,4 @@
+# bash film.sh sound — проверка музыки; bash film.sh film — запись переходов между страницами
 set -x
 mkdir -p out
 xcrun simctl list runtimes | tee out/runtimes.txt
@@ -9,6 +10,12 @@ x=[x for x in d[R[-1]] if 'iPhone' in x['name']];x=next((y for y in x if 'Pro' i
 cat out/device.txt
 xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b
 xcrun simctl ui "$ID" appearance dark
+if [ "${1:-film}" = sound ]; then
+  python3 build/serve.py > out/serve.log 2>&1 &
+  sudo safaridriver --enable; safaridriver -p 4445 > out/driver.log 2>&1 &
+  sleep 4; python3 build/ios/sound.py "$ID" 2>&1 | tee out/sound.log; xcrun simctl io "$ID" screenshot out/sound.png
+  exit 0
+fi
 python3 build/ios/serve.py pages > out/serve.log 2>&1 &
 sleep 2
 xcrun simctl openurl "$ID" "http://127.0.0.1:8131/ru/history/?v=A"; sleep 45

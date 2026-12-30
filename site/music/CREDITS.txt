@@ -1,6 +1,6 @@
 MUSIC CREDITS — History Chess
 
-Every file in this folder was re-encoded to 96 kbit/s MP3 and brought to the same loudness; most tracks longer than 3:35 were shortened and faded out (the Chopin recordings are complete).
+Every file in this folder was re-encoded to MP3 (variable bitrate, about 140 kbit/s) and brought to about the same loudness; most tracks longer than 3:35 were shortened and faded out (the Chopin recordings are complete).
 
 1. Kevin MacLeod (https://incompetech.com)
    Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/
