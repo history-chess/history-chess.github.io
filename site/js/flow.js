@@ -4,6 +4,9 @@ const Flow = {
   calm: () => matchMedia('(prefers-reduced-motion:reduce)').matches,
   add: typeof KeyframeEffect !== 'undefined' && 'composite' in KeyframeEffect.prototype,
   EZ: 'cubic-bezier(.2,.75,.2,1)',
+  // Safari и все браузеры iPhone. В конце перехода startViewTransition они запускают анимации внутри страницы
+  // второй раз, и блоки вздрагивают. Там новая страница встаёт сразу, а поднимаются только сами блоки
+  webkit: typeof GestureEvent !== 'undefined',
 
   // Переход: старая страница гаснет, новая поднимается; портрет соперника с карточки перелетает к доске
   go(fn) {
@@ -11,6 +14,10 @@ const Flow = {
     if (this.calm()) return fn();
     const f = this.from;
     this.from = null;
+    if (this.webkit) {
+      fn();
+      return this.enter();
+    }
     if (!document.startViewTransition || document.hidden) {
       fn();
       return this.enter(true);
@@ -55,8 +62,9 @@ const Flow = {
       view
     ).forEach(e => {
       const r = e.getBoundingClientRect();
-      if (!r.height) return;
-      if (r.top < H && r.bottom > 0) this.rise(e, Math.min(80 + n++ * 45, 620));
+      // доска расставляет фигуры сама: двух движений сразу Safari не любит
+      if (!r.height || (this.webkit && e.matches('.hero-b,.day'))) return;
+      if (r.top < H && r.bottom > 0) this.rise(e, Math.min((this.webkit ? 0 : 80) + n++ * 45, 620));
       else if (r.top >= H) this.io.observe(e);
     });
   },

@@ -6,6 +6,7 @@ const Home = {
     root.innerHTML = `<section class="hero"><div class="hero-in"><div class="hero-t"><p class="hero-n" aria-hidden="true">History Chess</p><h1 class="hero-h">${T.cp.h.t}</h1><p class="hero-lede">${T.cp.h.l}</p><p class="hero-go"><a class="btn btn-gold" id="h-go" href="#d-napoleon">${T.cp.h.go}</a><a class="btn btn-night" href="#campaigns">${T.cp.h.jour}</a></p><p class="hero-n0"><a href="#${LV0().id}">${T.cp.h.zero}</a> <a href="#trainer">${T.h.play}</a> <a href="#online">${T.nv.online[0]}</a> <a href="#" data-owl>${T.hp.ask}</a></p></div>
       <div class="hero-b"><div class="foe" id="h-foe" aria-live="polite"></div><div class="gilt"><div class="bd"></div></div><div class="foes" id="h-foes" role="group" aria-label="${T.cp.h.pick}"></div></div></div></section>
       <div class="meander" aria-hidden="true"></div>
+      ${Dare.box()}
       <section class="sec ep" id="camp"><h2 class="sec-title">${T.cp.t}</h2><p class="lede">${T.cp.l}</p>${Cine.box('home', 1)}<div class="cm-row">${Camp.picks()
         .map(c => Camp.card(c))
         .join('')}</div><p class="row"><a class="btn btn-gold" href="#campaigns">${T.cp.map}</a></p></section>
@@ -21,6 +22,7 @@ const Home = {
         <div id="stages"></div></section>
       <section class="sec move"><h2>${T.pf.t}</h2><p>${T.pf.l}</p><p class="row"><a class="btn btn-line" href="#profile">${T.pf.nav}</a></p></section>`;
     this.foe(root);
+    Dare.wire();
     this.daily(root);
     this.stages();
     const r = $('#h-r');

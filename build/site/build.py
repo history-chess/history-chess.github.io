@@ -54,8 +54,8 @@ FONT={'ru':['ebg-ru','cg-ru','brand'],'hi':['tiro-hi','brand'],'zh':['sc4-0','sc
 fonts=lambda l:''.join(f'<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/{f}.woff2?v={h("fonts/"+f+".woff2")}">\n' for f in FONT.get(l,['ebg-la','cg-la','brand']))
 esc=lambda s:s.replace('&','&amp;').replace('"','&quot;').replace('<','&lt;')
 NL='\n'
-# картинка для ссылки: у кампаний и рукописи своя, у остальных страниц общая на язык
-ogi=lambda l,k:f'img/film/og-{k[2:]}.jpg' if os.path.exists(f'{R}/img/film/og-{k[2:]}.jpg') and k[:2]=='c-' else 'img/ms/og.jpg' if k=='alfonso' or k.startswith('cl-ms') else 'share-'+l+'.png' if os.path.exists(R+'/share-'+l+'.png') else 'share.png'
+# картинка для ссылки: у соперников (site/figs.py), кампаний и рукописи своя, у остальных страниц общая на язык
+ogi=lambda l,k:f'og/{l}/{k[2:]}.jpg' if k[:2]=='d-' and os.path.exists(f'{R}/og/{l}/{k[2:]}.jpg') else f'img/film/og-{k[2:]}.jpg' if os.path.exists(f'{R}/img/film/og-{k[2:]}.jpg') and k[:2]=='c-' else 'img/ms/og.jpg' if k=='alfonso' or k.startswith('cl-ms') else 'share-'+l+'.png' if os.path.exists(R+'/share-'+l+'.png') else 'share.png'
 def page(l,k,q,root=False):
     u=lambda x:B+(f'/{x}/'+(SL[k]+'/' if k else ''))
     own=B+'/' if root else u(l);alt=''.join(f'<link rel="alternate" hreflang="{HL.get(x,x)}" href="{u(x)}">\n' for x in L)+f'<link rel="alternate" hreflang="x-default" href="{u("en") if k else B+"/"}">\n'

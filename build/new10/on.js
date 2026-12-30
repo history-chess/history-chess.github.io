@@ -151,10 +151,11 @@ const AW = {
 };
 // просмотр ходов и разбор партии
 const SD = require('./sd.js'),
-  OW = require('./ow.js');
+  OW = require('./ow.js'),
+  DR = require('./dare.js');
 for (const l in SD) if (shape(SD[l]) !== shape(SD.ru)) throw Error(l + ': строки разбора не совпадают с русскими');
 const inner = exports.block;
-exports.block = (l, js) => inner(l, js) + `Object.assign(T.pf.a,${js({on1: AW[l][0], on5: AW[l][1], onh: AW[l][2]})});T.sd=${js(SD[l])};` + OW.block(l, js);
+exports.block = (l, js) => inner(l, js) + `Object.assign(T.pf.a,${js({on1: AW[l][0], on5: AW[l][1], onh: AW[l][2]})});T.sd=${js(SD[l])};` + OW.block(l, js) + DR.block(l, js);
 // «Как разобрать партию» и «как посмотреть прошлые ходы»
 const AN = {
   ru: ['разбор парт|разобрать|разбери|анализ|проанализ|листать|прошл ход|посмотреть ходы|просмотр ход|предыдущ ход', 'Под доской есть стрелки: ими можно листать ходы, и к каждому найдётся пояснение. После партии нажмите «{an}», и я покажу график, точность и ошибки обеих сторон. Сыгранные онлайн-партии ждут в «Дуэлях», на вкладке «Онлайн».'],

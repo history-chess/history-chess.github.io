@@ -616,7 +616,7 @@ const Duel = {
       set = d.r === 'india' ? 'india' : xq ? 'china' : 'c';
     const mv0 = d.r === 'shatranj' ? {...E.mv, p: T.era.india.mv.p} : E.mv;
     root.innerHTML = playView(
-      `<div class="bar-top"><h1>${p.n}</h1><p id="x-cnt"></p></div>`,
+      `<div class="bar-top"><h1>${p.n}</h1><p id="x-cnt"></p></div>${Dare.note(d)}`,
       `<div class="sp">${face(d)}<div><div id="d-say" aria-live="polite"></div><button type="button" class="tk-b" id="x-talk"><svg viewBox="0 0 20 18" aria-hidden="true"><path d="M3 2h14v10H9l-4 4v-4H3z"/></svg>${T.ph.talk}</button></div></div>
        ${stepNote}<div class="msg" id="x-msg" aria-live="polite"></div><div class="tools">${btn('x-hint', T.hint, 'btn-line')}${btn('x-back', T.back, 'btn-line')}${btn('x-res', T.t.resign, 'btn-line')}</div>
        <ol class="moves" id="x-moves" aria-label="${T.t.rec}" hidden></ol><div id="t-rev"></div>
@@ -891,6 +891,8 @@ const Duel = {
       draw();
       D.n[d.id] = (D.n[d.id] || 0) + 1;
       if (won) D.w[d.id] = Math.max(D.w[d.id] || 0, g.md ? 1 : 2);
+      const nm = (g.me === 'w' ? Math.ceil : Math.floor)(G.n() / 2),
+        cmp = Dare.end(d, won, nm);
       keep();
       clearTimeout(this.sl);
       g.kind = 'end';
@@ -910,10 +912,13 @@ const Duel = {
             ? `<a class="btn btn-gold" href="#d-${n.id}">${T.x.next(duP(n).n)}</a>`
             : '');
       this.msg(
-        `<p><b>${r.w ? (won ? U.won : U.lost) : U.draw}</b> ${r.k || ''}${!won && !D.w[d.id] && D.n[d.id] === 2 && go ? ' ' + T.du.pass : ''}${won && !n && duWon(D0) === D0.length ? ' ' + TT.all : ''}</p>${told()}<div class="row">${go}${btn('x-again', T.du.again, go ? 'btn-line' : 'btn-gold')}</div>`,
+        `<p><b>${r.w ? (won ? U.won : U.lost) : U.draw}</b> ${r.k || ''}${!won && !D.w[d.id] && D.n[d.id] === 2 && go ? ' ' + T.du.pass : ''}${won && !n && duWon(D0) === D0.length ? ' ' + TT.all : ''}${cmp}</p>${told()}<div class="row">${go}${btn('x-again', T.du.again, go ? 'btn-line' : 'btn-gold')}${nm > 2 ? btn('x-dare', T.dr.btn, 'btn-line') : ''}</div>`,
         won ? 'ok' : r.w ? 'bad' : ''
       );
       $('#x-again').onclick = () => start(g.md, g.me);
+      if ($('#x-dare'))
+        $('#x-dare').onclick = () =>
+          Dare.open(d, {k: won ? 'w' : r.w ? 'l' : 'd', m: nm, help: g.help, str: duStr(d, g.md)});
       Study.offer({
         step: st,
         v: d.r,

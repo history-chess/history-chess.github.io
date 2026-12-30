@@ -518,19 +518,30 @@ const Prof = {
     tx('history-chess.github.io', 1272, F(600, 42), '#C9A557');
     return new Promise(ok => cv.toBlob(ok, 'image/png'));
   },
-  async share(c) {
+  share(c) {
+    return this.sheet({
+      t: T.cp.n[c.id][0],
+      f: c.id,
+      card: () => this.card(c),
+      url: () => this.link(c),
+      text: () => `${T.cp.n[c.id][0]}: ${T.cp.stars(...Camp.sum(c))}`
+    });
+  },
+  // лист «поделиться»: t — заголовок, f — имя файла, card, url и text собираются заново, когда меняется имя
+  async sheet(o) {
     const t = T.pf,
       d = document.createElement('dialog');
     d.className = 'shr';
-    d.innerHTML = `<form method="dialog"><h2 tabindex="-1" autofocus>${T.cp.n[c.id][0]}</h2><img alt="" width="1080" height="1350"><label>${t.nm}<input id="sh-n" maxlength="24" autocomplete="nickname" placeholder="${t.nmp}" value="${esc(this.name(S.set.nm))}"></label><p class="row">${btn('sh-g', t.share, 'btn-gold')}${btn('sh-c', t.lnk, 'btn-line')}${btn('sh-i', t.img, 'btn-line')}</p><p role="status"></p><button class="btn btn-line">${T.fm.close}</button></form>`;
+    d.innerHTML = `<form method="dialog"><h2 tabindex="-1" autofocus>${o.t}</h2><img alt="" width="1080" height="1350"><label>${t.nm}<input id="sh-n" maxlength="24" autocomplete="nickname" placeholder="${t.nmp}" value="${esc(this.name(S.set.nm))}"></label><p class="row">${btn('sh-g', t.share, 'btn-gold')}${btn('sh-c', t.lnk, 'btn-line')}${btn('sh-i', t.img, 'btn-line')}</p><p role="status"></p><button class="btn btn-line">${T.fm.close}</button></form>`;
     document.body.append(d);
     d.showModal();
     Flow.dlg(d);
     let blob,
       u = '';
     const st = $('[role=status]', d),
+      file = `history-chess-${o.f}.png`,
       paint = async () => {
-        blob = await this.card(c);
+        blob = await o.card();
         if (u) URL.revokeObjectURL(u);
         u = URL.createObjectURL(blob);
         $('img', d).src = u;
@@ -550,17 +561,17 @@ const Prof = {
       if (e.key === 'Enter') e.preventDefault();
     };
     $('#sh-c').onclick = async () => {
-      if (await this.copy(this.link(c))) st.textContent = t.cop;
+      if (await this.copy(o.url())) st.textContent = t.cop;
     };
-    $('#sh-i').onclick = () => blob && this.save(blob, `history-chess-${c.id}.png`);
+    $('#sh-i').onclick = () => blob && this.save(blob, file);
     const g = $('#sh-g');
     if (!navigator.share) g.hidden = true;
     g.onclick = async () => {
-      const f = blob && new File([blob], `history-chess-${c.id}.png`, {type: 'image/png'}),
-        o = {title: 'History Chess', text: `${T.cp.n[c.id][0]}: ${T.cp.stars(...Camp.sum(c))}`, url: this.link(c)};
+      const f = blob && new File([blob], file, {type: 'image/png'}),
+        x = {title: 'History Chess', text: o.text(), url: o.url()};
       try {
         await navigator.share(
-          f && navigator.canShare && navigator.canShare({...o, files: [f]}) ? {...o, files: [f]} : o
+          f && navigator.canShare && navigator.canShare({...x, files: [f]}) ? {...x, files: [f]} : x
         );
       } catch {}
     };
@@ -624,7 +635,7 @@ const Prof = {
       cs: S.cs,
       on: S.on,
       day: S.day,
-      du: {w: S.du.w, n: S.du.n},
+      du: {w: S.du.w, n: S.du.n, b: S.du.b, k: S.du.k},
       cp: {d: S.cp.d, at: S.cp.at, o: S.cp.o || {}},
       nm: this.name(S.set.nm)
     };
@@ -731,6 +742,10 @@ const Prof = {
     if (x.du) {
       up(S.du.w, x.du.w, 2);
       up(S.du.n, x.du.n);
+      up((S.du.k = S.du.k || {}), x.du.k, 1);
+      // лучший результат — наименьшее число ходов
+      const b = (S.du.b = S.du.b || {});
+      for (const [k, v] of K(x.du.b)) if (num(v, 1, 999) && (!b[k] || v < b[k])) b[k] = num(v, 1, 999);
     }
     if (x.cp) {
       up(S.cp.d, x.cp.d, 3);

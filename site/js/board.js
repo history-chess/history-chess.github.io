@@ -91,9 +91,13 @@ class Board {
         n._f.cancel();
         n._f = null;
       }
+    // Фигура могла уйти с поля глазами, а по записи остаться на месте: её сдвинули, но ход не засчитан.
+    // Поэтому своё поле получает каждая
     for (const [s, n] of this.pcs)
-      if (want[s] === n.p) next.set(s, n);
-      else free.push([s, n]);
+      if (want[s] === n.p) {
+        next.set(s, n);
+        if (!this.dr || this.dr.n !== n) this.put(n, s);
+      } else free.push([s, n]);
     for (const s in want)
       if (!next.has(s)) {
         let k = -1,
