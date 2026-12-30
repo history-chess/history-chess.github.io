@@ -12,6 +12,8 @@ xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b
 xcrun simctl ui "$ID" appearance dark
 if [ "${1:-film}" = sound ]; then
   python3 build/serve.py > out/serve.log 2>&1 &
+  # Safari должен один раз открыться сам, иначе драйвер не дождётся его
+  sleep 3; xcrun simctl openurl "$ID" "http://127.0.0.1:8123/"; sleep 60; xcrun simctl io "$ID" screenshot out/warm.png; xcrun simctl terminate "$ID" com.apple.mobilesafari; sleep 3
   sudo safaridriver --enable; safaridriver -p 4445 > out/driver.log 2>&1 &
   sleep 4; python3 build/ios/sound.py "$ID" 2>&1 | tee out/sound.log; xcrun simctl io "$ID" screenshot out/sound.png
   exit 0

@@ -1,13 +1,18 @@
 # Музыка на виртуальном айфоне: нажимаем по-настоящему (через safaridriver) и смотрим, что играет. Отвечает на вопросы:
 # меняется ли громкость у проигрывателя, слушаются ли разбуженные проигрыватели без нажатия, не останавливает ли перебор струн музыку
-import json,sys,time,urllib.request
+import json,sys,time,urllib.request,urllib.error
 U='http://127.0.0.1:4445';ID=sys.argv[1];out=[]
 def rq(m,p,b=None,t=120):
     r=urllib.request.Request(U+p,method=m,data=None if b is None else json.dumps(b).encode(),headers={'Content-Type':'application/json'})
     try:return json.load(urllib.request.urlopen(r,timeout=t)).get('value')
     except urllib.error.HTTPError as e:raise SystemExit(f'{p}: {e.read().decode()[:600]}')
 def say(*a):print(*a,flush=True);out.append(' '.join(map(str,a)))
-s=rq('POST','/session',{'capabilities':{'alwaysMatch':{'browserName':'Safari','platformName':'iOS','safari:useSimulator':True,'safari:deviceUDID':ID}}},400)['sessionId'];S='/session/'+s
+def session():
+    for n in range(5):                       # холодный Safari просыпается дольше, чем ждёт драйвер
+        try:return rq('POST','/session',{'capabilities':{'alwaysMatch':{'browserName':'Safari','platformName':'iOS','safari:useSimulator':True,'safari:deviceUDID':ID}}},400)['sessionId']
+        except SystemExit as e:print('попытка',n+1,str(e)[:160],flush=True);time.sleep(12)
+    raise SystemExit('драйвер не подключился')
+S='/session/'+session()
 def js(x,*a):return rq('POST',S+'/execute/sync',{'script':x,'args':list(a)})
 def tap(css):
     e=list(rq('POST',S+'/element',{'using':'css selector','value':css}).values())[0];rq('POST',f'{S}/element/{e}/click',{})
