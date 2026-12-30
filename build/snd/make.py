@@ -42,6 +42,10 @@ S['ok']=nr(chord([E5,A5],.09,.85,[.9,1]),.26)
 S['good']=nr(chord([C5,E5,G5,C6],.095,1.5,[.9,.9,.95,1]),.30)
 S['win']=nr(chord([C4,G4,C5,E5,G5,C6,E6],.105,2.7,[1,.85,.85,.85,.9,1,.7]),.36)
 S['end']=nr(chord([A4,E4],.24,1.5,[.8,1]),.24)                                          # партия закончилась не победой
+def horn(hz,dur):                                          # мягкий гудок: мало обертонов, плавный вход и выход
+    t=np.arange(int(dur*SR))/SR;v=hz*(1-.012*t/dur);x=sum(g*np.sin(2*np.pi*n*np.cumsum(v)/SR) for n,g in((1,1.),(2,.42),(3,.22),(4,.07)))
+    return x*np.minimum(1,t/.014)*np.minimum(1,(dur-t)/.075)**1.5
+S['bad']=nr(lp(mix([(horn(392.,.15),0,.85),(horn(293.66,.24),.145,1.)],.42),2200),.27)       # неверный ход: два тихих тона вниз
 gap=int(.06*SR);out=[np.zeros(int(.05*SR))];at={};n=len(out[0])
 for k,x in S.items():
     f=int(.012*SR);x=x.copy();x[-f:]*=np.linspace(1,0,f);at[k]=[round(n/SR,4),round(len(x)/SR,3)];out+=[x,np.zeros(gap)];n+=len(x)+gap

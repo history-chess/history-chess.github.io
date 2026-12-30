@@ -150,6 +150,7 @@ class Board {
   }
   mark(m) {
     this.marks = m || {};
+    if (Object.values(this.marks).includes('bad')) Fx.wrong();
     this.paint();
   }
   paint() {

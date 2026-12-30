@@ -90,7 +90,8 @@ const Fx = {
     ok: [3.77, 0.85],
     good: [4.68, 1.5],
     win: [6.24, 2.7],
-    end: [9.0, 1.5]
+    end: [9.0, 1.5],
+    bad: [10.56, 0.42]
   },
   on: () => S.set.snd !== false && !window.SNAP,
   // браузер разрешает звук только после касания, поэтому просыпаемся на каждом касании, пока звук не заработал
@@ -142,6 +143,14 @@ const Fx = {
     s.connect(g).connect(C.destination);
     s.start(C.currentTime + wait, Math.max(0, a[0] + this.at0 - 0.004), a[1] + 0.02);
   },
+  // Неверный ход или ответ в задании: тихий гудок вниз. Об одной ошибке доска и текст сообщают порознь, гудок один
+  hit: 0,
+  wrong() {
+    const n = Date.now();
+    if (n - this.hit > 4000 || n - (this.oops || 0) < 900) return;
+    this.oops = n;
+    this.play('bad', 0.16);
+  },
   // Ход: p — что стояло до него, q — что стоит после, m — [откуда, куда]
   move(p, q, m, chk, wait) {
     const [f, t] = m,
@@ -169,7 +178,8 @@ const Fx = {
 for (const e of ['touchend', 'pointerup', 'click', 'keydown'])
   document.addEventListener(
     e,
-    () => {
+    x => {
+      if (x.target.closest && x.target.closest('.play,.day')) Fx.hit = Date.now();
       if ((!Fx.buf || Fx.ac.state !== 'running') && document.querySelector('.play .board,.hero .board,.day .board'))
         Fx.wake();
     },

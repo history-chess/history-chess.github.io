@@ -33,5 +33,22 @@ with sync_playwright() as p:
         # победа, поражение, задачи, старые правила, дуэль
         g.evaluate("$('#mus-p').hidden=true;G.ch.load('6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1');Trainer.draw(false);LOG.length=0");g.wait_for_timeout(300);tap('a1');tap('a8');g.wait_for_timeout(900)
         ok('победа в обычной партии',g.evaluate("[LOG.splice(0).join(),$('.vic.v3 b')&&$('.vic.v3 b').textContent]"),['k,win','Победа!'])
+        # неверный ход: кампания, задача, урок, дебют; верный ход без гудка; в обычной партии гудка нет
+        g.evaluate("S.set.next=false;CAMPS.forEach(c=>c.rows.flat().forEach(k=>S.cp.d[k]=3));S.rl={india:1,shatranj:1,europe:1,china:1};save()")
+        def act(js,ms=900):
+            g.evaluate("LOG.length=0;Fx.oops=0");g.evaluate(js);g.wait_for_timeout(ms);return g.evaluate("LOG.splice(0).join()")
+        MV="(good)=>{const e=$('.bd.board'),b=e.bd;const all=Object.keys(b.pos).filter(q=>b.pos[q][0]===b.movable).flatMap(q=>b.legal(q).map(m=>[q,m.to,m.promotion]));return all}"
+        for k,right in(('cl-shat1',None),('cl-ind1',None),('g-legal',None)):
+            g.goto(U+'#'+k);g.wait_for_timeout(1500);g.evaluate("$$('dialog[open]').forEach(d=>d.close())")
+            if k=='g-legal':g.click('[data-t="1"]');g.wait_for_timeout(2500)
+            sol=g.evaluate("k=>OLDP[k]?OLDP[k].s.split(' ')[0]:''",k)
+            r=g.evaluate(f"sol=>{{const all=({MV})(),w=all.find(m=>m[0]+m[1]!==sol);LOG.length=0;Fx.oops=0;Fx.hit=Date.now();const b=$('.bd.board').bd;b.mt=Date.now();b.pick(w[0]);b.go(w[0],w[1]);return w.join('')}}",sol)
+            g.wait_for_timeout(2500);l=g.evaluate("LOG.splice(0).join()");ok(f'{k}: неверный ход {r}',l,lambda x:x.count('bad')==1)
+            if sol:
+                g.evaluate("sol=>{const b=$('.bd.board').bd;Fx.oops=0;LOG.length=0;Fx.hit=Date.now();b.mt=Date.now();b.pick(sol.slice(0,2));b.go(sol.slice(0,2),sol.slice(2,4))}",sol);g.wait_for_timeout(900);ok(f'{k}: верный ход',g.evaluate("LOG.splice(0).join()"),lambda x:'bad' not in x and x!='')
+        g.goto(U+'#trainer');g.wait_for_timeout(1500);ok('совет тренера без гудка',act("Fx.hit=Date.now();Trainer.msg('Зевок','bad')"),'')
+        g.goto(U+'#tasks');g.wait_for_timeout(2500)
+        r=g.evaluate("async()=>{const b=$('.bd.board').bd;for(let i=0;i<60&&!b.movable;i++)await new Promise(r=>setTimeout(r,200));const all=Object.keys(b.pos).filter(q=>b.pos[q][0]===b.movable).flatMap(q=>b.legal(q).map(m=>[q,m.to]));LOG.length=0;Fx.oops=0;let n=0;for(const w of all){Fx.hit=Date.now();b.mt=Date.now();b.pick(w[0]);if(!b.go(w[0],w[1]))continue;await new Promise(r=>setTimeout(r,700));n++;if(LOG.includes('bad'))return [w.join(''),LOG.join()];if(n>2)return ['нет ошибки',LOG.join()];for(let i=0;i<20&&!b.movable;i++)await new Promise(r=>setTimeout(r,200))}}")
+        ok('задача: неверный ход',r,lambda x:x and x[1].count('bad')==1)
         b.close()
 print('замечаний',len(bad),bad)

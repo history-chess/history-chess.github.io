@@ -130,6 +130,8 @@ const Flow = {
   said(el, c) {
     this.stop();
     if (c === 'bad' && typeof Wear !== 'undefined') Wear.mood('oops', 3);
+    // в обычной партии совет тренера без гудка, он только для заданий
+    if (c === 'bad' && !/^(trainer|d-|old-|online)/.test(nav.here || '')) Fx.wrong();
     if (c !== 'ok') return;
     const b = el.closest('.play,.day') && $('.board', el.closest('.play,.day'));
     const B = b && b.bd;
