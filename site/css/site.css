@@ -1378,6 +1378,16 @@ summary::-webkit-details-marker {
   background: var(--sheen);
   box-shadow: 0 30px 60px -30px #000;
 }
+/* прежняя доска, которая тает поверх новой, когда меняется соперник (js/home.js) */
+.gilt {
+  position: relative;
+}
+.ghost {
+  position: absolute;
+  inset: 2px;
+  z-index: 3;
+  pointer-events: none;
+}
 .hero .msg {
   margin-top: 0.8rem;
   min-height: 3.2rem;

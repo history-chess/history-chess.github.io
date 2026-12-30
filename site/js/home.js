@@ -55,25 +55,25 @@ const Home = {
       day = Math.floor(Date.UTC(d0.getFullYear(), d0.getMonth(), d0.getDate()) / 864e5),
       b = new Board($('.hero .bd', root));
     let d;
-    // Доска соперника: ждём картинки, чтобы фигуры сменились разом, потом выставляем их заново
+    // Доска соперника: ждём картинки, а потом прежняя доска плавно тает поверх новой. Сами фигуры стоят на местах
     const wear = first => {
       const x = d,
         k = setFor(x);
       if (first || (box.dataset.set || '') === k) return dressBox(box, k);
       skinReady(k || S.set.skin || 'classic').then(() => {
         if (d !== x || !box.isConnected) return;
+        $$('.ghost', box).forEach(e => e.remove());
+        if (!Flow.calm()) {
+          const g = document.createElement('div');
+          g.className = 'ghost';
+          g.setAttribute('aria-hidden', 'true');
+          dressBox(g, box.dataset.set);
+          g.append($('.board', box).cloneNode(true));
+          box.append(g);
+          g.animate([{opacity: 1}, {opacity: 0}], {duration: 420, easing: 'ease-in-out', fill: 'forwards'}).onfinish =
+            () => g.remove();
+        }
         dressBox(box, k);
-        if (Flow.calm()) return;
-        $('.board', box).animate([{opacity: 0.4}, {opacity: 1}], {duration: 380, easing: 'ease-out'});
-        $$('.pc', box).forEach(e =>
-          e.animate(
-            [
-              {opacity: 0, scale: 0.7},
-              {opacity: 1, scale: 1}
-            ],
-            {duration: 340, delay: Math.random() * 180, easing: Flow.EZ, fill: 'backwards'}
-          )
-        );
       });
     };
     const card = x => {
@@ -117,7 +117,9 @@ const Home = {
     ).join('');
     $('#h-foes').onclick = e => {
       const x = e.target.closest('[data-f]');
-      if (x) pick(duOf(x.dataset.f));
+      if (!x) return;
+      clearInterval(this.cy);
+      pick(duOf(x.dataset.f));
     };
     const c = new Chess();
     b.set(START);

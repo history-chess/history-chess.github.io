@@ -582,7 +582,10 @@ const skinCss = k => {
 // то же с ожиданием: картинки набора загружены и готовы к показу
 const skinReady = k => {
   skinCss(k);
-  return Promise.all(skinCss[k].map(i => i.decode().catch(() => {})));
+  const b = BOARDS[k][boardNo(k)],
+    t = new Image();
+  t.src = `/img/tx/${b ? b.t : 'wood'}.webp${IMGV}`;
+  return Promise.all([...skinCss[k], t].map(i => i.decode().catch(() => {})));
 };
 const boardNo = k => clamp((S.set.bd || {})[k] | 0, 0, BOARDS[k].length - 1);
 const BVARS = ['--sq-l', '--sq-d', '--co-l', '--co-d', '--hl', '--tex', '--txs'];

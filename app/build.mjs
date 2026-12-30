@@ -15,7 +15,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url)),
 fs.rmSync(OUT, {recursive: true, force: true});
 // music звучит с сайта (MainActivity.java пропускает /music/ в сеть), stockfish-asm.js нужен только старым браузерам
 const SKIP = /^(music|index\.html|sw\.js|stats\.js|site\.webmanifest|google\w+\.html|engine\/stockfish-asm\.js)/;
-for (const d of ['css', 'data', 'engine', 'fonts', 'img', 'js', 'lang', 'lib'])
+for (const d of ['css', 'data', 'engine', 'fonts', 'img', 'js', 'lang', 'lib', 'snd'])
   fs.cpSync(path.join(SITE, d), path.join(OUT, d), {
     recursive: true,
     filter: s => !SKIP.test(path.relative(SITE, s).replace(/\\/g, '/'))
