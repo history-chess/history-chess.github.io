@@ -8,7 +8,7 @@
 "2026-12-30"
 ],
 "/de/board-vision/blindfold-calculation/": [
-"7294ce8e32bf",
+"b4534f793738",
 "2026-12-30"
 ],
 "/de/board-vision/coordinates/": [
@@ -16,15 +16,15 @@
 "2026-12-27"
 ],
 "/de/board-vision/every-check/": [
-"3e28eb8a8568",
+"751874162520",
 "2026-12-30"
 ],
 "/de/board-vision/knights-route/": [
-"bcbab179936a",
+"660d992f5aea",
 "2026-12-30"
 ],
 "/de/board-vision/what-is-hanging/": [
-"fb05fba436d0",
+"58ebd91706a0",
 "2026-12-30"
 ],
 "/de/campaigns/": [
@@ -392,11 +392,11 @@
 "2026-12-30"
 ],
 "/de/figures/benjamin-franklin/": [
-"ddc781ec89b8",
+"ae624fd04bd2",
 "2026-12-30"
 ],
 "/de/figures/charles-xii/": [
-"317b5852df5a",
+"fe62e2a50040",
 "2026-12-30"
 ],
 "/de/figures/gioachino-greco/": [
@@ -436,7 +436,7 @@
 "2026-12-30"
 ],
 "/de/figures/philidor/": [
-"d794da1ea422",
+"76faf54cd14d",
 "2026-12-30"
 ],
 "/de/figures/ruy-lopez/": [
@@ -492,7 +492,7 @@
 "2026-12-30"
 ],
 "/de/games/bowdler-conway-1788/": [
-"be7c16439b1b",
+"d6d08787141e",
 "2026-12-30"
 ],
 "/de/games/capablanca-the-marshall-attack/": [
@@ -596,7 +596,7 @@
 "2026-12-30"
 ],
 "/de/games/legal-mate-1750/": [
-"8766ff8e9aa0",
+"286a062cb849",
 "2026-12-30"
 ],
 "/de/games/levitsky-marshall-gold-coins/": [
@@ -696,7 +696,7 @@
 "2026-12-30"
 ],
 "/de/games/smith-philidor-1790/": [
-"a1cf59ba26bd",
+"3b459d19539b",
 "2026-12-30"
 ],
 "/de/games/smyslov-a-passed-pawn-instead-of-a-rook/": [
@@ -756,7 +756,7 @@
 "2026-12-30"
 ],
 "/de/history/": [
-"9fec2583f4a3",
+"9f98fe3e16f1",
 "2026-12-30"
 ],
 "/de/history/alfonso-book-of-games-1283/": [
@@ -784,7 +784,7 @@
 "2026-12-30"
 ],
 "/de/history/guess-the-century/": [
-"d37313eb6a0b",
+"17e6b414919a",
 "2026-12-30"
 ],
 "/de/history/how-pieces-moved/": [
@@ -884,15 +884,15 @@
 "2026-12-27"
 ],
 "/de/middlegame/a-break-in-the-centre/": [
-"dfb0d2d23245",
+"50fdca1bca83",
 "2026-12-30"
 ],
 "/de/middlegame/a-piece-out-of-play/": [
-"216a94c615d7",
+"7127bc727206",
 "2026-12-30"
 ],
 "/de/middlegame/a-square-for-the-knight/": [
-"0f882d8ecd71",
+"d50919057a43",
 "2026-12-30"
 ],
 "/de/middlegame/breaking-through-to-the-king/": [
@@ -900,27 +900,27 @@
 "2026-12-30"
 ],
 "/de/middlegame/castling-on-opposite-sides/": [
-"a65ae6850f76",
+"e884a693d07b",
 "2026-12-30"
 ],
 "/de/middlegame/hanging-pawns/": [
-"db39d3f7b873",
+"730faaf88a3e",
 "2026-12-30"
 ],
 "/de/middlegame/space/": [
-"e2c532afb231",
+"4f9d09802e74",
 "2026-12-30"
 ],
 "/de/middlegame/the-blockade/": [
-"c9d974ad7054",
+"64deab1ab672",
 "2026-12-30"
 ],
 "/de/middlegame/the-exchange-sacrifice/": [
-"e717c8675454",
+"b4dfe70371ba",
 "2026-12-30"
 ],
 "/de/middlegame/the-isolated-pawn/": [
-"70e4490a1ef1",
+"a68484d86a92",
 "2026-12-30"
 ],
 "/de/middlegame/the-minority-attack/": [
@@ -928,11 +928,11 @@
 "2026-12-30"
 ],
 "/de/middlegame/the-open-file/": [
-"59a9256af663",
+"f779aa258001",
 "2026-12-30"
 ],
 "/de/middlegame/the-two-bishops/": [
-"306d96ceabc3",
+"fca276af28d3",
 "2026-12-30"
 ],
 "/de/music/": [
@@ -1196,7 +1196,7 @@
 "2026-12-30"
 ],
 "/de/philosophers/gottfried-leibniz/": [
-"3c837e86d9cb",
+"463df95454a4",
 "2026-12-30"
 ],
 "/de/philosophers/heraclitus/": [
@@ -1204,11 +1204,11 @@
 "2026-12-30"
 ],
 "/de/philosophers/immanuel-kant/": [
-"d21b32771895",
+"bd5491ebec0d",
 "2026-12-30"
 ],
 "/de/philosophers/jean-jacques-rousseau/": [
-"f3948f37f9ec",
+"ad6cf34ee6ec",
 "2026-12-30"
 ],
 "/de/philosophers/niccolo-machiavelli/": [
@@ -1228,7 +1228,7 @@
 "2026-12-30"
 ],
 "/de/philosophers/voltaire/": [
-"1dfe3f564ae8",
+"591e7def323a",
 "2026-12-30"
 ],
 "/de/play/": [
@@ -1476,7 +1476,7 @@
 "2026-12-27"
 ],
 "/de/puzzles/special/why-this-move/": [
-"708e08d05d87",
+"f4fea0ba5dc9",
 "2026-12-30"
 ],
 "/de/puzzles/special/your-opponent-helps/": [
@@ -1516,7 +1516,7 @@
 "2026-12-30"
 ],
 "/en/board-vision/blindfold-calculation/": [
-"383b6ada8371",
+"af89ff7f5d1b",
 "2026-12-30"
 ],
 "/en/board-vision/coordinates/": [
@@ -1524,11 +1524,11 @@
 "2026-12-27"
 ],
 "/en/board-vision/every-check/": [
-"78d72c5ee12c",
+"295b933acd1e",
 "2026-12-30"
 ],
 "/en/board-vision/knights-route/": [
-"fc61164ea636",
+"c8ecbc0f6615",
 "2026-12-30"
 ],
 "/en/board-vision/what-is-hanging/": [
@@ -1768,7 +1768,7 @@
 "2026-12-27"
 ],
 "/en/endgame/king-and-pawn-win-or-draw/": [
-"69f5b282f80c",
+"9a2020567630",
 "2026-12-30"
 ],
 "/en/endgame/king-in-front-of-the-pawn/": [
@@ -1900,11 +1900,11 @@
 "2026-12-30"
 ],
 "/en/figures/benjamin-franklin/": [
-"90d4b6a69978",
+"e55b9e022de7",
 "2026-12-30"
 ],
 "/en/figures/charles-xii/": [
-"b53ddd68303c",
+"16c997b67aac",
 "2026-12-30"
 ],
 "/en/figures/gioachino-greco/": [
@@ -1944,7 +1944,7 @@
 "2026-12-30"
 ],
 "/en/figures/philidor/": [
-"bcd462052741",
+"fd55d98e56e0",
 "2026-12-30"
 ],
 "/en/figures/ruy-lopez/": [
@@ -2000,7 +2000,7 @@
 "2026-12-30"
 ],
 "/en/games/bowdler-conway-1788/": [
-"e14a3bfddc2f",
+"a4b31d59aaa0",
 "2026-12-30"
 ],
 "/en/games/capablanca-the-marshall-attack/": [
@@ -2104,7 +2104,7 @@
 "2026-12-30"
 ],
 "/en/games/legal-mate-1750/": [
-"b3b1111bb0b4",
+"27821c819464",
 "2026-12-30"
 ],
 "/en/games/levitsky-marshall-gold-coins/": [
@@ -2204,7 +2204,7 @@
 "2026-12-30"
 ],
 "/en/games/smith-philidor-1790/": [
-"85c2bea510a9",
+"a3af6d328420",
 "2026-12-30"
 ],
 "/en/games/smyslov-a-passed-pawn-instead-of-a-rook/": [
@@ -2264,7 +2264,7 @@
 "2026-12-30"
 ],
 "/en/history/": [
-"b225e7a46d26",
+"b204ca3b0257",
 "2026-12-30"
 ],
 "/en/history/alfonso-book-of-games-1283/": [
@@ -2392,23 +2392,23 @@
 "2026-12-27"
 ],
 "/en/middlegame/a-break-in-the-centre/": [
-"e700eda61ad9",
+"13dfc2db6ade",
 "2026-12-30"
 ],
 "/en/middlegame/a-piece-out-of-play/": [
-"bf9c02bb024a",
+"7e66a2806c56",
 "2026-12-30"
 ],
 "/en/middlegame/a-square-for-the-knight/": [
-"c1ad7a635318",
+"0f33b2711d88",
 "2026-12-30"
 ],
 "/en/middlegame/breaking-through-to-the-king/": [
-"62682997cd35",
+"f352c6f4aec6",
 "2026-12-30"
 ],
 "/en/middlegame/castling-on-opposite-sides/": [
-"e28df2ab9946",
+"0acd70d2443e",
 "2026-12-30"
 ],
 "/en/middlegame/hanging-pawns/": [
@@ -2416,31 +2416,31 @@
 "2026-12-30"
 ],
 "/en/middlegame/space/": [
-"d600e0852b90",
+"0b189a3a0e15",
 "2026-12-30"
 ],
 "/en/middlegame/the-blockade/": [
-"0fb223cc6292",
+"b7201a429454",
 "2026-12-30"
 ],
 "/en/middlegame/the-exchange-sacrifice/": [
-"31a4091f0530",
+"5d4069db69da",
 "2026-12-30"
 ],
 "/en/middlegame/the-isolated-pawn/": [
-"186beaa30c8e",
+"5e19402bdfaf",
 "2026-12-30"
 ],
 "/en/middlegame/the-minority-attack/": [
-"d538baf725ba",
+"f9a1493d2421",
 "2026-12-30"
 ],
 "/en/middlegame/the-open-file/": [
-"11f241f4454a",
+"11555f44d662",
 "2026-12-30"
 ],
 "/en/middlegame/the-two-bishops/": [
-"8069cbc9136e",
+"5a857682c33b",
 "2026-12-30"
 ],
 "/en/music/": [
@@ -2704,7 +2704,7 @@
 "2026-12-30"
 ],
 "/en/philosophers/gottfried-leibniz/": [
-"6c1fabd3012e",
+"9190387b8fa1",
 "2026-12-30"
 ],
 "/en/philosophers/heraclitus/": [
@@ -2712,11 +2712,11 @@
 "2026-12-30"
 ],
 "/en/philosophers/immanuel-kant/": [
-"51d716918a59",
+"256f4e29239a",
 "2026-12-30"
 ],
 "/en/philosophers/jean-jacques-rousseau/": [
-"54a68d8f4aa0",
+"d650417fbaeb",
 "2026-12-30"
 ],
 "/en/philosophers/niccolo-machiavelli/": [
@@ -2736,7 +2736,7 @@
 "2026-12-30"
 ],
 "/en/philosophers/voltaire/": [
-"eec526eb507e",
+"a4854688c73e",
 "2026-12-30"
 ],
 "/en/play/": [
@@ -2984,7 +2984,7 @@
 "2026-12-27"
 ],
 "/en/puzzles/special/why-this-move/": [
-"210327b05e93",
+"061b0611edc2",
 "2026-12-30"
 ],
 "/en/puzzles/special/your-opponent-helps/": [
@@ -3032,15 +3032,15 @@
 "2026-12-27"
 ],
 "/hi/board-vision/every-check/": [
-"0faac514f6a3",
+"6a455c2d9c25",
 "2026-12-30"
 ],
 "/hi/board-vision/knights-route/": [
-"cc0fbb187b13",
+"2ecba2118d1d",
 "2026-12-30"
 ],
 "/hi/board-vision/what-is-hanging/": [
-"b1bfd824c0ed",
+"5e00f772b2e8",
 "2026-12-30"
 ],
 "/hi/campaigns/": [
@@ -3276,7 +3276,7 @@
 "2026-12-27"
 ],
 "/hi/endgame/king-and-pawn-win-or-draw/": [
-"88fc38bf5ff5",
+"2da84247197c",
 "2026-12-30"
 ],
 "/hi/endgame/king-in-front-of-the-pawn/": [
@@ -3408,11 +3408,11 @@
 "2026-12-30"
 ],
 "/hi/figures/benjamin-franklin/": [
-"402f15056dfa",
+"301b992d49b0",
 "2026-12-30"
 ],
 "/hi/figures/charles-xii/": [
-"e2bbbf2d7028",
+"2191cf677012",
 "2026-12-30"
 ],
 "/hi/figures/gioachino-greco/": [
@@ -3452,7 +3452,7 @@
 "2026-12-30"
 ],
 "/hi/figures/philidor/": [
-"6eaf782a00fb",
+"00b6925c5fe4",
 "2026-12-30"
 ],
 "/hi/figures/ruy-lopez/": [
@@ -3508,7 +3508,7 @@
 "2026-12-30"
 ],
 "/hi/games/bowdler-conway-1788/": [
-"453cf713e6ae",
+"48c276e42e92",
 "2026-12-30"
 ],
 "/hi/games/capablanca-the-marshall-attack/": [
@@ -3612,7 +3612,7 @@
 "2026-12-30"
 ],
 "/hi/games/legal-mate-1750/": [
-"75aa88f6443f",
+"8ab57fbe4dff",
 "2026-12-30"
 ],
 "/hi/games/levitsky-marshall-gold-coins/": [
@@ -3676,7 +3676,7 @@
 "2026-12-30"
 ],
 "/hi/games/play/the-draw-kasparov-missed/": [
-"69f06f95cd8a",
+"415a9e938cdd",
 "2026-12-30"
 ],
 "/hi/games/polerio-domenico-fried-liver/": [
@@ -3712,7 +3712,7 @@
 "2026-12-30"
 ],
 "/hi/games/smith-philidor-1790/": [
-"c23596770406",
+"f22c711d257c",
 "2026-12-30"
 ],
 "/hi/games/smyslov-a-passed-pawn-instead-of-a-rook/": [
@@ -3772,7 +3772,7 @@
 "2026-12-30"
 ],
 "/hi/history/": [
-"34503251cc77",
+"181500f383e5",
 "2026-12-30"
 ],
 "/hi/history/alfonso-book-of-games-1283/": [
@@ -3800,7 +3800,7 @@
 "2026-12-30"
 ],
 "/hi/history/guess-the-century/": [
-"5c60f650b6d0",
+"f5a155835862",
 "2026-12-30"
 ],
 "/hi/history/how-pieces-moved/": [
@@ -3900,19 +3900,19 @@
 "2026-12-27"
 ],
 "/hi/middlegame/a-break-in-the-centre/": [
-"4e038944386a",
+"dccb0eb9a4a2",
 "2026-12-30"
 ],
 "/hi/middlegame/a-piece-out-of-play/": [
-"bbb108f4bd38",
+"04879104e161",
 "2026-12-30"
 ],
 "/hi/middlegame/a-square-for-the-knight/": [
-"0c4478603e97",
+"036d31a3f6e7",
 "2026-12-30"
 ],
 "/hi/middlegame/breaking-through-to-the-king/": [
-"0cfa42067be8",
+"e340742b82cf",
 "2026-12-30"
 ],
 "/hi/middlegame/castling-on-opposite-sides/": [
@@ -3920,15 +3920,15 @@
 "2026-12-30"
 ],
 "/hi/middlegame/hanging-pawns/": [
-"dab911559305",
+"f99ace817777",
 "2026-12-30"
 ],
 "/hi/middlegame/space/": [
-"84205172cc1a",
+"1873c3bceff2",
 "2026-12-30"
 ],
 "/hi/middlegame/the-blockade/": [
-"8146e1c75d14",
+"deb87130a6aa",
 "2026-12-30"
 ],
 "/hi/middlegame/the-exchange-sacrifice/": [
@@ -3936,19 +3936,19 @@
 "2026-12-30"
 ],
 "/hi/middlegame/the-isolated-pawn/": [
-"e49299dcbdd3",
+"8dbd0d73d12d",
 "2026-12-30"
 ],
 "/hi/middlegame/the-minority-attack/": [
-"822f78d8411e",
+"463c6276f134",
 "2026-12-30"
 ],
 "/hi/middlegame/the-open-file/": [
-"1d06767f360c",
+"0a67cba4fa7f",
 "2026-12-30"
 ],
 "/hi/middlegame/the-two-bishops/": [
-"9a028286a036",
+"d97d942ab8b3",
 "2026-12-30"
 ],
 "/hi/music/": [
@@ -4212,7 +4212,7 @@
 "2026-12-30"
 ],
 "/hi/philosophers/gottfried-leibniz/": [
-"0d4127f16404",
+"7332a939a937",
 "2026-12-30"
 ],
 "/hi/philosophers/heraclitus/": [
@@ -4220,11 +4220,11 @@
 "2026-12-30"
 ],
 "/hi/philosophers/immanuel-kant/": [
-"e3555b04b9c8",
+"dbdc6572d6c7",
 "2026-12-30"
 ],
 "/hi/philosophers/jean-jacques-rousseau/": [
-"c2915bf47b09",
+"723c6f403732",
 "2026-12-30"
 ],
 "/hi/philosophers/niccolo-machiavelli/": [
@@ -4244,7 +4244,7 @@
 "2026-12-30"
 ],
 "/hi/philosophers/voltaire/": [
-"abd6d70ca3d8",
+"067ad698f988",
 "2026-12-30"
 ],
 "/hi/play/": [
@@ -4492,7 +4492,7 @@
 "2026-12-27"
 ],
 "/hi/puzzles/special/why-this-move/": [
-"a58a45d67812",
+"e8e00c382ade",
 "2026-12-30"
 ],
 "/hi/puzzles/special/your-opponent-helps/": [
@@ -4532,7 +4532,7 @@
 "2026-12-30"
 ],
 "/it/board-vision/blindfold-calculation/": [
-"3205b069efdb",
+"e941b47e0f61",
 "2026-12-30"
 ],
 "/it/board-vision/coordinates/": [
@@ -4540,15 +4540,15 @@
 "2026-12-27"
 ],
 "/it/board-vision/every-check/": [
-"a2e95eac97e7",
+"36b1675b84e0",
 "2026-12-30"
 ],
 "/it/board-vision/knights-route/": [
-"39b8eef35254",
+"42b5bd86b359",
 "2026-12-30"
 ],
 "/it/board-vision/what-is-hanging/": [
-"3dd98429db88",
+"cc6060526615",
 "2026-12-30"
 ],
 "/it/campaigns/": [
@@ -4784,7 +4784,7 @@
 "2026-12-27"
 ],
 "/it/endgame/king-and-pawn-win-or-draw/": [
-"2be67b91bd49",
+"d9abc46e232e",
 "2026-12-30"
 ],
 "/it/endgame/king-in-front-of-the-pawn/": [
@@ -4916,11 +4916,11 @@
 "2026-12-30"
 ],
 "/it/figures/benjamin-franklin/": [
-"7c7b9f2aa224",
+"2b890f51c575",
 "2026-12-30"
 ],
 "/it/figures/charles-xii/": [
-"1fa84614f766",
+"6ccce920ba71",
 "2026-12-30"
 ],
 "/it/figures/gioachino-greco/": [
@@ -4960,7 +4960,7 @@
 "2026-12-30"
 ],
 "/it/figures/philidor/": [
-"fb72a0fe9626",
+"0420e4967619",
 "2026-12-30"
 ],
 "/it/figures/ruy-lopez/": [
@@ -5016,7 +5016,7 @@
 "2026-12-30"
 ],
 "/it/games/bowdler-conway-1788/": [
-"bc4773141f28",
+"02251a9c3888",
 "2026-12-30"
 ],
 "/it/games/capablanca-the-marshall-attack/": [
@@ -5120,7 +5120,7 @@
 "2026-12-30"
 ],
 "/it/games/legal-mate-1750/": [
-"cc5e5aeb7b92",
+"1aec44f9fa0f",
 "2026-12-30"
 ],
 "/it/games/levitsky-marshall-gold-coins/": [
@@ -5184,7 +5184,7 @@
 "2026-12-30"
 ],
 "/it/games/play/the-draw-kasparov-missed/": [
-"b2f50ba8a29f",
+"2dbe21d5ccde",
 "2026-12-30"
 ],
 "/it/games/polerio-domenico-fried-liver/": [
@@ -5220,7 +5220,7 @@
 "2026-12-30"
 ],
 "/it/games/smith-philidor-1790/": [
-"20e2b3d92e76",
+"b30e7c639e37",
 "2026-12-30"
 ],
 "/it/games/smyslov-a-passed-pawn-instead-of-a-rook/": [
@@ -5280,7 +5280,7 @@
 "2026-12-30"
 ],
 "/it/history/": [
-"3f467b94c9d6",
+"8db2727f847d",
 "2026-12-30"
 ],
 "/it/history/alfonso-book-of-games-1283/": [
@@ -5408,55 +5408,55 @@
 "2026-12-27"
 ],
 "/it/middlegame/a-break-in-the-centre/": [
-"af34c51b013b",
+"f42e137cb1eb",
 "2026-12-30"
 ],
 "/it/middlegame/a-piece-out-of-play/": [
-"2ddc927ec56a",
+"d77b468b14a1",
 "2026-12-30"
 ],
 "/it/middlegame/a-square-for-the-knight/": [
-"1c85c368c2b6",
+"c7de114fc8ee",
 "2026-12-30"
 ],
 "/it/middlegame/breaking-through-to-the-king/": [
-"19ba4d68b2d9",
+"7b06531f1a17",
 "2026-12-30"
 ],
 "/it/middlegame/castling-on-opposite-sides/": [
-"355fe48eff93",
+"a4ce8c984ebe",
 "2026-12-30"
 ],
 "/it/middlegame/hanging-pawns/": [
-"a707d3d5772d",
+"f93470820c1b",
 "2026-12-30"
 ],
 "/it/middlegame/space/": [
-"a7dc17e2e946",
+"74c9986bc069",
 "2026-12-30"
 ],
 "/it/middlegame/the-blockade/": [
-"4d936ac3de37",
+"b0eedb85e1b4",
 "2026-12-30"
 ],
 "/it/middlegame/the-exchange-sacrifice/": [
-"68624a6f6e88",
+"bbe43a0ff839",
 "2026-12-30"
 ],
 "/it/middlegame/the-isolated-pawn/": [
-"1d3088629453",
+"a803d1c9677d",
 "2026-12-30"
 ],
 "/it/middlegame/the-minority-attack/": [
-"c5b2715387ac",
+"4165edccccb0",
 "2026-12-30"
 ],
 "/it/middlegame/the-open-file/": [
-"7d6dcc99700f",
+"552686357161",
 "2026-12-30"
 ],
 "/it/middlegame/the-two-bishops/": [
-"e5b36ab9b0a9",
+"1110d8088478",
 "2026-12-30"
 ],
 "/it/music/": [
@@ -5720,7 +5720,7 @@
 "2026-12-30"
 ],
 "/it/philosophers/gottfried-leibniz/": [
-"54a5d56d07bb",
+"4b558fb8ccd6",
 "2026-12-30"
 ],
 "/it/philosophers/heraclitus/": [
@@ -5728,11 +5728,11 @@
 "2026-12-30"
 ],
 "/it/philosophers/immanuel-kant/": [
-"ee5826976b26",
+"2c56bf97f06b",
 "2026-12-30"
 ],
 "/it/philosophers/jean-jacques-rousseau/": [
-"c3e976681811",
+"f6ced492f46b",
 "2026-12-30"
 ],
 "/it/philosophers/niccolo-machiavelli/": [
@@ -5752,7 +5752,7 @@
 "2026-12-30"
 ],
 "/it/philosophers/voltaire/": [
-"c5ef1322bfbc",
+"5cfa76f28021",
 "2026-12-30"
 ],
 "/it/play/": [
@@ -6000,7 +6000,7 @@
 "2026-12-27"
 ],
 "/it/puzzles/special/why-this-move/": [
-"bc5ebe10f9dc",
+"36b6962d919b",
 "2026-12-30"
 ],
 "/it/puzzles/special/your-opponent-helps/": [
@@ -6040,7 +6040,7 @@
 "2026-12-30"
 ],
 "/ru/board-vision/blindfold-calculation/": [
-"004ad80f4344",
+"ec149e4d5381",
 "2026-12-30"
 ],
 "/ru/board-vision/coordinates/": [
@@ -6048,15 +6048,15 @@
 "2026-12-27"
 ],
 "/ru/board-vision/every-check/": [
-"aad79a17eb76",
+"b5f0f88ddb65",
 "2026-12-30"
 ],
 "/ru/board-vision/knights-route/": [
-"c0a075c9d391",
+"400374a76b9f",
 "2026-12-30"
 ],
 "/ru/board-vision/what-is-hanging/": [
-"69b27af77733",
+"931af489ba29",
 "2026-12-30"
 ],
 "/ru/campaigns/": [
@@ -6292,7 +6292,7 @@
 "2026-12-27"
 ],
 "/ru/endgame/king-and-pawn-win-or-draw/": [
-"dd3061d2b9e0",
+"2052e2375a07",
 "2026-12-30"
 ],
 "/ru/endgame/king-in-front-of-the-pawn/": [
@@ -6424,11 +6424,11 @@
 "2026-12-30"
 ],
 "/ru/figures/benjamin-franklin/": [
-"173b1a762019",
+"39fd07ebeea1",
 "2026-12-30"
 ],
 "/ru/figures/charles-xii/": [
-"99f78c890b8e",
+"8e6c0a31d4c4",
 "2026-12-30"
 ],
 "/ru/figures/gioachino-greco/": [
@@ -6468,7 +6468,7 @@
 "2026-12-30"
 ],
 "/ru/figures/philidor/": [
-"68bc7b697d59",
+"16e37f965798",
 "2026-12-30"
 ],
 "/ru/figures/ruy-lopez/": [
@@ -6524,7 +6524,7 @@
 "2026-12-30"
 ],
 "/ru/games/bowdler-conway-1788/": [
-"ead0e9d830f3",
+"874dc571df0d",
 "2026-12-30"
 ],
 "/ru/games/capablanca-the-marshall-attack/": [
@@ -6628,7 +6628,7 @@
 "2026-12-30"
 ],
 "/ru/games/legal-mate-1750/": [
-"d70825064290",
+"2ca47c500e0d",
 "2026-12-30"
 ],
 "/ru/games/levitsky-marshall-gold-coins/": [
@@ -6692,7 +6692,7 @@
 "2026-12-30"
 ],
 "/ru/games/play/the-draw-kasparov-missed/": [
-"61a85de2fd24",
+"c958f206575c",
 "2026-12-30"
 ],
 "/ru/games/polerio-domenico-fried-liver/": [
@@ -6728,7 +6728,7 @@
 "2026-12-30"
 ],
 "/ru/games/smith-philidor-1790/": [
-"c577d65310d1",
+"4bcc9d4bf6f0",
 "2026-12-30"
 ],
 "/ru/games/smyslov-a-passed-pawn-instead-of-a-rook/": [
@@ -6788,7 +6788,7 @@
 "2026-12-30"
 ],
 "/ru/history/": [
-"6ff4eb033fd5",
+"2a1f6098bd10",
 "2026-12-30"
 ],
 "/ru/history/alfonso-book-of-games-1283/": [
@@ -6816,7 +6816,7 @@
 "2026-12-30"
 ],
 "/ru/history/guess-the-century/": [
-"09977d418816",
+"19a54dda9baf",
 "2026-12-30"
 ],
 "/ru/history/how-pieces-moved/": [
@@ -6916,15 +6916,15 @@
 "2026-12-27"
 ],
 "/ru/middlegame/a-break-in-the-centre/": [
-"cde542bd6abf",
+"6d8417c95e00",
 "2026-12-30"
 ],
 "/ru/middlegame/a-piece-out-of-play/": [
-"f2f9a08ff20a",
+"e33b1f99a860",
 "2026-12-30"
 ],
 "/ru/middlegame/a-square-for-the-knight/": [
-"24015554f0a0",
+"e114b17b7648",
 "2026-12-30"
 ],
 "/ru/middlegame/breaking-through-to-the-king/": [
@@ -6932,39 +6932,39 @@
 "2026-12-30"
 ],
 "/ru/middlegame/castling-on-opposite-sides/": [
-"fd3b832b4655",
+"a7d39658bbcb",
 "2026-12-30"
 ],
 "/ru/middlegame/hanging-pawns/": [
-"6861b67247be",
+"2adaa07594b9",
 "2026-12-30"
 ],
 "/ru/middlegame/space/": [
-"881a22e8e17d",
+"8c8e68d48db6",
 "2026-12-30"
 ],
 "/ru/middlegame/the-blockade/": [
-"35213e18afa4",
+"efb3353c7742",
 "2026-12-30"
 ],
 "/ru/middlegame/the-exchange-sacrifice/": [
-"445b8adcf10f",
+"010b4f87997b",
 "2026-12-30"
 ],
 "/ru/middlegame/the-isolated-pawn/": [
-"0500846e0733",
+"a90eb44c94aa",
 "2026-12-30"
 ],
 "/ru/middlegame/the-minority-attack/": [
-"7362efc8b4ab",
+"c2871af57a2e",
 "2026-12-30"
 ],
 "/ru/middlegame/the-open-file/": [
-"8addafa9dc51",
+"08c1b4beb644",
 "2026-12-30"
 ],
 "/ru/middlegame/the-two-bishops/": [
-"427cff26fa8f",
+"562de7430bc7",
 "2026-12-30"
 ],
 "/ru/music/": [
@@ -7228,7 +7228,7 @@
 "2026-12-30"
 ],
 "/ru/philosophers/gottfried-leibniz/": [
-"94eaafc24603",
+"6df8d7205bda",
 "2026-12-30"
 ],
 "/ru/philosophers/heraclitus/": [
@@ -7236,11 +7236,11 @@
 "2026-12-30"
 ],
 "/ru/philosophers/immanuel-kant/": [
-"c75d7975586a",
+"80ecf701d795",
 "2026-12-30"
 ],
 "/ru/philosophers/jean-jacques-rousseau/": [
-"9f6203110e7a",
+"d76123e135e7",
 "2026-12-30"
 ],
 "/ru/philosophers/niccolo-machiavelli/": [
@@ -7260,7 +7260,7 @@
 "2026-12-30"
 ],
 "/ru/philosophers/voltaire/": [
-"c97579413a52",
+"718f9c21c505",
 "2026-12-30"
 ],
 "/ru/play/": [
@@ -7508,7 +7508,7 @@
 "2026-12-27"
 ],
 "/ru/puzzles/special/why-this-move/": [
-"f8b747a61cc7",
+"905daa45831f",
 "2026-12-30"
 ],
 "/ru/puzzles/special/your-opponent-helps/": [
@@ -7548,7 +7548,7 @@
 "2026-12-30"
 ],
 "/zh/board-vision/blindfold-calculation/": [
-"a82c8d1bc30a",
+"63b0d6152b8e",
 "2026-12-30"
 ],
 "/zh/board-vision/coordinates/": [
@@ -7556,15 +7556,15 @@
 "2026-12-27"
 ],
 "/zh/board-vision/every-check/": [
-"1aeeb0b15ae9",
+"6c70694fc715",
 "2026-12-30"
 ],
 "/zh/board-vision/knights-route/": [
-"8bb79b072708",
+"84c6c284016b",
 "2026-12-30"
 ],
 "/zh/board-vision/what-is-hanging/": [
-"85c7037cabf7",
+"1314cf80f986",
 "2026-12-30"
 ],
 "/zh/campaigns/": [
@@ -7932,11 +7932,11 @@
 "2026-12-30"
 ],
 "/zh/figures/benjamin-franklin/": [
-"e173bae89562",
+"98530db8b973",
 "2026-12-30"
 ],
 "/zh/figures/charles-xii/": [
-"46ec216e2330",
+"56abb57efc3c",
 "2026-12-30"
 ],
 "/zh/figures/gioachino-greco/": [
@@ -7976,7 +7976,7 @@
 "2026-12-30"
 ],
 "/zh/figures/philidor/": [
-"618316ee7397",
+"c875143a0a38",
 "2026-12-30"
 ],
 "/zh/figures/ruy-lopez/": [
@@ -8032,7 +8032,7 @@
 "2026-12-30"
 ],
 "/zh/games/bowdler-conway-1788/": [
-"87c59fd5dd8a",
+"c4c73164c778",
 "2026-12-30"
 ],
 "/zh/games/capablanca-the-marshall-attack/": [
@@ -8136,7 +8136,7 @@
 "2026-12-30"
 ],
 "/zh/games/legal-mate-1750/": [
-"330b97dccf9d",
+"8a5b0fdadfde",
 "2026-12-30"
 ],
 "/zh/games/levitsky-marshall-gold-coins/": [
@@ -8200,7 +8200,7 @@
 "2026-12-30"
 ],
 "/zh/games/play/the-draw-kasparov-missed/": [
-"f9d8253fdab7",
+"dc5f8824c5ce",
 "2026-12-30"
 ],
 "/zh/games/polerio-domenico-fried-liver/": [
@@ -8236,7 +8236,7 @@
 "2026-12-30"
 ],
 "/zh/games/smith-philidor-1790/": [
-"6049fcc40cdd",
+"723cc9da1314",
 "2026-12-30"
 ],
 "/zh/games/smyslov-a-passed-pawn-instead-of-a-rook/": [
@@ -8296,7 +8296,7 @@
 "2026-12-30"
 ],
 "/zh/history/": [
-"7230c9003348",
+"70d423bd4b0d",
 "2026-12-30"
 ],
 "/zh/history/alfonso-book-of-games-1283/": [
@@ -8324,7 +8324,7 @@
 "2026-12-30"
 ],
 "/zh/history/guess-the-century/": [
-"30468fa8fb18",
+"d5b08e2a26a7",
 "2026-12-30"
 ],
 "/zh/history/how-pieces-moved/": [
@@ -8424,39 +8424,39 @@
 "2026-12-27"
 ],
 "/zh/middlegame/a-break-in-the-centre/": [
-"230a9125e41e",
+"37fd25f09c73",
 "2026-12-30"
 ],
 "/zh/middlegame/a-piece-out-of-play/": [
-"6ea5dd6ba310",
+"dc6362c140af",
 "2026-12-30"
 ],
 "/zh/middlegame/a-square-for-the-knight/": [
-"d0f89260588d",
+"3037320a95cb",
 "2026-12-30"
 ],
 "/zh/middlegame/breaking-through-to-the-king/": [
-"495981c99469",
+"1055a9143c45",
 "2026-12-30"
 ],
 "/zh/middlegame/castling-on-opposite-sides/": [
-"f131779f53fd",
+"7b20ad29dd9a",
 "2026-12-30"
 ],
 "/zh/middlegame/hanging-pawns/": [
-"ee3ef8306d51",
+"7c3321351b52",
 "2026-12-30"
 ],
 "/zh/middlegame/space/": [
-"9e8d2b4f6b90",
+"c4f2ea987cc0",
 "2026-12-30"
 ],
 "/zh/middlegame/the-blockade/": [
-"0ab72fb8e919",
+"90bc96ab06ab",
 "2026-12-30"
 ],
 "/zh/middlegame/the-exchange-sacrifice/": [
-"27ebf55d5c5f",
+"0348832f6ec1",
 "2026-12-30"
 ],
 "/zh/middlegame/the-isolated-pawn/": [
@@ -8464,15 +8464,15 @@
 "2026-12-30"
 ],
 "/zh/middlegame/the-minority-attack/": [
-"120f58d78047",
+"bf0c967ae01c",
 "2026-12-30"
 ],
 "/zh/middlegame/the-open-file/": [
-"17edf76c5f7e",
+"eaf058635784",
 "2026-12-30"
 ],
 "/zh/middlegame/the-two-bishops/": [
-"479c7e93ae63",
+"1546254c7ac5",
 "2026-12-30"
 ],
 "/zh/music/": [
@@ -8736,7 +8736,7 @@
 "2026-12-30"
 ],
 "/zh/philosophers/gottfried-leibniz/": [
-"5b0334002b39",
+"b1c89e7aae88",
 "2026-12-30"
 ],
 "/zh/philosophers/heraclitus/": [
@@ -8744,11 +8744,11 @@
 "2026-12-30"
 ],
 "/zh/philosophers/immanuel-kant/": [
-"8c464db36549",
+"80b591311fe9",
 "2026-12-30"
 ],
 "/zh/philosophers/jean-jacques-rousseau/": [
-"d0ae2c0cd2a6",
+"ccba6beb502d",
 "2026-12-30"
 ],
 "/zh/philosophers/niccolo-machiavelli/": [
@@ -8768,7 +8768,7 @@
 "2026-12-30"
 ],
 "/zh/philosophers/voltaire/": [
-"460311d3ddd9",
+"850ac0d02f49",
 "2026-12-30"
 ],
 "/zh/play/": [
