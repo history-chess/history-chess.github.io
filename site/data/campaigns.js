@@ -94,14 +94,14 @@ EXERCISES.push(
 );
 // Дороги: need — после какой кампании открывается (любой из списка), пустой список — открыта сразу. rows — ступени; две записи в ступени значат развилку.
 // В кампании стоят только партии, задачи и соперники её времени (проверка: test/era_t.py)
-// set — фигуры и доска эпохи (js/boards.js); у философов наборы свои, они названы в js/duels.js
+// set — фигуры и доска эпохи (js/boards.js), sets — исключения по ступеням; у философов наборы свои, они названы в js/duels.js
 window.CAMPS=[
 {id:'india',set:'india',need:[],rows:[['l-india'],['cl-ind1'],['cl-ind3'],['cl-ind2'],['old-narmada','cl-ind4'],['d-harsha']]},
 {id:'baghdad',set:'baghdad',need:['india'],rows:[['cl-shat1'],['cl-h55'],['cl-dilaram','d-khosrow'],['cl-armies'],['d-adli'],['cl-wheel','d-timur'],['d-suli']]},
 {id:'china',set:'china',need:['india'],rows:[['l-china'],['cl-chi1'],['d-suntzu'],['cl-chi2'],['cl-chi3'],['d-wen']]},
 {id:'spain',set:'castile',need:['baghdad','china'],rows:[['l-europe'],['cl-eur1'],['cl-alf64','cl-ms43'],['cl-ms40'],['cl-eur2'],['cl-ms38','cl-ms55'],['cl-ms32','cl-ms41'],['cl-ms18','cl-ms22'],['d-alfonso']]},
 {id:'renaissance',set:'renaissance',need:[],rows:[['g-amor'],['g-damiano'],['d-teresa','d-lucena'],['g-lopez'],['d-lopez','d-akbar'],['g-polerio','g-fool'],['g-gift'],['g-greco','g-smother'],['d-greco']]},
-{id:'enlight',set:'empire',need:['renaissance','spain'],rows:[['g-legal'],['d-franklin','d-rousseau'],['g-bowdler'],['g-smith'],['d-philidor','g-remusat'],['g-turk'],['d-turk','g-bertrand'],['d-napoleon']]},
+{id:'enlight',set:'empire',sets:{'g-legal':'rococo','g-bowdler':'rococo','g-smith':'rococo'},need:['renaissance','spain'],rows:[['g-legal'],['d-franklin','d-rousseau'],['g-bowdler'],['g-smith'],['d-philidor','g-remusat'],['g-turk'],['d-turk','g-bertrand'],['d-napoleon']]},
 {id:'romantic',set:'romantic',need:['enlight'],rows:[['g-bourd'],['d-staunton','r-bourd'],['g-cochrane','g-mohesh'],['g-immortal'],['g-evergreen'],['g-kolisch','g-paulsen'],['d-anderssen'],['g-opera'],['g-bird'],['d-morphy']]},
 {id:'vienna',set:'vienna',need:['romantic'],rows:[['g-hamppe'],['g-mongredien'],['g-meitner'],['g-schlechter','r-lasker'],['g-reti'],['g-spiel'],['d-steinitz']]},
 {id:'golden',set:'golden',need:['romantic'],rows:[['g-zukertort'],['mg-steinitz','mg-chigorin'],['mg-lasker','d-tolstoy'],['g-rotlewi'],['g-edlasker','g-marshall'],['g-tarrasch'],['mg-capablanca','r-capa'],['g-torre'],['g-bogo'],['mg-alekhine','mg-nimzowitsch'],['g-reti24','g-sultan'],['d-capablanca','d-lasker'],['mg-menchik','mg-euwe'],['mg-botvinnik'],['d-alekhine']]},

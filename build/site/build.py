@@ -35,7 +35,7 @@ for f in app:
 for f in CSS:os.remove(f'{R}/{f}')
 for f in os.listdir(f'{R}/css'):
     if f!='app.css':wr(f'{R}/css/{f}',esb(rd(f'{R}/css/{f}'),'css'))
-D=[f'{d}/{f}' for d in('lang','data','css') for f in sorted(os.listdir(f'{R}/{d}')) if f!='app.css']+['js/variants.js','js/film.js']
+D=[f'{d}/{f}' for d in('lang','data','css') for f in sorted(os.listdir(f'{R}/{d}')) if f!='app.css']+['js/variants.js','js/film.js','snd/board.mp3']
 FV=json.dumps({f:h(f) for f in D},separators=(',',':'))
 V=h('js/app.js')+h('css/app.css')+hashlib.sha256(FV.encode()).hexdigest()[:4]
 # 3. шаблон

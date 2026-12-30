@@ -330,6 +330,21 @@
   --bp: url('/img/pc/digital/bp.webp');
   --sheet: url('/img/pc/digital/s.webp');
 }
+[data-set='rococo'] {
+  --wk: url('/img/pc/rococo/wk.webp');
+  --wq: url('/img/pc/rococo/wq.webp');
+  --wr: url('/img/pc/rococo/wr.webp');
+  --wb: url('/img/pc/rococo/wb.webp');
+  --wn: url('/img/pc/rococo/wn.webp');
+  --wp: url('/img/pc/rococo/wp.webp');
+  --bk: url('/img/pc/rococo/bk.webp');
+  --bq: url('/img/pc/rococo/bq.webp');
+  --br: url('/img/pc/rococo/br.webp');
+  --bb: url('/img/pc/rococo/bb.webp');
+  --bn: url('/img/pc/rococo/bn.webp');
+  --bp: url('/img/pc/rococo/bp.webp');
+  --sheet: url('/img/pc/rococo/s.webp');
+}
 .pc.wk {
   background-image: var(--wk);
 }

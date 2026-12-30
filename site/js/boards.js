@@ -11,6 +11,7 @@ const SET_GROUPS = [
     'medieval',
     'castile',
     'renaissance',
+    'rococo',
     'empire',
     'romantic',
     'vienna',
@@ -87,6 +88,11 @@ const BOARDS = {
     {l: '#EFDCB4', d: '#B98558', t: 'intarsia', h: TEAL},
     {l: '#EFE5CB', d: '#93A578', t: 'intarsia', h: GOLD},
     {l: '#F0E0C6', d: '#BC7A6C', t: 'intarsia', h: GOLD}
+  ],
+  rococo: [
+    {l: '#F3EEE2', d: '#A2BACB', t: 'rocaille', h: GOLD},
+    {l: '#F6ECE4', d: '#D09DA0', t: 'rocaille', h: GOLD},
+    {l: '#F0EDDD', d: '#A3B796', t: 'rocaille', h: GOLD}
   ],
   empire: [
     {l: '#EFE0BC', d: '#BF9C6C', t: 'parquet', h: TEAL},

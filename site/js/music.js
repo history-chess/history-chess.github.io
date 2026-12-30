@@ -67,9 +67,9 @@ const Music = {
       (f.length === L.length && this.set !== 'salon' ? L[0] : f.length ? rnd(f) : L.find(x => x !== this.id)) || L[0]
     );
   },
-  // два проигрывателя по очереди: один стихает, другой вступает; третий — для перебора струн
+  // два проигрывателя по очереди: один стихает, другой вступает
   boot() {
-    if (!this.deck) [this.bell, ...this.deck] = Sound.deck(3);
+    if (!this.deck) this.deck = Sound.deck(2);
   },
   play(id) {
     this.boot();
@@ -236,23 +236,6 @@ const Music = {
     $('button', d).onclick = () => this.turn(false);
     setTimeout(() => d.remove(), 9000);
   },
-  // короткий перебор струн за верное решение
-  chime(n) {
-    const b = this.bell,
-      vol = this.vol();
-    if (!this.playing || !b || !vol) return;
-    const N = n > 2 ? [261.6, 392, 523.3, 659.3, 784, 1046.5] : n > 1 ? [392, 523.3, 659.3, 784] : [523.3, 784],
-      v = Sound.fixed ? vol : 1,
-      key = N.length + '/' + v;
-    if (b.key !== key) {
-      URL.revokeObjectURL(b.url);
-      b.key = key;
-      b.src = b.url = Sound.wav(Sound.strum(N, v));
-    } else b.currentTime = 0;
-    if (!Sound.fixed) b.volume = vol;
-    b.play().catch(() => {});
-  },
-
   nm: id => T.mu.n[id] || MUSIC.T[id][0],
   by: id => MUSIC.BY[MUSIC.T[id][1]],
   show() {
@@ -272,7 +255,7 @@ const Music = {
   panel() {
     const M = T.mu;
     $('#mus-p').innerHTML =
-      `<label class="mu-r"><span>${M.play}</span><input type="checkbox" role="switch" id="mu-on"></label><label class="mu-v"><span>${M.vol}</span><input type="range" id="mu-v" min="0" max="100" step="5" value="${Math.round(this.vol() * 100)}"></label><p id="mu-now" class="mu-n" aria-live="polite"></p><p>${btn('mu-next', M.other, 'btn-line')}</p><label class="mu-r"><span>${M.auto}</span><input type="checkbox" role="switch" id="mu-a"${S.set.next === false ? '' : ' checked'}></label>
+      `<label class="mu-r"><span>${M.play}</span><input type="checkbox" role="switch" id="mu-on"></label><label class="mu-v"><span>${M.vol}</span><input type="range" id="mu-v" min="0" max="100" step="5" value="${Math.round(this.vol() * 100)}"></label><p id="mu-now" class="mu-n" aria-live="polite"></p><p>${btn('mu-next', M.other, 'btn-line')}</p><label class="mu-r"><span>${T.on.snd}</span><input type="checkbox" role="switch" id="mu-s"${S.set.snd === false ? '' : ' checked'}></label><label class="mu-r"><span>${M.auto}</span><input type="checkbox" role="switch" id="mu-a"${S.set.next === false ? '' : ' checked'}></label>
       <p class="mu-all"><a href="#music">${M.all}</a></p>`;
     $('#mu-v').closest('label').insertAdjacentHTML('afterend', this.sel());
     this.selOn($('#mus-p'));
@@ -283,6 +266,7 @@ const Music = {
     $('#mu-on').onchange = e => this.turn(e.target.checked);
     $('#mu-v').oninput = e => this.loud(+e.target.value);
     $('#mu-next').onclick = () => this.play(this.pick());
+    $('#mu-s').onchange = e => Fx.turn(e.target.checked);
     $('#mu-a').onchange = e => {
       S.set.next = e.target.checked;
       save();

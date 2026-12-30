@@ -24,7 +24,7 @@ const DUELS = [
   {id: 'suli', c: 1, e: 'india', r: 'shatranj', lv: 2, st: ''},
   {
     id: 'charles',
-    set: 'empire',
+    set: 'rococo',
     c: 2,
     e: 'europe',
     r: 'c',
@@ -90,6 +90,7 @@ const DUELS = [
   },
   {
     id: 'franklin',
+    set: 'rococo',
     c: 2,
     e: 'europe',
     r: 'c',
@@ -100,6 +101,7 @@ const DUELS = [
   },
   {
     id: 'philidor',
+    set: 'rococo',
     c: 2,
     e: 'europe',
     r: 'c',
@@ -237,7 +239,7 @@ const PHIL = [
   },
   {
     id: 'leibniz',
-    set: 'empire',
+    set: 'rococo',
     ph: 1,
     c: 2,
     e: '',
@@ -250,7 +252,7 @@ const PHIL = [
   },
   {
     id: 'voltaire',
-    set: 'empire',
+    set: 'rococo',
     ph: 1,
     c: 2,
     e: '',
@@ -262,7 +264,7 @@ const PHIL = [
   },
   {
     id: 'rousseau',
-    set: 'empire',
+    set: 'rococo',
     ph: 1,
     c: 2,
     e: '',
@@ -277,7 +279,7 @@ const PHIL = [
   },
   {
     id: 'kant',
-    set: 'empire',
+    set: 'rococo',
     ph: 1,
     c: 2,
     e: '',
@@ -930,6 +932,7 @@ const Duel = {
         me: g.me
       });
       if (won) Flow.win(b, 3, {king: g.me === 'w' ? 'b' : 'w', t: Camp.boss('d-' + d.id) ? T.fl.camp : ''});
+      else Fx.play('end', 0.3);
     };
     const wake = () => {
       if (C) {

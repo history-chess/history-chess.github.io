@@ -321,6 +321,16 @@
   margin-bottom: 0.9rem;
   min-height: 92px;
 }
+/* невидимая примерка всех соперников: по ней считается высота карточки (js/home.js) */
+.hero-b {
+  position: relative;
+}
+.foe-all {
+  position: absolute;
+  inset: 0 0 auto;
+  visibility: hidden;
+  contain: layout;
+}
 .foe .face {
   width: 84px;
   height: 84px;

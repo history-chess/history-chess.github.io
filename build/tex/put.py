@@ -11,7 +11,7 @@ for f in sorted(os.listdir('out/tx')):
     for z,q,e in((1200,86,''),(600,82,'-s')):im.resize((z,z),Image.LANCZOS).save(f'{S}/img/tx/{f[:-5]}{e}.webp',quality=q,method=6)
 if sys.argv[1:]==['tx']:sys.exit()                    # только фактуры, фигуры и стили не трогаем
 fresh('pc')
-N='classic medieval greece egypt china india arena alchemy forge orbit rose sky candy baghdad castile renaissance empire romantic vienna golden coldwar digital'.split()
+N='classic medieval greece egypt china india arena alchemy forge orbit rose sky candy baghdad castile renaissance empire romantic vienna golden coldwar digital rococo'.split()
 for n in N+['xq']:shutil.copytree(f'out/{n}',f'{S}/img/pc/{n}')
 import sheet;sheet.all()
 P=[c+p for c in 'wb' for p in 'kqrbnp']

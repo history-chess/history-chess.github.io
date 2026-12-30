@@ -82,9 +82,13 @@ class Board {
   // Ставит позицию; одинаковые фигуры переезжают с анимацией.
   set(fen, {last = null, anim = true, check = false} = {}) {
     if (this.$pr) this.$pr.end(null, true);
-    const want = {};
+    const want = {},
+      was = this.pos;
     eachPc(fen, (p, c, r) => (want[FL[c] + (this.nr - r)] = p));
     this.pos = want;
+    // свою фигуру человек уже поставил, чужая ещё едет: стук звучит, когда она доедет
+    if (last && was && !this.el.classList.contains('mini'))
+      Fx.move(was, want, last, check, Date.now() - this.mt < 700 ? 0 : 0.14);
     const free = [],
       next = new Map(),
       fresh = !this.pcs.size;

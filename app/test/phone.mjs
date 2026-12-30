@@ -48,7 +48,8 @@ export const ev = async js => {
     r = await send('Runtime.evaluate', q);
   } catch (e) {
     // приложение живо, а связь с ним иногда теряется: подключаемся заново
-    if (!/^no answer/.test(e.message)) throw e;
+    // «Promise was collected»: страница убрала обещание раньше, чем пришёл ответ; действие уже сделано, спрашиваем ещё раз
+    if (!/^no answer|Promise was collected/.test(e.message)) throw e;
     say('  connected again');
     await attach();
     r = await send('Runtime.evaluate', q);

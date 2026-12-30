@@ -157,29 +157,6 @@ const Online = {
     if (this.t0) document.title = on ? `● ${T.on.ttl} · ${this.t0}` : this.t0;
     if (!on) this.t0 = '';
   },
-  // короткий деревянный стук
-  knock() {
-    if (S.set.snd === false || window.SNAP) return;
-    try {
-      const C = (this.ac = this.ac || new (window.AudioContext || window.webkitAudioContext)()),
-        n = Math.floor(C.sampleRate * 0.09),
-        b = C.createBuffer(1, n, C.sampleRate),
-        d = b.getChannelData(0);
-      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (n * 0.09));
-      const s = C.createBufferSource(),
-        f = C.createBiquadFilter(),
-        g = C.createGain();
-      f.type = 'bandpass';
-      f.frequency.value = 900;
-      f.Q.value = 2.5;
-      g.gain.value = 0.9;
-      s.buffer = b;
-      s.connect(f).connect(g).connect(C.destination);
-      if (C.state === 'suspended') C.resume();
-      s.start();
-    } catch {}
-  },
-
   // ---- вход: поиск, приглашение, свои партии ----
   card() {
     return `<div class="cb-h ol-me"><button type="button" class="cb-av" id="cb-av" aria-label="${T.cb.av}">${Prof.pic()}</button><div class="cb-w"><input id="ol-n" maxlength="20" autocomplete="nickname" aria-label="${T.on.nm}" placeholder="${T.on.nm}" value="${esc(Prof.name(S.set.nm))}"><p class="note">${T.on.nmh}</p></div></div>`;
@@ -344,7 +321,7 @@ const Online = {
           this.c.stop();
           clearInterval(this.tk);
           this.note(m.id, {k: m.k, v: 'c', c: m.c, st: 'play'});
-          this.knock();
+          Fx.play('ok');
           if (document.hidden) this.title(true);
           this.enter(m.id);
         } else if (m.t === 'err' || (m.t === 'lost' && m.n > 3)) $('#ol-m').textContent = t.dead;
@@ -525,11 +502,7 @@ const Online = {
       };
     }
     $('#ol-sn').checked = S.set.snd !== false;
-    $('#ol-sn').onchange = e => {
-      S.set.snd = e.target.checked;
-      save();
-      this.knock();
-    };
+    $('#ol-sn').onchange = e => Fx.turn(e.target.checked);
     $('#ol-back').addEventListener(
       'click',
       e => {
@@ -605,8 +578,9 @@ const Online = {
       news = g.m !== s.m;
     if (news) {
       this.build(U);
+      // звук хода даёт сама доска; кто листает партию, слышит только стук
       if (!fresh && s.me && this.turn() === s.me) {
-        this.knock();
+        if (this.step.i != null) Fx.play('m0');
         if (document.hidden) this.title(true);
       }
     }
@@ -639,7 +613,6 @@ const Online = {
     this.draw(true);
     this.b.movable = '';
     this.b.mark();
-    this.knock();
     this.c.send({t: 'm', n: U.length, u});
     // ответа нет: связь могла пропасть молча
     setTimeout(() => {
@@ -839,6 +812,7 @@ const Online = {
         else if (!r.w) o.d++;
         save();
         if (won && !old) Flow.win(this.b, 3, {king: me === 'w' ? 'b' : 'w'});
+        else if (!old) Fx.play('end', 0.3);
       }
     }
     this.end();

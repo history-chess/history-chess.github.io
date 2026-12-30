@@ -38,21 +38,6 @@ const Sound = {
     f.forEach((x, i) => v.setInt16(44 + i * 2, clamp(x, -1, 1) * 32767, true));
     return URL.createObjectURL(new Blob([v], {type: 'audio/wav'}));
   },
-  // перебор струн: ноты N вступают одна за другой и гаснут
-  strum(N, vol) {
-    const R = this.RATE,
-      f = new Float32Array(Math.ceil((N.length * 0.085 + 1.6) * R));
-    N.forEach((hz, j) => {
-      const at = Math.round(j * 0.085 * R);
-      for (let i = 0; i < 1.5 * R; i++) {
-        const t = i / R,
-          p = (t * hz) % 1,
-          e = t < 0.012 ? t / 0.012 : Math.exp(-3.7 * (t - 0.012));
-        f[at + i] += 0.14 * vol * e * (4 * Math.abs(p - 0.5) - 1 + Math.sin(4 * Math.PI * p));
-      }
-    });
-    return f;
-  },
   // Сделать MP3 тише без пересжатия: у каждого кадра есть число громкости с шагом 1,5 дБ. Первые 100 кадров (2,6 с) звук нарастает.
   // Понимает то, что лежит в папке music: MPEG-1 Layer III без контрольных сумм
   soften(buf, vol) {
@@ -87,3 +72,106 @@ const Sound = {
     return d;
   }
 };
+
+// Звуки на доске: стук дерева и мягкие струны. Все лежат в одном файле, AT — где какой начинается и сколько длится, в секундах
+// (делает build/snd/make.py). Музыка идёт через <audio>, а короткие звуки через Web Audio: они успевают за рукой,
+// не прерывают чужую музыку на телефоне и молчат, когда звук телефона выключен.
+const Fx = {
+  AT: {
+    m0: [0.05, 0.18],
+    m1: [0.29, 0.18],
+    m2: [0.53, 0.18],
+    m3: [0.77, 0.18],
+    c0: [1.01, 0.24],
+    c1: [1.31, 0.24],
+    o: [1.61, 0.32],
+    k: [1.99, 0.66],
+    p: [2.71, 1.0],
+    ok: [3.77, 0.85],
+    good: [4.68, 1.5],
+    win: [6.24, 2.7],
+    end: [9.0, 1.5]
+  },
+  on: () => S.set.snd !== false && !window.SNAP,
+  // браузер разрешает звук только после касания, поэтому просыпаемся на каждом касании, пока звук не заработал
+  wake() {
+    if (!this.on()) return;
+    try {
+      const C = (this.ac = this.ac || new (window.AudioContext || window.webkitAudioContext)());
+      if (C.state !== 'running') Promise.resolve(C.resume()).catch(() => {});
+      this.load();
+    } catch {}
+  },
+  load() {
+    this.got =
+      this.got ||
+      fetch(ver('snd/board.mp3'))
+        .then(r => (r.ok ? r.arrayBuffer() : Promise.reject()))
+        .then(b => new Promise((yes, no) => this.ac.decodeAudioData(b, yes, no)))
+        .then(b => {
+          // Safari оставляет в начале тишину, которую добавляет MP3: первый стук показывает, на сколько всё сдвинуто
+          const d = b.getChannelData(0);
+          let i = 0;
+          while (i < d.length && Math.abs(d[i]) < 0.03) i++;
+          this.at0 = i / b.sampleRate - this.AT.m0[0];
+          this.buf = b;
+        })
+        .catch(() => {
+          this.got = null;
+        });
+  },
+  // выключатель: в окне с нотой наверху и на экране онлайн-партии
+  turn(on) {
+    if (on) delete S.set.snd;
+    else S.set.snd = false;
+    save();
+    $$('#mu-s,#ol-sn').forEach(e => (e.checked = on));
+    if (!on) return;
+    this.wake();
+    if (this.got) this.got.then(() => this.play('m0'));
+  },
+  // k — имя звука, wait — через сколько секунд, vol — громкость
+  play(k, wait = 0, vol = 1) {
+    const C = this.ac,
+      a = this.AT[k];
+    if (!this.on() || !this.buf || !a || C.state !== 'running') return;
+    const s = C.createBufferSource(),
+      g = C.createGain();
+    s.buffer = this.buf;
+    g.gain.value = vol;
+    s.connect(g).connect(C.destination);
+    s.start(C.currentTime + wait, Math.max(0, a[0] + this.at0 - 0.004), a[1] + 0.02);
+  },
+  // Ход: p — что стояло до него, q — что стоит после, m — [откуда, куда]
+  move(p, q, m, chk, wait) {
+    const [f, t] = m,
+      n = p[f],
+      x = q[t];
+    if (!n || !x || n[0] !== x[0] || q[f] === n || p[t] === x) return;
+    const pawn = n[1] === 'p',
+      far = Math.abs(f.charCodeAt(0) - t.charCodeAt(0));
+    this.i = ((this.i | 0) + 1 + ((Math.random() * 2) | 0)) % 4;
+    const k =
+      x !== n
+        ? 'p'
+        : n[1] === 'k' && far > 1
+          ? 'o'
+          : p[t] || (pawn && far)
+            ? 'c' + (this.i % 2)
+            : chk
+              ? 'k'
+              : 'm' + this.i;
+    this.play(k, wait);
+    // взятие с шахом: сначала стук, потом тихая нота
+    if (chk && k[0] === 'c') this.play('k', wait + 0.06, 0.45);
+  }
+};
+for (const e of ['touchend', 'pointerup', 'click', 'keydown'])
+  document.addEventListener(
+    e,
+    () => {
+      if ((!Fx.buf || Fx.ac.state !== 'running') && document.querySelector('.play .board,.hero .board,.day .board'))
+        Fx.wake();
+    },
+    {capture: true, passive: true}
+  );

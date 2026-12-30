@@ -579,6 +579,11 @@ const skinCss = k => {
       skinCss[k].push(i);
     }
 };
+// то же с ожиданием: картинки набора загружены и готовы к показу
+const skinReady = k => {
+  skinCss(k);
+  return Promise.all(skinCss[k].map(i => i.decode().catch(() => {})));
+};
 const boardNo = k => clamp((S.set.bd || {})[k] | 0, 0, BOARDS[k].length - 1);
 const BVARS = ['--sq-l', '--sq-d', '--co-l', '--co-d', '--hl', '--tex', '--txs'];
 const SITE_BOARD = {
@@ -624,13 +629,16 @@ const skinBox = () =>
 // Партия со своей эпохой идёт её фигурами (data-era), пока посетитель не выключил это (S.set.own) или не выбрал набор сам
 const eraOn = d => !!d.dataset.era && (!!d.dataset.only || !S.set.own);
 const skinNow = d => (eraOn(d) ? d.dataset.era : S.set.skin || 'classic');
-const wearSkin = d => {
-  const p = d.closest('.play'),
-    k = skinNow(d),
-    v = eraOn(d) ? boardVars(BOARDS[k][boardNo(k)]) : {};
-  if (eraOn(d)) p.dataset.set = k;
+// Набор и доска только внутри одного блока; без набора блок возвращается к выбору посетителя
+const dressBox = (p, k) => {
+  const v = k ? boardVars(BOARDS[k][boardNo(k)]) : {};
+  if (k) p.dataset.set = k;
   else p.removeAttribute('data-set');
   BVARS.forEach(n => (v[n] ? p.style.setProperty(n, v[n]) : p.style.removeProperty(n)));
+};
+const wearSkin = d => {
+  const k = skinNow(d);
+  dressBox(d.closest('.play'), eraOn(d) && k);
   skinCss(k);
   $('em', d).textContent = T.skin[k][0];
 };

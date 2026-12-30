@@ -154,14 +154,16 @@ const Flow = {
   // Победа: на доске расцветает венок. n: 1 — задача, шаг урока, 2 — урок, упражнение, 3 — ступень, поединок, партия
   win(b, n, {stars = 0, king = '', t = ''} = {}) {
     Wear.mood('joy', n > 2 ? 6 : 3);
-    if (!b || !b.el || this.calm()) return;
+    if (!b || !b.el) return;
+    Fx.play(n > 2 ? 'win' : n > 1 ? 'good' : 'ok', 0.18);
+    // в телефоне включено «Уменьшение движения»: венок лежит спокойно, без полёта листьев
+    const calm = this.calm();
     if (king) this.fall(b, king);
-    if (typeof Music !== 'undefined') Music.chime(n);
     $$('.vic', b.el).forEach(e => e.remove());
     const d = document.createElement('div');
-    d.className = 'vic v' + n;
+    d.className = 'vic v' + n + (calm ? ' still' : '');
     d.setAttribute('aria-hidden', 'true');
-    const N = n > 2 ? 46 : n > 1 ? 26 : 16,
+    const N = calm ? 0 : n > 2 ? 46 : n > 1 ? 26 : 16,
       rn = (a, z) => a + Math.random() * (z - a);
     const leaf = (i, s) => {
       const k = i / 8,
@@ -189,7 +191,7 @@ const Flow = {
         return `<u class="${i % 3 ? '' : 'l'}" style="--x:${(Math.cos(a) * r).toFixed(1)}cqw;--y:${(Math.sin(a) * r - rn(4, 16)).toFixed(1)}cqw;--r:${Math.round(rn(-300, 300))}deg;--s:${rn(0.6, 1.35).toFixed(2)};--d:${rn(0, 0.22).toFixed(2)}s"></u>`;
       }).join('');
     b.el.append(d);
-    setTimeout(() => d.remove(), n > 2 ? 3100 : n > 1 ? 2100 : 1700);
+    setTimeout(() => d.remove(), n > 2 ? 3700 : n > 1 ? 2100 : 1700);
   },
 
   // Автопереход: на кнопке течёт время. Пока страницу листают или держат пальцем, счёт стоит, потом идёт дальше с того же места.

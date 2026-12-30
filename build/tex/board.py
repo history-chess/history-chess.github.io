@@ -261,17 +261,36 @@ def azulejo(seed=23):
         for x,y in((0,0),(60,0),(0,60),(60,60)):cv2.circle(t,(int(x*s/60),int(y*s/60)),int(8.5*s/60),1.,-1,cv2.LINE_AA)
     glaze=.035*np.exp(-(((ux-.3)/.3)**2+((uy-.26)/.22)**2));k=g(tileart(h),.8*U)
     return .5+fz(420,420,seed+3,3)*.012+np.where(dark,k*.045,-k*.032)+carve(tileart(f),.07,1.)+glaze+per(seed+11,.016)+seam(.08,.06,2.8)+lay(.045),(1.,1.,.98)
+def rocaille(seed=24):
+    # рококо: завитки по углам рамки и раковина в середине
+    def curl(fx,fy,sw):
+        # завиток вдоль края: прямая, потом спираль внутрь; fx, fy — отражения, sw — вдоль другой стороны
+        q=np.linspace(0,1,70);a=-np.pi/2-q*2.15*np.pi;r=8.2*(1-q)**.72+.9;P_=[(27,6.8),(22,6.4)]+[(17+rr*np.cos(aa),14.6+rr*np.sin(aa)) for rr,aa in zip(r,a)]
+        P_=[(y,x) if sw else (x,y) for x,y in P_];return [(60-x if fx else x,60-y if fy else y) for x,y in P_]
+    def f(t,s):
+        for fx in(0,1):
+            for fy in(0,1):
+                for sw in(0,1):poly(t,curl(fx,fy,sw),s,1.15)
+        for a in range(-160,-10,30):
+            c_,s_=np.cos(np.radians(a)),np.sin(np.radians(a));poly(t,[(30+c_*2,37+s_*2),(30+c_*12,37+s_*12)],s,1.)
+        for k in range(5):
+            a=np.radians(-160+k*30+15);c0=(30+11.6*np.cos(a),37+11.6*np.sin(a));cv2.ellipse(t,(int(c0[0]*s/60),int(c0[1]*s/60)),(int(3.2*s/60),int(2.6*s/60)),np.degrees(a)+90,180,360,1.,max(1,int(1.1*s/60)),cv2.LINE_AA)
+        arc(t,(26,38.5),2.4,0,360,s,1.);arc(t,(34,38.5),2.4,0,360,s,1.)
+    def h(t,s):
+        P_=[(30,38)]+[(30+13*np.cos(np.radians(a)),37+13*np.sin(np.radians(a))) for a in range(-165,-14,5)];fillp(t,P_,s)
+    k=g(tileart(h),.8*U);t=g(tileart(f),.6*U)
+    return .5+fz(420,420,seed+3,3)*.012+np.where(dark,k*.03+t*.075,-k*.014-t*.03)+carve(tileart(f),.012,.9)+per(seed+11,.012)+seam(.06,.045)+lay(.045),(1.,.99,.97)
 # сила фактуры на светлых и тёмных полях и оттенок теней (степени для красного, зелёного, синего)
 K=dict(wood=(.62,1.,(.8,1.,1.28)),marble=(.8,1.,(1.,1.,.98)),papyrus=(.7,1.,(.8,1.,1.3)),sand=(.62,1.,(.86,1.,1.2)),clay=(.62,1.,(.8,1.03,1.25)),
  mosaic=(.75,1.,(.9,1.,1.12)),jali=(.8,1.,(.84,1.01,1.22)),lattice=(.8,1.,(.84,1.01,1.22)),silk=(.85,1.,(.84,1.,1.25)),jade=(.55,1.,(1.05,.96,1.03)),
  stone=(.55,1.,(.97,1.,1.03)),stars=(.6,1.,(1.04,1.,.94)),paper=(.85,1.,(.84,1.,1.28)),satin=(.45,1.,(1.,1.,1.)),
- girih=(.8,1.,(1.02,.98,1.)),intarsia=(.75,1.,(.82,1.,1.25)),parquet=(.7,1.,(.82,1.,1.25)),damask=(.9,1.,(.98,1.,1.05)),secession=(.85,1.,(1.,1.,1.02)),deco=(.9,1.,(.98,1.,1.04)),atomic=(.9,1.,(1.,1.,1.02)),circuit=(.9,1.,(1.,1.,1.)),azulejo=(.8,1.,(1.,1.,1.)))
+ girih=(.8,1.,(1.02,.98,1.)),intarsia=(.75,1.,(.82,1.,1.25)),parquet=(.7,1.,(.82,1.,1.25)),damask=(.9,1.,(.98,1.,1.05)),secession=(.85,1.,(1.,1.,1.02)),deco=(.9,1.,(.98,1.,1.04)),atomic=(.9,1.,(1.,1.,1.02)),circuit=(.9,1.,(1.,1.,1.)),azulejo=(.8,1.,(1.,1.,1.)),rocaille=(.85,1.,(1.,1.,1.02)))
 def out(name,r,q=90):
     f,_=r;kl,kd,e=K[name];d=np.clip(f-.5,-.46,.46);d=d*np.where(dark,kd,np.where(d<0,kl,1.));f=.5+d
     c=np.dstack([np.where(f<.5,.5*(2*f)**e[i],f) for i in range(3)])
     # полшага случайного шума перед округлением: без него на плавных переходах видны ступени
     n=np.random.default_rng(99).uniform(-.5,.5,(W,W,1));im=np.clip(c*255+.5+n,0,255).astype(np.uint8)
     os.makedirs('out/tx',exist_ok=True);p=f'out/tx/{name}.webp';Image.fromarray(im).save(p,quality=q,method=6);return os.path.getsize(p)
-ALL=dict(wood=wood,marble=marble,papyrus=papyrus,sand=sand,clay=clay,mosaic=mosaic,jali=jali,lattice=lattice,silk=silk,jade=jade,stone=stone,stars=stars,paper=paper,satin=satin,girih=girih,intarsia=intarsia,parquet=parquet,damask=damask,secession=secession,deco=deco,atomic=atomic,circuit=circuit,azulejo=azulejo)
+ALL=dict(wood=wood,marble=marble,papyrus=papyrus,sand=sand,clay=clay,mosaic=mosaic,jali=jali,lattice=lattice,silk=silk,jade=jade,stone=stone,stars=stars,paper=paper,satin=satin,girih=girih,intarsia=intarsia,parquet=parquet,damask=damask,secession=secession,deco=deco,atomic=atomic,circuit=circuit,azulejo=azulejo,rocaille=rocaille)
 if __name__=='__main__':
     for n in sys.argv[1:] or ALL:print(n,out(n,ALL[n]())//1024,'КБ',flush=True)

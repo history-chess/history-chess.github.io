@@ -47,16 +47,57 @@ const Home = {
   },
   // Вызов с порога: доска ждёт первого хода, и партия с выбранной личностью начинается сразу
   foe(root) {
-    const L = ['napoleon', 'plato', 'caesar', 'nietzsche', 'teresa', 'greco', 'kant'].map(duOf),
+    // у каждого свой набор фигур, поэтому доска меняется с каждым портретом
+    const L = ['napoleon', 'plato', 'caesar', 'nietzsche', 'teresa', 'tolstoy', 'kant'].map(duOf),
+      box = $('.hero .gilt', root),
+      setFor = x => (S.set.own ? '' : setOf('d-' + x.id)),
       d0 = new Date(),
       day = Math.floor(Date.UTC(d0.getFullYear(), d0.getMonth(), d0.getDate()) / 864e5),
       b = new Board($('.hero .bd', root));
     let d;
+    // Доска соперника: ждём картинки, чтобы фигуры сменились разом, потом выставляем их заново
+    const wear = first => {
+      const x = d,
+        k = setFor(x);
+      if (first || (box.dataset.set || '') === k) return dressBox(box, k);
+      skinReady(k || S.set.skin || 'classic').then(() => {
+        if (d !== x || !box.isConnected) return;
+        dressBox(box, k);
+        if (Flow.calm()) return;
+        $('.board', box).animate([{opacity: 0.4}, {opacity: 1}], {duration: 380, easing: 'ease-out'});
+        $$('.pc', box).forEach(e =>
+          e.animate(
+            [
+              {opacity: 0, scale: 0.7},
+              {opacity: 1, scale: 1}
+            ],
+            {duration: 340, delay: Math.random() * 180, easing: Flow.EZ, fill: 'backwards'}
+          )
+        );
+      });
+    };
+    const card = x => {
+      const p = duP(x);
+      return `${face(x, 'big-f')}<div><b>${p.n}</b><span>${p.r}</span><q>${p.hi}</q></div>`;
+    };
+    // Место под самую длинную реплику занято сразу: доска не прыгает, когда соперники сменяются
+    const fit = () => {
+      const f = $('#h-foe'),
+        q = document.createElement('div');
+      if (!f) return;
+      q.className = 'foe-all';
+      q.innerHTML = L.map(x => `<div class="foe">${card(x)}</div>`).join('');
+      f.parentNode.append(q);
+      const h = Math.max(...[...q.children].map(e => e.offsetHeight));
+      q.remove();
+      f.style.minHeight = h + 'px';
+    };
     const pick = (x, auto) => {
+      const first = !d;
       d = x;
-      const p = duP(d);
+      wear(first);
       $('#h-foe').setAttribute('aria-live', auto ? 'off' : 'polite');
-      $('#h-foe').innerHTML = `${face(d, 'big-f')}<div><b>${p.n}</b><span>${p.r}</span><q>${p.hi}</q></div>`;
+      $('#h-foe').innerHTML = card(d);
       $('#h-go').setAttribute('href', '#d-' + d.id);
       linkify($('#h-go').parentNode);
       $$('#h-foes button').forEach(e => e.setAttribute('aria-pressed', e.dataset.f === d.id));
@@ -90,6 +131,11 @@ const Home = {
       else location.hash = 'd-' + d.id;
     };
     pick(Object.keys(S.du.n).length ? L[day % L.length] : L[0]);
+    if (!window.SNAP) {
+      fit();
+      document.fonts.ready.then(fit);
+      onWidth(box, fit);
+    }
     // соперники сменяются сами, пока посетитель не тронул первый экран; один круг
     clearInterval(this.cy);
     const hero = $('.hero', root),
@@ -97,7 +143,8 @@ const Home = {
     if (!Flow.calm()) {
       let n = 0;
       this.cy = setInterval(() => {
-        if (document.hidden) return;
+        // первый экран прокрутили — смену не продолжаем, картинки зря не грузим
+        if (document.hidden || hero.getBoundingClientRect().bottom < 120) return;
         if (++n > L.length || !hero.isConnected) return off();
         pick(L[(L.indexOf(d) + 1) % L.length], true);
       }, 5200);

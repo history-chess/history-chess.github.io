@@ -34,7 +34,7 @@ def toon(v,png,seed):
     c=over(c,np.clip(lc,0,1),np.clip(line*1.15,0,1));c=over(c,hi,e*fill*.38)
     return c,A
 if __name__=='__main__':
-    for s in sys.argv[1:] or 'medieval greece egypt china india arena alchemy forge orbit baghdad renaissance empire romantic vienna golden coldwar digital castile'.split():
+    for s in sys.argv[1:] or 'medieval greece egypt china india arena alchemy forge orbit baghdad renaissance empire romantic vienna golden coldwar digital castile rococo'.split():
         V=svgs(f'svg/set-{s}.css');t=0
         for k,v in V.items():
             C,A=toon(v,f'raw/{s}/{k}.png',zlib.crc32((s+k).encode())%999);C,A=shadow(C,A,.3);f=f'out/{s}/{k}.webp';save(C,A,f);t+=os.path.getsize(f)

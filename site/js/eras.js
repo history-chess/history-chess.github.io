@@ -28,7 +28,7 @@ const setOf = (id, v = 'c') => {
   const d = id.startsWith('d-') && duOf(id.slice(2)),
     of = k => CAMPS.find(c => c.set && campHas(c, k)),
     c = of(id) || (d && of('mg-' + d.id));
-  return (d && d.set) || (c && c.set) || VSET[v] || '';
+  return (d && d.set) || (c && ((c.sets || {})[id] || c.set)) || VSET[v] || '';
 };
 const eraItems = e => [e.les, e.play, ...e.gm];
 const eraSkin = k => `data-set="${k}" style="${sv(boardVars(BOARDS[k][boardNo(k)]))}"`;
@@ -554,6 +554,7 @@ const Era = {
       $('#x-again').onclick = () => start(g.lv, g.me);
       offer(r.w ? (r.w > 0 ? 'w' : 'b') : '');
       if (won) Flow.win(b, 3, {king: g.me === 1 ? 'b' : 'w'});
+      else Fx.play('end', 0.3);
       return true;
     };
     const turn = cont => {
