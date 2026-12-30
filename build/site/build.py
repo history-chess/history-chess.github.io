@@ -20,6 +20,10 @@ h=lambda p:hashlib.sha256(open(f'{R}/{p}','rb').read()).hexdigest()[:8]
 T=rd(f'{S}/index.html');T=re.sub(r'<meta name="claude:search".*?>\n?','',T)
 JS=re.findall(r'<script src="([^"]+)"></script>',T);CSS=re.findall(r'<link rel="stylesheet" href="([^"]+)">',T)
 for p in(f'{R}/css/fonts.css',f'{R}/css/zh.css'):wr(p,re.sub(r'\.\./fonts/([\w-]+\.woff2)',lambda m:f'../fonts/{m[1]}?v={h("fonts/"+m[1])}',rd(p)))
+# рисунки фигур и досок получают общий номер версии: повторный визит берёт их с устройства, не спрашивая сервер
+IV='?v='+hashlib.sha256(b''.join(open(f'{d}/{f}','rb').read() for x in('pc','tx') for d,_,F in sorted(os.walk(f'{R}/img/{x}')) for f in sorted(F))).hexdigest()[:8]
+for f in os.listdir(f'{R}/css'):wr(f'{R}/css/{f}',re.sub(r'(/img/(?:pc|tx)/[\w/-]+\.webp)',lambda m:m[1]+IV,rd(f'{R}/css/{f}')))
+a="const IMGV = '';";b=rd(f'{R}/js/boards.js');assert b.count(a)==1;wr(f'{R}/js/boards.js',b.replace(a,f"const IMGV = '{IV}';"))
 # 2. один скрипт и одни стили вместо тридцати файлов; ads.js остаётся отдельным, его правят руками
 esb=lambda a,ext:subprocess.run([f'{HERE}/node_modules/.bin/esbuild',f'--loader={ext}','--minify-whitespace','--minify-syntax','--charset=utf8'],input=a,capture_output=True,text=True,check=True).stdout
 app=[f for f in JS if f!='ads.js'];wr(f'{R}/js/app.js',''.join(esb(rd(f'{R}/{f}'),'js').rstrip().rstrip(';')+';\n' for f in app));wr(f'{R}/css/app.css',esb('\n'.join(rd(f'{R}/{f}') for f in CSS),'css'))
@@ -76,7 +80,7 @@ def page(l,k,q,root=False):
     if k=='history' or k.startswith('hi-'):m+=f'<link rel="preload" as="script" href="/lang/hist-{l}.js?v={h(f"lang/hist-{l}.js")}">\n'
     if root:m+=f"<script>try{{var s=JSON.parse(localStorage['caissa-1']||'{{}}').lang,g=s||(navigator.language||'en').slice(0,2);if(g!=='en'){{var c=document.documentElement.classList;c.add('wait-lang');setTimeout(function(){{c.remove('wait-lang')}},3500)}}}}catch(e){{}}</script>\n"
     s=s.replace('</head>',m+'</head>',1)
-    s=s.replace('>К содержанию</a>',f'>{SKIP[l]}</a>',1);s=re.sub(r'<header class="site-head">.*?</header>',lambda _:q['head'],s,count=1,flags=re.S);s=re.sub(r'<main id="view"[^>]*></main>',lambda _:f'<main id="view" tabindex="-1" class="{q["cls"]}">{q["view"]}</main>',s,count=1)
+    s=s.replace('>К содержанию</a>',f'>{SKIP[l]}</a>',1);s=re.sub(r'<header class="site-head">.*?</header>',lambda _:q['head'],s,count=1,flags=re.S);s=re.sub(r'<main id="view"[^>]*></main>',lambda _:f'<main id="view" tabindex="-1" data-lz class="{q["cls"]}">{q["view"]}</main>',s,count=1)
     s=re.sub(r'<footer class="foot">.*?</footer>',lambda _:q['foot'],s,count=1,flags=re.S);s=s.replace('@@END@@',SCR)
     return s
 def ld(l,k,q,own):

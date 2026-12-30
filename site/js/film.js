@@ -842,9 +842,14 @@ window.Film = (() => {
     ['p', 5, 1, 1],
     ['b', 5, 3, 1]
   ];
+  const el2 = (x, y, a, b) => {
+    g.beginPath();
+    g.ellipse(x, y, a, b, 0, 0, TAU);
+    g.fill();
+  };
   const SC = {
     india: st(
-      ['akbar', 'harsha'],
+      ['harsha'],
       t => {
         sky([0, '#F6C66B'], [1, '#F6C66B']);
         disc(180, 300, 120, '#FBE6A8');
@@ -853,13 +858,32 @@ window.Film = (() => {
           [-250, 84],
           [-80, 60]
         ]) {
+          // храмы гуптского времени: крутая башня-шикхара, круглый камень и навершие
           g.fillStyle = '#E0995A';
-          const p = new Path2D();
-          p.rect(x - r, 460, 2 * r, 220);
-          dome(p, x, 462, r);
+          const h = r * 3.3,
+            p = new Path2D();
+          p.moveTo(x - r, 690);
+          p.lineTo(x - r, 540);
+          p.bezierCurveTo(x - r, 540 - h * 0.55, x - r * 0.5, 540 - h * 0.85, x - r * 0.3, 540 - h);
+          p.lineTo(x + r * 0.3, 540 - h);
+          p.bezierCurveTo(x + r * 0.5, 540 - h * 0.85, x + r, 540 - h * 0.55, x + r, 540);
+          p.lineTo(x + r, 690);
+          p.closePath();
           g.fill(p);
+          el2(x, 534 - h, r * 0.44, r * 0.13);
+          el2(x, 516 - h - r * 0.08, r * 0.12, r * 0.2);
+          g.strokeStyle = '#D08748';
+          g.lineWidth = 3;
+          for (const k of [0.2, 0.45, 0.7]) {
+            const w = r * (1 - k * k * 0.75);
+            g.beginPath();
+            g.moveTo(x - w, 540 - h * k);
+            g.lineTo(x + w, 540 - h * k);
+            g.stroke();
+          }
+          rect(x - r * 0.26, 610, r * 0.52, 90, '#C98247');
         }
-        rect(-520, 560, 540, 140, '#E0995A');
+        rect(-520, 610, 540, 90, '#E0995A');
         hill(640, 26, 2, '#C98247');
         trunk(-V + 70, 700, 300, t, 1);
         trunk(V - 60, 690, 240, t, 4);
@@ -870,7 +894,7 @@ window.Film = (() => {
           disc(68, -116, 2.4, DK);
           ln('M44 -112L58 -108M-8 -92L20 -92', 3);
         });
-        bust('harsha', X - 330, 664, 150, t);
+        live('n', X - 322, 668, 112, '#F1DDB0', t, {leg: 0, a: 0.08 * sin(t * 9)});
         at(X, 810, 2.15, () => {
           ink(elephant(t * 4.2), '#9AA0A6', 2.8);
           disc(56, -116, 3, DK);
@@ -888,7 +912,7 @@ window.Film = (() => {
             2.6
           );
         });
-        bust('akbar', X - 24, 470, 170, t);
+        bust('harsha', X - 24, 470, 170, t);
         for (let i = 0; i < 4; i++)
           men('p', X + 250 + i * 74, 820 - abs(sin(t * 6 + i * 0.9)) * 22, 96, '#F1DDB0', 0.06 * sin(t * 6 + i));
       },
@@ -901,7 +925,7 @@ window.Film = (() => {
           g.fill();
         }
         for (const x of [-215, 215]) box(x - 24, 120, 48, 600, '#D08748', 5);
-        talk(t, 'akbar', {by: [['harsha', 430, 320]]});
+        talk(t, 'harsha');
         table([hop(t, 1.4, 'n', 6, 0, 5, 2, 1), ...OLDM], {l: '#EBCB8C', d: '#C98A4B', c: '#9C5A2C', bc: '#7A2F2A'});
       }
     ),
@@ -1086,7 +1110,7 @@ window.Film = (() => {
       }
     ),
     spain: st(
-      ['alfonso', 'lucena'],
+      ['alfonso'],
       t => {
         sky([0, '#E9B77A'], [1, '#F3DDB0']);
         disc(-210, 250, 84, '#F9EBC4');
@@ -1181,7 +1205,7 @@ window.Film = (() => {
               ? ink(`M${x - 26} ${y + 30}v-60h12v14h8v-14h12v14h8v-14h12v60z`, '#E2B64A', 3)
               : ink(`M${x} ${y - 32}l26 14v26q0 22-26 32q-26-10-26-32v-26z`, '#F1E4CB', 3);
           }
-        talk(t, 'alfonso', {by: [['lucena', -430, 310]]});
+        talk(t, 'alfonso');
         table([hop(t, 1.4, 'n', 2, 1, 1, 3, 1), ...OLDM], {l: '#F0DDB4', d: '#A9582F', c: '#8A5A34', bc: '#7A2F2A'});
       }
     ),
@@ -1447,7 +1471,7 @@ window.Film = (() => {
       }
     ),
     vienna: st(
-      ['steinitz', 'menchik'],
+      ['steinitz', 'anderssen'],
       t => {
         sky([0, '#2C3F63'], [1, '#6F7FA6']);
         disc(230, 170, 50, '#F6EFD4');
@@ -1534,7 +1558,7 @@ window.Film = (() => {
         g.textAlign = 'center';
         g.textBaseline = 'middle';
         g.fillText('Café', 0, 176);
-        talk(t, 'steinitz', {by: [['menchik', 430, 290]]});
+        talk(t, 'steinitz', {by: [['anderssen', 430, 290]]});
         table([hop(t, 1.6, 'p', 5, 1, 5, 2, 1), ...OLDM.filter(x => !(x[1] === 5 && x[3] && x[2] === 1))], {
           l: '#EFE0BC',
           d: '#7F6A52',
@@ -3244,7 +3268,7 @@ window.Film = (() => {
     }
   };
   Object.assign(AC, {
-    'c-india': hero('akbar', 1, '#F6C66B', '#E0995A', t =>
+    'c-india': hero('harsha', 1, '#F6C66B', '#E0995A', t =>
       at(-6, 96, 1.25, () => {
         ink(elephant(t * 3), '#9AA0A6', 3);
         disc(56, -116, 3, DK);

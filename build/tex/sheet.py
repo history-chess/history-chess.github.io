@@ -1,8 +1,15 @@
-import sys
+# Листы мелких фигур: img/pc/<набор>/s.webp. Маленьким доскам хватает одного файла вместо двенадцати больших.
+import os,sys
 from PIL import Image
-s,o=sys.argv[1:3];l,d=(sys.argv[3:5]+['#EFE3C8','#B8935B'])[:2] if len(sys.argv)>4 else('#EFE3C8','#B8935B')
-W=Image.new('RGB',(6*300,600))
-for j,c in enumerate('wb'):
-    for i,p in enumerate('kqrbnp'):
-        W.paste(l if (i+j)%2 else d,(i*300,j*300,i*300+300,j*300+300));im=Image.open(f'out/{s}/{c}{p}.webp').convert('RGBA').resize((300,300),3);W.paste(im,(i*300,j*300),im)
-W.save(o)
+S='/home/claude/site/img/pc';C=108
+def make(n,cols,pre='',out='s',k=1.):
+    W=Image.new('RGBA',(C*len(cols),C*2));z=round(C*k)
+    for y,c in enumerate('wb'):
+        for x,p in enumerate(cols):W.paste(Image.open(f'{S}/{n}/{pre}{c}{p}.webp').convert('RGBA').resize((z,z),Image.LANCZOS),(x*C+(C-z)//2,y*C+(C-z)//2))
+    f=f'{S}/{n}/{out}.webp';W.save(f,quality=82,alpha_quality=88,method=6);return os.path.getsize(f)
+def all():
+    t=0
+    for n in sorted(os.listdir(S)):
+        r=[make(n,'kabnrcp','','s',.96),make(n,'kabnrcp','h','hs',.96)] if n=='xq' else [make(n,'kqrbnp')];t+=sum(r);print(n,[x//1024 for x in r])
+    print('всего КБ',t//1024)
+if __name__=='__main__':all()

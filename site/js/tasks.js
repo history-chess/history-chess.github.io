@@ -272,7 +272,7 @@ const Tasks = {
     $('#z-next').focus({preventScroll: true});
     if (ok && !this.run.gave) {
       Flow.win(this.b, 1);
-      Flow.next($('#z-next'), {ms: clean ? 7000 : 12000});
+      Flow.next($('#z-next'), {ms: clean ? 4500 : 7500});
     }
   },
   // Штурм

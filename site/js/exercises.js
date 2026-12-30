@@ -454,7 +454,7 @@ const Ex = {
             test = false;
             go();
           };
-        if (n && ok) Flow.next(n, {ms: 6000});
+        if (n && ok) Flow.next(n, {ms: 3800});
         if (t)
           t.onclick = () => {
             test = true;
@@ -611,8 +611,7 @@ const Ex = {
     $('#x-tools').innerHTML = btn('x-next', T.x.more, 'btn-gold');
     $('#x-next').onclick = next;
     $('#x-next').focus({preventScroll: true});
-    if ($('#x-msg').classList.contains('ok'))
-      Flow.next($('#x-next'), {ms: clamp(2600 + $('#x-msg').textContent.length * 22, 3200, 8000)});
+    if ($('#x-msg').classList.contains('ok')) Flow.next($('#x-next'), {len: $('#x-msg').textContent.length, min: 2500});
   },
   knight(e) {
     const b = this.b;

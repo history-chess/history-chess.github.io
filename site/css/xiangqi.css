@@ -125,3 +125,55 @@
   background-position: 50% 50%;
   background-repeat: no-repeat;
 }
+
+/* маленькая доска: все фишки на одном листе */
+.xq:is(.mini, .mb) .pc.pc {
+  background-image: url('/img/pc/xq/s.webp');
+  background-size: 700% 200%;
+}
+.han .xq:is(.mini, .mb) .pc.pc,
+.xq:is(.mini, .mb).han .pc.pc {
+  background-image: url('/img/pc/xq/hs.webp');
+}
+.xq:is(.mini, .mb) .pc.wk {
+  background-position: 0% 0;
+}
+.xq:is(.mini, .mb) .pc.wa {
+  background-position: 16.667% 0;
+}
+.xq:is(.mini, .mb) .pc.wb {
+  background-position: 33.333% 0;
+}
+.xq:is(.mini, .mb) .pc.wn {
+  background-position: 50% 0;
+}
+.xq:is(.mini, .mb) .pc.wr {
+  background-position: 66.667% 0;
+}
+.xq:is(.mini, .mb) .pc.wc {
+  background-position: 83.333% 0;
+}
+.xq:is(.mini, .mb) .pc.wp {
+  background-position: 100% 0;
+}
+.xq:is(.mini, .mb) .pc.bk {
+  background-position: 0% 100%;
+}
+.xq:is(.mini, .mb) .pc.ba {
+  background-position: 16.667% 100%;
+}
+.xq:is(.mini, .mb) .pc.bb {
+  background-position: 33.333% 100%;
+}
+.xq:is(.mini, .mb) .pc.bn {
+  background-position: 50% 100%;
+}
+.xq:is(.mini, .mb) .pc.br {
+  background-position: 66.667% 100%;
+}
+.xq:is(.mini, .mb) .pc.bc {
+  background-position: 83.333% 100%;
+}
+.xq:is(.mini, .mb) .pc.bp {
+  background-position: 100% 100%;
+}

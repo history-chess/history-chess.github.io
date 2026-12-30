@@ -5,17 +5,24 @@ const isNew = id =>
   LES.some(l => l.id === id) ||
   GAMES.some(g => g.id === id) ||
   PLAYS.includes(id) ||
+  !!BATTLES[id] ||
   ERAS.some(e => 'era-' + e.id === id);
-const eraOf = id => ERAS.find(e => e.les === id || e.play === id || e.gm.includes(id) || 'era-' + e.id === id);
+const eraOf = id =>
+  ERAS.find(
+    e =>
+      (BATTLES[id] && BATTLES[id].v === e.id) ||
+      e.les === id ||
+      e.play === id ||
+      e.gm.includes(id) ||
+      'era-' + e.id === id
+  );
 const newTitle = id => {
   const e = eraOf(id);
+  if (BATTLES[id]) return T.cp.b[id][0];
   return T.les[id] ? T.les[id][0] : T.gm[id] ? T.gm[id][0] : PLAYS.includes(id) ? T.era[e.id].play : T.era[e.id].t;
 };
 const eraItems = e => [e.les, e.play, ...e.gm];
-const eraSkin = e => {
-  skinCss(e.set);
-  return `data-set="${e.set}" style="${sv(boardVars(BOARDS[e.set][0]))}"`;
-};
+const eraSkin = e => `data-set="${e.set}" style="${sv(boardVars(BOARDS[e.set][0]))}"`;
 const doneN = L => L.filter(x => S.ex[x]).length;
 const LV0 = () => LESSONS.find(l => !S.ex[l.id]) || LESSONS[0];
 const eraCard = e => {
@@ -46,7 +53,7 @@ const Era = {
         root,
         ERAS.find(e => 'era-' + e.id === id)
       );
-    if (PLAYS.includes(id)) return this.play(root, eraOf(id));
+    if (PLAYS.includes(id) || BATTLES[id]) return this.play(root, eraOf(id), BATTLES[id] && id);
     const g = GAMES.find(g => g.id === id);
     if (g) return this.game(root, g);
     this.lesson(
@@ -71,7 +78,7 @@ const Era = {
   crumb(id) {
     const e = eraOf(id),
       g = GAMES.find(x => x.id === id);
-    if (g && g.cp) return '';
+    if ((g && g.cp) || BATTLES[id]) return '';
     if (g && g.ms)
       return `<p class="crumb"><a href="#masters">${T.ma.t}</a> / <a href="#d-${g.ms}">${T.ma.p[g.ms].n}</a></p>`;
     return `<p class="crumb"><a href="#exercises">${T.nav[2]}</a> / ${e ? `<a href="#era-${e.id}">${T.era[e.id].t}</a>` : T.lesUi.from0}</p>`;
@@ -81,7 +88,7 @@ const Era = {
     if (cn) return cn;
     const e = eraOf(id),
       g = GAMES.find(x => x.id === id);
-    if (g && g.cp) {
+    if ((g && g.cp) || BATTLES[id]) {
       const c = Camp.home(id);
       return `<a class="btn btn-gold" href="#${c ? 'c-' + c.id : 'campaigns'}">${c ? T.cp.n[c.id][0] : T.cp.t}</a>`;
     }
@@ -103,8 +110,8 @@ const Era = {
   page(root, e) {
     const t = T.era[e.id],
       xq = e.id === 'china';
-    const card = (id, fen, w, x, sub) =>
-      `<li><a href="#${id}"><div ${eraSkin(e)}>${diagram(fen, w, x)}</div><b>${newTitle(id)}</b><span>${sub}</span>${S.ex[id] ? `<em>${T.x.ok}</em>` : ''}</a></li>`;
+    const card = (id, fen, w, x, sub, own = true) =>
+      `<li><a href="#${id}"><div${own ? ' ' + eraSkin(e) : ''}>${diagram(fen, w, x)}</div><b>${titleOf(id)}</b><span>${sub}</span>${S.ex[id] || Camp.st(id) ? `<em>${T.x.ok}</em>` : ''}</a></li>`;
     const L = LES.find(l => l.id === e.les),
       fin = g => {
         const c = new Chess();
@@ -113,13 +120,19 @@ const Era = {
       };
     root.innerHTML = `<article class="cat era"><div class="era-top"><div><p class="crumb"><a href="#exercises">${T.nav[2]}</a></p><h1>${t.t}</h1><p class="era-y">${t.y}</p><p class="lede">${t.l}</p></div><div class="era-b" ${eraSkin(e)}>${diagram(VARS[e.id].fen, true, xq)}</div></div>
       <h2>${T.lesUi.hist}</h2><dl class="tl">${t.tl.map(([d, x]) => `<div><dt>${d}</dt><dd>${x}</dd></div>`).join('')}</dl>
-      <h2>${T.lesUi.go}</h2><ul class="cards">${card(e.les, L.steps[0].f, true, xq, T.lesUi.les)}${card(e.play, VARS[e.id].fen, true, xq, T.lesUi.play)}${e.gm
+      <h2>${T.lesUi.go}</h2><ul class="cards">${card(e.les, L.steps[0].f, true, xq, T.lesUi.les)}${card(e.play, VARS[e.id].fen, true, xq, T.lesUi.play)}${e.pz
         .map(id => {
-          const g = GAMES.find(g => g.id === id);
-          return card(id, fin(g), g.side === 'w', false, T.gm[id][1]);
+          const D = OLDP[id] || BATTLES[id];
+          return card(id, D.f, D.f.split(' ')[1] !== 'b', xq, Camp.sub(id));
         })
         .join('')}</ul>
-      <h2>${T.du.era}</h2>${duelCards([...DUELS, ...PHIL].filter(d => d.e === e.id))}
+      <h2>${T.lesUi.gl}</h2><ul class="cards">${e.gm
+        .map(id => {
+          const g = GAMES.find(g => g.id === id);
+          return card(id, fin(g), g.side === 'w', false, T.gm[id][1], !!g.dr);
+        })
+        .join('')}</ul>
+      <h2>${T.du.era}</h2>${duelCards([...DUELS, ...PHIL].filter(d => (e.id === 'europe' ? d.e === e.id : d.r === e.id)))}
       ${e.op.length ? `<h2>${T.lesUi.ops}</h2><p class="lede">${t.op}</p><div class="filters">${e.op.map(o => `<a class="chip" href="#${o}">${exTitle(o)}</a>`).join('')}</div>` : ''}
       ${adBox('exercises')}</article>`;
   },
@@ -191,7 +204,7 @@ const Era = {
             step();
           };
           $('#x-next').focus({preventScroll: true});
-          Flow.next($('#x-next'), {ms: clamp(2400 + (txt || '').length * 24, 3000, 8000)});
+          Flow.next($('#x-next'), {len: (txt || '').length, min: 2500});
         } else {
           this.done(l.id, !slips);
           $('#x-tools').innerHTML = '';
@@ -421,20 +434,25 @@ const Era = {
   // цена фигур в пешках для старых правил
   val: v =>
     Object.fromEntries(VVAL[v].map((x, i) => [VT[i], x / 100]).filter(x => x[0] !== ' ' && (x[1] || x[0] === 'k'))),
-  // Игра по старинным правилам
-  play(root, e) {
+  // Игра по старинным правилам. bk — битва кампании (BATTLES): своя расстановка, сторона и рассказ
+  play(root, e, bk) {
     const t = T.era[e.id],
       v = e.id,
+      key = bk || e.play,
+      sv = bk || v, // под этим именем хранится незаконченная партия
+      B = bk ? BATTLES[bk] : null,
+      bt = bk ? T.cp.b[bk] : null,
+      fen0 = B ? B.f : VARS[v].fen,
       xq = v === 'china',
       dead = this.dead,
       U = T.old;
     root.innerHTML = playView(
-      `<div class="bar-top"><h1>${t.play}</h1><p id="x-cnt"></p></div>`,
-      `${this.crumb(e.play)}${stepNote}<div class="msg" id="x-msg" aria-live="polite"></div><div class="tools">${btn('x-hint', T.hint, 'btn-line')}${btn('x-back', T.back, 'btn-line')}${btn('x-res', T.t.resign, 'btn-line')}</div>
+      `<div class="bar-top"><h1>${B ? bt[0] : t.play}</h1><p id="x-cnt"></p></div>`,
+      `${this.crumb(key)}${B ? `<p class="idea"><b>${bt[1]}${dot()}</b> ${bt[2]}</p>` : ''}${stepNote}<div class="msg" id="x-msg" aria-live="polite"></div><div class="tools">${btn('x-hint', T.hint, 'btn-line')}${btn('x-back', T.back, 'btn-line')}${btn('x-res', T.t.resign, 'btn-line')}</div>
        <ol class="moves" id="x-moves" aria-label="${T.t.rec}" hidden></ol><div id="t-rev"></div>
        ${Rules.box(v)}
        <form class="setup" id="o-set"><h2>${T.t.nu}</h2><fieldset class="seg"><legend>${T.t.pow}</legend>${U.lv.map((x, i) => `<label><input type="radio" name="lv" value="${i}"><span>${x}</span></label>`).join('')}</fieldset>
-       <fieldset class="seg"><legend>${T.t.col}</legend>${[1, -1].map((c, i) => `<label><input type="radio" name="me" value="${c}"><span>${(xq ? U.red : U.white)[i]}</span></label>`).join('')}</fieldset><button class="btn btn-gold">${T.t.go}</button></form>`,
+       <fieldset class="seg"${B ? ' hidden' : ''}><legend>${T.t.col}</legend>${[1, -1].map((c, i) => `<label><input type="radio" name="me" value="${c}"><span>${(xq ? U.red : U.white)[i]}</span></label>`).join('')}</fieldset><button class="btn btn-gold">${T.t.go}</button></form>`,
       'exercises',
       stepBar()
     );
@@ -451,12 +469,12 @@ const Era = {
         form.lv.value = String(g.lv);
         form.me.value = String(g.me);
       };
-    const taken = f => Took.draw(b, VARS[v].fen, f, this.val(v), t.nm),
+    const taken = f => Took.draw(b, fen0, f, this.val(v), t.nm),
       st = (this.step = new Step({
         root,
         b,
-        start: VARS[v].fen,
-        items: () => Study.moves(v, g.mv),
+        start: fen0,
+        items: () => Study.moves(v, g.mv, fen0),
         why: i => `<p>${Study.why0(st, v, g.mv, i)}</p>`,
         took: taken,
         back: () => draw(false)
@@ -464,7 +482,7 @@ const Era = {
     const start = (lv, me, mv = []) => {
       st.reset();
       $('#t-rev').innerHTML = '';
-      g = {p: new VPos(v), lv, me, h: [], mv: [], over: null, help: 0};
+      g = {p: new VPos(v, fen0), lv, me, h: [], mv: [], over: null, help: 0};
       b.flip(me === 1);
       for (const m of mv) {
         const x = g.p.legal().find(z => {
@@ -490,7 +508,7 @@ const Era = {
       g.mv.push(q.from + q.to);
     };
     const keep = () => {
-      S.old[v] = g.over || !g.mv.length ? null : {lv: g.lv, me: g.me, mv: g.mv, help: g.help};
+      S.old[sv] = g.over || !g.mv.length ? null : {lv: g.lv, me: g.me, mv: g.mv, help: g.help};
       save();
     };
     const draw = (anim = true) => {
@@ -518,11 +536,11 @@ const Era = {
       if (!r) return false;
       g.over = r;
       const won = r.w === g.me;
-      if (won) this.done(e.play, !g.help);
+      if (won) this.done(key, !g.help);
       draw();
       keep();
       this.msg(
-        `<p><b>${r.w ? (won ? U.won : U.lost) : U.draw}</b> ${U.k[r.k]}</p>${told()}<div class="row">${won ? this.next(e.play) : ''}${btn('x-again', T.again, won ? 'btn-line' : 'btn-gold')}</div>`,
+        `<p><b>${r.w ? (won ? U.won : U.lost) : U.draw}</b> ${U.k[r.k]}</p>${told()}${won && B ? `<p>${bt[3]}</p>` : ''}<div class="row">${won ? this.next(key) : ''}${btn('x-again', T.again, won ? 'btn-line' : 'btn-gold')}</div>`,
         won ? 'ok' : r.w ? 'bad' : ''
       );
       $('#x-again').onclick = () => start(g.lv, g.me);
@@ -610,8 +628,8 @@ const Era = {
       start(+d.get('lv'), +d.get('me'));
       root.scrollIntoView({block: 'start'});
     };
-    const o = S.old[v];
-    o ? (start(o.lv, o.me, o.mv), (g.help = o.help || 0)) : start(0, 1);
+    const o = S.old[sv];
+    o ? (start(o.lv, o.me, o.mv), (g.help = o.help || 0)) : start(0, B ? B.me : 1);
   },
   // Ход соперника считает отдельный поток; если его нет — сама страница
   ask(v, g, lv, st = '') {
@@ -667,10 +685,11 @@ const Era = {
       tried = 0;
     root.innerHTML = playView(
       `<div class="bar-top"><h1>${t[0]}</h1><p id="x-cnt"></p></div>`,
-      `${this.crumb(g.id)}<p class="idea"><b>${t[1]}.</b> ${t[2]}</p><div class="seg modes" role="group" aria-label="${T.z.mode}">${(g.mo ? [...T.lesUi.gm, T.cp.mo] : T.lesUi.gm).map((x, k) => `<button type="button" data-t="${k}">${x}</button>`).join('')}</div><div class="msg" id="x-msg" aria-live="polite"></div><div class="tools" id="x-tools"></div><ol class="moves" id="x-moves" hidden></ol>${Camp.home(g.id) ? Rules.box('c') : ''}`,
+      `${this.crumb(g.id)}<p class="idea"><b>${t[1]}${dot()}</b> ${t[2]}</p><div class="seg modes" role="group" aria-label="${T.z.mode}">${(g.mo ? [...T.lesUi.gm, T.cp.mo] : T.lesUi.gm).map((x, k) => `<button type="button" data-t="${k}">${x}</button>`).join('')}</div><div class="msg" id="x-msg" aria-live="polite"></div><div class="tools" id="x-tools"></div><ol class="moves" id="x-moves" hidden></ol>${Camp.home(g.id) ? Rules.box('c') : ''}`,
       'exercises'
     );
-    if (e) this.dress(root, e);
+    // партии нового времени — обычными фигурами, старинные (dr) — фигурами своей эпохи
+    if (e && g.dr) this.dress(root, e);
     const b = (this.b = new Board($('.bd', root)));
     b.flip(g.side === 'w');
     b.legal = legal(() => ch);

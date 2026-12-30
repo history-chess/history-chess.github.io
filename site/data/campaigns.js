@@ -56,6 +56,8 @@ Object.entries({'g-mohesh':[17,5],'g-anand':[33,7],'g-liu':[28,6],'g-ding':[31,6
 window.OLDP={
 'cl-ind1':{v:'india',f:'2rk1b2/p1pqp3/6p1/4R3/3n2P1/2pP4/5r2/2K5 b',s:'f2f1 e5e1 f1e1'},
 'cl-ind2':{v:'india',f:'2k1q2r/1Npppppp/3bb3/1p2n3/6r1/4P1P1/PPPPKP1P/R1BQ1B1n b',s:'e6c4 e2e1 e5f3'},
+'cl-ind3':{v:'india',f:'rk6/5R2/ppPpN3/4np2/1b4r1/2NBB1P1/1PQ2P2/2R1K3 w',s:'f7f8 b8a7 c3b5 a6b5 c1a1'},
+'cl-ind4':{v:'india',f:'1r1k4/R2Np1p1/1p1bb3/2p5/4P1P1/3P2P1/2P5/3Q1K1R w',s:'h1h8 e6g8 h8g8 d6f8 g8f8'},
 'cl-shat1':{v:'shatranj',f:'r2qkb2/2p1pppr/p1p1b2p/3pK3/3P1P1P/B1P1P1PR/Pn1N4/R2Q4 b',s:'b2d3 e5f5 g7g6'},
 'cl-h55':{v:'shatranj',f:'6K1/3r3r/5kn1/5p2/5P2/6N1/8/4R1R1 w',s:'g3h5 h7h5 g1g6 f6g6 e1e6'},
 'cl-dilaram':{v:'shatranj',f:'1r4k1/8/5PP1/8/K1n3NR/7B/1r6/7R w',s:'h4h8 g8h8 h3f5 b2h2 h1h2 h8g8 h2h8 g8h8 g6g7 h8g8 g4h6'},
@@ -63,6 +65,7 @@ window.OLDP={
 'cl-wheel':{v:'shatranj',f:'2b1q3/3p3k/6pQ/p3nN2/np4PR/6PB/rr6/2R3K1 w',s:'h6g7 h7g8 h4h8 g8f7 h8f8 f7e6 f8f6 e6d5 f6d6 d5e4 d6d4 e4f3 d4f4 f3e2 f4f2 e2d3 h3f1 d3e4 f2f4 e4d5 f4d4 d5e6 d4d6 e6f7 d6f6 f7g8 f6f8 g8h7 f8h8'},
 'cl-chi1':{v:'china',f:'4kab2/4a4/2C5r/3n4p/9/4p1C1P/P8/4B4/4K4/3A1Acr1 b',s:'h1h2 g5g2 h2g2'},
 'cl-chi2':{v:'china',f:'2baka3/4c4/9/p2n5/3n2b2/4r4/2p1p4/3A5/3p5/3AK1B2 b',s:'e5g5 d1e2 g5g1'},
+'cl-chi3':{v:'china',f:'4Nab2/4a3n/3k5/p3R3p/2p6/9/r7P/9/4A4/4KA3 w',s:'e7d7 d8e8 e10c9 e8f8 d7f7'},
 'cl-eur1':{v:'europe',f:'r2qk3/2pB2pr/2nb4/ppP1p1N1/2b5/4P3/PP1PNP2/R1BQK3 b',s:'h7h1 e2g1 h1g1'},
 'cl-alf64':{v:'europe',f:'2r1r3/8/2n5/3p4/3P4/NR1K4/R7/2k5 b',s:'c6b4 b3b4 c8c3 d3c3 e8e3'},
 'cl-eur2':{v:'europe',f:'r1bqk3/p3p1r1/Pp1b4/1BpNnppp/4n3/1P2P1P1/2P1NPRP/R1BQK3 b',s:'e5f3 e1f1 e4d2'},
@@ -76,6 +79,8 @@ window.OLDP={
 'cl-ms18':{v:'europe',f:'kn1QN1r1/p1p5/1p5b/p2N1B2/1P5n/pp4q1/5pr1/2BR3K w',s:'d5c7 a8b7 e8d6 b7c6 b4b5 c6c5 c1e3 c5b4 c7d5 b4a4 d1d4'},
 'cl-ms22':{v:'europe',f:'1bnq4/2k2pp1/2p1p3/N3q3/1RP1prr1/1Q1PB3/4K2n/5B2 w',s:'b4b7 c7d6 c4c5 d6d5 b3c4 d5d4 a5c6 d4c3 b7b3 c3c2 c6b4'}
 };
+// Битвы: партия по старинным правилам от своей расстановки. me — за кого играет посетитель
+window.BATTLES={'old-narmada':{v:'india',f:'r2kq3/pp3ppp/2nbbn2/3pp3/8/2NPPN2/PP3PPP/R1BQKB1R w',me:1}};
 // Листы рукописи: задача, лист, номер в издании Мюссер, где на миниатюре доска (доли ширины и высоты), высота картинки при ширине 1100
 window.LEAVES=[['cl-alf64','42v',63,[.3232,.3668,.6973,.876],814],['cl-ms43','43r',64,[.3267,.4032,.6552,.914],706],['cl-ms40','40r',58,[.3101,.3468,.6579,.8709],710],['cl-ms38','38r',54,[.3107,.4224,.6673,.8961],799],['cl-ms55','55r',88,[.3151,.375,.6536,.8622],758],['cl-ms32','32r',43,[.3375,.4411,.6405,.8409],813],['cl-ms41','41v',61,[.3445,.4171,.6782,.9039],760],['cl-ms18','18r',19,[.3938,.4288,.6969,.8821],727],['cl-ms22','22r',0,[.3474,.3683,.6451,.8584],644]];
 // Позиции из настоящих партий, которые играют против движка сами
@@ -87,18 +92,19 @@ EXERCISES.push(
 {id:'r-octopus',lv:[1600,2500],fen:'2r1r1k1/5p2/p2q1n1p/3P1bp1/Np6/1P1n1BP1/P2Q1P1P/1N1R1RK1 b - - 0 23',goal:'win',bot:2000,k:'hist'},
 {id:'r-kasparov',lv:[1600,2500],fen:'1r6/5kp1/RqQb1p1p/1p1PpP2/1Pp1B3/2P4P/6P1/5K2 b - - 14 45',goal:'draw',hold:14,k:'hist'}
 );
-// Дороги: need — после какой кампании открывается (любой из списка), пустой список — открыта сразу. rows — ступени; две записи в ступени значат развилку
+// Дороги: need — после какой кампании открывается (любой из списка), пустой список — открыта сразу. rows — ступени; две записи в ступени значат развилку.
+// В кампании стоят только партии, задачи и соперники её времени (проверка: test/era_t.py)
 window.CAMPS=[
-{id:'india',set:'india',need:[],rows:[['l-india'],['cl-ind1'],['g-mohesh','d-harsha'],['cl-ind2'],['g-sultan','g-anand'],['d-akbar']]},
-{id:'baghdad',set:'india',need:['india'],rows:[['cl-shat1'],['cl-h55'],['cl-dilaram','d-khosrow'],['cl-armies'],['d-adli','d-timur'],['cl-wheel'],['d-suli']]},
-{id:'china',set:'china',need:['india'],rows:[['l-china'],['cl-chi1'],['d-suntzu','g-liu'],['cl-chi2'],['g-ding'],['d-wen']]},
+{id:'india',set:'india',need:[],rows:[['l-india'],['cl-ind1'],['cl-ind3'],['cl-ind2'],['old-narmada','cl-ind4'],['d-harsha']]},
+{id:'baghdad',set:'india',need:['india'],rows:[['cl-shat1'],['cl-h55'],['cl-dilaram','d-khosrow'],['cl-armies'],['d-adli'],['cl-wheel','d-timur'],['d-suli']]},
+{id:'china',set:'china',need:['india'],rows:[['l-china'],['cl-chi1'],['d-suntzu'],['cl-chi2'],['cl-chi3'],['d-wen']]},
 {id:'spain',set:'medieval',need:['baghdad','china'],rows:[['l-europe'],['cl-eur1'],['cl-alf64','cl-ms43'],['cl-ms40'],['cl-eur2'],['cl-ms38','cl-ms55'],['cl-ms32','cl-ms41'],['cl-ms18','cl-ms22'],['d-alfonso']]},
-{id:'renaissance',set:'medieval',need:[],rows:[['g-amor'],['g-damiano'],['d-teresa','d-lucena'],['g-lopez'],['d-lopez','g-polerio'],['g-fool'],['g-gift'],['g-greco','g-smother'],['d-greco']]},
-{id:'enlight',set:'classic',need:['renaissance','spain'],rows:[['g-legal'],['d-charles','d-franklin'],['g-bowdler'],['g-smith'],['d-philidor','g-remusat'],['g-turk'],['d-turk','g-bertrand'],['d-napoleon']]},
-{id:'romantic',set:'classic',need:['enlight'],rows:[['g-bourd'],['d-staunton','r-bourd'],['g-cochrane'],['g-immortal'],['g-evergreen'],['g-kolisch','g-paulsen'],['d-anderssen'],['g-opera'],['g-bird'],['d-morphy']]},
+{id:'renaissance',set:'medieval',need:[],rows:[['g-amor'],['g-damiano'],['d-teresa','d-lucena'],['g-lopez'],['d-lopez','d-akbar'],['g-polerio','g-fool'],['g-gift'],['g-greco','g-smother'],['d-greco']]},
+{id:'enlight',set:'classic',need:['renaissance','spain'],rows:[['g-legal'],['d-franklin','d-rousseau'],['g-bowdler'],['g-smith'],['d-philidor','g-remusat'],['g-turk'],['d-turk','g-bertrand'],['d-napoleon']]},
+{id:'romantic',set:'classic',need:['enlight'],rows:[['g-bourd'],['d-staunton','r-bourd'],['g-cochrane','g-mohesh'],['g-immortal'],['g-evergreen'],['g-kolisch','g-paulsen'],['d-anderssen'],['g-opera'],['g-bird'],['d-morphy']]},
 {id:'vienna',set:'classic',need:['romantic'],rows:[['g-hamppe'],['g-mongredien'],['g-meitner'],['g-schlechter','r-lasker'],['g-reti'],['g-spiel'],['d-steinitz']]},
-{id:'golden',set:'classic',need:['romantic'],rows:[['g-zukertort'],['mg-steinitz','mg-chigorin'],['mg-lasker','d-tolstoy'],['g-rotlewi'],['g-edlasker','g-marshall'],['g-tarrasch'],['mg-capablanca','r-capa'],['g-torre'],['g-bogo'],['mg-alekhine','mg-nimzowitsch'],['g-reti24'],['d-capablanca','d-lasker'],['mg-menchik','mg-euwe'],['mg-botvinnik'],['d-alekhine']]},
-{id:'coldwar',set:'classic',need:['golden','vienna'],rows:[['g-geller'],['mg-smyslov','d-botvinnik'],['mg-fischer'],['g-nezh'],['mg-tal','r-reyk'],['g-bond'],['g-byrne'],['mg-petrosian','g-larsen'],['g-reyk'],['g-korchnoi'],['g-octopus','r-octopus'],['d-tal','d-fischer']]},
-{id:'machines',set:'classic',need:['coldwar'],rows:[['g-deepblue'],['r-kasparov'],['g-db97'],['g-topalov'],['g-fritz'],['g-alphazero'],['r-phil']]},
-{id:'phil',set:'classic',need:[],rows:[['d-heraclitus'],['d-plato','d-aristotle'],['d-confucius'],['d-seneca'],['d-khayyam'],['d-machiavelli'],['d-leibniz'],['d-voltaire','d-rousseau'],['d-kant'],['d-hegel','d-schopenhauer'],['d-nietzsche']]}
+{id:'golden',set:'classic',need:['romantic'],rows:[['g-zukertort'],['mg-steinitz','mg-chigorin'],['mg-lasker','d-tolstoy'],['g-rotlewi'],['g-edlasker','g-marshall'],['g-tarrasch'],['mg-capablanca','r-capa'],['g-torre'],['g-bogo'],['mg-alekhine','mg-nimzowitsch'],['g-reti24','g-sultan'],['d-capablanca','d-lasker'],['mg-menchik','mg-euwe'],['mg-botvinnik'],['d-alekhine']]},
+{id:'coldwar',set:'classic',need:['golden','vienna'],rows:[['g-geller'],['mg-smyslov','d-botvinnik'],['mg-fischer'],['g-nezh'],['mg-tal','r-reyk'],['g-bond'],['g-byrne'],['mg-petrosian','g-larsen'],['g-reyk'],['g-korchnoi','g-liu'],['g-octopus','r-octopus'],['d-tal','d-fischer']]},
+{id:'machines',set:'classic',need:['coldwar'],rows:[['g-deepblue'],['r-kasparov'],['g-db97'],['g-topalov'],['g-fritz'],['g-anand','g-ding'],['g-alphazero'],['r-phil']]},
+{id:'phil',set:'classic',need:[],rows:[['d-heraclitus'],['d-confucius'],['d-plato','d-aristotle'],['d-seneca'],['d-khayyam'],['d-machiavelli'],['d-leibniz'],['d-voltaire','d-rousseau'],['d-kant'],['d-hegel','d-schopenhauer'],['d-nietzsche']]}
 ];

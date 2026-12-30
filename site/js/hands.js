@@ -110,7 +110,6 @@ const Hands = {
     const say = s => ($('#rc-s').textContent = s);
     const frame = () => {
       const set = st.old ? 'medieval' : 'classic';
-      skinCss('medieval');
       if (st.old) box.dataset.set = set;
       else box.removeAttribute('data-set');
       box.removeAttribute('style');

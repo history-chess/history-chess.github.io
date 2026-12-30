@@ -203,6 +203,7 @@ function route() {
   nav.here = h;
   if (active && active.leave) active.leave();
   view.className = '';
+  Lazy.on();
   let sec = '';
   if (h === 'trainer') {
     active = Trainer;
@@ -280,15 +281,45 @@ function route() {
   Owl.page();
   if (window.hit) hit(active === Home ? 'home' : h, sec || 'home');
   fillAds();
-  if (spot && !h) $('#' + spot).scrollIntoView();
-  else scrollTo(0, 0);
+  if (spot && !h) {
+    Lazy.off();
+    $('#' + spot).scrollIntoView();
+  } else scrollTo(0, 0);
   // приложение (app/src/native.js) узнаёт отсюда, что страница готова
   dispatchEvent(new CustomEvent('page', {detail: h}));
 }
+// Длинные страницы открываются быстрее: сначала раскладывается только то, что на экране (css: [data-lz]),
+// остальные разделы — по одному, когда браузер свободен. Через секунду-другую страница разложена вся, и прокрутка не прыгает.
+const Lazy = {
+  on() {
+    view.dataset.lz = '';
+    clearTimeout(this.t);
+    this.t = setTimeout(() => this.next($$('.sec,.hs,.two-c,.cards>li', view), 0, ++this.n), 700);
+  },
+  n: 0,
+  next(L, i, n) {
+    if (n !== this.n || !('lz' in view.dataset)) return;
+    if (i >= L.length) return this.off();
+    const k = L[i].tagName === 'LI' ? 12 : 1;
+    L.slice(i, i + k).forEach(e => (e.style.contentVisibility = 'visible'));
+    if (window.requestIdleCallback) requestIdleCallback(() => this.next(L, i + k, n), {timeout: 300});
+    else setTimeout(() => this.next(L, i + k, n), 40);
+  },
+  // разложить всё сразу: перед прокруткой к разделу; ответ — было ли что раскладывать
+  off() {
+    if (!('lz' in view.dataset)) return false;
+    delete view.dataset.lz;
+    $$('[style*="content-visibility"]', view).forEach(e => (e.style.contentVisibility = ''));
+    return true;
+  }
+};
 addEventListener('hashchange', () => {
   if (!T) return;
   const h = location.hash.slice(1);
-  if (/^(path|eras)$/.test(h) && active === Home) return $('#' + h).scrollIntoView();
+  if (/^(path|eras)$/.test(h) && active === Home) {
+    Lazy.off();
+    return $('#' + h).scrollIntoView();
+  }
   if (h === 'view') return;
   if (PATHS && !isKey(h) && !/^g=[a-z2-9]{10}$/.test(h)) return;
   Flow.go(route);
@@ -476,9 +507,14 @@ const device = () => {
 };
 window.LANG = window.LANG || {};
 useSkin(S.set.skin);
+// фигуры большой доски — когда страница уже готова, чтобы первая партия открылась сразу
+window.addEventListener('load', () =>
+  setTimeout(() => (window.requestIdleCallback || setTimeout)(() => skinCss(S.set.skin)), 1500)
+);
 getLang(langHere() || (LANGS.includes(S.lang) ? S.lang : guess())).then(
   () => {
     chrome();
+    Camp.moved();
     route();
     Flow.enter();
     Music.init();

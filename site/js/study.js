@@ -1,8 +1,8 @@
 // Разбор партии на устройстве посетителя: график, точность сторон, ошибки и пояснения к ходам.
 // Современные шахматы считает Stockfish, старинные правила — перебор из variants.js.
 const Study = {
-  // партия: {v: правила, U: ходы}. Позиции и подписи для просмотра
-  moves(v, U) {
+  // партия: v — правила, U — ходы, f — позиция, с которой она началась. Позиции и подписи для просмотра
+  moves(v, U, f) {
     if (v === 'c') {
       const c = new Chess();
       return U.map(u => {
@@ -10,7 +10,7 @@ const Study = {
         return Study.c(m);
       });
     }
-    const p = new VPos(v);
+    const p = new VPos(v, f);
     return U.map((u, i) => {
       const x = Study.find(p, u),
         m = p.mv(x);

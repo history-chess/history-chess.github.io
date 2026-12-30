@@ -129,7 +129,7 @@ const Ref = {
         10
       );
     }
-    if (p === 'cl' || p === 'r') {
+    if (p === 'cl' || p === 'r' || BATTLES[k]) {
       const c = Camp.home(k);
       if (c) return L([...(Leaf.of(k) ? ['alfonso'] : []), ...c.rows.flat(), 'c-' + c.id]).slice(0, 10);
     }
@@ -501,6 +501,7 @@ const Seo = {
       [t, d] = [T.cp.seo[2](c[0], c[1]), c[2]];
     } else if (p === 'cl') [t, d] = [T.cp.seo[3](T.cp.p[k][0], T.cp.p[k][1]), T.cp.p[k][2]];
     else if (p === 'era') [t, d] = f.era(n, T.era[r].l);
+    else if (BATTLES[k]) [t, d] = [`${n}: ${T.era[BATTLES[k].v].play}`, `${T.cp.b[k][1]}. ${T.cp.b[k][2]}`];
     else if (p === 'old') [t, d] = f.old(n, T.era[r].r.join(' '));
     else {
       const e = EXERCISES.find(e => e.id === k);

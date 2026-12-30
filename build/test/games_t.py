@@ -8,7 +8,7 @@ JS={
 'odd':"""async()=>{%s await Odd.load();const D=Odd.D;S.u={};let n=0;for(const k of ODD_K){await go('u-'+k);await until(()=>Odd.b&&Odd.k===k&&!Odd.fin&&tx('#x-msg').length>3);
  for(let i=0;i<D[k].length;i++){const x=D[k][(Odd.st().i)%%D[k].length],b=()=>Odd.b;clearTimeout(Odd.tm);ck(k+i,tx('#x-msg'));n++;
   // каждое пятое решаем с ошибкой
-  if(i%%5===2&&b().movable&&k!=='old'){const M=Object.keys(b().pos).filter(s=>b().pos[s][0]===b().movable).flatMap(s=>b().legal(s).map(m=>[s,m.to,m.promotion]));const w=M[Math.floor(Math.random()*M.length)];b().onMove(...w);await W(500);if(!Odd.fin){ck(k+i+' ошибка',tx('#x-msg'));await until(()=>Odd.held,60);if(Odd.held)Odd.held();await W(20)}}
+  if(i%%5===2&&b().movable&&k!=='old'){const M=Object.keys(b().pos).filter(s=>b().pos[s][0]===b().movable).flatMap(s=>b().legal(s).map(m=>[s,m.to,m.promotion])).filter(m=>k!=='help'||m[0]+m[1]!==x[1]);const w=M[Math.floor(Math.random()*M.length)];b().onMove(...w);await W(500);if(!Odd.fin){ck(k+i+' ошибка',tx('#x-msg'));await until(()=>Odd.held,60);if(Odd.held)Odd.held();await W(20)}}
   if(!Odd.fin){try{
    if(k==='rm'){b().onTap(x[1]);b().onMove(x[2].slice(0,2),x[2].slice(2,4),x[2][4])}
    else if(k==='drop')b().onTap(x[2]);

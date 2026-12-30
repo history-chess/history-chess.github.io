@@ -8,7 +8,13 @@ const el = (t, a = {}, ...k) => {
   e.append(...k.filter(x => x != null));
   return e;
 };
-const fmtN = (x, d = 0) => x.toLocaleString(T.loc, {maximumFractionDigits: d, minimumFractionDigits: 0});
+// запись чисел на языке сайта; готовые форматы хранятся, создавать их каждый раз долго
+const NF = {},
+  fmtN = (x, d = 0) => {
+    const k = T.loc + d;
+    if (!NF[k]) NF[k] = new Intl.NumberFormat(T.loc, {maximumFractionDigits: d, minimumFractionDigits: 0});
+    return NF[k].format(x);
+  };
 // Перерисовка при изменении ширины
 const onWidth = (box, f) => {
   let w = 0;
@@ -387,7 +393,6 @@ const Hist = {
         E8 = '8/8/8/8/3Q4/8/8/8',
         B8 = '8/8/8/8/3B4/8/8/8',
         LK = ['old-india', null, 'old-europe', 'l-europe', 'l-castle', 'trainer', 'trainer', 'trainer', 'trainer'];
-      ['india', 'medieval'].forEach(skinCss);
       let cur = 0;
       const time = k => {
         cur = k;
@@ -617,10 +622,12 @@ const Hist = {
     }
     $$('.hnav [data-to]', root).forEach(
       b =>
-        (b.onclick = () =>
-          $('#h-' + b.dataset.to).scrollIntoView({
-            behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'
-          }))
+        (b.onclick = () => {
+          const go = () => $('#h-' + b.dataset.to).scrollIntoView({behavior: Flow.calm() ? 'auto' : 'smooth'});
+          // графики рисуются, когда раздел разложен: прокрутка ждёт их, иначе остановится не там
+          if (Lazy.off()) setTimeout(go, 120);
+          else go();
+        })
     );
     Hands.init(has);
     // Даты

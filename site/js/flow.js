@@ -55,15 +55,21 @@ const Flow = {
     if (!this.io) return;
     this.io.disconnect();
     let n = 0;
-    const H = innerHeight;
+    const H = innerHeight,
+      // разделы за краем экрана ещё не разложены (Lazy): размеры внутри них не спрашиваем
+      far = new Map();
     if (all) view.animate({opacity: [0, 1], transform: ['translateY(16px)', 'none']}, {duration: 380, easing: this.EZ});
     $$(
       '.sec-title,.sec>.lede,.cat>h1,.cat>h2,.cat>.lede,.cards>li,.cm,.nd,.trio>a,.tl>div,.next,.strip,.stage,.hero-t>*,.hero-b,.cm-how>li,.day,.hw>*',
       view
     ).forEach(e => {
-      const r = e.getBoundingClientRect();
       // доска расставляет фигуры сама: двух движений сразу Safari не любит
-      if (!r.height || (this.webkit && e.matches('.hero-b,.day'))) return;
+      if (this.webkit && e.matches('.hero-b,.day')) return;
+      const x = e.closest('.sec,.hs');
+      if (x && !far.has(x)) far.set(x, x.getBoundingClientRect().top >= H);
+      if (far.get(x)) return this.io.observe(e);
+      const r = e.getBoundingClientRect();
+      if (!r.height) return;
       if (r.top < H && r.bottom > 0) this.rise(e, Math.min((this.webkit ? 0 : 80) + n++ * 45, 620));
       else if (r.top >= H) this.io.observe(e);
     });
@@ -93,11 +99,11 @@ const Flow = {
     if (!this.add || this.calm() || b.el.classList.contains('mini') || b.pcs.size < 3) return;
     for (const [s, n] of b.pcs) {
       const [x, y] = b.xy(s),
-        d = 120 + x * 32 + Math.abs(y - b.nr / 2) * 26;
-      n.animate({opacity: [0, 1]}, {duration: 220, delay: d, fill: 'backwards'});
+        d = 60 + x * 20 + Math.abs(y - b.nr / 2) * 16;
+      n.animate({opacity: [0, 1]}, {duration: 180, delay: d, fill: 'backwards'});
       n.animate(
         {transform: ['translateY(-34%) scale(.86)', 'none']},
-        {duration: 420, delay: d, easing: 'cubic-bezier(.25,1.2,.4,1)', fill: 'backwards', composite: 'add'}
+        {duration: 340, delay: d, easing: 'cubic-bezier(.25,1.2,.4,1)', fill: 'backwards', composite: 'add'}
       );
     }
   },
@@ -145,7 +151,7 @@ const Flow = {
     setTimeout(() => d.remove(), 900);
   },
 
-  // Победа. n: 1 — задача, 2 — урок, упражнение, 3 — ступень, поединок, партия
+  // Победа: на доске расцветает венок. n: 1 — задача, шаг урока, 2 — урок, упражнение, 3 — ступень, поединок, партия
   win(b, n, {stars = 0, king = '', t = ''} = {}) {
     Wear.mood('joy', n > 2 ? 6 : 3);
     if (!b || !b.el || this.calm()) return;
@@ -173,9 +179,7 @@ const Flow = {
     };
     const T1 = t || (n > 2 ? T.fl.win : '');
     d.innerHTML =
-      (n > 1
-        ? `<svg viewBox="0 0 100 100"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8c6c35"/><stop offset=".45" stop-color="#f0dca6"/><stop offset="1" stop-color="#a9874a"/></linearGradient></defs>${[-1, 1].map(s => `<path class="st" pathLength="1" d="M50 90C${50 + s * 22} 88 ${50 + s * 39} 72 ${50 + s * 39.5} 50 ${50 + s * 39.5} 34 ${50 + s * 33} 22 ${50 + s * 26} 16"/>${Array.from({length: 9}, (_, i) => leaf(i, s)).join('')}`).join('')}</svg>`
-        : '') +
+      `<svg viewBox="0 0 100 100"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8c6c35"/><stop offset=".45" stop-color="#f0dca6"/><stop offset="1" stop-color="#a9874a"/></linearGradient></defs>${[-1, 1].map(s => `<path class="st" pathLength="1" d="M50 90C${50 + s * 22} 88 ${50 + s * 39} 72 ${50 + s * 39.5} 50 ${50 + s * 39.5} 34 ${50 + s * 33} 22 ${50 + s * 26} 16"/>${Array.from({length: 9}, (_, i) => leaf(i, s)).join('')}`).join('')}</svg>` +
       (T1 || stars
         ? `<div class="vt">${T1 ? `<b>${T1}</b>` : ''}${stars ? `<p>${[1, 2, 3].map(i => `<i class="${i <= stars ? 'on' : ''}" style="--d:${0.55 + i * 0.22}s">★</i>`).join('')}</p>` : ''}</div>`
         : '') +
@@ -185,15 +189,20 @@ const Flow = {
         return `<u class="${i % 3 ? '' : 'l'}" style="--x:${(Math.cos(a) * r).toFixed(1)}cqw;--y:${(Math.sin(a) * r - rn(4, 16)).toFixed(1)}cqw;--r:${Math.round(rn(-300, 300))}deg;--s:${rn(0.6, 1.35).toFixed(2)};--d:${rn(0, 0.22).toFixed(2)}s"></u>`;
       }).join('');
     b.el.append(d);
-    setTimeout(() => d.remove(), n > 2 ? 3100 : n > 1 ? 2100 : 1300);
+    setTimeout(() => d.remove(), n > 2 ? 3100 : n > 1 ? 2100 : 1700);
   },
 
-  // Автопереход: на кнопке течёт время. Прокрутка начинает счёт заново, нажатие мимо кнопки отменяет
-  next(a, {len = 0, ms = 0, show = false} = {}) {
+  // Автопереход: на кнопке течёт время. Пока страницу листают или держат пальцем, счёт стоит, потом идёт дальше с того же места.
+  // Отменяют его только «Остаться здесь», другая кнопка или ссылка и стрелки, которыми листают ходы.
+  next(a, {len = 0, ms = 0, min = 3000, show = false} = {}) {
     this.stop();
-    if (!a || S.set.next === false || this.calm()) return;
-    const k = S.lang === 'zh' ? 2.2 : 1;
-    ms = ms || clamp(3200 + len * k * 26, 5000, 15000);
+    if (!a) return;
+    // венок положен за каждое решённое задание: если экран не показал свой, показываем малый
+    const pl = a.closest('.play,.day'),
+      bd = pl && $('.board', pl);
+    if (bd && bd.bd) setTimeout(() => a.isConnected && !$('.vic', bd) && this.win(bd.bd, 1));
+    if (S.set.next === false || this.calm()) return;
+    ms = ms || clamp(2000 + len * (S.lang === 'zh' ? 2.2 : 1) * 17, min, 8000);
     const w = document.createElement('button');
     w.type = 'button';
     w.className = 'stay';
@@ -201,58 +210,61 @@ const Flow = {
     a.after(w);
     const own = a.closest('.tools');
     if (own) own.append(w);
-    const go = () => {
-      if (document.hidden) {
-        this.tm = setTimeout(go, 1500);
-        return;
-      }
-      const b = a;
-      this.stop();
-      if (b.isConnected) b.click();
-    };
-    const run = () => {
-      clearTimeout(this.tm);
-      a.classList.remove('tick');
-      void a.offsetWidth;
-      a.style.setProperty('--t', ms + 'ms');
-      a.classList.add('tick');
-      this.tm = setTimeout(go, ms);
-    };
-    const again = () => {
-        const n = Date.now();
-        if (n - (this.sc || 0) > 250) {
-          this.sc = n;
-          run();
+    let left = ms,
+      was = performance.now(),
+      busy = -1e9,
+      down = false,
+      held = false;
+    const step = () => {
+        const n = performance.now(),
+          d = Math.min(n - was, 300),
+          // палец, о котором браузер забыл сообщить, что его подняли, держит счёт не дольше восьми секунд
+          hold = document.hidden || n - busy < (down ? 8000 : 250) || !!String(getSelection() || '');
+        was = n;
+        if (!a.isConnected) return this.stop();
+        if (hold !== held) {
+          held = hold;
+          a.classList.toggle('hold', hold);
+          if (!hold) left = Math.max(left, 1000);
         }
+        if (hold || (left -= d) > 0) return;
+        this.stop();
+        a.click();
+      },
+      touch = e => {
+        busy = performance.now();
+        if (e.touches) down = e.touches.length > 0;
       },
       off = e => {
-        if (e.target === a || a.contains(e.target)) return;
-        this.stop();
+        const c = e.target.closest('a,button,summary,input,label,select,textarea,[role=button],[data-i],[data-go]');
+        if (c === a) $$('.vic').forEach(x => x.remove());
+        else if (c && c.id !== 'mus-btn') this.stop();
       },
       key = e => {
-        if ((e.key === 'Enter' || e.key === ' ') && document.activeElement === a) return;
-        this.stop();
-      };
-    addEventListener('wheel', again, {passive: true});
-    addEventListener('touchmove', again, {passive: true});
-    document.addEventListener('pointerdown', off, true);
+        if (/^(Arrow(Left|Right)|Escape)$/.test(e.key)) this.stop();
+      },
+      E = ['scroll', 'wheel', 'touchstart', 'touchmove', 'touchend', 'touchcancel'],
+      tm = setInterval(step, 100),
+      sh =
+        show &&
+        setTimeout(() => {
+          if (a.getBoundingClientRect().bottom > innerHeight - 8) a.scrollIntoView({block: 'end', behavior: 'smooth'});
+        }, 1000);
+    E.forEach(x => addEventListener(x, touch, {passive: true, capture: true}));
+    document.addEventListener('click', off, true);
     document.addEventListener('keydown', key, true);
     this.un = () => {
-      clearTimeout(this.tm);
-      clearTimeout(this.sh);
-      removeEventListener('wheel', again);
-      removeEventListener('touchmove', again);
-      document.removeEventListener('pointerdown', off, true);
+      clearInterval(tm);
+      clearTimeout(sh);
+      E.forEach(x => removeEventListener(x, touch, true));
+      document.removeEventListener('click', off, true);
       document.removeEventListener('keydown', key, true);
-      a.classList.remove('tick');
+      a.classList.remove('tick', 'hold');
       w.remove();
     };
-    run();
-    if (show)
-      this.sh = setTimeout(() => {
-        const r = a.getBoundingClientRect();
-        if (a.isConnected && r.bottom > innerHeight - 8) a.scrollIntoView({block: 'end', behavior: 'smooth'});
-      }, 1500);
+    a.style.setProperty('--t', ms + 'ms');
+    a.classList.remove('hold');
+    a.classList.add('tick');
   },
   stop() {
     if (this.un) {

@@ -568,14 +568,14 @@ const css = k => {
   l.href = ver(`css/${k}.css`);
   document.head.append(l);
 };
-// картинки набора запрашиваются заранее, чтобы фигуры встали на доску разом
+// Картинки набора запрашиваются заранее, чтобы фигуры встали на доску разом. Маленьким доскам они не нужны: у них общий лист (--sheet)
 const skinCss = k => {
   if (skinCss[k]) return;
   skinCss[k] = [];
   for (const c of 'wb')
     for (const p of 'kqrbnp') {
       const i = new Image();
-      i.src = `/img/pc/${k}/${c + p}.webp`;
+      i.src = `/img/pc/${k}/${c + p}.webp${IMGV}`;
       skinCss[k].push(i);
     }
 };
@@ -613,7 +613,6 @@ const shade = h =>
     .join('');
 const useSkin = k => {
   if (!SKINS.includes(k)) k = 'classic';
-  skinCss(k);
   const r = document.documentElement,
     v = boardVars(BOARDS[k][boardNo(k)]);
   r.dataset.set = k;
@@ -625,7 +624,6 @@ const skinBox = () =>
 function drawSkins(d, g) {
   const cur = S.set.skin || 'classic';
   if (g == null) g = SET_GROUPS.findIndex(x => x.includes(cur));
-  SET_GROUPS[g].forEach(skinCss);
   const now = BOARDS[cur],
     n = boardNo(cur);
   $('.sk', d).innerHTML =
@@ -670,6 +668,7 @@ document.addEventListener('change', e => {
     Deeds.put('sk', t.value);
   } else (S.set.bd || (S.set.bd = {}))[S.set.skin || 'classic'] = +t.value;
   useSkin(S.set.skin || 'classic');
+  skinCss(S.set.skin);
   save();
   $('em', d).textContent = T.skin[S.set.skin][0];
   drawSkins(d, +d.dataset.g);

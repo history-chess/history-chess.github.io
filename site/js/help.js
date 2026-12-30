@@ -829,7 +829,7 @@ const Owl = {
   rule() {
     const k = nav.here || '';
     if (k.startsWith('d-')) return duOf(k.slice(2)).r;
-    if (OLDP[k]) return OLDP[k].v;
+    if (OLDP[k] || BATTLES[k]) return (OLDP[k] || BATTLES[k]).v;
     const m = /^(?:old|era)-(india|china|europe)$/.exec(k);
     return m ? m[1] : 'c';
   },

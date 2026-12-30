@@ -33,16 +33,11 @@ class Step {
     this.b.step = this;
     Step.now = this;
     // на телефоне, повёрнутом набок, под доской места нет: кнопки переходят в правую колонку
-    const q = matchMedia('(min-width: 560px) and (max-width: 1100px) and (max-height: 520px)'),
-      side = $('.play-side', this.root),
-      home = document.createComment('stp'),
-      put = () => {
-        if (!this.bar.isConnected) return q.removeEventListener('change', put);
-        q.matches ? side.prepend(this.bar) : home.after(this.bar);
-      };
+    const side = $('.play-side', this.root),
+      home = document.createComment('stp');
     this.bar.before(home);
-    q.addEventListener('change', put);
-    put();
+    this.put = () => (Step.low.matches ? side.prepend(this.bar) : home.after(this.bar));
+    this.put();
   }
   // сколько ходов показано на доске
   get at() {
@@ -184,6 +179,12 @@ class Step {
     this.mark();
   }
 }
+// На телефоне, повёрнутом набок, под доской места нет: кнопки переходят в правую колонку.
+// Подписка на поворот одна на весь сайт: своя у каждой партии удерживала бы в памяти все пройденные экраны
+Step.low = matchMedia('(min-width: 560px) and (max-width: 1100px) and (max-height: 520px)');
+Step.low.addEventListener('change', () => {
+  if (Step.now && Step.now.bar.isConnected) Step.now.put();
+});
 addEventListener('keydown', e => {
   const s = Step.now,
     k = {ArrowLeft: -1, ArrowRight: 1}[e.key],

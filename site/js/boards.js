@@ -5,7 +5,9 @@ const SET_GROUPS = [
   ['orbit', 'alchemy', 'forge']
 ];
 // фактуры лежат в img/tx: серое поле, которое накладывается на цвет клеток (hard-light); -s — для маленьких досок
-const TEX = (t, s) => `url('/img/tx/${t}${s ? '-s' : ''}.webp')`;
+// IMGV — номер версии рисунков, его ставит сборка сайта (build.py): с ним браузер не переспрашивает о них сервер
+const IMGV = '';
+const TEX = (t, s) => `url('/img/tx/${t}${s ? '-s' : ''}.webp${IMGV}')`;
 const TEAL = 'rgba(52,128,142,.42)',
   GOLD = 'rgba(222,176,52,.5)';
 const BOARDS = {

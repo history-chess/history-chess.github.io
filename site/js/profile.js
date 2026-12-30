@@ -592,7 +592,7 @@ const Prof = {
       on: S.on,
       day: S.day,
       du: {w: S.du.w, n: S.du.n, b: S.du.b, k: S.du.k},
-      cp: {d: S.cp.d, at: S.cp.at, o: S.cp.o || {}},
+      cp: {d: S.cp.d, at: S.cp.at, o: S.cp.o || {}, ps: S.cp.ps || {}},
       nm: this.name(S.set.nm)
     };
   },
@@ -707,6 +707,7 @@ const Prof = {
       up(S.cp.d, x.cp.d, 3);
       Camp.was(CAMPS[0]);
       up(S.cp.o, x.cp.o, 2);
+      up(S.cp.ps, x.cp.ps, 9);
       if (!S.cp.at && campOf(x.cp.at)) S.cp.at = x.cp.at;
     }
     S.rh = S.rh || {};

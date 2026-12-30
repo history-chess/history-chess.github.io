@@ -2,10 +2,19 @@
 // S.cp.d — звёзды за партии и задачи, S.cp.at — кампания, по которой идёт посетитель.
 // Дорога открывается только по порядку. Любую ступень можно сыграть и вне очереди (из поиска, из списка партий):
 // звёзды за неё сохраняются, но засчитываются, когда до ступени дойдут. S.cp.o — то, что было открыто до этого правила: 1 открыта, 2 пройдена.
+// 30 декабря 2026 года часть ступеней переехала в кампании своего времени. S.cp.ps — сколько первых ступеней было пройдено по прежним дорогам (WAS).
 S.cp = Object.assign({d: {}, at: ''}, S.cp);
 const campOf = id => CAMPS.find(c => c.id === id),
   campHas = (c, k) => c.rows.some(r => r.includes(k)),
   isCamp = h => h === 'campaigns' || (h.startsWith('c-') && !!campOf(h.slice(2))) || !!OLDP[h];
+const WAS = {
+  india: 'l-india|cl-ind1|g-mohesh d-harsha|cl-ind2|g-sultan g-anand|d-akbar',
+  baghdad: 'cl-shat1|cl-h55|cl-dilaram d-khosrow|cl-armies|d-adli d-timur|cl-wheel|d-suli',
+  china: 'l-china|cl-chi1|d-suntzu g-liu|cl-chi2|g-ding|d-wen',
+  renaissance: 'g-amor|g-damiano|d-teresa d-lucena|g-lopez|d-lopez g-polerio|g-fool|g-gift|g-greco g-smother|d-greco',
+  enlight: 'g-legal|d-charles d-franklin|g-bowdler|g-smith|d-philidor g-remusat|g-turk|d-turk g-bertrand|d-napoleon',
+  machines: 'g-deepblue|r-kasparov|g-db97|g-topalov|g-fritz|g-alphazero|r-phil'
+};
 const Camp = {
   // сколько звёзд за ступень; пройдена ли она (проигранный дважды поединок тоже пропускает дальше)
   st(k) {
@@ -35,11 +44,38 @@ const Camp = {
   done(r) {
     return r.some(k => this.past(k));
   },
+  // пройденное по прежним дорогам не закрывается: конченая кампания остаётся конченой, начатая — открытой до той же ступени
+  moved() {
+    if (S.cp.ps) return;
+    const now = CAMPS.map(c => c.rows);
+    CAMPS.forEach(c => {
+      c.rows = WAS[c.id]
+        ? WAS[c.id].split('|').map(r => r.split(' '))
+        : c.rows.map(r => r.filter(k => !/^g-(mohesh|sultan|liu)$/.test(k)));
+    });
+    this.was(CAMPS[0]);
+    const ps = {},
+      fin = [];
+    S.cp.ps = {};
+    for (const c of CAMPS) {
+      if (!WAS[c.id] || !this.open(c)) continue;
+      const i = c.rows.findIndex(r => !this.done(r)),
+        n = i < 0 ? c.rows.length : i;
+      if (i < 0) fin.push(c.id);
+      else if (n) ps[c.id] = c.id === 'machines' && n > 5 ? n + 1 : n;
+    }
+    CAMPS.forEach((c, i) => (c.rows = now[i]));
+    fin.forEach(id => (S.cp.o[id] = 2));
+    S.cp.ps = ps;
+  },
   open(c) {
     return !c.need.length || this.was(c) > 0 || c.need.some(id => this.over(campOf(id)));
   },
   row(c, i) {
-    return this.open(c) && (this.was(c) === 2 || c.rows.slice(0, i).every(r => this.done(r)));
+    return (
+      this.open(c) &&
+      (this.was(c) === 2 || c.rows.slice(0, i).every((r, j) => j < ((S.cp.ps || {})[c.id] || 0) || this.done(r)))
+    );
   },
   over(c) {
     return this.was(c) === 2 || (this.done(c.rows[c.rows.length - 1]) && this.row(c, c.rows.length - 1));
@@ -64,7 +100,7 @@ const Camp = {
   // кампания, к которой относится страница: та, по которой идут, иначе первая подходящая
   home(k) {
     const a = campOf(S.cp.at);
-    return a && campHas(a, k) ? a : CAMPS.find(c => campHas(c, k));
+    return a && campHas(a, k) ? a : [...CAMPS].reverse().find(c => campHas(c, k));
   },
   at(k) {
     const a = campOf(S.cp.at);
@@ -97,11 +133,13 @@ const Camp = {
   },
   stars: (n, big = true) =>
     `<p class="stars${big ? ' big' : ''}" role="img" aria-label="${T.cp.stars(n, 3)}">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}">★</i>`).join('')}</p>`,
-  kind: k => (k.startsWith('d-') ? 'd' : k.startsWith('l-') ? 'l' : k.startsWith('r-') ? 'r' : OLDP[k] ? 'p' : 'm'),
+  kind: k =>
+    k.startsWith('d-') ? 'd' : k.startsWith('l-') ? 'l' : k.startsWith('r-') || BATTLES[k] ? 'r' : OLDP[k] ? 'p' : 'm',
   sub(k) {
     const t = T.cp.k[this.kind(k)];
     if (k.startsWith('d-')) return duP(duOf(k.slice(2))).y;
     if (OLDP[k]) return T.cp.p[k][1];
+    if (BATTLES[k]) return T.cp.b[k][1];
     if (this.kind(k) === 'm') return T.gm[k][1];
     return t;
   },
@@ -297,7 +335,7 @@ const Camp = {
     let p, i, slips, prev;
     root.innerHTML = playView(
       `<div class="bar-top"><h1>${t[0]}</h1><p id="x-cnt"></p></div>`,
-      `<p class="idea"><b>${t[1]}.</b> ${t[2]}</p><div class="msg" id="x-msg" aria-live="polite"></div><div class="tools">${btn('x-hint', T.hint, 'btn-line')}${btn('x-new', T.restart, 'btn-line')}</div>
+      `<p class="idea"><b>${t[1]}${dot()}</b> ${t[2]}</p><div class="msg" id="x-msg" aria-live="polite"></div><div class="tools">${btn('x-hint', T.hint, 'btn-line')}${btn('x-new', T.restart, 'btn-line')}</div>
       ${Leaf.side(k)}${Rules.box(D.v)}`,
       'exercises'
     );
@@ -395,7 +433,7 @@ const Camp = {
           if (dead.v) return;
           const r = M[i],
             q = push(r);
-          draw([r.slice(0, 2), r.slice(2)]);
+          draw(two(r));
           ask(`<p><b class="who">${T.he}${T.loc === 'zh' ? '：' : ':'}</b> ${q}</p>`);
         }, 900);
         return;
@@ -426,7 +464,7 @@ const Camp = {
       if (!b.movable || i >= M.length) return;
       slips++;
       const u = M[i];
-      b.arrows([[u.slice(0, 2), u.slice(2)]]);
+      b.arrows([two(u)]);
     };
     $('#x-new').onclick = start;
     start();
@@ -434,4 +472,6 @@ const Camp = {
 };
 const exDoneAny = k =>
     k.startsWith('r-') || isNew(k) ? !!S.ex[k] : EXERCISES.some(e => e.id === k) ? exDone(k) : false,
+  // ход «e10c9» на две клетки: у сянци десять горизонталей
+  two = u => /^(\D\d+)(.+)$/.exec(u).slice(1),
   uciOf = m => m.lan || m.from + m.to + (m.promotion || '');

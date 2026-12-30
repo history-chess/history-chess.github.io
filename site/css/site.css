@@ -1360,6 +1360,15 @@ summary::-webkit-details-marker {
   -webkit-mask: var(--meander) repeat-x 0 50%/20px 22px;
   mask: var(--meander) repeat-x 0 50%/20px 22px;
 }
+/* пока страница открывается, разделы за краем экрана не раскладываются (js/home.js, Lazy) */
+[data-lz] :is(.sec, .hs, .two-c) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}
+[data-lz] .cards > li {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 380px;
+}
 .sec {
   max-width: 1240px;
   margin: 0 auto;
