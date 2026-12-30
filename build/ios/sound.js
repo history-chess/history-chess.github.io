@@ -12,7 +12,7 @@
     // звуки на доске поверх музыки: музыка не должна запнуться
     Fx.wake(); await W(1500); await say('звуки готовы ' + JSON.stringify([Fx.ac && Fx.ac.state, Fx.ac && Fx.ac.sampleRate, !!Fx.buf, Fx.at0]));
     { const t0 = performance.now(), m0 = Music.el.currentTime; let n = 0; const mk = Fx.ac.createBufferSource.bind(Fx.ac); Fx.ac.createBufferSource = () => (n++, mk());
-      for (const k of ['m0', 'm1', 'm2', 'm3', 'c0', 'c1', 'o', 'k', 'p', 'ok', 'good', 'win', 'end', 'bad']) { Fx.play(k); await W(450); }
+      for (const k of ['m0', 'm1', 'm2', 'm3', 'win', 'bad', 'm0', 'm1', 'm2', 'm3']) { Fx.play(k); await W(450); }
       await say('сыграно звуков ' + n + ', музыка отстала на ' + Math.round(performance.now() - t0 - (Music.el.currentTime - m0) * 1000) + ' мс'); }
     if (Music.el) Music.el.currentTime = Music.el.duration - 2; await W(6000); await say('мелодия кончилась, следующая');
     location.hash = 'trainer'; await W(3000); await say('другая страница'); await say('звук без музыки: ' + JSON.stringify([Fx.ac.state, !!Fx.buf]));

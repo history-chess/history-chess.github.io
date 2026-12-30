@@ -88,7 +88,7 @@ class Board {
     this.pos = want;
     // свою фигуру человек уже поставил, чужая ещё едет: стук звучит, когда она доедет
     if (last && was && !this.el.classList.contains('mini'))
-      Fx.move(was, want, last, check, Date.now() - this.mt < 700 ? 0 : 0.14);
+      Fx.move(was, want, last, Date.now() - this.mt < 700 ? 0 : 0.14);
     const free = [],
       next = new Map(),
       fresh = !this.pcs.size;

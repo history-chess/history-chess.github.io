@@ -554,7 +554,6 @@ const Era = {
       $('#x-again').onclick = () => start(g.lv, g.me);
       offer(r.w ? (r.w > 0 ? 'w' : 'b') : '');
       if (won) Flow.win(b, 3, {king: g.me === 1 ? 'b' : 'w'});
-      else Fx.play('end', 0.3);
       return true;
     };
     const turn = cont => {

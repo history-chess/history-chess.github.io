@@ -157,7 +157,7 @@ const Flow = {
   win(b, n, {stars = 0, king = '', t = ''} = {}) {
     Wear.mood('joy', n > 2 ? 6 : 3);
     if (!b || !b.el) return;
-    Fx.play(n > 2 ? 'win' : n > 1 ? 'good' : 'ok', 0.18);
+    if (n > 2) Fx.play('win', 0.18);
     // в телефоне включено «Уменьшение движения»: венок лежит спокойно, без полёта листьев
     const calm = this.calm();
     if (king) this.fall(b, king);

@@ -932,7 +932,6 @@ const Duel = {
         me: g.me
       });
       if (won) Flow.win(b, 3, {king: g.me === 'w' ? 'b' : 'w', t: Camp.boss('d-' + d.id) ? T.fl.camp : ''});
-      else Fx.play('end', 0.3);
     };
     const wake = () => {
       if (C) {

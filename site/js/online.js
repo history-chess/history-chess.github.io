@@ -321,7 +321,7 @@ const Online = {
           this.c.stop();
           clearInterval(this.tk);
           this.note(m.id, {k: m.k, v: 'c', c: m.c, st: 'play'});
-          Fx.play('ok');
+          Fx.play('m0');
           if (document.hidden) this.title(true);
           this.enter(m.id);
         } else if (m.t === 'err' || (m.t === 'lost' && m.n > 3)) $('#ol-m').textContent = t.dead;
@@ -812,7 +812,6 @@ const Online = {
         else if (!r.w) o.d++;
         save();
         if (won && !old) Flow.win(this.b, 3, {king: me === 'w' ? 'b' : 'w'});
-        else if (!old) Fx.play('end', 0.3);
       }
     }
     this.end();

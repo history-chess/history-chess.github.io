@@ -454,7 +454,6 @@ const Trainer = {
     $('#t-lvl').value = clamp(Math.round(S.tr / 50) * 50, 300, 2500);
     $('#t-lvl').oninput();
     if (won) Flow.win(this.b, 3, {king: g.ch.turn()});
-    else Fx.play('end', 0.3);
     this.review();
   },
   review() {

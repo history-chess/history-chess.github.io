@@ -20,10 +20,10 @@ with sync_playwright() as p:
             q=g.evaluate("s=>{const e=$('.bd.board'),r=e.getBoundingClientRect(),[x,y]=e.bd.xy(s);return [r.x+(x+.5)*r.width/8,r.y+(y+.5)*r.height/8]}",s);g.touchscreen.tap(*q);g.wait_for_timeout(200)
         tap('e2');g.wait_for_timeout(900);ok('после касания готов',g.evaluate("[Fx.ac.state,!!Fx.buf,Math.abs(Fx.at0)<.12]"),['running',True,True])
         # правила выбора звука
-        T=g.evaluate("""()=>{const o={},pos=f=>{const w={};eachPc(f,(p,c,r)=>(w[FL[c]+(8-r)]=p));return w},go=(n,f,m)=>{const c=new Chess(f),a=pos(c.fen()),r=c.move(m);LOG.length=0;Fx.move(a,pos(c.fen()),[r.from,r.to],c.inCheck(),0);o[n]=LOG.map(k=>k.replace(/\\d/,'')).join('+')};
+        T=g.evaluate("""()=>{const o={},pos=f=>{const w={};eachPc(f,(p,c,r)=>(w[FL[c]+(8-r)]=p));return w},go=(n,f,m)=>{const c=new Chess(f),a=pos(c.fen()),r=c.move(m);LOG.length=0;Fx.move(a,pos(c.fen()),[r.from,r.to],0);o[n]=LOG.map(k=>k.replace(/\\d/,'')).join('+')};
           go('ход',START,'e4');go('взятие','4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1','exd5');go('на проходе','4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1','exd6');go('рокировка','4k3/8/8/8/8/8/8/4K2R w K - 0 1','O-O');go('шах','4k3/8/8/8/8/8/8/R3K3 w - - 0 1','Ra8+');go('взятие с шахом','r3k3/8/8/8/8/8/8/R3K3 w - - 0 1','Rxa8+');go('превращение','8/P7/8/8/8/8/8/k1K5 w - - 0 1','a8=Q');
-          LOG.length=0;const s=pos(START);Fx.move(s,s,['e2','e4'],false,0);o['позиция та же']=LOG.join();return o}""")
-        ok('звуки ходов',T,{'ход':'m','взятие':'c','на проходе':'c','рокировка':'o','шах':'k','взятие с шахом':'c+k','превращение':'p','позиция та же':''})
+          LOG.length=0;const s=pos(START);Fx.move(s,s,['e2','e4'],0);o['позиция та же']=LOG.join();return o}""")
+        ok('звуки ходов',T,{'ход':'m','взятие':'m','на проходе':'m','рокировка':'m','шах':'m','взятие с шахом':'m','превращение':'m','позиция та же':''})
         g.evaluate("LOG.length=0");tap('e4');g.wait_for_timeout(4500);ok('свой ход и ответ',g.evaluate("LOG.splice(0).length"),2)
         g.keyboard.press('ArrowLeft');g.wait_for_timeout(500);g.keyboard.press('ArrowRight');g.wait_for_timeout(600);ok('листание вперёд',g.evaluate("LOG.splice(0).length"),lambda n:n>=1)
         # выключатель
@@ -32,7 +32,7 @@ with sync_playwright() as p:
         ok('выключен молчит, включён звучит',n,[0,1,True])
         # победа, поражение, задачи, старые правила, дуэль
         g.evaluate("$('#mus-p').hidden=true;G.ch.load('6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1');Trainer.draw(false);LOG.length=0");g.wait_for_timeout(300);tap('a1');tap('a8');g.wait_for_timeout(900)
-        ok('победа в обычной партии',g.evaluate("[LOG.splice(0).join(),$('.vic.v3 b')&&$('.vic.v3 b').textContent]"),['k,win','Победа!'])
+        ok('победа в обычной партии',g.evaluate("[LOG.splice(0).join().replace(/\\d/,''),$('.vic.v3 b')&&$('.vic.v3 b').textContent]"),['m,win','Победа!'])
         # неверный ход: кампания, задача, урок, дебют; верный ход без гудка; в обычной партии гудка нет
         g.evaluate("S.set.next=false;CAMPS.forEach(c=>c.rows.flat().forEach(k=>S.cp.d[k]=3));S.rl={india:1,shatranj:1,europe:1,china:1};save()")
         def act(js,ms=900):
