@@ -327,7 +327,6 @@ const Camp = {
     const D = OLDP[k],
       t = T.cp.p[k],
       xq = D.v === 'china',
-      e = ERAS[xq ? 1 : D.v === 'europe' ? 2 : 0],
       M = D.s.split(' '),
       need = (M.length + 1) / 2,
       dead = this.dead,
@@ -341,7 +340,7 @@ const Camp = {
     );
     Rules.first(D.v);
     if (xq) Era.signs.call(this, root);
-    else Era.dress.call(this, root, e);
+    else Era.dress(root, setOf(k, D.v), true);
     const b = (this.b = new Board($('.bd', root), xq ? {nc: 9, nr: 10} : {})),
       find = u =>
         p.legal().find(z => {

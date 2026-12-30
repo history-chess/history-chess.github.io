@@ -92,3 +92,10 @@ film.js + cine.js (мультики), leaf.js (рукопись, страниц�
 - Кампании: партии, задачи и соперники только своего времени (`test/era_t.py`). Прежние дороги записаны в `WAS` (`js/camp.js`), `Camp.moved()` сохраняет пройденное (`test/camp_t.py`). Тексты новых ступеней в `new10/ep.js`.
 - `BATTLES` в `data/campaigns.js`: партия по старинным правилам от своей расстановки (`old-narmada`). Задачи с единственным матом ищет `test/compose.js india|china 3 секунд файл`.
 - Партии нового времени на страницах эпох и в кампаниях идут обычными фигурами; фигурами эпохи — только с пометкой `dr` в `data/eras.js`.
+
+## 30.12.2026 (вечер) — фигуры и доски всех эпох
+- Новые наборы: baghdad, castile, renaissance, empire, romantic, vienna, golden, coldwar, digital. Рисунки в `tex/sets3.py` (помощники в `tex/kit.py`; рабочая папка `build/sets`): `python3 sets3.py css` пишет `tex/svg/set-*.css`, дальше `raw.py`, `toon.py`, `put.py`. Правило: пешки белых светлые, пешки чёрных тёмные, иначе на маленькой доске стороны путаются.
+- Доски к ним: `tex/board.py`, фактуры girih, azulejo, intarsia, parquet, damask, secession, deco, atomic, circuit, по три расцветки в `js/boards.js`.
+- Какой набор где: `setOf(id, правила)` в `js/eras.js`. Кампания называет свой набор (`set` в `data/campaigns.js`), соперники вне кампаний — в `js/duels.js`, старые правила — в `VSET`.
+- Выключатель «Фигуры эпохи» в «Фигурах и доске» (`S.set.own`). Если выбрать другой набор, он выключается сам. У старых правил набор один, меняется только доска.
+- Названия и описания: `new10/ep.js` (`era`, `sk`). Проверка `test/sets_t.py`.

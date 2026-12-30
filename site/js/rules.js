@@ -89,9 +89,7 @@ const Rules = {
     };
   },
   skin(v) {
-    const e = v === 'c' ? null : ERAS[v === 'china' ? 1 : v === 'europe' ? 2 : 0];
-    if (!e || e.id === 'china') return '';
-    return eraSkin(e);
+    return v === 'c' || v === 'china' ? '' : eraSkin(VSET[v]);
   },
   body(v) {
     const w = this.words(v),

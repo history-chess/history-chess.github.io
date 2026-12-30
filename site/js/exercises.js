@@ -77,9 +77,10 @@ const Ex = {
     this.e = e;
     root.innerHTML = playView(
       `<div class="bar-top"><h1>${e.t}</h1><p id="x-cnt"></p></div>`,
-      `<p class="crumb"><a href="#exercises">${T.nav[2]}</a> / ${e.g}</p><p class="idea">${e.idea}</p><div class="msg" id="x-msg" aria-live="polite"></div><div class="tools" id="x-tools"></div><ol class="moves" id="x-moves" hidden></ol>`,
+      `<p class="crumb"><a href="#exercises">${T.nav[2]}</a> / ${e.g}</p><p class="idea">${e.idea}</p><div class="msg" id="x-msg" aria-live="polite"></div><div class="tools" id="x-tools"></div><ol class="moves" id="x-moves" hidden></ol>${setOf(e.id) ? Rules.box('c') : ''}`,
       'exercises'
     );
+    Era.dress(root, setOf(e.id));
     this.b = new Board($('.bd', root), {hideCo: e.kind === 'coord'});
     this.dead = {v: false};
     if (e.kind) this[e.kind](e);

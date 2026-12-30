@@ -389,7 +389,17 @@ const Hist = {
     }
     // Машина времени
     if (has('rules')) {
-      const SE = ['india', 'medieval', 'medieval', 'medieval', 'medieval', 'classic', 'classic', 'classic', 'classic'],
+      const SE = [
+          'india',
+          'baghdad',
+          'castile',
+          'renaissance',
+          'renaissance',
+          'classic',
+          'vienna',
+          'digital',
+          'digital'
+        ],
         E8 = '8/8/8/8/3Q4/8/8/8',
         B8 = '8/8/8/8/3B4/8/8/8',
         LK = ['old-india', null, 'old-europe', 'l-europe', 'l-castle', 'trainer', 'trainer', 'trainer', 'trainer'];

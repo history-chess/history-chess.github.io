@@ -21,14 +21,23 @@ const newTitle = id => {
   if (BATTLES[id]) return T.cp.b[id][0];
   return T.les[id] ? T.les[id][0] : T.gm[id] ? T.gm[id][0] : PLAYS.includes(id) ? T.era[e.id].play : T.era[e.id].t;
 };
+// Набор фигур по времени: у старых правил он один, партия и соперник берут набор своей кампании, остальные названы в js/duels.js
+const VSET = {india: 'india', china: 'china', shatranj: 'baghdad', europe: 'castile'};
+const setOf = (id, v = 'c') => {
+  if (VSET[v] && v !== 'europe') return VSET[v];
+  const d = id.startsWith('d-') && duOf(id.slice(2)),
+    of = k => CAMPS.find(c => c.set && campHas(c, k)),
+    c = of(id) || (d && of('mg-' + d.id));
+  return (d && d.set) || (c && c.set) || VSET[v] || '';
+};
 const eraItems = e => [e.les, e.play, ...e.gm];
-const eraSkin = e => `data-set="${e.set}" style="${sv(boardVars(BOARDS[e.set][0]))}"`;
+const eraSkin = k => `data-set="${k}" style="${sv(boardVars(BOARDS[k][boardNo(k)]))}"`;
 const doneN = L => L.filter(x => S.ex[x]).length;
 const LV0 = () => LESSONS.find(l => !S.ex[l.id]) || LESSONS[0];
 const eraCard = e => {
   const L = eraItems(e),
     n = doneN(L);
-  return `<li><a href="#era-${e.id}"><div ${eraSkin(e)}>${diagram(e.id === 'china' ? VARS.china.fen : VARS[e.id].fen, true, e.id === 'china')}</div><b>${T.era[e.id].t}</b><span>${T.era[e.id].y}</span>${n ? `<em>${T.h.of(n, L.length)}</em>` : ''}</a></li>`;
+  return `<li><a href="#era-${e.id}"><div ${eraSkin(e.set)}>${diagram(e.id === 'china' ? VARS.china.fen : VARS[e.id].fen, true, e.id === 'china')}</div><b>${T.era[e.id].t}</b><span>${T.era[e.id].y}</span>${n ? `<em>${T.h.of(n, L.length)}</em>` : ''}</a></li>`;
 };
 const eraCards = () => `<ul class="cards eras">${ERAS.map(eraCard).join('')}</ul>`;
 const lesFen = l => {
@@ -110,26 +119,26 @@ const Era = {
   page(root, e) {
     const t = T.era[e.id],
       xq = e.id === 'china';
-    const card = (id, fen, w, x, sub, own = true) =>
-      `<li><a href="#${id}"><div${own ? ' ' + eraSkin(e) : ''}>${diagram(fen, w, x)}</div><b>${titleOf(id)}</b><span>${sub}</span>${S.ex[id] || Camp.st(id) ? `<em>${T.x.ok}</em>` : ''}</a></li>`;
+    const card = (id, fen, w, x, sub, k = e.set) =>
+      `<li><a href="#${id}"><div${k ? ' ' + eraSkin(k) : ''}>${diagram(fen, w, x)}</div><b>${titleOf(id)}</b><span>${sub}</span>${S.ex[id] || Camp.st(id) ? `<em>${T.x.ok}</em>` : ''}</a></li>`;
     const L = LES.find(l => l.id === e.les),
       fin = g => {
         const c = new Chess();
         g.m.split(' ').forEach(m => c.move(m));
         return c.fen();
       };
-    root.innerHTML = `<article class="cat era"><div class="era-top"><div><p class="crumb"><a href="#exercises">${T.nav[2]}</a></p><h1>${t.t}</h1><p class="era-y">${t.y}</p><p class="lede">${t.l}</p></div><div class="era-b" ${eraSkin(e)}>${diagram(VARS[e.id].fen, true, xq)}</div></div>
+    root.innerHTML = `<article class="cat era"><div class="era-top"><div><p class="crumb"><a href="#exercises">${T.nav[2]}</a></p><h1>${t.t}</h1><p class="era-y">${t.y}</p><p class="lede">${t.l}</p></div><div class="era-b" ${eraSkin(e.set)}>${diagram(VARS[e.id].fen, true, xq)}</div></div>
       <h2>${T.lesUi.hist}</h2><dl class="tl">${t.tl.map(([d, x]) => `<div><dt>${d}</dt><dd>${x}</dd></div>`).join('')}</dl>
       <h2>${T.lesUi.go}</h2><ul class="cards">${card(e.les, L.steps[0].f, true, xq, T.lesUi.les)}${card(e.play, VARS[e.id].fen, true, xq, T.lesUi.play)}${e.pz
         .map(id => {
           const D = OLDP[id] || BATTLES[id];
-          return card(id, D.f, D.f.split(' ')[1] !== 'b', xq, Camp.sub(id));
+          return card(id, D.f, D.f.split(' ')[1] !== 'b', xq, Camp.sub(id), setOf(id, D.v));
         })
         .join('')}</ul>
       <h2>${T.lesUi.gl}</h2><ul class="cards">${e.gm
         .map(id => {
           const g = GAMES.find(g => g.id === id);
-          return card(id, fin(g), g.side === 'w', false, T.gm[id][1], !!g.dr);
+          return card(id, fin(g), g.side === 'w', false, T.gm[id][1], S.set.own ? '' : setOf(id));
         })
         .join('')}</ul>
       <h2>${T.du.era}</h2>${duelCards([...DUELS, ...PHIL].filter(d => (e.id === 'europe' ? d.e === e.id : d.r === e.id)))}
@@ -150,7 +159,7 @@ const Era = {
       'exercises'
     );
     if (l.steps.some(s => s.v === 'china')) this.signs(root);
-    if (e && e.id !== 'china') this.dress(root, e);
+    if (e && e.id !== 'china') this.dress(root, setOf(l.id, e.id), true);
     let b = null;
     const cnt = () => ($('#x-cnt').innerHTML = T.lesUi.step(Math.min(i + 1, l.steps.length), l.steps.length));
     const step = () => {
@@ -397,14 +406,13 @@ const Era = {
   path(k, p, left) {
     return this.search(k, p, left)[1];
   },
-  // Набор фигур эпохи только на этом экране
-  dress(root, e) {
-    skinCss(e.set);
-    const s = $('.play', root);
-    s.dataset.set = e.set;
-    for (const [k, v] of Object.entries(boardVars(BOARDS[e.set][0]))) if (v) s.style.setProperty(k, v);
-    const x = $('.skins', root);
-    if (x) x.remove();
+  // Фигуры и доска эпохи только на этом экране. only — старые правила: другого набора у них нет, выбирается только доска
+  dress(root, set, only) {
+    const d = $('.skins', root);
+    if (!d || !set) return;
+    d.dataset.era = set;
+    if (only) d.dataset.only = 1;
+    wearSkin(d);
   },
   signs(root) {
     const s = $('.play', root),
@@ -457,7 +465,7 @@ const Era = {
       stepBar()
     );
     if (xq) this.signs(root);
-    else this.dress(root, e);
+    else this.dress(root, setOf(key, v), true);
     Rules.first(v);
     const b = (this.b = new Board($('.bd', root), xq ? {nc: 9, nr: 10} : {}));
     S.old = S.old || {};
@@ -674,7 +682,6 @@ const Era = {
   // Историческая партия: посмотреть или угадать ходы победителя
   game(root, g) {
     const t = T.gm[g.id],
-      e = eraOf(g.id),
       M = g.m.split(' '),
       dead = this.dead;
     let mode = 0,
@@ -688,8 +695,7 @@ const Era = {
       `${this.crumb(g.id)}<p class="idea"><b>${t[1]}${dot()}</b> ${t[2]}</p><div class="seg modes" role="group" aria-label="${T.z.mode}">${(g.mo ? [...T.lesUi.gm, T.cp.mo] : T.lesUi.gm).map((x, k) => `<button type="button" data-t="${k}">${x}</button>`).join('')}</div><div class="msg" id="x-msg" aria-live="polite"></div><div class="tools" id="x-tools"></div><ol class="moves" id="x-moves" hidden></ol>${Camp.home(g.id) ? Rules.box('c') : ''}`,
       'exercises'
     );
-    // партии нового времени — обычными фигурами, старинные (dr) — фигурами своей эпохи
-    if (e && g.dr) this.dress(root, e);
+    this.dress(root, setOf(g.id));
     const b = (this.b = new Board($('.bd', root)));
     b.flip(g.side === 'w');
     b.legal = legal(() => ch);

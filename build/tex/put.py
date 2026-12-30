@@ -11,7 +11,7 @@ for f in sorted(os.listdir('out/tx')):
     for z,q,e in((1200,86,''),(600,82,'-s')):im.resize((z,z),Image.LANCZOS).save(f'{S}/img/tx/{f[:-5]}{e}.webp',quality=q,method=6)
 if sys.argv[1:]==['tx']:sys.exit()                    # только фактуры, фигуры и стили не трогаем
 fresh('pc')
-N='classic medieval greece egypt china india arena alchemy forge orbit rose sky candy'.split()
+N='classic medieval greece egypt china india arena alchemy forge orbit rose sky candy baghdad castile renaissance empire romantic vienna golden coldwar digital'.split()
 for n in N+['xq']:shutil.copytree(f'out/{n}',f'{S}/img/pc/{n}')
 import sheet;sheet.all()
 P=[c+p for c in 'wb' for p in 'kqrbnp']
@@ -20,7 +20,7 @@ for n in N:
     o+=(':root,\n' if n=='classic' else '')+f"[data-set='{n}'] {{\n"+''.join(f"  --{k}: url('/img/pc/{n}/{k}.webp');\n" for k in P)+f"  --sheet: url('/img/pc/{n}/s.webp');\n}}\n"
 o+=''.join(f'.pc.{k} {{\n  background-image: var(--{k});\n}}\n' for k in P)
 # маленьким доскам все фигуры даёт один лист (sheet.py): столбцы k q r b n p, верхний ряд белые, нижний чёрные
-SM=':is(.mini, .mb, .sk-row)';pos=lambda i,n:f'{round(100*i/(n-1),3):g}%'
+SM=':is(.mini, .mb, .sk-row, .sk-who)';pos=lambda i,n:f'{round(100*i/(n-1),3):g}%'
 o+=f'/* маленькие доски: все фигуры набора на одном листе */\n{SM} .pc {{\n  background-image: var(--sheet);\n  background-size: 600% 200%;\n}}\n'
 o+=''.join(f"{SM} .pc.{k} {{\n  background-position: {pos('kqrbnp'.index(k[1]),6)} {'0' if k[0]=='w' else '100%'};\n}}\n" for k in P)
 open(f'{S}/css/pieces.css','w',encoding='utf8').write(o)

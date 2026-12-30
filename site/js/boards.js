@@ -1,7 +1,23 @@
 // Наборы по группам и по три доски к каждому. l — светлые поля, d — тёмные, t — фактура, h — подсветка последнего хода; null — доска сайта из css.
 const SET_GROUPS = [
   ['classic', 'sky', 'rose', 'candy'],
-  ['egypt', 'greece', 'arena', 'india', 'china', 'medieval'],
+  [
+    'egypt',
+    'greece',
+    'arena',
+    'china',
+    'india',
+    'baghdad',
+    'medieval',
+    'castile',
+    'renaissance',
+    'empire',
+    'romantic',
+    'vienna',
+    'golden',
+    'coldwar',
+    'digital'
+  ],
   ['orbit', 'alchemy', 'forge']
 ];
 // фактуры лежат в img/tx: серое поле, которое накладывается на цвет клеток (hard-light); -s — для маленьких досок
@@ -56,6 +72,51 @@ const BOARDS = {
     {l: '#EAE5D8', d: '#9A8F81', t: 'stone', h: GOLD},
     {l: '#E8D3AA', d: '#94714A', t: 'wood', h: GOLD},
     {l: '#EEEADF', d: '#869CB4', t: 'stone', h: GOLD}
+  ],
+  baghdad: [
+    {l: '#EFE6D2', d: '#6FACA9', t: 'girih', h: GOLD},
+    {l: '#EDE8DA', d: '#849DC4', t: 'girih', h: GOLD},
+    {l: '#F2E6CC', d: '#CBA56E', t: 'girih', h: TEAL}
+  ],
+  castile: [
+    {l: '#F1E6CF', d: '#C98A6E', t: 'azulejo', h: GOLD},
+    {l: '#EEE8D8', d: '#8AA6C4', t: 'azulejo', h: GOLD},
+    {l: '#F1E8CE', d: '#BCAA68', t: 'azulejo', h: TEAL}
+  ],
+  renaissance: [
+    {l: '#EFDCB4', d: '#B98558', t: 'intarsia', h: TEAL},
+    {l: '#EFE5CB', d: '#93A578', t: 'intarsia', h: GOLD},
+    {l: '#F0E0C6', d: '#BC7A6C', t: 'intarsia', h: GOLD}
+  ],
+  empire: [
+    {l: '#EFE0BC', d: '#BF9C6C', t: 'parquet', h: TEAL},
+    {l: '#EEE9DC', d: '#90A6BF', t: 'parquet', h: GOLD},
+    {l: '#EEE7D2', d: '#93AA8F', t: 'parquet', h: GOLD}
+  ],
+  romantic: [
+    {l: '#EFE4D2', d: '#B48F96', t: 'damask', h: GOLD},
+    {l: '#EEE7D3', d: '#92A790', t: 'damask', h: GOLD},
+    {l: '#ECE8DE', d: '#8FA1BC', t: 'damask', h: GOLD}
+  ],
+  vienna: [
+    {l: '#F3EDDD', d: '#A6B399', t: 'secession', h: GOLD},
+    {l: '#F1E6D2', d: '#B59373', t: 'secession', h: TEAL},
+    {l: '#F0EEE8', d: '#A6A5A1', t: 'secession', h: GOLD}
+  ],
+  golden: [
+    {l: '#EFE3C6', d: '#84AFA6', t: 'deco', h: GOLD},
+    {l: '#F0E4C8', d: '#C4A566', t: 'deco', h: TEAL},
+    {l: '#EDE4DA', d: '#AE92A2', t: 'deco', h: GOLD}
+  ],
+  coldwar: [
+    {l: '#EDE7D8', d: '#97B6C4', t: 'atomic', h: GOLD},
+    {l: '#F0E6CE', d: '#D3A06A', t: 'atomic', h: TEAL},
+    {l: '#EEE9D6', d: '#A3B48E', t: 'atomic', h: GOLD}
+  ],
+  digital: [
+    {l: '#DDE7DA', d: '#82AF96', t: 'circuit', h: GOLD},
+    {l: '#DFE4EC', d: '#8A9BBA', t: 'circuit', h: GOLD},
+    {l: '#EAE4DA', d: '#AEA191', t: 'circuit', h: TEAL}
   ],
   orbit: [
     {l: '#DCE1EC', d: '#7E8DAA', t: 'stars', h: GOLD},

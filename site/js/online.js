@@ -472,7 +472,7 @@ const Online = {
     );
     $('.play', this.root).classList.add('ol');
     if (xq) Era.signs(this.root);
-    else if (!C) Era.dress(this.root, m.v === 'india' ? ERAS[0] : ERAS[2]);
+    else if (!C) Era.dress(this.root, VSET[m.v], true);
     const b = (this.b = new Board($('.bd', this.root), xq ? {nc: 9, nr: 10} : {}));
     b.flip(me === 'w');
     b.legal = s =>
@@ -950,7 +950,7 @@ const Online = {
     );
     $('.play', this.root).classList.add('ol', 'past');
     if (xq) Era.signs(this.root);
-    else if (!C) Era.dress(this.root, g.v === 'india' ? ERAS[0] : ERAS[2]);
+    else if (!C) Era.dress(this.root, VSET[g.v], true);
     const b = (this.b = new Board($('.bd', this.root), xq ? {nc: 9, nr: 10} : {})),
       L = Study.moves(g.v, U),
       took = f => (C ? Took.draw(b, START, f) : Took.draw(b, VARS[g.v].fen, f, Era.val(g.v), E.nm)),

@@ -509,7 +509,10 @@ window.LANG = window.LANG || {};
 useSkin(S.set.skin);
 // фигуры большой доски — когда страница уже готова, чтобы первая партия открылась сразу
 window.addEventListener('load', () =>
-  setTimeout(() => (window.requestIdleCallback || setTimeout)(() => skinCss(S.set.skin)), 1500)
+  setTimeout(
+    () => (window.requestIdleCallback || setTimeout)(() => skinCss(skinNow($('.skins') || {dataset: {}}))),
+    1500
+  )
 );
 getLang(langHere() || (LANGS.includes(S.lang) ? S.lang : guess())).then(
   () => {

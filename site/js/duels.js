@@ -24,11 +24,11 @@ const DUELS = [
   {id: 'suli', c: 1, e: 'india', r: 'shatranj', lv: 2, st: ''},
   {
     id: 'charles',
+    set: 'empire',
     c: 2,
     e: 'europe',
     r: 'c',
     lv: 900,
-    set: 'medieval',
     st: {k: 5, fwd: 1, castle: -4},
     tol: 170,
     bk: {w: ['e4 e5 f4'], b: ['e4 e5', 'd4 d5']}
@@ -40,7 +40,6 @@ const DUELS = [
     r: 'c',
     lv: 1100,
     up: 70,
-    set: 'medieval',
     st: {q: 2, chk: 4},
     tol: 90,
     bk: {w: ['e4 e5 Qf3', 'e4 e5 Qh5'], b: ['e4 e5', 'd4 d5']}
@@ -51,7 +50,6 @@ const DUELS = [
     e: 'europe',
     r: 'c',
     lv: 1300,
-    set: 'medieval',
     st: {dev: 2, castle: 3},
     bk: {w: ['e4 e5 Nf3 Nc6 Bb5', 'e4 e5 Nf3 f6 Nxe5', 'e4 e5 Bc4'], b: ['e4 e5 Nf3 Nc6', 'e4 e6 d4 d5', 'd4 d5']}
   },
@@ -61,7 +59,6 @@ const DUELS = [
     e: 'europe',
     r: 'c',
     lv: 1700,
-    set: 'medieval',
     st: {cap: 1, chk: 1, fwd: 1},
     up: 30,
     bk: {w: ['e4 e5 Nf3 Nc6 Bb5', 'e4 e5 f4 d6 Bc4', 'e4 e5 Nf3 d6 Bc4'], b: ['e4 e5 Nf3 d6', 'e4 e5 Bc4 Nf6', 'd4 d5']}
@@ -72,7 +69,6 @@ const DUELS = [
     e: 'europe',
     r: 'c',
     lv: 1900,
-    set: 'medieval',
     st: {sac: 4, chk: 2, fwd: 1},
     tol: 55,
     up: 50,
@@ -118,7 +114,6 @@ const DUELS = [
     e: 'europe',
     r: 'c',
     lv: 2100,
-    set: 'classic',
     st: {q: 1, cap: 1, chk: 1},
     tol: 22,
     bk: {w: ['e4 e5 Bc4 Bc5 c3', 'e4 e5 Nf3 Nc6 Bc4'], b: ['e4 e5 Qf3 Nc6 Bc4 Nf6', 'e4 e5 Nf3 Nc6', 'd4 d5']}
@@ -175,12 +170,12 @@ const DUELS = [
 const PHIL = [
   {
     id: 'heraclitus',
+    set: 'greece',
     ph: 1,
     c: 0,
     e: '',
     r: 'c',
     lv: 900,
-    set: 'arena',
     st: {cap: 3, chk: 1, fwd: 1},
     tol: 100,
     bk: {
@@ -190,49 +185,49 @@ const PHIL = [
   },
   {
     id: 'plato',
+    set: 'greece',
     ph: 1,
     c: 0,
     e: '',
     r: 'c',
     lv: 1400,
-    set: 'arena',
     st: {p: 2, dev: 2, castle: 2, fwd: 1},
     bk: {w: ['e4 e5 Nf3 Nc6 Bc4', 'd4 d5 c4'], b: ['e4 e5 Nf3 Nc6', 'd4 d5 c4 e6']}
   },
   {
     id: 'aristotle',
+    set: 'greece',
     ph: 1,
     c: 0,
     e: '',
     r: 'c',
     lv: 1500,
     up: 100,
-    set: 'arena',
     st: {dev: 3, castle: 5, sac: -4, quiet: 1},
     bk: {w: ['e4 e5 Nf3 Nc6 Bc4 Bc5 c3', 'd4 d5 Nf3'], b: ['e4 e5 Nf3 Nc6', 'd4 d5']}
   },
   {id: 'confucius', ph: 1, c: 0, e: 'china', r: 'china', lv: 1, st: 'hold'},
   {
     id: 'seneca',
+    set: 'arena',
     ph: 1,
     c: 0,
     e: '',
     r: 'c',
     lv: 1300,
-    set: 'arena',
     st: {quiet: 2, p: 1, chk: -1},
     bk: {w: ['d4 d5 c4', 'd4 d5 Nf3'], b: ['e4 e6 d4 d5', 'e4 c6 d4 d5', 'd4 d5']}
   },
   {id: 'khayyam', ph: 1, c: 1, e: 'india', r: 'shatranj', lv: 2, st: 'broad'},
   {
     id: 'machiavelli',
+    set: 'renaissance',
     ph: 1,
     c: 2,
     e: '',
     r: 'c',
     lv: 1900,
     up: 130,
-    set: 'medieval',
     st: {sac: 3, chk: 1, cap: 1},
     tol: 22,
     bk: {
@@ -242,6 +237,7 @@ const PHIL = [
   },
   {
     id: 'leibniz',
+    set: 'empire',
     ph: 1,
     c: 2,
     e: '',
@@ -254,6 +250,7 @@ const PHIL = [
   },
   {
     id: 'voltaire',
+    set: 'empire',
     ph: 1,
     c: 2,
     e: '',
@@ -265,6 +262,7 @@ const PHIL = [
   },
   {
     id: 'rousseau',
+    set: 'empire',
     ph: 1,
     c: 2,
     e: '',
@@ -279,6 +277,7 @@ const PHIL = [
   },
   {
     id: 'kant',
+    set: 'empire',
     ph: 1,
     c: 2,
     e: '',
@@ -289,6 +288,7 @@ const PHIL = [
   },
   {
     id: 'hegel',
+    set: 'romantic',
     ph: 1,
     c: 3,
     e: '',
@@ -303,6 +303,7 @@ const PHIL = [
   },
   {
     id: 'schopenhauer',
+    set: 'romantic',
     ph: 1,
     c: 3,
     e: '',
@@ -315,6 +316,7 @@ const PHIL = [
   },
   {
     id: 'nietzsche',
+    set: 'vienna',
     ph: 1,
     c: 3,
     e: '',
@@ -630,8 +632,7 @@ const Duel = {
       stepBar()
     );
     if (xq) this.signs(root);
-    else if (!C) this.dress(root, d.r === 'india' ? ERAS[0] : ERAS[2]);
-    else if (d.set) this.dress(root, {set: d.set});
+    else this.dress(root, setOf('d-' + d.id, d.r), !C);
     const b = (this.b = new Board($('.bd', root), xq ? {nc: 9, nr: 10} : {})),
       form = $('#d-set');
     let g;

@@ -621,19 +621,39 @@ const useSkin = k => {
 };
 const skinBox = () =>
   `<details class="skins"><summary><span>${T.skins}</span><em>${T.skin[S.set.skin || 'classic'][0]}</em></summary><div class="sk"></div></details>`;
+// Партия со своей эпохой идёт её фигурами (data-era), пока посетитель не выключил это (S.set.own) или не выбрал набор сам
+const eraOn = d => !!d.dataset.era && (!!d.dataset.only || !S.set.own);
+const skinNow = d => (eraOn(d) ? d.dataset.era : S.set.skin || 'classic');
+const wearSkin = d => {
+  const p = d.closest('.play'),
+    k = skinNow(d),
+    v = eraOn(d) ? boardVars(BOARDS[k][boardNo(k)]) : {};
+  if (eraOn(d)) p.dataset.set = k;
+  else p.removeAttribute('data-set');
+  BVARS.forEach(n => (v[n] ? p.style.setProperty(n, v[n]) : p.style.removeProperty(n)));
+  skinCss(k);
+  $('em', d).textContent = T.skin[k][0];
+};
 function drawSkins(d, g) {
-  const cur = S.set.skin || 'classic';
+  const cur = skinNow(d),
+    only = d.dataset.only,
+    nm = T.era[only && cur === 'india' ? 'india' : 'europe'].nm;
   if (g == null) g = SET_GROUPS.findIndex(x => x.includes(cur));
   const now = BOARDS[cur],
     n = boardNo(cur);
   $('.sk', d).innerHTML =
-    `<div class="seg modes" role="group" aria-label="${T.skins}">${T.skg.map((t, i) => `<button type="button" data-g="${i}" aria-pressed="${i === g}">${t}</button>`).join('')}</div>` +
-    SET_GROUPS[g]
+    (only
+      ? ''
+      : (d.dataset.era
+          ? `<label class="mu-r"><span>${T.skEra}</span><input type="checkbox" role="switch" name="skera" ${S.set.own ? '' : 'checked'}></label>`
+          : '') +
+        `<div class="seg modes" role="group" aria-label="${T.skins}">${T.skg.map((t, i) => `<button type="button" data-g="${i}" aria-pressed="${i === g}">${t}</button>`).join('')}</div>`) +
+    (only ? [cur] : SET_GROUPS[g])
       .map(
         k =>
           `<div class="sk-item ${k === cur ? 'on' : ''}"><label data-set="${k}" style="${sv(boardVars(BOARDS[k][boardNo(k)]))}"><input type="radio" name="skin" value="${k}" ${k === cur ? 'checked' : ''}><span class="sk-row" aria-hidden="true">${['wk', 'wq', 'wn', 'wp', 'bk', 'bq', 'bn', 'bp'].map((p, i) => `<i class="${(i % 2) ^ (i > 3) ? 'd' : 'l'}"><span class="pc ${p}"></span></i>`).join('')}</span><b>${T.skin[k][0]}</b><small>${T.skin[k][1]}</small></label>` +
           (k === cur
-            ? `<div class="sk-bd" role="radiogroup" aria-label="${T.bd}"><span>${T.bd}</span>${now.map((b, i) => `<label style="${sv(boardVars(b))}"><input type="radio" name="bd" value="${i}" ${i === n ? 'checked' : ''} aria-label="${T.bd} ${i + 1}"><span class="board mini tx"></span></label>`).join('')}</div>`
+            ? `<dl class="sk-who" data-set="${k}">${[...'kqrbnp'].map(p => `<div><dt aria-hidden="true"><span class="pc w${p}"></span><span class="pc b${p}"></span></dt><dd>${nm[p]}</dd></div>`).join('')}</dl><div class="sk-bd" role="radiogroup" aria-label="${T.bd}"><span>${T.bd}</span>${now.map((b, i) => `<label style="${sv(boardVars(b))}"><input type="radio" name="bd" value="${i}" ${i === n ? 'checked' : ''} aria-label="${T.bd} ${i + 1}"><span class="board mini tx"></span></label>`).join('')}</div>`
             : '') +
           '</div>'
       )
@@ -661,17 +681,22 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('change', e => {
   const t = e.target;
-  if (t.name !== 'skin' && t.name !== 'bd') return;
-  const d = t.closest('.skins');
-  if (t.name === 'skin') {
+  if (!['skin', 'bd', 'skera'].includes(t.name)) return;
+  const d = t.closest('.skins'),
+    now = skinNow(d);
+  if (t.name === 'skera') {
+    if (t.checked) delete S.set.own;
+    else S.set.own = 1;
+  } else if (t.name === 'bd') (S.set.bd || (S.set.bd = {}))[now] = +t.value;
+  else if (t.value !== now) {
     S.set.skin = t.value;
+    if (d.dataset.era) S.set.own = 1;
     Deeds.put('sk', t.value);
-  } else (S.set.bd || (S.set.bd = {}))[S.set.skin || 'classic'] = +t.value;
+  }
   useSkin(S.set.skin || 'classic');
-  skinCss(S.set.skin);
   save();
-  $('em', d).textContent = T.skin[S.set.skin][0];
-  drawSkins(d, +d.dataset.g);
+  wearSkin(d);
+  drawSkins(d, t.name === 'skera' ? null : +d.dataset.g);
   const f = $(`input[name=${t.name}]:checked`, d);
   f && f.focus({preventScroll: true});
 });

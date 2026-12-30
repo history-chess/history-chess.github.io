@@ -37,7 +37,7 @@ unlock:['unlock|locked|won’t open|=open next|how open|not available','Figures 
 stars:['=star|=stars','Three stars for no mistakes, two for one or two mistakes. In a duel you get three for beating the opponent at full strength and two at your level.'],
 camp:['campaign|=era|=eras','A campaign takes you through one era: old problems, real games and an opponent at the end. India, the Renaissance and the school of philosophers are open at once.'],
 music:['music|melod|sound|=song|=mute|quiet|volume','The note button at the top turns music on and off and sets the volume. I can do it for you.'],
-skin:['change pieces|other pieces|change board|board colour|board color|piece set|=skin|=theme|=style','Open “{skins}” under the board: thirteen sets, from Rome to cyberpunk, each with boards of its own.'],
+skin:['change pieces|other pieces|change board|board colour|board color|piece set|=skin|=theme|=style','Open “{skins}” under the board: twenty-two sets, from pharaohs to robots, each with boards of its own. In historical games the pieces change by themselves to match the era. To play with one set everywhere, turn off “Pieces of the era” in the same place.'],
 lang:['language|translate|russian|german|italian|hindi|chinese|deutsch','The site speaks six languages. Take your pick:'],
 save:['progress|=save|=saved|another device|=phone|transfer|account|log in|=login|lose my','Progress is kept in this browser. To go on elsewhere, copy the code at the bottom of the home page and paste it there.'],
 free:['=free|=pay|=cost|money|subscription|=ads|advert|register|sign up','Everything is free and there is nothing to sign up for. The site lives on ads.'],

@@ -37,7 +37,7 @@ unlock:['sblocc|bloccat|non si apre|=apro|=aprire|chiuso|tappa successiva','I pe
 stars:['=stella|=stelle','Tre stelle se non sbagli, due per uno o due errori. Nei duelli tre per una vittoria a piena forza e due al tuo livello.'],
 camp:['campagn|epoca|epoche','Una campagna percorre un’epoca: problemi antichi, partite vere e un avversario alla fine. India, Rinascimento e scuola dei filosofi sono aperte subito.'],
 music:['music|melodi|=audio|canzon|volume|silenzi','Il pulsante con la nota in alto accende e spegne la musica e regola il volume. Posso farlo io.'],
-skin:['cambio pezzi|cambiare pezzi|cambio i pezzi|altri pezzi|cambiare scacchiera|colore scacchiera|=stile|=aspetto|set di pezzi','Apri «{skins}» sotto la scacchiera: tredici serie, da Roma al cyberpunk, ognuna con le sue scacchiere.'],
+skin:['cambio pezzi|cambiare pezzi|cambio i pezzi|altri pezzi|cambiare scacchiera|colore scacchiera|=stile|=aspetto|set di pezzi','Apri «{skins}» sotto la scacchiera: ventidue serie, dai faraoni ai robot, ognuna con le sue scacchiere. Nelle partite storiche i pezzi cambiano da soli, secondo l’epoca. Se vuoi usare sempre la stessa serie, disattiva lì «Pezzi dell’epoca».'],
 lang:['lingua|traduci|traduzione|inglese|russo|tedesco|cinese|english','Il sito parla sei lingue. Scegli:'],
 save:['progress|=salva|salvat|altro dispositivo|=telefono|trasferi|=account|accedere|perdo','I progressi restano in questo browser. Per continuare altrove copia il codice in fondo alla pagina iniziale e incollalo lì.'],
 free:['gratis|gratuit|=costa|=soldi|abbonament|pubblicit|registra','È tutto gratis e senza registrazione. Il sito vive di pubblicità.'],

@@ -809,8 +809,7 @@ const Odd = {
   // Мат по старым правилам
   k_old([v, n, fen, key]) {
     const t = T.odd.k.old,
-      xq = v === 'china',
-      e = ERAS[v === 'china' ? 1 : v === 'europe' ? 2 : 0];
+      xq = v === 'china';
     if (xq !== this.xq || this.skinV !== v) {
       this.frame(this.root, 'old', xq);
       this.cnt();
@@ -819,7 +818,7 @@ const Odd = {
         ['u-show', T.odd.show, 'btn-line']
       ]);
       if (xq) Era.signs(this.root);
-      else Era.dress(this.root, e);
+      else Era.dress(this.root, VSET[v], true);
       this.skinV = v;
     }
     const b = this.b,

@@ -20,7 +20,7 @@ window.LESSONS=[
 window.ERAS=[
 {id:'india',set:'india',les:'l-india',play:'old-india',pz:['cl-ind1','cl-ind3','cl-ind2','old-narmada'],gm:['g-mohesh','g-anand'],op:['op-kid','op-nimzo','op-grunfeld']},
 {id:'china',set:'china',les:'l-china',play:'old-china',pz:['cl-chi1','cl-chi2','cl-chi3'],gm:['g-liu','g-ding'],op:[]},
-{id:'europe',set:'medieval',les:'l-europe',play:'old-europe',pz:['cl-eur1','cl-eur2','cl-alf64'],gm:['g-amor','g-greco','g-immortal','g-opera'],op:['op-italian','op-ruy']}
+{id:'europe',set:'castile',les:'l-europe',play:'old-europe',pz:['cl-eur1','cl-eur2','cl-alf64'],gm:['g-amor','g-greco','g-immortal','g-opera'],op:['op-italian','op-ruy']}
 ];
 window.ERA_LESSONS=[
 {id:'l-india',era:'india',steps:[{k:'star',v:'india',f:'8/8/8/8/8/8/8/3Q4 w',s:'e2 d3 e4'},{k:'star',v:'india',f:'8/8/8/8/8/8/8/2B5 w',s:'e3 g5 e7'},{k:'star',v:'india',f:'8/8/8/8/8/3PPP2/4B3/8 w',s:'c4 a6'},{k:'take',v:'india',f:'8/8/8/1p6/8/3p4/2p5/3Q1B2 w'},{k:'bare',v:'india',f:'3k4/8/8/8/2n5/8/2R5/4K3 w'}]},
@@ -33,8 +33,8 @@ window.GAMES=[
 {id:'g-anand',era:'india',side:'b',at:27,res:'0–1',m:'d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 Bd6 O-O O-O Qc2 Bb7 a3 Rc8 Ng5 c5 Nxh7 Ng4 f4 cxd4 exd4 Bc5 Be2 Nde5 Bxg4 Bxd4+ Kh1 Nxg4 Nxf8 f5 Ng6 Qf6 h3 Qxg6 Qe2 Qh5 Qd3 Be3'},
 {id:'g-liu',era:'china',side:'w',at:16,res:'1–0',m:'e4 d6 d4 Nf6 Nc3 g6 Be2 Bg7 g4 h6 h3 c5 d5 O-O h4 e6 g5 hxg5 hxg5 Ne8 Qd3 exd5 Nxd5 Nc6 Qg3 Be6 Qh4 f5 Qh7+ Kf7 Qxg6+ Kxg6 Bh5+ Kh7 Bf7+ Bh6 g6+ Kg7 Bxh6+'},
 {id:'g-ding',era:'china',side:'b',at:27,res:'0–1',m:'d4 Nf6 c4 e6 Nc3 Bb4 Nf3 O-O Bg5 c5 e3 cxd4 Qxd4 Nc6 Qd3 h6 Bh4 d5 Rd1 g5 Bg3 Ne4 Nd2 Nc5 Qc2 d4 Nf3 e5 Nxe5 dxc3 Rxd8 cxb2+ Ke2 Rxd8 Qxb2 Na4 Qc2 Nc3+ Kf3 Rd4 h3 h5 Bh2 g4+ Kg3 Rd2 Qb3 Ne4+ Kh4 Be7+ Kxh5 Kg7 Bf4 Bf5 Bh6+ Kh7 Qxb7 Rxf2 Bg5 Rh8 Nxf7 Bg6+ Kxg4 Ne5+'},
-{id:'g-amor',dr:1,era:'europe',side:'w',at:14,res:'1–0',m:'e4 d5 exd5 Qxd5 Nc3 Qd8 Bc4 Nf6 Nf3 Bg4 h3 Bxf3 Qxf3 e6 Qxb7 Nbd7 Nb5 Rc8 Nxa7 Nb6 Nxc8 Nxc8 d4 Nd6 Bb5+ Nxb5 Qxb5+ Nd7 d5 exd5 Be3 Bd6 Rd1 Qf6 Rxd5 Qg6 Bf4 Bxf4 Qxd7+ Kf8 Qd8#'},
-{id:'g-greco',dr:1,era:'europe',side:'w',at:20,res:'1–0',m:'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Nxc3 bxc3 Bxc3 Qb3 Bxa1 Bxf7+ Kf8 Bg5 Ne7 Ne5 Bxd4 Bg6 d5 Qf3+ Bf5 Bxf5 Bxe5 Be6+ Bf6 Bxf6 gxf6 Qxf6+ Ke8 Qf7#'},
+{id:'g-amor',era:'europe',side:'w',at:14,res:'1–0',m:'e4 d5 exd5 Qxd5 Nc3 Qd8 Bc4 Nf6 Nf3 Bg4 h3 Bxf3 Qxf3 e6 Qxb7 Nbd7 Nb5 Rc8 Nxa7 Nb6 Nxc8 Nxc8 d4 Nd6 Bb5+ Nxb5 Qxb5+ Nd7 d5 exd5 Be3 Bd6 Rd1 Qf6 Rxd5 Qg6 Bf4 Bxf4 Qxd7+ Kf8 Qd8#'},
+{id:'g-greco',era:'europe',side:'w',at:20,res:'1–0',m:'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Nxc3 bxc3 Bxc3 Qb3 Bxa1 Bxf7+ Kf8 Bg5 Ne7 Ne5 Bxd4 Bg6 d5 Qf3+ Bf5 Bxf5 Bxe5 Be6+ Bf6 Bxf6 gxf6 Qxf6+ Ke8 Qf7#'},
 {id:'g-immortal',era:'europe',side:'w',at:20,res:'1–0',m:'e4 e5 f4 exf4 Bc4 Qh4+ Kf1 b5 Bxb5 Nf6 Nf3 Qh6 d3 Nh5 Nh4 Qg5 Nf5 c6 g4 Nf6 Rg1 cxb5 h4 Qg6 h5 Qg5 Qf3 Ng8 Bxf4 Qf6 Nc3 Bc5 Nd5 Qxb2 Bd6 Bxg1 e5 Qxa1+ Ke2 Na6 Nxg7+ Kd8 Qf6+ Nxf6 Be7#'},
 {id:'g-opera',era:'europe',side:'w',at:16,res:'1–0',m:'e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5 b5 Nxb5 cxb5 Bxb5+ Nbd7 O-O-O Rd8 Rxd7 Rxd7 Rd1 Qe6 Bxd7+ Nxd7 Qb8+ Nxb8 Rd8#'}
 ];

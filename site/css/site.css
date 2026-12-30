@@ -446,6 +446,11 @@ ol {
   position: absolute;
   opacity: 0;
 }
+/* выключатель «Фигуры эпохи» стоит над списком наборов */
+.sk .mu-r input {
+  position: relative;
+  opacity: 1;
+}
 .sk-item.on {
   background: var(--bg-2);
   box-shadow: inset 0 0 0 1px var(--gold);
@@ -461,6 +466,37 @@ ol {
   font-size: 1rem;
   color: var(--muted);
   line-height: 1.35;
+}
+/* кто есть кто: белая и чёрная фигура с названием */
+.sk-who {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 0.35rem 0.4rem;
+  margin: 0.7rem 0 0;
+}
+@media (max-width: 359px) {
+  .sk-who {
+    grid-template-columns: repeat(2, auto);
+  }
+}
+.sk-who div {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.sk-who dt {
+  display: flex;
+}
+.sk-who dd {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+.sk-who .pc {
+  position: static;
+  width: 26px;
+  height: 26px;
 }
 .sk-bd {
   display: grid;

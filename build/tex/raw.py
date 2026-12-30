@@ -2,7 +2,7 @@
 import re,urllib.parse,os,sys
 from playwright.sync_api import sync_playwright
 CSS='/home/claude/build/tex/svg/'
-S='classic medieval greece egypt china india arena alchemy forge orbit rose sky candy'.split()
+S=sys.argv[1:] or 'classic medieval greece egypt china india arena alchemy forge orbit rose sky candy baghdad renaissance empire romantic vienna golden coldwar digital castile'.split()
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page(viewport={'width':1024,'height':1024})
     for s in S:
