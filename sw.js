@@ -19,11 +19,7 @@ const own = u => u.origin === self.location.origin,
 async function keep(c, req, res) {
   await c.put(req, res);
   const u = new URL(req.url || req);
-  if (ver(u))
-    for (const k of await c.keys()) {
-      const x = new URL(k.url);
-      if (x.pathname === u.pathname && x.search !== u.search) await c.delete(k);
-    }
+  if (ver(u)) for (const k of await c.keys(u.href, {ignoreSearch: true})) if (k.url !== u.href) await c.delete(k);
 }
 async function file(req) {
   const c = await caches.open(FILES),
