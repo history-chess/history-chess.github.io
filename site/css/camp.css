@@ -370,9 +370,6 @@
   outline: 2px solid #ecd8a2;
   outline-offset: 1px;
 }
-.hero-n0 a + a {
-  margin-left: 1.3rem;
-}
 .day {
   display: grid;
   gap: 1rem;
@@ -396,7 +393,6 @@
 /* шесть разделов в шапке телефона */
 @media (max-width: 559px) {
   .site-head .nav {
-    gap: clamp(4px, 1.7vw, 10px);
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -422,10 +418,9 @@
     min-width: 40px;
     width: 40px;
     height: 40px;
-    min-height: 44px;
   }
-  .foes .face {
-    min-height: 0;
+  .foes button {
+    min-height: 44px;
   }
 }
 @media (min-width: 800px) and (max-width: 1040px) {

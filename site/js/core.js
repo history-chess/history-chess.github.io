@@ -204,31 +204,93 @@ const Took = {
     b.tookN = 1;
   }
 };
+// Окно поверх страницы. Закрывается кнопкой, клавишей Esc, нажатием мимо окна и переходом назад; bye — что сделать после
+function modal(cls, html, bye) {
+  const d = document.createElement('dialog'),
+    end = () => d.close();
+  d.className = cls;
+  d.innerHTML = html;
+  document.body.append(d);
+  addEventListener('popstate', end);
+  d.onclose = () => {
+    removeEventListener('popstate', end);
+    d.remove();
+    if (bye) bye();
+  };
+  // поля самого окна — тоже окно, поэтому смотрим, куда нажали, а не на что
+  const out = e => {
+    const r = d.getBoundingClientRect();
+    return e.target === d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom);
+  };
+  let down = false;
+  d.onpointerdown = e => (down = out(e));
+  d.onclick = e => down && out(e) && end();
+  d.showModal();
+  Flow.dlg(d);
+  return d;
+}
 // Вопрос с двумя кнопками; безопасный ответ под рукой
 const sure = (q, yes, no) =>
   new Promise(ok => {
-    const d = document.createElement('dialog');
     let r = false;
-    d.className = 'ask';
-    d.innerHTML = `<form method="dialog"><h2>${q}</h2><p class="row"><button type="submit" class="btn btn-gold" id="ask-n" autofocus>${no}</button><button type="button" class="btn btn-line" id="ask-y">${yes}</button></p></form>`;
-    document.body.append(d);
-    const bye = () => d.close();
-    addEventListener('popstate', bye);
-    d.onclose = () => {
-      removeEventListener('popstate', bye);
-      d.remove();
-      ok(r);
-    };
-    d.onclick = e => {
-      if (e.target === d) d.close();
-    };
-    d.showModal();
+    const d = modal(
+      'ask',
+      `<form method="dialog"><h2>${q}</h2><p class="row"><button type="submit" class="btn btn-gold" id="ask-n" autofocus>${no}</button><button type="button" class="btn btn-line" id="ask-y">${yes}</button></p></form>`,
+      () => ok(r)
+    );
     $('#ask-y', d).onclick = () => {
       r = true;
       d.close();
     };
-    Flow.dlg(d);
   });
+// Картинка для отправки: тёмный лист с рамкой, рисунки и строки по центру. Длинная строка сама становится мельче
+function poster(h = 1350) {
+  const cv = document.createElement('canvas'),
+    g = cv.getContext('2d'),
+    fam = getComputedStyle(document.body).getPropertyValue('--display');
+  cv.width = 1080;
+  cv.height = h;
+  g.fillStyle = '#1E1A16';
+  g.fillRect(0, 0, 1080, h);
+  g.textAlign = 'center';
+  return {
+    g,
+    // рисунок может не загрузиться: тогда лист остаётся без него
+    img: (u, ...at) =>
+      new Promise(ok => {
+        const i = new Image();
+        i.onload = () => {
+          try {
+            g.drawImage(i, ...at);
+          } catch {}
+          ok();
+        };
+        i.onerror = ok;
+        i.src = u;
+      }),
+    // низ верхнего рисунка уходит в тень
+    shade(y0, a) {
+      const l = g.createLinearGradient(0, y0, 0, 610);
+      l.addColorStop(0, `rgba(30,26,22,${a})`);
+      l.addColorStop(1, '#1E1A16');
+      g.fillStyle = l;
+      g.fillRect(0, 0, 1080, 612);
+    },
+    text(s, y, w, z, col, max = 940) {
+      g.fillStyle = col;
+      do g.font = `${w} ${z}px ${fam}`;
+      while (g.measureText(s).width > max && (z -= 3) > 24);
+      g.fillText(s, 540, y);
+    },
+    done() {
+      g.strokeStyle = '#A9874A';
+      g.lineWidth = 3;
+      g.strokeRect(30, 30, 1020, h - 60);
+      this.text('history-chess.github.io', h - 78, 600, 42, '#C9A557');
+      return new Promise(ok => cv.toBlob(ok, 'image/png'));
+    }
+  };
+}
 const uci = m => ({from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4]});
 const sanOf = (fen, u) => {
   try {
@@ -376,19 +438,16 @@ class Run {
         return this.cb.wrong(san, this.bad, m, f0);
       }
       this.cb.wrong && this.cb.wrong(san, this.bad);
-      wait(650).then(() => {
-        if (this.dead) return;
-        this.ch.undo();
-        showPos(this.b, this.ch);
-        this.b.mark();
-        this.b.movable = this.me;
-        this.b.paint();
-      });
+      wait(650).then(() => this.dead || this.undo());
     }
   }
+  // разобрались, почему ход неверный: фигура возвращается
   back() {
     if (!this.held) return;
     this.held = false;
+    this.undo();
+  }
+  undo() {
     this.ch.undo();
     showPos(this.b, this.ch);
     this.b.mark();

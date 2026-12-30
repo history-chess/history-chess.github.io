@@ -206,33 +206,15 @@ const Cloud = {
     return cv;
   },
   async card(c) {
-    const cv = document.createElement('canvas'),
-      g = cv.getContext('2d'),
-      F = (w, s) => `${w} ${s}px ${getComputedStyle(document.body).getPropertyValue('--display')}`,
-      q = await this.qr(c),
-      tx = (s, y, f, col) => {
-        let z = +/(\d+)px/.exec(f)[1];
-        g.font = f;
-        while (g.measureText(s).width > 900 && z > 20) g.font = f.replace(/\d+px/, (z -= 2) + 'px');
-        g.fillStyle = col;
-        g.fillText(s, 540, y);
-      };
-    cv.width = 1080;
-    cv.height = 1240;
+    const p = poster(1240),
+      q = await this.qr(c);
     await document.fonts.ready;
-    g.fillStyle = '#1E1A16';
-    g.fillRect(0, 0, 1080, 1240);
-    g.strokeStyle = '#A9874A';
-    g.lineWidth = 3;
-    g.strokeRect(30, 30, 1020, 1180);
-    g.textAlign = 'center';
-    tx('History Chess', 130, F(700, 76), '#ECD8A2');
-    tx(T.cb.card, 195, F(500, 44), '#BBAF9C');
-    g.imageSmoothingEnabled = false;
-    g.drawImage(q, 215, 240, 650, 650);
-    tx(this.nice(c), 1000, F(700, 84), '#F1E9DB');
-    tx('history-chess.github.io', 1130, F(600, 42), '#C9A557');
-    return new Promise(ok => cv.toBlob(ok, 'image/png'));
+    p.text('History Chess', 130, 700, 76, '#ECD8A2');
+    p.text(T.cb.card, 195, 500, 44, '#BBAF9C');
+    p.g.imageSmoothingEnabled = false;
+    p.g.drawImage(q, 215, 240, 650, 650);
+    p.text(this.nice(c), 1000, 700, 84, '#F1E9DB', 900);
+    return p.done();
   }
 };
 Cloud.read();

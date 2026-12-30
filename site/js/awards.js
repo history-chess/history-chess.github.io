@@ -178,16 +178,10 @@ const Awards = {
       [, k, f] = this.G.flat().find(x => x[0] === id),
       [a, b] = f(),
       on = (S.ac || {})[id],
-      d = document.createElement('dialog');
-    d.className = 'acd';
-    d.innerHTML = `<form method="dialog"><div class="acd-i${on ? '' : ' no'}"><img src="${this.img(id)}" alt="" width="256" height="256"></div><h2 tabindex="-1" autofocus>${t[0]}</h2><p>${t[1]}</p>${b > 1 ? `<p class="acd-b"><i style="--w:${Math.min(100, (a / b) * 100)}%"></i><span>${T.pf.of(Math.min(a, b), b)}</span></p>` : ''}<p class="note">${on ? T.cb.on(Prof.date(on)) : T.cb.no} · +${k}</p><button class="btn btn-line">${T.fm.close}</button></form>`;
-    document.body.append(d);
-    d.onclose = () => d.remove();
-    d.onclick = e => {
-      if (e.target === d) d.close();
-    };
-    d.showModal();
-    Flow.dlg(d);
+      d = modal(
+        'acd',
+        `<form method="dialog"><div class="acd-i${on ? '' : ' no'}"><img src="${this.img(id)}" alt="" width="256" height="256"></div><h2 tabindex="-1" autofocus>${t[0]}</h2><p>${t[1]}</p>${b > 1 ? `<p class="acd-b"><i style="--w:${Math.min(100, (a / b) * 100)}%"></i><span>${T.pf.of(Math.min(a, b), b)}</span></p>` : ''}<p class="note">${on ? T.cb.on(Prof.date(on)) : T.cb.no} · +${k}</p><button class="btn btn-line">${T.fm.close}</button></form>`
+      );
     this.draw($('.acd-i', d), id);
   }
 };

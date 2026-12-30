@@ -617,17 +617,7 @@ const Ex = {
   knight(e) {
     const b = this.b;
     const J = s =>
-      [
-        [1, 2],
-        [2, 1],
-        [2, -1],
-        [1, -2],
-        [-1, -2],
-        [-2, -1],
-        [-2, 1],
-        [-1, 2]
-      ]
-        .map(([x, y]) => [FILES.indexOf(s[0]) + x, +s[1] + y])
+      Rules.N.map(([x, y]) => [FILES.indexOf(s[0]) + x, +s[1] + y])
         .filter(([x, y]) => x >= 0 && x < 8 && y > 0 && y < 9)
         .map(([x, y]) => FILES[x] + y);
     const dist = (a, z) => {

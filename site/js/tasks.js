@@ -120,16 +120,16 @@ const Tasks = {
   async pickRow(r, theme = '') {
     const seen = new Set(S.seen);
     if (theme) {
-      let pool = [];
+      const pool = [],
+        used = new Set();
       for (let d = 0; d <= 2000 && pool.length < 12; d += 100) {
         const s = new Set([r - d, r + d].map(x => clamp(Math.floor(x / 100) * 100, 600, 2600)));
         for (const k of s) {
-          if (this.used && this.used.has(k)) continue;
-          (this.used || (this.used = new Set())).add(k);
+          if (used.has(k)) continue;
+          used.add(k);
           pool.push(...(await load('p' + k)).filter(p => p.themes.includes(theme) && !seen.has(p.id)));
         }
       }
-      this.used = null;
       if (!pool.length) return null;
       pool.sort((a, b) => Math.abs(a.rating - r) - Math.abs(b.rating - r));
       return rnd(pool.slice(0, 12));
@@ -303,7 +303,8 @@ const Tasks = {
       return;
     }
     if (this.st !== st) return;
-    const score = () => T.z.score(st.n, st.err);
+    const score = () => T.z.score(st.n, st.err),
+      after = ms => setTimeout(() => this.st === st && this.stormNext(), ms);
     this.row = row;
     this.run = new Run(this.b, row, {
       turn: () => this.msg(`${T.side(this.run.me === 'w')}${dot()} ${score()}`),
@@ -315,14 +316,14 @@ const Tasks = {
         save();
         if (st.err >= 3) return this.stormEnd();
         this.msg(`${T.z.err} ${score()}`, 'bad');
-        setTimeout(() => this.stormNext(), 650);
+        after(650);
       },
       end: () => {
         st.n++;
         st.r += 45;
         this.saw(row.id);
         this.msg(score(), 'ok');
-        setTimeout(() => this.stormNext(), 260);
+        after(260);
       }
     });
     this.run.go(260);

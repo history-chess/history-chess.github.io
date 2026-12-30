@@ -229,15 +229,15 @@ const Prof = {
     linkify(this.root);
   },
   faces() {
-    const d = document.createElement('dialog');
-    d.className = 'avd';
-    d.innerHTML = `<form method="dialog"><h2 tabindex="-1" autofocus>${T.cb.av}</h2>${[this.BEASTS, this.MEN, this.FOLK]
-      .map(
-        (L, i) =>
-          `<h3>${T.avg[i]}</h3><div class="avs">${L.map(f => `<button type="button" data-f="${f}" aria-label="${esc(this.called(f))}" title="${esc(this.called(f))}">${this.face(f, ' loading="lazy"')}</button>`).join('')}</div>`
-      )
-      .join('')}<button class="btn btn-line">${T.fm.close}</button></form>`;
-    document.body.append(d);
+    const d = modal(
+      'avd',
+      `<form method="dialog"><h2 tabindex="-1" autofocus>${T.cb.av}</h2>${[this.BEASTS, this.MEN, this.FOLK]
+        .map(
+          (L, i) =>
+            `<h3>${T.avg[i]}</h3><div class="avs">${L.map(f => `<button type="button" data-f="${f}" aria-label="${esc(this.called(f))}" title="${esc(this.called(f))}">${this.face(f, ' loading="lazy"')}</button>`).join('')}</div>`
+        )
+        .join('')}<button class="btn btn-line">${T.fm.close}</button></form>`
+    );
     $$('[data-f]', d).forEach(b => {
       b.setAttribute('aria-pressed', b.dataset.f === (S.set.av || 'w-pawn'));
       b.onclick = () => {
@@ -248,12 +248,6 @@ const Prof = {
         d.close();
       };
     });
-    d.onclose = () => d.remove();
-    d.onclick = e => {
-      if (e.target === d) d.close();
-    };
-    d.showModal();
-    Flow.dlg(d);
   },
   // ---- сохранение ----
   when(t) {
@@ -326,13 +320,10 @@ const Prof = {
       this.box();
     };
     $('#cs-d').onclick = () => {
-      const d = document.createElement('dialog');
-      d.className = 'avd';
-      d.innerHTML = `<form method="dialog"><h2 tabindex="-1" autofocus>${c.del}</h2><p>${c.dq}</p><p class="row">${btn('cs-y', c.dy2, 'btn-gold')}<button class="btn btn-line">${c.can}</button></p></form>`;
-      document.body.append(d);
-      d.onclose = () => d.remove();
-      d.showModal();
-      Flow.dlg(d);
+      const d = modal(
+        'avd',
+        `<form method="dialog"><h2 tabindex="-1" autofocus>${c.del}</h2><p>${c.dq}</p><p class="row">${btn('cs-y', c.dy2, 'btn-gold')}<button class="btn btn-line">${c.can}</button></p></form>`
+      );
       $('#cs-y').onclick = async () => {
         d.close();
         try {
@@ -468,55 +459,17 @@ const Prof = {
   },
   async card(c) {
     const [a, b] = Camp.sum(c),
-      cv = document.createElement('canvas');
-    cv.width = 1080;
-    cv.height = 1350;
-    const g = cv.getContext('2d'),
-      im = u =>
-        new Promise((ok, no) => {
-          const i = new Image();
-          i.onload = () => ok(i);
-          i.onerror = no;
-          i.src = u;
-        }),
       n = this.name(S.set.nm),
-      F = (w, s) => `${w} ${s}px ${getComputedStyle(document.body).getPropertyValue('--display')}`;
-    g.fillStyle = '#1E1A16';
-    g.fillRect(0, 0, 1080, 1350);
-    try {
-      const i = await im(Cine.img(c.id));
-      g.drawImage(i, 0, 0, 1080, 608);
-      const l = g.createLinearGradient(0, 430, 0, 610);
-      l.addColorStop(0, 'rgba(30,26,22,0)');
-      l.addColorStop(1, '#1E1A16');
-      g.fillStyle = l;
-      g.fillRect(0, 430, 1080, 182);
-    } catch {}
-    try {
-      const i = await im(ROOT + 'img/' + this.boss(c) + '.svg');
-      g.drawImage(i, 390, 440, 300, 300);
-    } catch {}
-    const tx = (s, y, f, col, max = 960) => {
-      g.textAlign = 'center';
-      g.fillStyle = col;
-      let z = +/(\d+)px/.exec(f)[1];
-      g.font = f;
-      while (g.measureText(s).width > max && z > 24) {
-        z -= 3;
-        g.font = f.replace(/\d+px/, z + 'px');
-      }
-      g.fillText(s, 540, y);
-    };
-    tx(Camp.over(c) ? T.pf.won : T.cp.t, 830, F(500, 46), '#BBAF9C');
-    tx(T.cp.n[c.id][0], 925, F(700, 88), '#ECD8A2');
-    tx(T.cp.n[c.id][1], 985, F(500, 42), '#BBAF9C');
-    tx('★ ' + T.pf.of(a, b), 1098, F(700, 76), '#F1E9DB');
-    if (n) tx(n, 1172, F(600, 50), '#F1E9DB');
-    g.strokeStyle = '#A9874A';
-    g.lineWidth = 3;
-    g.strokeRect(30, 30, 1020, 1290);
-    tx('history-chess.github.io', 1272, F(600, 42), '#C9A557');
-    return new Promise(ok => cv.toBlob(ok, 'image/png'));
+      p = poster();
+    await p.img(Cine.img(c.id), 0, 0, 1080, 608);
+    p.shade(430, 0);
+    await p.img(`${ROOT}img/${this.boss(c)}.svg`, 390, 440, 300, 300);
+    p.text(Camp.over(c) ? T.pf.won : T.cp.t, 830, 500, 46, '#BBAF9C');
+    p.text(T.cp.n[c.id][0], 925, 700, 88, '#ECD8A2');
+    p.text(T.cp.n[c.id][1], 985, 500, 42, '#BBAF9C');
+    p.text('★ ' + T.pf.of(a, b), 1098, 700, 76, '#F1E9DB');
+    if (n) p.text(n, 1172, 600, 50, '#F1E9DB');
+    return p.done();
   },
   share(c) {
     return this.sheet({
@@ -529,27 +482,30 @@ const Prof = {
   },
   // лист «поделиться»: t — заголовок, f — имя файла, card, url и text собираются заново, когда меняется имя
   async sheet(o) {
-    const t = T.pf,
-      d = document.createElement('dialog');
-    d.className = 'shr';
-    d.innerHTML = `<form method="dialog"><h2 tabindex="-1" autofocus>${o.t}</h2><img alt="" width="1080" height="1350"><label>${t.nm}<input id="sh-n" maxlength="24" autocomplete="nickname" placeholder="${t.nmp}" value="${esc(this.name(S.set.nm))}"></label><p class="row">${btn('sh-g', t.share, 'btn-gold')}${btn('sh-c', t.lnk, 'btn-line')}${btn('sh-i', t.img, 'btn-line')}</p><p role="status"></p><button class="btn btn-line">${T.fm.close}</button></form>`;
-    document.body.append(d);
-    d.showModal();
-    Flow.dlg(d);
+    const t = T.pf;
     let blob,
-      u = '';
+      u = '',
+      no = 0;
+    const d = modal(
+      'shr',
+      `<form method="dialog"><h2 tabindex="-1" autofocus>${o.t}</h2><img alt="" width="1080" height="1350"><label>${t.nm}<input id="sh-n" maxlength="24" autocomplete="nickname" placeholder="${t.nmp}" value="${esc(this.name(S.set.nm))}"></label><p class="row">${btn('sh-g', t.share, 'btn-gold')}${btn('sh-c', t.lnk, 'btn-line')}${btn('sh-i', t.img, 'btn-line')}</p><p role="status"></p><button class="btn btn-line">${T.fm.close}</button></form>`,
+      () => {
+        no = -1;
+        URL.revokeObjectURL(u);
+      }
+    );
     const st = $('[role=status]', d),
       file = `history-chess-${o.f}.png`,
+      // имя меняли, пока рисовалась прошлая картинка: показываем только последнюю
       paint = async () => {
-        blob = await o.card();
-        if (u) URL.revokeObjectURL(u);
+        const n = ++no,
+          b = await o.card();
+        if (n !== no) return;
+        blob = b;
+        URL.revokeObjectURL(u);
         u = URL.createObjectURL(blob);
         $('img', d).src = u;
       };
-    d.onclose = () => {
-      if (u) URL.revokeObjectURL(u);
-      d.remove();
-    };
     let tm;
     $('#sh-n').oninput = e => {
       S.set.nm = this.name(e.target.value);

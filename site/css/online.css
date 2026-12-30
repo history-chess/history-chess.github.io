@@ -419,9 +419,6 @@
   background: var(--paper);
   box-shadow: 0 -10px 16px var(--paper);
 }
-.avs button {
-  background: none;
-}
 /* нечётная плитка в цифрах кабинета занимает весь ряд */
 .pf-n div:last-child:nth-child(odd) {
   grid-column: 1/-1;

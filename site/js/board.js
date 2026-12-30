@@ -1,6 +1,17 @@
 // Доска: перетаскивание, касания, клавиатура, стрелки, превращение.
 const FILES = 'abcdefgh',
   FL = 'abcdefghi';
+// перебирает фигуры позиции: fn(фигура вроде «wk», вертикаль, ряд сверху)
+const eachPc = (fen, fn) =>
+  fen
+    .split(' ')[0]
+    .split('/')
+    .forEach((row, r) => {
+      let c = 0;
+      for (const ch of row)
+        if (ch >= '1' && ch <= '9') c += +ch;
+        else fn((ch < 'a' ? 'w' : 'b') + ch.toLowerCase(), c++, r);
+    });
 class Board {
   constructor(el, o = {}) {
     this.el = el;
@@ -28,7 +39,7 @@ class Board {
     el.addEventListener('pointerdown', e => this.down(e));
     el.addEventListener('pointermove', e => this.move(e));
     el.addEventListener('pointerup', e => this.up(e));
-    el.addEventListener('pointercancel', () => this.drop());
+    el.addEventListener('pointercancel', e => this.dr && this.dr.id === e.pointerId && this.drop());
     el.addEventListener('keydown', e => this.key(e));
   }
   coords() {
@@ -72,16 +83,7 @@ class Board {
   set(fen, {last = null, anim = true, check = false} = {}) {
     if (this.$pr) this.$pr.end(null, true);
     const want = {};
-    fen
-      .split(' ')[0]
-      .split('/')
-      .forEach((row, i) => {
-        let c = 0;
-        for (const ch of row) {
-          if (ch >= '1' && ch <= '9') c += +ch;
-          else want[FL[c++] + (this.nr - i)] = (ch < 'a' ? 'w' : 'b') + ch.toLowerCase();
-        }
-      });
+    eachPc(fen, (p, c, r) => (want[FL[c] + (this.nr - r)] = p));
     this.pos = want;
     const free = [],
       next = new Map(),
@@ -136,6 +138,8 @@ class Board {
     this.last = last;
     const t = fen.split(' ')[1];
     this.chk = check ? Object.keys(want).find(s => want[s] === t + 'k') : null;
+    // позиция сменилась, пока фигуру держали: на своём поле её больше нет, отпускаем
+    if (this.dr && next.get(this.dr.s) !== this.dr.n) this.drop();
     this.paint();
     this.arrows([]);
     if (fresh) Flow.deal(this);
@@ -189,13 +193,14 @@ class Board {
   }
   pick(s) {
     this.sel = s;
-    this.dest = this.legal(s);
+    this.dest = s ? this.legal(s) : [];
     this.paint();
   }
   down(e) {
     if (this.$pr) return void this.$pr.end(null);
     const s = this.at(e);
-    if (!s || e.button) return;
+    // второй палец не мешает фигуре, которую уже ведут
+    if (!s || e.button || this.dr) return;
     this.kb = false;
     this.ms = true;
     // листают ходы: касание доски возвращает к партии
@@ -220,7 +225,7 @@ class Board {
       this.was = this.sel === s;
       this.pick(s);
       const n = this.pcs.get(s);
-      this.dr = {s, n, x: e.clientX, y: e.clientY, on: false};
+      this.dr = {s, n, id: e.pointerId, x: e.clientX, y: e.clientY, on: false};
       try {
         this.el.setPointerCapture(e.pointerId);
       } catch {}
@@ -228,7 +233,7 @@ class Board {
   }
   move(e) {
     const d = this.dr;
-    if (!d) return;
+    if (!d || d.id !== e.pointerId) return;
     if (!d.on && Math.hypot(e.clientX - d.x, e.clientY - d.y) > 5) {
       d.on = true;
       d.n.classList.add('drag');
@@ -241,7 +246,7 @@ class Board {
   }
   up(e) {
     const d = this.dr;
-    if (!d) return;
+    if (!d || d.id !== e.pointerId) return;
     this.dr = null;
     if (d.on) {
       d.n.classList.remove('drag');
@@ -259,7 +264,7 @@ class Board {
     if (d) {
       this.dr = null;
       d.n.classList.remove('drag');
-      this.put(d.n, d.s);
+      for (const [s, n] of this.pcs) if (n === d.n) this.put(n, s);
     }
   }
   // Рокировка и ходом короля на две клетки, и ходом на свою ладью: возвращает поле, куда встанет король
@@ -270,7 +275,7 @@ class Board {
     return m ? m.to : null;
   }
   go(f, t) {
-    const m = this.legal(f).filter(m => m.to === t);
+    const m = this.movable && (this.pos[f] || '')[0] === this.movable ? this.legal(f).filter(m => m.to === t) : [];
     if (!m.length) {
       this.sel = null;
       this.paint();
@@ -373,20 +378,8 @@ class Board {
 // Неподвижная диаграмма для каталога
 function diagram(fen, white = true, xq = false) {
   let h = '';
-  fen
-    .split(' ')[0]
-    .split('/')
-    .forEach((row, i) => {
-      let c = 0;
-      for (const ch of row) {
-        if (ch >= '1' && ch <= '9') c += +ch;
-        else {
-          const x = white ? c : 7 - c,
-            y = white ? i : 7 - i;
-          h += `<div class="pc ${(ch < 'a' ? 'w' : 'b') + ch.toLowerCase()}" style="transform:translate(${x * 100}%,${y * 100}%)"></div>`;
-          c++;
-        }
-      }
-    });
+  eachPc(fen, (p, c, r) => {
+    h += `<div class="pc ${p}" style="transform:translate(${(white ? c : 7 - c) * 100}%,${(white ? r : 7 - r) * 100}%)"></div>`;
+  });
   return `<div class="board mini${xq ? ' xq' : ''}" aria-hidden="true">${h}</div>`;
 }

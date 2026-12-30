@@ -181,9 +181,9 @@
   right: max(16px, env(safe-area-inset-right));
   bottom: max(86px, calc(env(safe-area-inset-bottom) + 86px));
   width: min(400px, calc(100vw - 32px));
-  height: min(600px, calc(100dvh - 180px));
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  max-height: min(640px, calc(100dvh - 170px));
+  display: flex;
+  flex-direction: column;
   background: var(--bg);
   color: var(--ink);
   border: 1px solid var(--gold);
@@ -430,7 +430,7 @@
     left: 0;
     bottom: var(--kb, 0px);
     width: auto;
-    height: min(62dvh, 560px);
+    max-height: min(66dvh, 600px);
     border-width: 1px 0 0;
     border-radius: 10px 10px 0 0;
     padding-bottom: env(safe-area-inset-bottom);

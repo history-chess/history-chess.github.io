@@ -1,6 +1,6 @@
 // Старинные правила: чатуранга, шатрандж, шахматы до 1475 года, сянци. Ходы, исход партии и соперник.
 // Файл работает и на странице, и как Web Worker.
-// old — ферзь ходит на одно поле по диагонали, слон прыгает через одно; dbl — двойной ход пешки;
+// old — ферзь ходит на одно поле по диагонали, слон прыгает через одно; dbl — двойной ход пешки, пока в партии никто ничего не взял («Книга игр» 1283 года);
 // bare: 1 — взял последнюю фигуру и победил, 2 — у соперника есть ответный ход; stale — чем кончается пат для того, кому некуда ходить.
 const VARS = {
   india: {c: 8, r: 8, old: 1, bare: 1, stale: 1, max: 140, fen: 'rnbkqbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w'},
@@ -112,7 +112,7 @@ class VPos {
         for (const [a, c] of D) {
           let X = x + a,
             Y = y + c;
-          while (add(X, Y) || (caps && X >= 0 && Y >= 0 && X < C && Y < R && !b[Y * C + X])) {
+          while (add(X, Y)) {
             X += a;
             Y += c;
           }
@@ -132,7 +132,8 @@ class VPos {
             if (Y < 0 || Y >= R) break;
             if (!b[Y * C + x]) {
               if (!caps || Y === (t > 0 ? R - 1 : 0)) o.push((i << 7) | (Y * C + x));
-              if (!V.old || V.dbl) if (home === 1 && !b[(Y + t) * C + x] && !caps) o.push((i << 7) | ((Y + t) * C + x));
+              if (!caps && home === 1 && !b[(Y + t) * C + x] && (!V.old || (V.dbl && this.whole())))
+                o.push((i << 7) | ((Y + t) * C + x));
             }
             for (const X of [x - 1, x + 1]) if (X >= 0 && X < C && b[Y * C + X] * t < 0) o.push((i << 7) | (Y * C + X));
           }
@@ -253,6 +254,12 @@ class VPos {
       this.undo(u);
       return !bad;
     });
+  }
+  // все тридцать две фигуры ещё на доске
+  whole() {
+    let n = 0;
+    for (const q of this.b) if (q) n++;
+    return n === 32;
   }
   men(t) {
     let n = 0;
@@ -409,9 +416,9 @@ function vs(p, d, a, z, ply) {
     const n = p.men(p.t);
     if (!n) {
       const k = p.men(-p.t);
-      if (!k) return 0;
-      if (!(V.bare === 2 && k === 1 && p.pseudo(1).some(m => Math.abs(p.b[m & 127]) !== 6))) return -MATE + ply;
-      return d > 0 ? 0 : 0;
+      // остались два короля или король успевает забрать последнюю фигуру: ничья
+      if (!k || (V.bare === 2 && k === 1 && p.legal().some(m => p.b[m & 127]))) return 0;
+      return -MATE + ply;
     }
   }
   if (d <= 0) return vq(p, a, z, 6);

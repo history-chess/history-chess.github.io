@@ -604,10 +604,12 @@ ol {
   padding: 0;
   margin-bottom: 0.4rem;
 }
-.seg label,
-.modes button {
+.seg label {
   flex: 1;
   display: flex;
+}
+.seg label,
+.modes button {
   cursor: pointer;
 }
 .seg input {
@@ -1068,7 +1070,6 @@ input[type='range']::-moz-range-thumb {
   color: var(--muted);
 }
 .note,
-.idea,
 .crumb {
   color: var(--muted);
 }
@@ -1227,9 +1228,9 @@ summary::-webkit-details-marker {
     height: 26px;
   }
   .bar-top h1 {
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     flex: 0 0 auto;
-    max-width: 78%;
+    max-width: 88%;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1520,8 +1521,8 @@ summary::-webkit-details-marker {
     justify-self: end;
   }
   .trio {
-    grid-template-columns: repeat(3, 1fr);
-    gap: clamp(1.5rem, 3vw, 3rem);
+    grid-template-columns: repeat(5, 1fr);
+    gap: clamp(1rem, 2vw, 2rem);
   }
   .trio a,
   .trio a:last-child {

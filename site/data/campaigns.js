@@ -52,14 +52,14 @@ GAMES.push(
 );
 // Решающие моменты партий, которые уже были на сайте
 Object.entries({'g-mohesh':[17,5],'g-anand':[33,7],'g-liu':[28,6],'g-ding':[31,6],'g-amor':[34,4],'g-greco':[28,6],'g-immortal':[36,5],'g-opera':[24,5],'mg-steinitz':[42,4],'mg-lasker':[26,5],'mg-capablanca':[62,4],'mg-alekhine':[59,5],'mg-nimzowitsch':[39,5],'mg-tal':[41,3],'mg-fischer':[33,5],'mg-chigorin':[56,3],'mg-menchik':[36,6],'mg-botvinnik':[58,5],'mg-petrosian':[56,2],'mg-smyslov':[49,4],'mg-euwe':[60,2]}).forEach(([k,v])=>{const g=GAMES.find(g=>g.id===k);if(g)g.mo=v});
-// Старинные задачи: v — правила, s — решение (ходы обеих сторон), n — мат за столько ходов
+// Старинные задачи: v — правила, s — решение (ходы обеих сторон), also — другой ход, который тоже ставит мат за то же число ходов
 window.OLDP={
 'cl-ind1':{v:'india',f:'2rk1b2/p1pqp3/6p1/4R3/3n2P1/2pP4/5r2/2K5 b',s:'f2f1 e5e1 f1e1'},
 'cl-ind2':{v:'india',f:'2k1q2r/1Npppppp/3bb3/1p2n3/6r1/4P1P1/PPPPKP1P/R1BQ1B1n b',s:'e6c4 e2e1 e5f3'},
 'cl-shat1':{v:'shatranj',f:'r2qkb2/2p1pppr/p1p1b2p/3pK3/3P1P1P/B1P1P1PR/Pn1N4/R2Q4 b',s:'b2d3 e5f5 g7g6'},
 'cl-h55':{v:'shatranj',f:'6K1/3r3r/5kn1/5p2/5P2/6N1/8/4R1R1 w',s:'g3h5 h7h5 g1g6 f6g6 e1e6'},
 'cl-dilaram':{v:'shatranj',f:'1r4k1/8/5PP1/8/K1n3NR/7B/1r6/7R w',s:'h4h8 g8h8 h3f5 b2h2 h1h2 h8g8 h2h8 g8h8 g6g7 h8g8 g4h6'},
-'cl-armies':{v:'shatranj',f:'rnb1kbnr/p2ppppp/1pp5/4NN2/2Q5/2K1B3/8/8 w',s:'f5g7 e8d8 e5f7 d8c7 g7e8 c7b7 f7d8 b7a6 e8c7 a6a5 d8b7 a5a4 c4b3 a4a3 e3c1'},
+'cl-armies':{v:'shatranj',f:'rnb1kbnr/p2ppppp/1pp5/4NN2/2Q5/2K1B3/8/8 w',s:'f5g7 e8d8 e5f7 d8c7 g7e8 c7b7 f7d8 b7a6 e8c7 a6a5 d8b7 a5a4 c4b3 a4a3 e3c1',also:{10:'c4b5',12:'e3c1'}},
 'cl-wheel':{v:'shatranj',f:'2b1q3/3p3k/6pQ/p3nN2/np4PR/6PB/rr6/2R3K1 w',s:'h6g7 h7g8 h4h8 g8f7 h8f8 f7e6 f8f6 e6d5 f6d6 d5e4 d6d4 e4f3 d4f4 f3e2 f4f2 e2d3 h3f1 d3e4 f2f4 e4d5 f4d4 d5e6 d4d6 e6f7 d6f6 f7g8 f6f8 g8h7 f8h8'},
 'cl-chi1':{v:'china',f:'4kab2/4a4/2C5r/3n4p/9/4p1C1P/P8/4B4/4K4/3A1Acr1 b',s:'h1h2 g5g2 h2g2'},
 'cl-chi2':{v:'china',f:'2baka3/4c4/9/p2n5/3n2b2/4r4/2p1p4/3A5/3p5/3AK1B2 b',s:'e5g5 d1e2 g5g1'},

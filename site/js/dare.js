@@ -24,59 +24,24 @@ const Dare = {
   async card(d, o) {
     const t = T.dr,
       p = duP(d),
-      cv = document.createElement('canvas'),
-      g = cv.getContext('2d'),
-      im = u =>
-        new Promise((ok, no) => {
-          const i = new Image();
-          i.onload = () => ok(i);
-          i.onerror = no;
-          i.src = u;
-        }),
       n = Prof.name(S.set.nm),
-      fam = getComputedStyle(document.body).getPropertyValue('--display'),
-      tx = (s, y, w, z, col, max = 940) => {
-        g.textAlign = 'center';
-        g.fillStyle = col;
-        do g.font = `${w} ${z}px ${fam}`;
-        while (g.measureText(s).width > max && (z -= 3) > 24);
-        g.fillText(s, 540, y);
-      };
-    cv.width = 1080;
-    cv.height = 1350;
-    g.fillStyle = '#1E1A16';
-    g.fillRect(0, 0, 1080, 1350);
-    try {
-      g.drawImage(await im(this.film(d)), 0, 0, 1080, 608);
-      const l = g.createLinearGradient(0, 260, 0, 610);
-      l.addColorStop(0, 'rgba(30,26,22,.15)');
-      l.addColorStop(1, '#1E1A16');
-      g.fillStyle = l;
-      g.fillRect(0, 0, 1080, 612);
-    } catch {}
-    try {
-      g.drawImage(await im(`${ROOT}img/${d.id}.svg`), 330, 290, 420, 420);
-    } catch {}
-    tx({w: t.won, l: t.lost, d: t.drew, c: t.wk}[o.k], 790, 500, 46, '#BBAF9C');
-    tx(p.n, 885, 700, 92, '#ECD8A2');
-    tx(
-      o.k === 'c'
-        ? `${T.du.str}: ${o.str}`
-        : [o.k === 'w' && t.mv(o.m), `${T.du.str}: ${o.str}`, o.k === 'w' && !o.help && t.clean]
-            .filter(Boolean)
-            .join(' · '),
+      pic = poster(),
+      str = `${T.du.str}: ${o.str}`;
+    await pic.img(this.film(d), 0, 0, 1080, 608);
+    pic.shade(260, 0.15);
+    await pic.img(`${ROOT}img/${d.id}.svg`, 330, 290, 420, 420);
+    pic.text({w: t.won, l: t.lost, d: t.drew, c: t.wk}[o.k], 790, 500, 46, '#BBAF9C');
+    pic.text(p.n, 885, 700, 92, '#ECD8A2');
+    pic.text(
+      o.k === 'w' ? [t.mv(o.m), str, !o.help && t.clean].filter(Boolean).join(' · ') : str,
       955,
       500,
       42,
       '#BBAF9C'
     );
-    tx(t.q[o.k], 1080, 700, 74, '#F1E9DB');
-    if (n) tx(n, 1165, 600, 48, '#F1E9DB');
-    g.strokeStyle = '#A9874A';
-    g.lineWidth = 3;
-    g.strokeRect(30, 30, 1020, 1290);
-    tx('history-chess.github.io', 1272, 600, 42, '#C9A557');
-    return new Promise(ok => cv.toBlob(ok, 'image/png'));
+    pic.text(t.q[o.k], 1080, 700, 74, '#F1E9DB');
+    if (n) pic.text(n, 1165, 600, 48, '#F1E9DB');
+    return pic.done();
   },
   open(d, o) {
     const t = T.dr,

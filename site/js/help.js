@@ -459,7 +459,6 @@ const Owl = {
     india: /инди|чатуранг|indi|chatur|भारत|चतुरंग|印度|恰图/i,
     europe: /средневек|1475|medi[ae]v|mittelalt|मध्ययुग|中世纪/i
   },
-  QUO: /цитат|quot|zitat|citaz|उद्धरण|名言|名句/i,
   words(s) {
     return (
       s

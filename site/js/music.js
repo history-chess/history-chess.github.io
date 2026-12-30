@@ -108,21 +108,28 @@ const Music = {
           // браузер ждёт нажатия; проигрыватели разбудим заново уже в нём
           this.stop();
           this.deck = null;
+          this.next = id;
           this.arm();
         }
       );
     };
-    if (Sound.fixed)
-      fetch(url)
-        .then(r => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
-        .then(b => {
-          if (!live()) return;
-          a.raw = b;
-          this.pour(a, 0);
-          start();
-        })
-        .catch(() => live() && this.fail());
-    else {
+    if (Sound.fixed) {
+      const ready = b => {
+        a.raw = b;
+        this.pour(a, 0);
+        start();
+      };
+      // запись уже скачана: вступаем прямо во время нажатия
+      if (this.got && this.got.id === id) ready(this.got.b);
+      else
+        fetch(url)
+          .then(r => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
+          .then(b => {
+            this.got = {id, b};
+            if (live()) ready(b);
+          })
+          .catch(() => live() && this.fail());
+    } else {
       a.k = 0;
       this.level(a);
       a.src = url;
@@ -211,7 +218,8 @@ const Music = {
       this.armed = false;
       if (!this.want() || this.playing) return;
       const first = S.set.mus == null && !S.set.musT;
-      this.play(this.pick());
+      this.play(this.next || this.pick());
+      this.next = '';
       if (first) this.toast();
     };
     addEventListener('click', f, true);

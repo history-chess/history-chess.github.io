@@ -264,12 +264,6 @@
   flex: 1 1 150px;
 }
 /* Сова: окно по росту разговора, вопросы видны целиком */
-.owl-w {
-  display: flex;
-  flex-direction: column;
-  height: auto;
-  max-height: min(640px, calc(100dvh - 170px));
-}
 .owl-w > * {
   flex: none;
 }
@@ -296,20 +290,11 @@
     display: none;
   }
 }
-@media (max-width: 699px) {
-  .owl-w {
-    height: auto;
-    max-height: min(66dvh, 600px);
-  }
-}
 /* Ссылки под кнопками на первом экране */
 .hero-n0 {
   display: flex;
   flex-wrap: wrap;
   gap: 0.3rem 1.4rem;
-}
-.hero-n0 a + a {
-  margin-left: 0;
 }
 
 /* длинное слово в заголовке переносится, а не вылезает за край */

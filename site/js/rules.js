@@ -115,30 +115,17 @@ const Rules = {
     this.show(v);
   },
   show(v) {
-    const d = document.createElement('dialog');
-    d.className = 'ru-w';
+    const d = modal(
+      'ru-w' + (v === 'china' && (S.set.han == null ? S.lang === 'zh' : S.set.han) ? ' han' : ''),
+      `<h2 id="ru-h">${T.rl.t[v]}</h2>${this.body(v)}<p class="ru-go"><button type="button" class="btn btn-gold">${T.rl.go}</button></p>`,
+      () => {
+        (S.rl = S.rl || {})[v] = 1;
+        save();
+      }
+    );
     d.setAttribute('aria-labelledby', 'ru-h');
-    d.innerHTML = `<h2 id="ru-h">${T.rl.t[v]}</h2>${this.body(v)}<p class="ru-go"><button type="button" class="btn btn-gold">${T.rl.go}</button></p>`;
-    document.body.append(d);
-    if (v === 'china' && (S.set.han == null ? S.lang === 'zh' : S.set.han)) d.classList.add('han');
-    const end = () => {
-      (S.rl = S.rl || {})[v] = 1;
-      save();
-      d.close();
-      d.remove();
-    };
-    $('.btn', d).onclick = end;
-    d.addEventListener('cancel', e => {
-      e.preventDefault();
-      end();
-    });
-    d.addEventListener('pointerdown', e => {
-      if (e.target === d) end();
-    });
-    if (d.showModal) d.showModal();
-    else d.setAttribute('open', '');
+    $('.ru-go .btn', d).onclick = () => d.close();
     d.scrollTop = 0;
-    Flow.dlg(d);
   }
 };
 // Три шага: как проходить кампанию

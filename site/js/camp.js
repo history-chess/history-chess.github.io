@@ -400,6 +400,13 @@ const Camp = {
         }, 900);
         return;
       }
+      // выигрывает и другой ход: ошибкой не считаем, просим найти тот, что в рукописи
+      if (D.also && D.also[i] === u) {
+        draw(null);
+        b.movable = me0;
+        b.paint();
+        return this.msg(`<p><b>${f} – ${to}${T.loc === 'zh' ? '：' : ':'}</b> ${T.cp.also}</p>`, 'ok');
+      }
       slips++;
       const x = find(u),
         q = p.copy();

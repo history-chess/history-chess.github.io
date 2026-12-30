@@ -77,6 +77,7 @@ if (FAST) { // dev.mjs … fast: часы 1,2 с, ожидания в секун
   const {a, b} = await pair({v: 'china', c: '0'}, '', ''); is('сянци', [a.s.v, a.s.w.n], ['china', '']);
   await play(a, b, 'h3e3 h10g8 e3e7'); is('пушка бьёт', a.s.m, 'h3e3 h10g8 e3e7'); a.w.close(); b.w.close();
   const q = await pair({v: 'europe', c: '10+5'}); await play(q.a, q.b, 'd1c2'); is('ферзь 1283 года', q.a.s.m, '');
+  const w = await pair({v: 'europe', c: '10+5'}); await play(w.a, w.b, 'e2e4 d7d5 e4d5 c7c5'); is('1283: после взятия пешка шагает только на одно поле', w.a.s.m, 'e2e4 d7d5 e4d5'); await play(w.b, w.a, 'c7c6'); is('1283: шаг на одно поле', w.a.s.m, 'e2e4 d7d5 e4d5 c7c6');
   await play(q.a, q.b, 'e2e4 e7e5 f1d3'); is('слон прыгает', q.a.s.m, 'e2e4 e7e5 f1d3'); q.a.w.close(); q.b.w.close();
 }
 { // имена чистятся
