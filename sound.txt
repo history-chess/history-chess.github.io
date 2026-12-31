@@ -1,0 +1,15 @@
+страница открыта 402x714 {"fixed":true,"id":"","el":null,"deck":[],"er":[]}
+сразу после нажатия {"fixed":true,"id":"seikilos","on":true,"el":{"t":0,"d":null,"paused":false,"vol":1,"muted":false,"src":"blob","err":null},"deck":[1,1],"fx":"running","er":[]}
+через 3 с {"fixed":true,"id":"seikilos","on":true,"el":{"t":2.6,"d":134,"paused":false,"vol":1,"muted":false,"src":"blob","err":null},"deck":[1,0],"fx":"running","er":[]}
+через 6 с {"fixed":true,"id":"seikilos","on":true,"el":{"t":5.63,"d":134,"paused":false,"vol":1,"muted":false,"src":"blob","err":null},"deck":[1,0],"fx":"running","er":[]}
+другая мелодия без нажатия {"fixed":true,"id":"canon","on":true,"el":{"t":2.77,"d":215,"paused":false,"vol":1,"muted":false,"src":"blob","err":null},"deck":[0,1],"fx":"running","er":[]}
+громкость 80 {"fixed":true,"id":"canon","on":true,"el":{"t":4.06,"d":215,"paused":false,"vol":1,"muted":false,"src":"blob","err":null},"deck":[0,1],"fx":"running","er":[]}
+громкость 0 {"fixed":true,"id":"canon","on":true,"el":{"t":4.61,"d":215,"paused":false,"vol":1,"muted":true,"src":"blob","err":null},"deck":[0,1],"fx":"running","er":[]}
+звуки готовы ["running",48000,true,0.013104166666666667] {"fixed":true,"id":"canon","on":true,"el":{"t":6.79,"d":215,"paused":false,"vol":1,"muted":false,"src":"blob","err":null},"deck":[0,1],"fx":"running","er":[]}
+сыграно звуков 10, музыка отстала на 0 мс {"fixed":true,"id":"canon","on":true,"el":{"t":11.4,"d":215,"paused":false,"vol":1,"muted":false,"src":"blob","err":null},"deck":[0,1],"fx":"running","er":[]}
+мелодия кончилась, следующая {"fixed":true,"id":"olympus","on":true,"el":{"t":3.83,"d":215,"paused":false,"vol":1,"muted":false,"src":"blob","err":null},"deck":[1,0],"fx":"running","er":[]}
+другая страница {"fixed":true,"id":"olympus","on":true,"el":{"t":6.89,"d":215,"paused":false,"vol":1,"muted":false,"src":"blob","err":null},"deck":[1,0],"fx":"running","er":[]}
+звук без музыки: ["running",true] {"fixed":true,"id":"olympus","on":true,"el":{"t":6.91,"d":215,"paused":false,"vol":1,"muted":false,"src":"blob","err":null},"deck":[1,0],"fx":"running","er":[]}
+выключили {"fixed":true,"id":"olympus","on":false,"el":null,"deck":[0,0],"fx":"running","er":[]}
+включили {"fixed":true,"id":"hellespont","on":true,"el":{"t":2.31,"d":128,"paused":false,"vol":1,"muted":false,"src":"blob","err":null},"deck":[1,0],"fx":"running","er":[]}
+КОНЕЦ {"fixed":true,"id":"hellespont","on":true,"el":{"t":2.42,"d":128,"paused":false,"vol":1,"muted":false,"src":"blob","err":null},"deck":[1,0],"fx":"running","er":[]}

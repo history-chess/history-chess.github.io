@@ -1,0 +1,136 @@
+127.0.0.1 - - [31/Dec/2026 03:51:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /css/more.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /css/banners.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /css/xiangqi.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /css/fonts.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /css/site.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /css/hands.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /css/ref.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /css/camp.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /css/flow.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /css/rules.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /css/music.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /css/help.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /css/film.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /css/ui.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /css/story.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /css/cabinet.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /css/online.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /css/step.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /ads.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /js/banners.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /stats.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /lib/chess.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /data/course.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /data/openings.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /data/eras.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /data/drills.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /css/pieces.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /data/history.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /data/hands.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /data/campaigns.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /data/slugs.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /data/music.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /js/boards.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /js/variants.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /js/board.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /js/engine.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /js/core.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /js/flow.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /js/rules.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /js/step.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /js/study.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /js/trainer.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /js/tasks.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /js/talk.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /js/why.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /js/coach.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /js/odd.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /js/exercises.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /js/eras.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /js/duels.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:40] "GET /js/drills.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:41] "GET /js/hands.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:41] "GET /js/history.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:41] "GET /js/camp.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:41] "GET /js/sound.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:41] "GET /js/music.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:41] "GET /js/nav.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:41] "GET /js/ref.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:41] "GET /js/cine.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:41] "GET /js/leaf.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:41] "GET /js/profile.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:41] "GET /js/awards.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:41] "GET /js/online.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:41] "GET /js/cloud.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:41] "GET /js/help.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:41] "GET /js/wear.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:41] "GET /js/dare.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:41] "GET /js/home.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:41] "GET /sound-test.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:41] "GET /fonts/ebg-ru.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:41] "GET /fonts/cg-ru.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:41] "GET /fonts/ln-zh.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:41] "GET /fonts/brand.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:41] "GET /fonts/ln-eu.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:41] "GET /lang/en.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:42] "GET /img/av/w-pawn.svg HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:42] "GET /fonts/ebg-la.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:42] "GET /fonts/cg-la.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:42] "GET /fonts/ln-hi.woff2 HTTP/1.1" 200 -
+страница открыта 402x714 {"fixed":true,"id":"","el":null,"deck":[],"er":[]}
+127.0.0.1 - - [31/Dec/2026 03:52:45] "POST /log HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:45] "GET /img/pc/classic/wk.webp HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:46] "GET /img/pc/classic/wq.webp HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:46] "GET /img/pc/classic/wr.webp HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:46] "GET /img/pc/classic/wb.webp HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:46] "GET /img/pc/classic/wn.webp HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:46] "GET /img/pc/classic/wp.webp HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:46] "GET /img/pc/classic/bq.webp HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:46] "GET /img/pc/classic/bk.webp HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:46] "GET /img/pc/classic/br.webp HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:47] "GET /img/pc/classic/bb.webp HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:47] "GET /img/pc/classic/bn.webp HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:47] "GET /img/pc/classic/bp.webp HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:52:53] code 404, message File not found
+127.0.0.1 - - [31/Dec/2026 03:52:53] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [31/Dec/2026 03:53:44] "GET /snd/board.mp3 HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:53:45] "GET /music/seikilos.mp3 HTTP/1.1" 200 -
+сразу после нажатия {"fixed":true,"id":"seikilos","on":true,"el":{"t":0,"d":null,"paused":false,"vol":1,"muted":false,"src":"blob","err":null},"deck":[1,1],"fx":"running","er":[]}
+127.0.0.1 - - [31/Dec/2026 03:53:46] "POST /log HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:53:46] code 404, message File not found
+127.0.0.1 - - [31/Dec/2026 03:53:46] "GET /favicon.ico HTTP/1.1" 404 -
+через 3 с {"fixed":true,"id":"seikilos","on":true,"el":{"t":2.6,"d":134,"paused":false,"vol":1,"muted":false,"src":"blob","err":null},"deck":[1,0],"fx":"running","er":[]}
+127.0.0.1 - - [31/Dec/2026 03:53:49] "POST /log HTTP/1.1" 200 -
+через 6 с {"fixed":true,"id":"seikilos","on":true,"el":{"t":5.63,"d":134,"paused":false,"vol":1,"muted":false,"src":"blob","err":null},"deck":[1,0],"fx":"running","er":[]}
+127.0.0.1 - - [31/Dec/2026 03:53:52] "POST /log HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:53:52] "GET /music/canon.mp3 HTTP/1.1" 200 -
+другая мелодия без нажатия {"fixed":true,"id":"canon","on":true,"el":{"t":2.77,"d":215,"paused":false,"vol":1,"muted":false,"src":"blob","err":null},"deck":[0,1],"fx":"running","er":[]}
+127.0.0.1 - - [31/Dec/2026 03:53:55] "POST /log HTTP/1.1" 200 -
+громкость 80 {"fixed":true,"id":"canon","on":true,"el":{"t":4.06,"d":215,"paused":false,"vol":1,"muted":false,"src":"blob","err":null},"deck":[0,1],"fx":"running","er":[]}
+127.0.0.1 - - [31/Dec/2026 03:53:56] "POST /log HTTP/1.1" 200 -
+громкость 0 {"fixed":true,"id":"canon","on":true,"el":{"t":4.61,"d":215,"paused":false,"vol":1,"muted":true,"src":"blob","err":null},"deck":[0,1],"fx":"running","er":[]}
+127.0.0.1 - - [31/Dec/2026 03:53:57] "POST /log HTTP/1.1" 200 -
+звуки готовы ["running",48000,true,0.013104166666666667] {"fixed":true,"id":"canon","on":true,"el":{"t":6.79,"d":215,"paused":false,"vol":1,"muted":false,"src":"blob","err":null},"deck":[0,1],"fx":"running","er":[]}
+127.0.0.1 - - [31/Dec/2026 03:53:59] "POST /log HTTP/1.1" 200 -
+сыграно звуков 10, музыка отстала на 0 мс {"fixed":true,"id":"canon","on":true,"el":{"t":11.4,"d":215,"paused":false,"vol":1,"muted":false,"src":"blob","err":null},"deck":[0,1],"fx":"running","er":[]}
+127.0.0.1 - - [31/Dec/2026 03:54:04] "POST /log HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:54:06] "GET /music/olympus.mp3 HTTP/1.1" 200 -
+мелодия кончилась, следующая {"fixed":true,"id":"olympus","on":true,"el":{"t":3.83,"d":215,"paused":false,"vol":1,"muted":false,"src":"blob","err":null},"deck":[1,0],"fx":"running","er":[]}
+127.0.0.1 - - [31/Dec/2026 03:54:10] "POST /log HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:54:10] "GET /img/tx/wood.webp HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:54:10] "GET /fonts/ebgi-la.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:54:11] "GET /engine/stockfish.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:54:11] "GET /engine/stockfish.wasm HTTP/1.1" 200 -
+другая страница {"fixed":true,"id":"olympus","on":true,"el":{"t":6.89,"d":215,"paused":false,"vol":1,"muted":false,"src":"blob","err":null},"deck":[1,0],"fx":"running","er":[]}
+127.0.0.1 - - [31/Dec/2026 03:54:13] "POST /log HTTP/1.1" 200 -
+звук без музыки: ["running",true] {"fixed":true,"id":"olympus","on":true,"el":{"t":6.91,"d":215,"paused":false,"vol":1,"muted":false,"src":"blob","err":null},"deck":[1,0],"fx":"running","er":[]}
+127.0.0.1 - - [31/Dec/2026 03:54:13] "POST /log HTTP/1.1" 200 -
+выключили {"fixed":true,"id":"olympus","on":false,"el":null,"deck":[0,0],"fx":"running","er":[]}
+127.0.0.1 - - [31/Dec/2026 03:54:14] "POST /log HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 03:54:14] "GET /music/hellespont.mp3 HTTP/1.1" 200 -
+включили {"fixed":true,"id":"hellespont","on":true,"el":{"t":2.31,"d":128,"paused":false,"vol":1,"muted":false,"src":"blob","err":null},"deck":[1,0],"fx":"running","er":[]}
+127.0.0.1 - - [31/Dec/2026 03:54:17] "POST /log HTTP/1.1" 200 -
+КОНЕЦ {"fixed":true,"id":"hellespont","on":true,"el":{"t":2.42,"d":128,"paused":false,"vol":1,"muted":false,"src":"blob","err":null},"deck":[1,0],"fx":"running","er":[]}
+127.0.0.1 - - [31/Dec/2026 03:54:17] "POST /log HTTP/1.1" 200 -
