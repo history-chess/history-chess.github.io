@@ -831,12 +831,14 @@ input[type='range']::-moz-range-thumb {
   box-shadow: inset 0 0 0 4px #7a5c28;
   background: rgba(240, 214, 140, 0.55);
 }
-/* поля фигуры, которой сейчас некуда пойти (Board.ways): кружок пустой */
+/* поля фигуры, которой сейчас некуда пойти (Board.ways): кружок пустой, занятое поле в пунктире. Кольцо не годится: оно значит взятие */
 .sqs .way {
   background: radial-gradient(circle, transparent 15%, rgba(60, 42, 16, 0.6) 16.5% 21%, transparent 22.5%);
 }
 .sqs .way.on {
-  background: radial-gradient(circle, transparent 56%, rgba(60, 42, 16, 0.5) 58% 65%, transparent 67%);
+  box-sizing: border-box;
+  background: none;
+  border: 2px dashed rgba(60, 42, 16, 0.6);
 }
 .sqs .goal {
   background: radial-gradient(circle, #7a5c28 20%, transparent 21%), rgba(240, 214, 140, 0.6);
