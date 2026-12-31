@@ -62,23 +62,12 @@ body {
   padding-bottom: env(safe-area-inset-bottom);
   background: var(--bg);
   border-top: 1px solid var(--line);
-  view-transition-name: tabs;
 }
 .typing .tabbar {
   display: none;
 }
 .typing {
   --bar: 0px;
-}
-::view-transition-group(tabs) {
-  animation-duration: 0s;
-  z-index: 5;
-}
-::view-transition-old(tabs) {
-  display: none;
-}
-::view-transition-new(tabs) {
-  animation: none;
 }
 :is(.low, .flat) .tabbar .nav {
   display: contents;
@@ -300,7 +289,6 @@ body[data-at='profile'] .foot {
   padding-left: env(safe-area-inset-left);
   background: var(--bg);
   border-right: 1px solid var(--line);
-  view-transition-name: tabs;
 }
 .flat body {
   padding-left: var(--rail);

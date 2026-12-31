@@ -180,8 +180,8 @@ function outcome(fen, u, r, won, alt) {
   }
   return o.join(C.sp);
 }
-// Чем плох ход: fen — до него, l — лучший ответ соперника (после хода), sol — верный ход
-function wrongWhy(fen, mv, l, sol, row) {
+// Чем плох ход: fen — до него, l — лучший ответ соперника (после хода)
+function wrongWhy(fen, mv, l, row) {
   VSEED = seedOf(fen.split(' ', 2).join('') + (mv.from || mv) + (mv.to || ''));
   const C = T.co,
     N = T.mvd.n.c,
@@ -449,7 +449,6 @@ class Guide {
         mate: x.mate == null ? null : x.mate < 0 ? -x.mate : -(x.mate - 1) || -1,
         cp: x.cp == null ? null : -x.cp
       },
-      u,
       this.row
     );
     return q.t ? [T.why.not(sanOf(fen, x.pv[0])), q.t] : null;
@@ -478,7 +477,7 @@ class Guide {
     };
     const head = `<p><b>${T.co.no(s)}</b></p>${facts ? `<p><b>${T.co.does}</b> ${facts}</p>` : ''}`;
     this.say(`${head}<p>${T.why.busy}</p>`, 'bad');
-    const x = await this.why(m, fen, sol);
+    const x = await this.why(m, fen);
     if (old()) return;
     if (x.ar && run.held) b.arrows([x.ar]);
     const V = await this.vars(fen, sol);
@@ -489,16 +488,16 @@ class Guide {
     );
     this.bind();
   }
-  async why(m, fen, sol) {
+  async why(m, fen) {
     const f1 = new Chess(fen);
     f1.move(uci(m.lan));
-    if (f1.isStalemate()) return wrongWhy(fen, uci(m.lan), null, sol, this.row);
+    if (f1.isStalemate()) return wrongWhy(fen, uci(m.lan), null, this.row);
     Engine.cancel(this.tag);
     let r = null;
     try {
       r = await Engine.search(f1.fen(), {go: 'movetime 350', tag: this.tag + 'w'});
     } catch {}
-    return r && r.lines[0] ? wrongWhy(fen, uci(m.lan), r.lines[0], sol, this.row) : {t: '', ar: null};
+    return r && r.lines[0] ? wrongWhy(fen, uci(m.lan), r.lines[0], this.row) : {t: '', ar: null};
   }
   // три хода на выбор: верный и два правдоподобных
   async vars(fen, sol) {

@@ -339,7 +339,7 @@ const Drill = {
           .map(z => sanOf(fen, z.u))
           .join(', ');
         this.msg(
-          `<p>${t.bad(s, L)}</p>${(w => (w ? `<p class="wy">${w}</p>` : ''))((x => x.t)(wrongWhy(fen, uci(u), r.lines[0], top ? top.u : '', null)))}<p class="wy"><b>${ts}${T.loc === 'zh' ? '：' : ':'}</b> ${whyC(fen, uci(top.u), pv0)}</p><div class="row">${btn('c-back', T.back, 'btn-gold')}${btn('c-go', T.t.goon, 'btn-line')}</div>`,
+          `<p>${t.bad(s, L)}</p>${(w => (w ? `<p class="wy">${w}</p>` : ''))((x => x.t)(wrongWhy(fen, uci(u), r.lines[0], null)))}<p class="wy"><b>${ts}${T.loc === 'zh' ? '：' : ':'}</b> ${whyC(fen, uci(top.u), pv0)}</p><div class="row">${btn('c-back', T.back, 'btn-gold')}${btn('c-go', T.t.goon, 'btn-line')}</div>`,
           'bad'
         );
         $('#c-back').onclick = () => {

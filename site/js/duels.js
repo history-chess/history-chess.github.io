@@ -1006,7 +1006,7 @@ const Duel = {
           }
         }
         const u = await G.bot();
-        await wait(Math.max(0, 600 - (Date.now() - t0)));
+        await wait(Math.max(0, 380 - (Date.now() - t0)));
         if (!live(G0, n) || !u) return;
         // потеря без ответа в старинных правилах тоже повод для реплики
         const bare =

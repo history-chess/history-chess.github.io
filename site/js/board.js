@@ -169,6 +169,7 @@ class Board {
     if (this.sel) {
       add(this.sel, 'sel');
       for (const m of this.dest || []) add(m.to, this.pos[m.to] ? 'cap' : 'dot');
+      for (const q of this.wy || []) add(q, this.pos[q] ? 'way on' : 'way');
     }
     if (this.kb) add(this.cur, 'cur');
     this.$sq.innerHTML = h.join('');
@@ -199,7 +200,66 @@ class Board {
   pick(s) {
     this.sel = s;
     this.dest = s ? this.legal(s) : [];
+    this.wy = s && !this.dest.length ? this.ways(s) : [];
     this.paint();
+  }
+  // Фигуре сейчас некуда пойти: дорога занята или она прикрывает короля. Доска всё равно показывает её поля, пустыми кружками,
+  // иначе кажется, что фигура не работает
+  ways(s) {
+    const [o, t] = this.pos[s],
+      xq = this.nc === 9,
+      mine = Object.keys(this.pos).filter(q => this.pos[q][0] === o),
+      // у ходов по нынешним правилам есть запись, у старинных нет; там ферзь и слон ходили иначе
+      old = !xq && !mine.some(q => (this.legal(q)[0] || {}).san),
+      x = FL.indexOf(s[0]),
+      y = +s.slice(1),
+      up = o === 'w' ? 1 : -1,
+      side = [
+        [1, 0],
+        [-1, 0],
+        [0, 1],
+        [0, -1]
+      ],
+      diag = [
+        [1, 1],
+        [1, -1],
+        [-1, 1],
+        [-1, -1]
+      ],
+      two = diag.map(([i, j]) => [i * 2, j * 2]),
+      D = {
+        k: xq ? side : [...side, ...diag],
+        q: old ? diag : [...side, ...diag],
+        b: old || xq ? two : diag,
+        n: diag.flatMap(([i, j]) => [
+          [i * 2, j],
+          [i, j * 2]
+        ]),
+        a: diag,
+        r: side,
+        c: side,
+        p: xq
+          ? [[0, up]]
+          : [
+              [0, up],
+              [1, up],
+              [-1, up]
+            ]
+      }[t],
+      far = 'rc'.includes(t) || (!old && !xq && 'qb'.includes(t)),
+      L = [];
+    for (const [i, j] of D || [])
+      for (let n = 1; ; n++) {
+        const X = x + i * n,
+          Y = y + j * n,
+          home = o === 'w' ? Y : this.nr + 1 - Y;
+        if (X < 0 || X >= this.nc || Y < 1 || Y > this.nr) break;
+        // сянци: генерал и советники не выходят из дворца, слон не переходит реку
+        if (xq && (('ka'.includes(t) && (X < 3 || X > 5 || home > 3)) || (t === 'b' && home > 5))) break;
+        L.push(FL[X] + Y);
+        if (!far || this.pos[FL[X] + Y]) break;
+      }
+    return L;
   }
   down(e) {
     if (this.$pr) return void this.$pr.end(null);

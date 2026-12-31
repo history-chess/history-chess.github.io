@@ -11,6 +11,7 @@ cat out/device.txt
 xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b
 xcrun simctl ui "$ID" appearance dark
 if [ "${1:-film}" = sound ]; then bash build/ios/sound.sh "$ID"; exit 0; fi
+if [ "$1" = perf ]; then bash build/ios/perf.sh "$ID"; exit 0; fi
 python3 build/ios/serve.py pages > out/serve.log 2>&1 &
 sleep 2
 xcrun simctl openurl "$ID" "http://127.0.0.1:8131/ru/history/?v=A"; sleep 45

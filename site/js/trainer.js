@@ -253,7 +253,7 @@ const Trainer = {
         const c = consequence(g.ch.fen(), b),
           ans = sanOf(g.ch.fen(), b.pv[0]),
           was = consequence(fen, a);
-        const ww = wrongWhy(fen, uci(m.lan), b, pre.best, null).t,
+        const ww = wrongWhy(fen, uci(m.lan), b, null).t,
           why =
             ww && (c.mate || c.gain > 0 || (!was.mate && !(was.gain > 0)))
               ? ww
@@ -348,7 +348,7 @@ const Trainer = {
       if (!g.dead && e.message !== 'cancel') this.noEngine();
       return;
     }
-    await wait(Math.max(0, 450 - (Date.now() - t0)));
+    await wait(Math.max(0, 300 - (Date.now() - t0)));
     if (g.dead || g.over || g.ch.fen() !== fen) return;
     g.lastU = g.ch.history({verbose: true}).pop() || null;
     const m = g.ch.move(uci(u));

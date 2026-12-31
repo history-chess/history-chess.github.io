@@ -4,43 +4,16 @@ const Flow = {
   calm: () => matchMedia('(prefers-reduced-motion:reduce)').matches,
   add: typeof KeyframeEffect !== 'undefined' && 'composite' in KeyframeEffect.prototype,
   EZ: 'cubic-bezier(.2,.75,.2,1)',
-  // Safari и все браузеры iPhone. В конце перехода startViewTransition они запускают анимации внутри страницы
-  // второй раз, и блоки вздрагивают. Там новая страница встаёт сразу, а поднимаются только сами блоки
-  webkit: typeof GestureEvent !== 'undefined',
-
-  // Переход: старая страница гаснет, новая поднимается; портрет соперника с карточки перелетает к доске
+  // Новая страница встаёт сразу, поднимаются только сами блоки. Переходы через startViewTransition убраны 31 декабря 2026 года:
+  // Chrome перед ними на полсекунды замораживал картинку, касания в это время пропадали, а Safari под конец вздрагивал
   go(fn) {
     this.stop();
-    if (this.calm()) return fn();
-    const f = this.from;
-    this.from = null;
-    if (this.webkit) {
-      fn();
-      return this.enter();
-    }
-    if (!document.startViewTransition || document.hidden) {
-      fn();
-      return this.enter(true);
-    }
-    const src = f && f.isConnected && f.getAttribute('src');
-    if (src) f.style.viewTransitionName = 'foe';
-    let g = null;
-    const t = document.startViewTransition(() => {
-      if (f) f.style.viewTransitionName = '';
-      fn();
-      g = src && $$('.sp .face,.foe .face', view).find(e => e.getAttribute('src') === src);
-      if (g) g.style.viewTransitionName = 'foe';
-      this.enter();
-    });
-    t.ready.catch(() => {});
-    t.finished
-      .catch(() => {})
-      .then(() => {
-        if (g) g.style.viewTransitionName = '';
-      });
+    fn();
+    this.enter();
   },
-  // Карточки и разделы поднимаются по очереди, когда доезжают до экрана
-  enter(all) {
+  // Карточки и разделы поднимаются по очереди, когда доезжают до экрана. Блоков с доской здесь нет: на ней фигуры встают сами,
+  // а двух движений сразу Safari не любит
+  enter() {
     if (this.calm()) return;
     if (!this.io && typeof IntersectionObserver !== 'undefined')
       this.io = new IntersectionObserver(E => {
@@ -48,7 +21,7 @@ const Flow = {
         E.forEach(e => {
           if (e.isIntersecting) {
             this.io.unobserve(e.target);
-            this.rise(e.target, Math.min(n++ * 60, 360));
+            this.rise(e.target, Math.min(n++ * 25, 100));
           }
         });
       });
@@ -58,19 +31,16 @@ const Flow = {
     const H = innerHeight,
       // разделы за краем экрана ещё не разложены (Lazy): размеры внутри них не спрашиваем
       far = new Map();
-    if (all) view.animate({opacity: [0, 1], transform: ['translateY(16px)', 'none']}, {duration: 380, easing: this.EZ});
     $$(
-      '.sec-title,.sec>.lede,.cat>h1,.cat>h2,.cat>.lede,.cards>li,.cm,.nd,.trio>a,.tl>div,.next,.strip,.stage,.hero-t>*,.hero-b,.cm-how>li,.day,.hw>*',
+      '.sec-title,.sec>.lede,.cat>h1,.cat>h2,.cat>.lede,.cards>li,.cm,.nd,.trio>a,.tl>div,.next,.strip,.stage,.hero-t>*,.cm-how>li,.hw>*',
       view
     ).forEach(e => {
-      // доска расставляет фигуры сама: двух движений сразу Safari не любит
-      if (this.webkit && e.matches('.hero-b,.day')) return;
       const x = e.closest('.sec,.hs');
       if (x && !far.has(x)) far.set(x, x.getBoundingClientRect().top >= H);
       if (far.get(x)) return this.io.observe(e);
       const r = e.getBoundingClientRect();
       if (!r.height) return;
-      if (r.top < H && r.bottom > 0) this.rise(e, Math.min((this.webkit ? 0 : 80) + n++ * 45, 620));
+      if (r.top < H && r.bottom > 0) this.rise(e, Math.min(n++ * 18, 110));
       else if (r.top >= H) this.io.observe(e);
     });
   },
@@ -81,16 +51,16 @@ const Flow = {
           {opacity: 0, transform: 'translateY(26px)'},
           {opacity: 1, transform: 'none'}
         ],
-        {duration: 340, easing: this.EZ}
+        {duration: 220, easing: this.EZ}
       );
   },
   rise(e, d = 0) {
     e.animate(
       [
-        {opacity: 0, transform: 'translateY(18px)'},
+        {opacity: 0, transform: 'translateY(12px)'},
         {opacity: 1, transform: 'none'}
       ],
-      {duration: 520, delay: d, easing: this.EZ, fill: 'backwards'}
+      {duration: 260, delay: d, easing: this.EZ, fill: 'backwards'}
     );
   },
 
@@ -99,11 +69,11 @@ const Flow = {
     if (!this.add || this.calm() || b.el.classList.contains('mini') || b.pcs.size < 3) return;
     for (const [s, n] of b.pcs) {
       const [x, y] = b.xy(s),
-        d = 60 + x * 20 + Math.abs(y - b.nr / 2) * 16;
-      n.animate({opacity: [0, 1]}, {duration: 180, delay: d, fill: 'backwards'});
+        d = x * 11 + Math.abs(y - b.nr / 2) * 8;
+      n.animate({opacity: [0, 1]}, {duration: 110, delay: d, fill: 'backwards'});
       n.animate(
         {transform: ['translateY(-34%) scale(.86)', 'none']},
-        {duration: 340, delay: d, easing: 'cubic-bezier(.25,1.2,.4,1)', fill: 'backwards', composite: 'add'}
+        {duration: 230, delay: d, easing: 'cubic-bezier(.25,1.2,.4,1)', fill: 'backwards', composite: 'add'}
       );
     }
   },
@@ -278,11 +248,3 @@ const Flow = {
     }
   }
 };
-document.addEventListener(
-  'click',
-  e => {
-    const a = e.target.closest && e.target.closest('a[data-k]');
-    Flow.from = (a && (a.matches('#h-go') ? $('#h-foe .face') : $('img.face', a))) || null;
-  },
-  true
-);

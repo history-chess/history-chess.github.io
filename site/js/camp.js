@@ -283,7 +283,7 @@ const Camp = {
   },
 
   // Оценка хода, который отличается от партии: не хуже — значит, «тоже хорошо»
-  async judge(fen, u, want) {
+  async judge(fen, u) {
     const c = new Chess(fen),
       m = c.move(uci(u));
     let t = '';
@@ -313,7 +313,7 @@ const Camp = {
       const d = Engine.win(Engine.score(a.lines[0])) - Engine.win(sc);
       if (c.isCheckmate() || d < 5) return {alt: true, t: `<p>${nm} ${t}</p><p>${T.cp.alt}</p>`};
       if (z && z.lines[0]) {
-        const w = wrongWhy(fen, m, z.lines[0], uciOf(want), null);
+        const w = wrongWhy(fen, m, z.lines[0], null);
         return {t: `<p><b>${T.co.no(nt(m.san))}</b> ${w.t}</p><p>${no}</p>`, ar: w.ar};
       }
     } catch (e) {
@@ -433,8 +433,8 @@ const Camp = {
           const r = M[i],
             q = push(r);
           draw(two(r));
-          ask(`<p><b class="who">${T.he}${T.loc === 'zh' ? '：' : ':'}</b> ${q}</p>`);
-        }, 900);
+          ask(`<p>${tx}</p><p><b class="who">${T.he}${T.loc === 'zh' ? '：' : ':'}</b> ${q}</p>`);
+        }, 520);
         return;
       }
       // выигрывает и другой ход: ошибкой не считаем, просим найти тот, что в рукописи
@@ -472,5 +472,4 @@ const Camp = {
 const exDoneAny = k =>
     k.startsWith('r-') || isNew(k) ? !!S.ex[k] : EXERCISES.some(e => e.id === k) ? exDone(k) : false,
   // ход «e10c9» на две клетки: у сянци десять горизонталей
-  two = u => /^(\D\d+)(.+)$/.exec(u).slice(1),
-  uciOf = m => m.lan || m.from + m.to + (m.promotion || '');
+  two = u => /^(\D\d+)(.+)$/.exec(u).slice(1);

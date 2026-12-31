@@ -262,7 +262,7 @@ const Tasks = {
     const w = solTalk(r, this.g.notes),
       k = mainTheme(r.themes),
       el = $('#z-why');
-    stepList(el, this.b, w.fen, w.L, {
+    stepList(el, this.b, w.L, {
       head: `<p><b>${T.why.idea}${T.loc === 'zh' ? '：' : ':'}</b> ${THEMES[k][1]}</p><h3>${T.why.steps}</h3>`
     });
     el.insertAdjacentHTML(

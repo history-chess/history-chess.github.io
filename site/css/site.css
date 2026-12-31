@@ -91,6 +91,8 @@
 }
 html {
   -webkit-text-size-adjust: 100%;
+  /* без ожидания второго касания: иначе Safari каждый раз проверяет, не двойное ли оно */
+  touch-action: manipulation;
   scroll-padding-top: 76px;
 }
 body {
@@ -571,6 +573,12 @@ ol {
 .btn:active {
   transform: scale(0.97);
 }
+/* нажатие видно сразу, ещё до того как откроется страница */
+a:active,
+button:active,
+summary:active {
+  opacity: 0.65;
+}
 .btn-line {
   background: none;
   color: var(--ink);
@@ -780,6 +788,9 @@ input[type='range']::-moz-range-thumb {
   .board.mini {
     background-image: var(--txs), conic-gradient(var(--sq-d) 25%, var(--sq-l) 0 50%, var(--sq-d) 0 75%, var(--sq-l) 0);
   }
+  .lite .board:not(.xq) {
+    --tex: var(--txs);
+  }
 }
 .board > div,
 .arr {
@@ -801,6 +812,7 @@ input[type='range']::-moz-range-thumb {
 }
 .pc.drag {
   transition: none;
+  will-change: transform;
   z-index: 5;
   cursor: grabbing;
 }
@@ -818,6 +830,13 @@ input[type='range']::-moz-range-thumb {
 .sqs .hint {
   box-shadow: inset 0 0 0 4px #7a5c28;
   background: rgba(240, 214, 140, 0.55);
+}
+/* поля фигуры, которой сейчас некуда пойти (Board.ways): кружок пустой */
+.sqs .way {
+  background: radial-gradient(circle, transparent 15%, rgba(60, 42, 16, 0.6) 16.5% 21%, transparent 22.5%);
+}
+.sqs .way.on {
+  background: radial-gradient(circle, transparent 56%, rgba(60, 42, 16, 0.5) 58% 65%, transparent 67%);
 }
 .sqs .goal {
   background: radial-gradient(circle, #7a5c28 20%, transparent 21%), rgba(240, 214, 140, 0.6);
@@ -1195,7 +1214,8 @@ summary::-webkit-details-marker {
   font-size: 1.2rem;
 }
 @media (max-width: 899px) {
-  .play-side > .msg {
+  .play-side > .msg,
+  .play-side > #x-pc {
     order: -2;
   }
   .play-side > .tools {

@@ -229,7 +229,7 @@ const Odd = {
     this.b.mark(o);
   },
   steps(fen, L, head) {
-    stepList($('#o-s'), this.b, fen, L, {head: head ? `<h3>${head}</h3>` : ''});
+    stepList($('#o-s'), this.b, L, {head: head ? `<h3>${head}</h3>` : ''});
   },
   pos(fen, {white = null, last = null, anim = false} = {}) {
     const c = new Chess(fen);
@@ -901,7 +901,7 @@ const Odd = {
         draw([y.from, y.to]);
         on();
         this.msg(`<p><b>${t.go}</b></p>${q()}`, 'ok');
-      }, 700);
+      }, 480);
     };
     b.onMove = (f, to) => {
       const m = find(f, to);

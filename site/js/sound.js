@@ -116,16 +116,14 @@ const Fx = {
     this.wake();
     if (this.got) this.got.then(() => this.play('m0'));
   },
-  // k — имя звука, wait — через сколько секунд, vol — громкость
-  play(k, wait = 0, vol = 1) {
+  // k — имя звука, wait — через сколько секунд
+  play(k, wait = 0) {
     const C = this.ac,
       a = this.AT[k];
     if (!this.on() || !this.buf || !a || C.state !== 'running') return;
-    const s = C.createBufferSource(),
-      g = C.createGain();
+    const s = C.createBufferSource();
     s.buffer = this.buf;
-    g.gain.value = vol;
-    s.connect(g).connect(C.destination);
+    s.connect(C.destination);
     s.start(C.currentTime + wait, Math.max(0, a[0] + this.at0 - 0.004), a[1] + 0.02);
   },
   // Неверный ход или ответ в задании: тихий гудок вниз. Об одной ошибке доска и текст сообщают порознь, гудок один

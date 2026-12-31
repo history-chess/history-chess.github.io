@@ -676,7 +676,7 @@ const Era = {
         };
         w.postMessage({id, v, fen, lv, seen, st});
       });
-    return run().then(m => wait(Math.max(0, 450 - (Date.now() - t0))).then(() => m));
+    return run().then(m => wait(Math.max(0, 300 - (Date.now() - t0))).then(() => m));
   },
 
   // Историческая партия: посмотреть или угадать ходы победителя
@@ -824,7 +824,7 @@ const Era = {
         showPos(b, ch, m);
         list();
         guess();
-      }, 700);
+      }, 320);
     };
     const end = () => {
       b.movable = '';
@@ -863,7 +863,7 @@ const Era = {
         b.movable = '';
         b.paint();
         if (i >= last()) return end();
-        this.tm = setTimeout(reply, mode === 2 ? 1100 : 700);
+        this.tm = setTimeout(reply, 320);
       } else if (mode === 2) {
         const f0 = ch.fen(),
           n0 = i,
@@ -871,7 +871,7 @@ const Era = {
         b.movable = '';
         b.paint();
         this.msg(T.thinking);
-        Camp.judge(f0, u.lan, w).then(j => {
+        Camp.judge(f0, u.lan).then(j => {
           if (dead.v || i !== n0 || mode !== 2) return;
           if (!j.alt) {
             tried++;

@@ -49,11 +49,6 @@ window.Film = (() => {
     g.arc(x, y, r, 0, TAU);
     g.fill();
   };
-  const sun = (x, y, r, core, halo, a = 0.9) => {
-    glow(x, y, r * 5.5, halo, a * 0.55);
-    glow(x, y, r * 2.4, halo, a);
-    disc(x, y, r, core);
-  };
   const at = (x, y, s, f, fl = 1, a = 0) => {
     g.save();
     g.translate(x, y);
@@ -68,20 +63,6 @@ window.Film = (() => {
   const P2 = d => new Path2D(d),
     memo = {},
     pa = (k, f) => memo[k] || (memo[k] = f());
-  // силуэт с кромкой света: ox, oy — куда сдвинута тень (свет идёт с обратной стороны), в координатах мира
-  const rim = (p, dark, col, ox = 4, oy = 2) => {
-    g.fillStyle = dark;
-    g.fill(p);
-    if (!col) return;
-    g.save();
-    g.clip(p);
-    g.fillStyle = col;
-    g.fill(p);
-    g.translate(ox * SH, oy);
-    g.fillStyle = dark;
-    g.fill(p);
-    g.restore();
-  };
   const cap = (p, x, y, X, Y, r, R = r) => {
     const a = atan2(Y - y, X - x);
     p.moveTo(x + cos(a + PI / 2) * r, y + sin(a + PI / 2) * r);
@@ -98,15 +79,6 @@ window.Film = (() => {
     p.moveTo(a[0], a[1]);
     for (let i = 2; i < a.length; i += 2) p.lineTo(a[i], a[i + 1]);
     p.closePath();
-  };
-  const line = (c, w, ...a) => {
-    g.strokeStyle = c;
-    g.lineWidth = w;
-    g.lineCap = 'round';
-    g.beginPath();
-    g.moveTo(a[0], a[1]);
-    for (let i = 2; i < a.length; i += 2) g.lineTo(a[i], a[i + 1]);
-    g.stroke();
   };
   const rect = (x, y, w, h, c) => {
     g.fillStyle = c;
@@ -130,22 +102,6 @@ window.Film = (() => {
       g.fillRect(x - r, y - r, 2 * r, 2 * r);
     }
     g.globalAlpha = 1;
-  };
-  const cloud = (x, y, w, h, sd, dark, lit, up = -1) => {
-    const p = new Path2D(),
-      n = 9;
-    for (let i = 0; i < n; i++) {
-      const k = (i + 0.5) / n - 0.5,
-        e = 1 - 4 * k * k;
-      el(
-        p,
-        x + k * w,
-        y - e * h * (0.1 + 0.35 * h2(i, sd)),
-        (w / n) * (0.75 + 0.6 * h2(i, sd + 1)),
-        h * (0.16 + 0.5 * e * (0.45 + 0.55 * h2(i, sd + 2)))
-      );
-    }
-    rim(p, dark, lit, 0, up * 5);
   };
   const ridge = (y, amp, sd, c, sh = 0, f = 1, rm, rw = 3) => {
     const F = x =>
@@ -225,22 +181,6 @@ window.Film = (() => {
       g.fill(q);
     }
   };
-  const haze = (y, h, c, a = 0.7) => {
-    const l = g.createLinearGradient(0, y - h, 0, y + h);
-    l.addColorStop(0, c + '00');
-    l.addColorStop(0.5, c + 'ff');
-    l.addColorStop(1, c + '00');
-    g.globalAlpha = a;
-    g.fillStyle = l;
-    g.fillRect(-V - 60, y - h, 2 * V + 120, 2 * h);
-    g.globalAlpha = 1;
-  };
-  const mist = (y, n, t, c, a = 0.3, sp = 14, sd = 4) => {
-    for (let i = 0; i < n; i++) {
-      const x = mod(h2(i, sd) * 2200 + t * sp * (0.5 + h2(i, sd + 1)), 2200) - 1100;
-      glow(x, y + (h2(i, sd + 2) - 0.5) * 70, 170 + 200 * h2(i, sd + 3), c, a * (0.5 + 0.5 * h2(i, sd + 4)), 0.26);
-    }
-  };
   // частицы: летят по прямой и возвращаются с другой стороны
   const bits = (n, t, vx, vy, r, c, a = 0.9, sd = 2, wob = 14, y0 = -20, y1 = 920) => {
     g.fillStyle = c;
@@ -305,26 +245,6 @@ window.Film = (() => {
       g.fillRect(x + (w * i) / n - (w < 0 ? -w / n : 0), y - h, abs(w) / n + 1, 3 * h);
     }
     g.restore();
-  };
-  const water = (y, c0, c1, t, li, lx = 0, sd = 3) => {
-    g.fillStyle = lin(y, 900, [
-      [0, c0],
-      [1, c1]
-    ]);
-    g.fillRect(-V - 60, y, 2 * V + 120, 960 - y);
-    for (let i = 0; i < 90; i++) {
-      const k = h2(i, sd) ** 1.6,
-        Y = y + 3 + k * (900 - y),
-        w = (10 + 70 * k) * (0.5 + h2(i, sd + 1)),
-        o = (h2(i, sd + 2) - 0.5) * 2,
-        X = lx + o * (60 + 520 * k) + 8 * sin(t * 1.5 + i);
-      g.globalAlpha = (1 - abs(o)) * (0.35 + 0.4 * sin(t * 2 + i * 2.1)) * 0.9;
-      if (g.globalAlpha > 0.01) {
-        g.fillStyle = li;
-        g.fillRect(X - w / 2, Y, w, 1.5 + 2.5 * k);
-      }
-    }
-    g.globalAlpha = 1;
   };
 
   // ---------- звери ----------
@@ -415,14 +335,6 @@ window.Film = (() => {
     p.rect(x - w * 0.36, y - h - w * 1.3, w * 0.72, w * 1.4);
     dome(p, x, y - h - w * 1.2, w * 0.46);
   };
-  const gable = (p, x, y, w, h, r) => {
-    p.rect(x - w / 2, y - h, w, h + 2);
-    poly(p, x - w / 2 - 4, y - h, x, y - h - r, x + w / 2 + 4, y - h);
-  };
-  const roof = (p, x, y, w, h, r) => {
-    p.rect(x - w / 2, y - h, w, h + 2);
-    poly(p, x - w / 2 - 3, y - h, x - w * 0.36, y - h - r, x + w * 0.36, y - h - r, x + w / 2 + 3, y - h);
-  };
   const pagoda = (p, x, y, s, n = 5) => {
     for (let i = 0; i < n; i++) {
       const w = (58 - i * 8) * s,
@@ -461,31 +373,7 @@ window.Film = (() => {
     p.bezierCurveTo(x - h * 0.12, y - h * 0.2, x - h * 0.13, y - h * 0.6, x, y - h);
     p.closePath();
   };
-  const palm = (p, x, y, h, t = 0, sd = 1) => {
-    const tx = x + h * 0.12 * (h1(sd) > 0.5 ? 1 : -1),
-      ty = y - h;
-    let px = x,
-      py = y;
-    for (let i = 1; i <= 6; i++) {
-      const k = i / 6,
-        X = mix(x, tx, k * k),
-        Y = mix(y, ty, k);
-      cap(p, px, py, X, Y, h * 0.028, h * 0.024);
-      px = X;
-      py = Y;
-    }
-    for (let i = 0; i < 9; i++) {
-      const a = -PI / 2 + (i - 4) * 0.44 + 0.04 * sin(t + i),
-        L = h * (0.42 + 0.08 * h2(i, sd)),
-        ex = tx + cos(a) * L,
-        ey = ty + sin(a) * L * 0.7 + L * 0.34 * abs(cos(a));
-      p.moveTo(tx, ty);
-      p.quadraticCurveTo(tx + cos(a) * L * 0.5, ty + sin(a) * L * 0.75 - h * 0.06, ex, ey);
-      p.quadraticCurveTo(tx + cos(a) * L * 0.5, ty + sin(a) * L * 0.5 + h * 0.02, tx, ty + h * 0.02);
-      p.closePath();
-    }
-  };
-  const windows = (x, y, w, h, nx, ny, c, sd, on = 0.6, t = 0, ww = 0.4, wh = 0.5) => {
+  const windows = (x, y, w, h, nx, ny, c, sd, on, ww, wh) => {
     g.fillStyle = c;
     for (let i = 0; i < nx; i++)
       for (let j = 0; j < ny; j++) {
@@ -756,7 +644,7 @@ window.Film = (() => {
           2.5
         );
   };
-  const trunk = (x, y, h, t = 0, sd = 1, c = '#5E8A4A') => {
+  const trunk = (x, y, h, t, c = '#5E8A4A') => {
     ink(
       pt(p => {
         poly(p, x - h * 0.05, y, x - h * 0.03, y - h, x + h * 0.03, y - h, x + h * 0.06, y);
@@ -885,8 +773,8 @@ window.Film = (() => {
         }
         rect(-520, 610, 540, 90, '#E0995A');
         hill(640, 26, 2, '#C98247');
-        trunk(-V + 70, 700, 300, t, 1);
-        trunk(V - 60, 690, 240, t, 4);
+        trunk(-V + 70, 700, 300, t);
+        trunk(V - 60, 690, 240, t);
         hill(730, 14, 5, '#B06C38', 0, 1, 5);
         const X = lead(t, 0, 5, -330, 150);
         at(X - 330, 800, 1.55, () => {
@@ -948,7 +836,7 @@ window.Film = (() => {
           })
         );
         g.fill(p);
-        windows(-290, 560, 600, 90, 14, 2, '#F7D98A', 4, 0.5, t, 0.3, 0.4);
+        windows(-290, 560, 600, 90, 14, 2, '#F7D98A', 4, 0.5, 0.3, 0.4);
         hill(690, 40, 1.2, '#C79A5E');
         hill(770, 34, 3.4, '#B07F45', 0, 1, 5);
         const X = lead(t, 0, 5, 420, 20);
@@ -3285,7 +3173,7 @@ window.Film = (() => {
       ink(p, '#D9A46E', 4);
       for (let i = 0; i < 5; i++) star(-120 + i * 34, -130 + 26 * h1(i), 6 + 2 * sin(t * 3 + i), '#F7E08A', 0, 0);
     }),
-    'c-china': hero('wen', 1, '#CFE0D6', '#EFE3C2', t => {
+    'c-china': hero('wen', 1, '#CFE0D6', '#EFE3C2', () => {
       disc(-92, -92, 40, '#E4694A');
       ink(
         pt(p => pagoda(p, 94, 90, 1, 5)),
@@ -3323,7 +3211,7 @@ window.Film = (() => {
           box(-26, 114, 52, 34, '#A5763F', 6);
         });
     }),
-    'c-romantic': hero('morphy', 1, '#5C2A3C', '#9C5A4A', t => {
+    'c-romantic': hero('morphy', 1, '#5C2A3C', '#9C5A4A', () => {
       for (const m of [-1, 1])
         ink(
           pt(p => {

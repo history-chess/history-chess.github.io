@@ -19,9 +19,9 @@ o='/* Фигуры: картинки с объёмом, их делает build/
 for n in N:
     o+=(':root,\n' if n=='classic' else '')+f"[data-set='{n}'] {{\n"+''.join(f"  --{k}: url('/img/pc/{n}/{k}.webp');\n" for k in P)+f"  --sheet: url('/img/pc/{n}/s.webp');\n}}\n"
 o+=''.join(f'.pc.{k} {{\n  background-image: var(--{k});\n}}\n' for k in P)
-# маленьким доскам все фигуры даёт один лист (sheet.py): столбцы k q r b n p, верхний ряд белые, нижний чёрные
-SM=':is(.mini, .mb, .sk-row, .sk-who)';pos=lambda i,n:f'{round(100*i/(n-1),3):g}%'
-o+=f'/* маленькие доски: все фигуры набора на одном листе */\n{SM} .pc {{\n  background-image: var(--sheet);\n  background-size: 600% 200%;\n}}\n'
+# маленьким доскам и большой, пока её картинки грузятся (.lite), все фигуры даёт один лист (sheet.py): столбцы k q r b n p, верхний ряд белые, нижний чёрные
+SM=':is(.mini, .mb, .sk-row, .sk-who, .lite)';pos=lambda i,n:f'{round(100*i/(n-1),3):g}%'
+o+=f'/* маленькие доски и большая, пока грузятся её картинки (.lite): все фигуры набора на одном листе */\n{SM} .pc {{\n  background-image: var(--sheet);\n  background-size: 600% 200%;\n}}\n'
 o+=''.join(f"{SM} .pc.{k} {{\n  background-position: {pos('kqrbnp'.index(k[1]),6)} {'0' if k[0]=='w' else '100%'};\n}}\n" for k in P)
 open(f'{S}/css/pieces.css','w',encoding='utf8').write(o)
 for n in N[1:]:

@@ -225,7 +225,7 @@ const Ex = {
       g.stop = true;
       draw();
       const u = best,
-        w = l ? wrongWhy(fen, mv, l, best, null) : {t: ''};
+        w = l ? wrongWhy(fen, mv, l, null) : {t: ''};
       if (w.ar) b.arrows([w.ar]);
       this.msg(
         `<p><b>${text}</b> ${w.t}</p><p class="wy"><b>${T.x.stronger(sanOf(fen, u))}</b> ${(() => {
@@ -418,7 +418,7 @@ const Ex = {
               showPos(b, ch, m);
               turn();
             },
-            i ? 550 : 300
+            i ? 400 : 250
           );
           return;
         }
@@ -849,7 +849,7 @@ const Ex = {
         );
         {
           const w = solTalk(row);
-          stepList($('#b-why'), b, w.fen, w.L, {
+          stepList($('#b-why'), b, w.L, {
             head: `<p><b>${T.why.idea}${T.loc === 'zh' ? '：' : ':'}</b> ${THEMES[mainTheme(row.themes)][1]}</p>`
           });
         }

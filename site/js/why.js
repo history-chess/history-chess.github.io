@@ -332,7 +332,7 @@ function lineTalk(fen, moves, me, prev0 = null, deep = false) {
   });
   return o;
 }
-function stepList(el, b, fen, L, {open = false, head = ''} = {}) {
+function stepList(el, b, L, {open = false, head = ''} = {}) {
   el.innerHTML = `${head}<ol class="steps">${L.map((x, i) => `<li><button type="button" data-i="${i}" aria-pressed="false" class="${x.mine ? '' : 'op'}"><b>${x.n}${x.san}</b><span>${x.t}${x.x ? `<em class="alt"><b>${x.x[0]}</b> ${x.x[1]}</em>` : ''}</span></button></li>`).join('')}</ol>`;
   const go = i => {
     const x = L[i];

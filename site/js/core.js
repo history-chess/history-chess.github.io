@@ -395,7 +395,7 @@ class Run {
   live() {
     return !this.dead;
   }
-  async go(d = 500) {
+  async go(d = 320) {
     await wait(d);
     if (this.dead) return;
     this.reply();
@@ -421,7 +421,7 @@ class Run {
       if (this.i >= this.row.moves.length || this.ch.isCheckmate()) return this.end(true);
       this.b.movable = '';
       this.cb.step && this.cb.step();
-      wait(380).then(() => {
+      wait(280).then(() => {
         if (!this.dead) {
           this.b.mark();
           this.reply();
@@ -587,6 +587,46 @@ const skinReady = k => {
   t.src = `/img/tx/${b ? b.t : 'wood'}.webp${IMGV}`;
   return Promise.all([...skinCss[k], t].map(i => i.decode().catch(() => {})));
 };
+const skinGot = k => !!skinCss[k] && skinCss[k].every(i => i.complete && i.naturalWidth);
+// Мелкий лист набора (38 КБ вместо 150): по нему фигуры видны сразу, пока грузятся большие картинки
+const skinLite = k => {
+  if (!skinLite[k]) {
+    const b = BOARDS[k][boardNo(k)];
+    skinLite[k] = [`pc/${k}/s`, `tx/${b ? b.t : 'wood'}-s`].map(n => {
+      const i = new Image();
+      i.src = `/img/${n}.webp${IMGV}`;
+      return i;
+    });
+  }
+  return Promise.all(skinLite[k].map(i => i.decode().catch(() => {})));
+};
+// К какой партии потянулся палец, ту доску и начинаем грузить: до щелчка проходит ещё десятая доля секунды
+const warm = k => {
+  if (!/^(d|m?g|cl|old)-/.test(k)) return '';
+  const v = OLDP[k] ? OLDP[k].v : k.startsWith('d-') ? (duOf(k.slice(2)) || {}).r : 'c';
+  return v === 'china' ? '' : (v === 'c' && S.set.own ? '' : setOf(k, v)) || S.set.skin || 'classic';
+};
+{
+  const near = e => {
+    const a = e.target.closest && e.target.closest('a[data-k]'),
+      s = a && warm(a.dataset.k);
+    if (s && !skinGot(s)) skinReady(s);
+  };
+  for (const e of ['pointerdown', 'pointerover']) document.addEventListener(e, near, {capture: true, passive: true});
+  // без этого слушателя Safari на телефоне не показывает нажатое состояние кнопок (:active)
+  document.addEventListener('touchstart', () => {}, {passive: true});
+  // на странице кампании все партии идут одним набором: он загружается, пока человек её читает
+  addEventListener('page', () => {
+    const c = navigator.connection || {};
+    if (c.saveData || /2g|3g/.test(c.effectiveType || '')) return;
+    clearTimeout(warm.t);
+    warm.t = setTimeout(() => {
+      const L = new Set($$('a[data-k]', view).map(a => warm(a.dataset.k)));
+      L.delete('');
+      if (L.size && L.size < 3) (window.requestIdleCallback || setTimeout)(() => L.forEach(skinReady));
+    }, 900);
+  });
+}
 const boardNo = k => clamp((S.set.bd || {})[k] | 0, 0, BOARDS[k].length - 1);
 const BVARS = ['--sq-l', '--sq-d', '--co-l', '--co-d', '--hl', '--tex', '--txs'];
 const SITE_BOARD = {
@@ -638,6 +678,13 @@ const dressBox = (p, k) => {
   if (k) p.dataset.set = k;
   else p.removeAttribute('data-set');
   BVARS.forEach(n => (v[n] ? p.style.setProperty(n, v[n]) : p.style.removeProperty(n)));
+  const s = k || S.set.skin || 'classic',
+    lite = !skinGot(s);
+  p.classList.toggle('lite', lite);
+  if (lite)
+    skinReady(s).then(
+      () => (p.dataset.set || S.set.skin || 'classic') === s && skinGot(s) && p.classList.remove('lite')
+    );
 };
 const wearSkin = d => {
   const k = skinNow(d);

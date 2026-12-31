@@ -56,21 +56,25 @@ const Home = {
       b = new Board($('.hero .bd', root));
     let d;
     // Доска соперника: ждём картинки, а потом прежняя доска плавно тает поверх новой. Сами фигуры стоят на местах
-    const wear = first => {
+    const wear = (first, auto) => {
       const x = d,
         k = setFor(x);
       if (first || (box.dataset.set || '') === k) return dressBox(box, k);
-      skinReady(k || S.set.skin || 'classic').then(() => {
+      const s = k || S.set.skin || 'classic',
+        all = skinReady(s);
+      // по нажатию доска меняется, как только готов хотя бы мелкий лист, а сама по себе ждёт полные картинки
+      (skinGot(s) || auto ? all : Promise.race([all, skinLite(s)])).then(() => {
         if (d !== x || !box.isConnected) return;
         $$('.ghost', box).forEach(e => e.remove());
         if (!Flow.calm()) {
           const g = document.createElement('div');
           g.className = 'ghost';
+          g.inert = true;
           g.setAttribute('aria-hidden', 'true');
           dressBox(g, box.dataset.set);
           g.append($('.board', box).cloneNode(true));
           box.append(g);
-          g.animate([{opacity: 1}, {opacity: 0}], {duration: 420, easing: 'ease-in-out', fill: 'forwards'}).onfinish =
+          g.animate([{opacity: 1}, {opacity: 0}], {duration: 240, easing: 'ease-in-out', fill: 'forwards'}).onfinish =
             () => g.remove();
         }
         dressBox(box, k);
@@ -95,7 +99,7 @@ const Home = {
     const pick = (x, auto) => {
       const first = !d;
       d = x;
-      wear(first);
+      wear(first, auto);
       $('#h-foe').setAttribute('aria-live', auto ? 'off' : 'polite');
       $('#h-foe').innerHTML = card(d);
       $('#h-go').setAttribute('href', '#d-' + d.id);
@@ -108,13 +112,18 @@ const Home = {
               {opacity: 0, transform: i ? 'translateX(14px)' : 'scale(.8)'},
               {opacity: 1, transform: 'none'}
             ],
-            {duration: 420, easing: Flow.EZ}
+            {duration: 240, easing: Flow.EZ}
           )
         );
     };
     $('#h-foes').innerHTML = L.map(
       x => `<button type="button" data-f="${x.id}" aria-label="${duP(x).n}" title="${duP(x).n}">${face(x)}</button>`
     ).join('');
+    // портрет под пальцем: его доска начинает грузиться ещё до щелчка
+    $('#h-foes').onpointerdown = e => {
+      const x = e.target.closest('[data-f]');
+      if (x) skinReady(setFor(duOf(x.dataset.f)) || S.set.skin || 'classic');
+    };
     $('#h-foes').onclick = e => {
       const x = e.target.closest('[data-f]');
       if (!x) return;
@@ -133,6 +142,13 @@ const Home = {
       else location.hash = 'd-' + d.id;
     };
     pick(Object.keys(S.du.n).length ? L[day % L.length] : L[0]);
+    // мелкие листы всех соперников и полный набор следующего — когда страница уже работает
+    const idle = (f, ms) => setTimeout(() => box.isConnected && (window.requestIdleCallback || setTimeout)(f), ms);
+    if (!window.SNAP && !(navigator.connection || {}).saveData)
+      idle(() => {
+        skinReady(setFor(L[(L.indexOf(d) + 1) % L.length]) || 'classic');
+        L.forEach(x => skinLite(setFor(x) || S.set.skin || 'classic'));
+      }, 2200);
     if (!window.SNAP) {
       fit();
       document.fonts.ready.then(fit);
