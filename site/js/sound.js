@@ -79,14 +79,28 @@ const Sound = {
 const Fx = {
   AT: {m0: [0.05, 0.18], m1: [0.29, 0.18], m2: [0.53, 0.18], m3: [0.77, 0.18], win: [1.01, 2.7], bad: [3.77, 0.42]},
   on: () => S.set.snd !== false && !window.SNAP,
-  // браузер разрешает звук только после касания, поэтому просыпаемся на каждом касании, пока звук не заработал
-  wake() {
-    if (!this.on()) return;
+  // Safari на телефоне готовит звуковое устройство до 0,6 с, и всё это время страница стоит. Поэтому создаём его заранее,
+  // пока посетитель ничего не нажимает, а не во время касания
+  prep(ms = 1200) {
+    if (this.ac || this.pt || !this.on()) return;
+    this.pt = setTimeout(() => {
+      this.pt = 0;
+      if (Date.now() - (this.tap || 0) < 900) return this.prep(900);
+      if (document.querySelector('.play .board,.hero .board,.day .board')) this.make();
+    }, ms);
+  },
+  make() {
     try {
-      const C = (this.ac = this.ac || new (window.AudioContext || window.webkitAudioContext)());
-      if (C.state !== 'running') Promise.resolve(C.resume()).catch(() => {});
+      this.ac = this.ac || new (window.AudioContext || window.webkitAudioContext)();
       this.load();
     } catch {}
+  },
+  // браузер разрешает звук только после касания, поэтому будим его на каждом касании, пока не заработал
+  wake() {
+    if (!this.on()) return;
+    if (!this.ac) return this.prep();
+    if (this.ac.state !== 'running') Promise.resolve(this.ac.resume()).catch(() => {});
+    this.load();
   },
   load() {
     this.got =
@@ -113,6 +127,7 @@ const Fx = {
     save();
     $$('#mu-s,#ol-sn').forEach(e => (e.checked = on));
     if (!on) return;
+    this.make();
     this.wake();
     if (this.got) this.got.then(() => this.play('m0'));
   },
@@ -148,9 +163,11 @@ for (const e of ['touchend', 'pointerup', 'click', 'keydown'])
   document.addEventListener(
     e,
     x => {
-      if (x.target.closest && x.target.closest('.play,.day')) Fx.hit = Date.now();
+      Fx.tap = Date.now();
+      if (x.target.closest && x.target.closest('.play,.day')) Fx.hit = Fx.tap;
       if ((!Fx.buf || Fx.ac.state !== 'running') && document.querySelector('.play .board,.hero .board,.day .board'))
         Fx.wake();
     },
     {capture: true, passive: true}
   );
+addEventListener('page', () => Fx.prep(1500));

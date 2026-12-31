@@ -18,6 +18,6 @@
     location.hash = 'trainer'; await W(3000); await say('другая страница'); await say('звук без музыки: ' + JSON.stringify([Fx.ac.state, !!Fx.buf]));
     Music.turn(false); await W(900); await say('выключили'); Music.turn(true); await W(2500); await say('включили'); await say('КОНЕЦ');
   };
-  addEventListener('click', e => { Fx.wake(); e.preventDefault(); e.stopImmediatePropagation(); document.querySelector('.mp-b').click(); go(); }, {capture: true, once: true});
+  addEventListener('click', e => { Fx.make(); Fx.wake(); e.preventDefault(); e.stopImmediatePropagation(); document.querySelector('.mp-b').click(); go(); }, {capture: true, once: true});
   addEventListener('load', () => setTimeout(() => say('страница открыта ' + innerWidth + 'x' + innerHeight), 1500));
 })();

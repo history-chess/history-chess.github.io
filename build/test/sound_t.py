@@ -15,7 +15,7 @@ with sync_playwright() as p:
         try:b=eng.launch()
         except Exception as e:print('нет движка',eng.name);continue
         c=b.new_context(locale='ru',viewport={'width':390,'height':844},has_touch=True);g=c.new_page();g.on('pageerror',lambda e:bad.append(str(e)))
-        g.goto(U+'#trainer');g.wait_for_timeout(2500);g.evaluate(SPY);ok('до касания молчит',g.evaluate("!Fx.ac"),True)
+        g.goto(U+'#trainer');g.wait_for_timeout(2500);g.evaluate(SPY);ok('до касания молчит',g.evaluate("!Fx.ac||Fx.ac.state!=='running'"),True)
         def tap(s):
             q=g.evaluate("s=>{const e=$('.bd.board'),r=e.getBoundingClientRect(),[x,y]=e.bd.xy(s);return [r.x+(x+.5)*r.width/8,r.y+(y+.5)*r.height/8]}",s);g.touchscreen.tap(*q);g.wait_for_timeout(200)
         tap('e2');g.wait_for_timeout(900);ok('после касания готов',g.evaluate("[Fx.ac.state,!!Fx.buf,Math.abs(Fx.at0)<.12]"),['running',True,True])

@@ -16,8 +16,7 @@
   const tap = s => { const e = document.querySelector('.play .bd'), o = at(e, s); for (const k of ['pointerdown', 'pointerup']) e.dispatchEvent(new PointerEvent(k, o)); };
   const go = async () => {
     await say('страница открыта', {w: innerWidth, h: innerHeight, dpr: devicePixelRatio, ua: navigator.userAgent.slice(-60)});
-    let t = performance.now(); const a = new (window.AudioContext || webkitAudioContext)(); const t1 = performance.now(); a.resume().catch(() => {}); await say('звук', {создать: +(t1 - t).toFixed(1), разбудить: +(performance.now() - t1).toFixed(1), состояние: a.state});
-    t = performance.now(); const a2 = new (window.AudioContext || webkitAudioContext)(); await say('звук второй раз', {создать: +(performance.now() - t).toFixed(1)}); a.close(); a2.close();
+    let t = performance.now(); document.querySelector('.hero .board').dispatchEvent(new Event('touchend', {bubbles: true})); await say('первое касание', {'мс': +(performance.now() - t).toFixed(1), 'звук готов заранее': !!Fx.ac, 'состояние': Fx.ac && Fx.ac.state});
     await say('главная в покое', await gaps(2000));
     for (const f of ['plato', 'caesar', 'kant']) await act('портрет ' + f, () => document.querySelector('#h-foes [data-f=' + f + ']').click(), () => document.querySelector('.hero .gilt').dataset.set === setOf('d-' + f));
     for (const k of ['campaigns', 'c-alfonso' in SLUGS ? 'c-alfonso' : 'c-spain', 'history', 'players' in SLUGS ? 'players' : 'duels', 'openings', 'trainer']) if (SLUGS[k]) await act('раздел ' + k, () => nav.go(k));
@@ -26,6 +25,7 @@
     for (const s of ['c6', 'e8', 'c1']) await act('выбор фигуры ' + s, () => tap(s));
     await act('ход', () => { tap('c6'); tap('b4'); }); await W(1500); await say('кадры на доске', await gaps(1500));
     nav.go('trainer'); await W(2500); for (const s of ['e2', 'd2', 'g1']) await act('тренер: выбор ' + s, () => tap(s)); await act('тренер: ход', () => { tap('e2'); tap('e4'); }); await W(2500);
+    if (!Fx.ac) { t = performance.now(); new (window.AudioContext || webkitAudioContext)(); await say('создать звук', {'мс': Math.round(performance.now() - t)}); }
     await say('ошибки', er); await say('КОНЕЦ', 0);
   };
   addEventListener('load', () => setTimeout(go, 6000));
