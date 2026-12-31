@@ -1,4 +1,4 @@
-# Проверяет сайт на виртуальном iPhone (Safari): музыку (sound) или запись переходов между страницами (film). Результат лежит в ветке ios
+# Проверяет сайт на виртуальном iPhone (Safari): музыку (sound), скорость (perf) или запись переходов между страницами (film). Результат лежит в ветке ios
 name: ios
 on:
   push:
@@ -6,7 +6,7 @@ on:
     paths: ['build/ios/**', '.github/workflows/ios.yml']
   workflow_dispatch:
     inputs:
-      what: {type: choice, options: [sound, film], default: sound}
+      what: {type: choice, options: [sound, film, perf], default: sound}
 permissions:
   contents: write
 concurrency:
