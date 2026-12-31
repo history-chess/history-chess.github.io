@@ -1,0 +1,46 @@
+device: Android 14, Physical size: 1080x2400, Physical density: 420
+ok   opens | 8431 ms to the first page
+webview: Chrome/113.0.5672.136
+ok   pages live under the site address | https://history-chess.github.io/
+ok   language picked from the phone | en
+ok   bottom bar
+ok   fonts
+ok   nothing sticks out sideways | ["0px","0px",412,843,412]
+page on the screen: 0,64,540,1168
+ok   engine answers | e4 h6
+ok   the phone buzzed
+ok   screen stays on at the board
+ok   back goes one page back | trainer
+ok   back closes the menu first
+ok   back closes a dialog
+ok   app settings, no talk of browsers
+ok   bar hides while typing | keyboard shown: true
+ok   online page
+ok   the owl bubble is small | 60
+ok   a game is created on the server, the link leads to the site | history-chess.github.io/#g=w6y2j2frhs
+ok   banner opens outside | topResumedActivity=ActivityRecord{990233c u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t10}
+ok   the app keeps its page
+ok   back on the first page puts the app away | topResumedActivity=ActivityRecord{d642e68 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+ok   and it keeps running
+ok   landscape: menu on the side | [866,363,866]
+ok   portrait: bar is back at the bottom | ["turned true","old-web low owl-up","",412,843]
+ok   dark theme follows the phone
+errors while online: none
+ok   no errors in the code
+ok   opens offline | 4113 ms
+ok   really offline | navigator.onLine: false
+ok   settings are kept
+ok   sixteen pages work offline | 1054 1077 1021 2785 726 1578 1611 1416 2030 1444 2162 1247 18729 2848 937 3097
+ok   puzzles offline
+ok   moves can be stepped through | 1. e4Занимает центр и сразу открывает дорогу слону f1 и ферзю.Вернуться к партии
+ok   free analysis works offline | Anna Bob 74% Точность 95% 1 Грубые ошибки 0 1 Ошибки 0 0 Неточности 1
+ok   no errors offline
+ok   share sheet opens | topResumedActivity=ActivityRecord{25b841c u0 com.android.intentresolver/.ChooserActivity t12}
+ok   the app is back after sharing
+ok   the trial build opens the first page | 5112 ms
+ok   and its bottom bar works
+ok   no failures in it | TotalTime: 2547 
+ok   music comes from the site | ["https://history-chess.github.io/music/himalayan.mp3",215]
+ok   music stops when the app is put away | hidden: true
+ok   and goes on after coming back
+41 of 41, bad: 0

@@ -1,0 +1,14 @@
+ok   the owl asks once there is a reason
+page on the screen: 0,64,540,1168
+ok   the phone asks for permission
+ok   notifications are on | {"turn":1,"day":1,"back":1,"at":19,"on":1}
+ok   settings in the cabinet
+ok   reminders are scheduled | 5
+ok   the reminder arrives with the app closed | ["Задача дня","Мат близко, а соперник ещё не знает. Найдёте?"]
+ok   opening the app clears old notifications | []
+ok   your move: the opponent has answered | ["Ваш ход","Anna ждёт ответа."]
+ok   and the opponent does not see you online | {"n":"Host","a":"owl","on":0,"off":0}
+ok   a tap opens that very game | [true,"#g=z7hi4e856w"]
+ok   the same move is not announced twice | []
+ok   the end of the game is announced | ["Партия выиграна!","Anna складывает фигуры. Загляните в разбор."]
+12 of 12, bad: 0

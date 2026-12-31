@@ -1,0 +1,100 @@
+INFO         | Graphics Device Extensions N/A
+INFO         | Disabling sparse binding feature support
+INFO         | Sending adb public key [QAAAAA0kHpQ7NTP1g7MoOhUbg62w+x3ZXdGKQUZnmXErppv41Iu8/c3451A3Z3hw3ym1g22sOAbj6cAKhA/rQMmLlABW55eysOPXk+fHxYxsajm4SfXN/0VLRoIzgNirz8tc8NiNh5sneasOfTd14prtrPt7pcuEhV4DhYt7fA+CppJVl8UoldcBfmb49Nym1S2SCbrmfq6ygbptDtk2nAdSo5+Eb/r6greqYUTH2ZBuodkKhBzit4OU+dbWi17fvXpo0Ea6D5/VWAB79ZpwJt6yU675XELYY/JNYGxRNfuFQ6NSI13662sV6AfIcQR/WDSmVev//p0VYSRCLMvmEupKwLyQ7LDCSSCJDbbZL1/ANmgoDGZFhlRW0cbuAZIuexq0WZSwV9kBN0voFQqxxxbBFlaExdrtKJDcrYjZfsBEFNshMuXqkoEehc3fvFwLUJih0y9iBZ37qUqU1pXVfC7jdgLifjUl+yjWe3aJ27G+nTNvPhKyAaQ50hR7kWtgbbCrAb0FjQI4zbUjDiHv3YBHNq8A1790IbgRCvBDqa9lDlNg6IblAiw/Ca3Fp0zRUM54oO87/y7aXyh0luz9gY09uXRUBuGkEfb6aso8ELW6ZmvR9tSH7OA1rStGcZ9zdhgEuE4TqnnkIYdCj24jbXR0EpI0C1TZRbaCSt0qD8bJGUzQdSwfPAEAAQA= runner@unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAA0kHpQ7NTP1g7MoOhUbg62w+x3ZXdGKQUZnmXErppv41Iu8/c3451A3Z3hw3ym1g22sOAbj6cAKhA/rQMmLlABW55eysOPXk+fHxYxsajm4SfXN/0VLRoIzgNirz8tc8NiNh5sneasOfTd14prtrPt7pcuEhV4DhYt7fA+CppJVl8UoldcBfmb49Nym1S2SCbrmfq6ygbptDtk2nAdSo5+Eb/r6greqYUTH2ZBuodkKhBzit4OU+dbWi17fvXpo0Ea6D5/VWAB79ZpwJt6yU675XELYY/JNYGxRNfuFQ6NSI13662sV6AfIcQR/WDSmVev//p0VYSRCLMvmEupKwLyQ7LDCSSCJDbbZL1/ANmgoDGZFhlRW0cbuAZIuexq0WZSwV9kBN0voFQqxxxbBFlaExdrtKJDcrYjZfsBEFNshMuXqkoEehc3fvFwLUJih0y9iBZ37qUqU1pXVfC7jdgLifjUl+yjWe3aJ27G+nTNvPhKyAaQ50hR7kWtgbbCrAb0FjQI4zbUjDiHv3YBHNq8A1790IbgRCvBDqa9lDlNg6IblAiw/Ca3Fp0zRUM54oO87/y7aXyh0luz9gY09uXRUBuGkEfb6aso8ELW6ZmvR9tSH7OA1rStGcZ9zdhgEuE4TqnnkIYdCj24jbXR0EpI0C1TZRbaCSt0qD8bJGUzQdSwfPAEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=phone
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4210688
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=1080x2400
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=b486c947d336ef3fcf9dd40bb66aa55c11e4f3a512918e5df104b5d805430ffd
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6848
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7f075c401000 as it is in the protected range from 0x7f065c400000 to 0x7f075c600000
+pc_memory_init: above 4g size: 40000000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2469/jwks/4e8b43ee-c930-4418-a001-ab407866bece/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2469/jwks/4e8b43ee-c930-4418-a001-ab407866bece for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2469.ini
+INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for uwb emulation
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1080x2400
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 36074 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+INFO         | Created VkInstance:0x5645a8fec800 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x5645a8fec800 for application:'' engine:''.
+INFO         | Created VkInstance:0x5645a9eee000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x5645a9eee000 for application:'' engine:''.
+INFO         | Created VkInstance:0x5645beb60800 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x5645beb60800 for application:'' engine:''.
+INFO         | Created VkInstance:0x5645a8fec800 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x5645a8fec800 for application:'' engine:''.
+INFO         | Created VkInstance:0x5645be2de800 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x5645be2de800 for application:'' engine:''.
+INFO         | Created VkInstance:0x56459b5e7000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x56459b5e7000 for application:'' engine:''.
+INFO         | Created VkInstance:0x5645dd172000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x5645dd172000 for application:'' engine:''.
+ERROR        | bad color buffer handle 890
+INFO         | Created VkInstance:0x5645ab79a800 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x5645ab79a800 for application:'' engine:''.
+INFO         | Created VkInstance:0x5645beb60800 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x5645beb60800 for application:'' engine:''.
+INFO         | Created VkInstance:0x5645b3ecf000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x5645b3ecf000 for application:'' engine:''.
+INFO         | Created VkInstance:0x5645b40c7800 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x5645b40c7800 for application:'' engine:''.
+INFO         | Created VkInstance:0x5645b8027800 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x5645b8027800 for application:'' engine:''.
+INFO         | Created VkInstance:0x5645b0b08000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x5645b0b08000 for application:'' engine:''.
+INFO         | Created VkInstance:0x5645dd172000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x5645dd172000 for application:'' engine:''.
+ERROR        | bad color buffer handle 1673
+INFO         | Created VkInstance:0x5645b40c7800 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x5645b40c7800 for application:'' engine:''.
+INFO         | Created VkInstance:0x5645a9b98800 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x5645a9b98800 for application:'' engine:''.
+INFO         | Created VkInstance:0x5645dd172000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x5645dd172000 for application:'' engine:''.
+INFO         | Created VkInstance:0x5645beb60800 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x5645beb60800 for application:'' engine:''.
+ERROR        | bad color buffer handle 2009
+ERROR        | bad color buffer handle 2015
+INFO         | Created VkInstance:0x5645beb60800 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x5645beb60800 for application:'' engine:''.
+ERROR        | bad color buffer handle 2168
+INFO         | Created VkInstance:0x5645dd172000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x5645dd172000 for application:'' engine:''.
+INFO         | Created VkInstance:0x5645a9b94000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x5645a9b94000 for application:'' engine:''.

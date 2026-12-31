@@ -1,0 +1,100 @@
+INFO         | SharedLibrary::open for [libX11.so.6]
+INFO         | SharedLibrary::open for [libX11-xcb]
+WARNING      | Could not open libX11-xcb.so, try libX11-xcb.so.1
+INFO         | SharedLibrary::open for [libX11-xcb.so.1]
+INFO         | queryConfigs: Host EGL config 0x55d754c7dbc0 was not added
+INFO         | queryConfigs: Host EGL config 0x55d754c9a290 was not added
+INFO         | queryConfigs: Host EGL config 0x55d754c9a0f0 was not added
+INFO         | queryConfigs: Host EGL config 0x55d754c7df00 was not added
+INFO         | queryConfigs: Host EGL config 0x55d754c7dc90 was not added
+INFO         | queryConfigs: Host EGL config 0x55d754c9a360 was not added
+INFO         | queryConfigs: Host EGL config 0x55d754c9a1c0 was not added
+INFO         | queryConfigs: Host EGL config 0x55d754c9a020 was not added
+INFO         | queryConfigs: Host EGL config 0x55d754c7de30 was not added
+INFO         | Initializing VkEmulation features:
+INFO         |     glInteropSupported: false
+INFO         |     useDeferredCommands: true
+INFO         |     createResourceWithRequirements: true
+INFO         |     useVulkanComposition: false
+INFO         |     useVulkanNativeSwapchain: false
+INFO         |     enable guestRenderDoc: false
+INFO         |     enable Ycbcr emulation: false
+INFO         |     guestVulkanOnly: false
+INFO         |     useDedicatedAllocations: false
+INFO         |     guestVulkanMaxApiVersion: 1.3.0
+INFO         |     enableProtectedMemoryEmulation: false
+INFO         |     VulkanDisableShaderFloatControls2: disabled ((vk_util::extensionSupported(mDeviceInfo.extensions, VK_KHR_SHADER_FLOAT_CONTROLS_2_EXTENSION_NAME) || mDeviceInfo.physdevProps.apiVersion >= VK_API_VERSION_1_4) && mDeviceInfo.physdevProps.vendorID == 0x1010)
+INFO         | Graphics Adapter Vendor Google (Google Inc. (Google))
+INFO         | Graphics Adapter Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))
+INFO         | Graphics API Version OpenGL ES 3.0 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947))
+INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_OVR_multiview2 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 GL_EXT_draw_buffers_indexed GL_EXT_clip_cull_distance 
+INFO         | Graphics Device Extensions N/A
+INFO         | Disabling sparse binding feature support
+ERROR        | Setting read-only feature 'GLAsyncSwap' to '0'
+INFO         | Feature 'GLAsyncSwap' (50) is overridden to 'disabled'
+INFO         | Sending adb public key [QAAAABc6KptZYrOqVJjBDWjL4n23GDRliUxqumAT0fpSvhobV6zVb1/p+6DS8eZf8VX+uRfdX2ruhOpFzESZbOiaE/eCA405sXRm5Ks46ovZ1JUrmR5E3eXt+yP28FxxbkYbV8xO5LKMD9z1knuizdmBopAZIyPrt4BM/0rJOcZgTxzfrcIljH+94XH2GP7YtBsqnoEyD8oKOvHrNa8NGj5PCHbPOIV8UbnHPlVbGH7HqAu0gk+Ln4A9dbHYlM4tnju9XqAMnPZm4qPnMb2KdD+m+pOKU3TPQ8B7q47t3N/W1qDOIsw1PZ1kitRG9iqIyPAmoufdP/W7oyImtRsuREnn49hx7Nq7agQEy+k179Pp+n66R4t/rlyI6mzvncKpSMyrdQvtwa6T5RyzCfdq5tfrBX6GV2hRO68x5jUFHn8v8Hsz/8pgy5UtUvyWcx0XfpgB3y6Z7VStToZEDEHQfY6OmNtNIszKT4lhQzIqrsY/hXcT1Sxl6rcd0ZXWeeCsvlU7S2sraYGzDtc3/iQFF9TVFEOCg/buOkieF08pMDwZOq84gLfv/FVMCb8LoJWd+U92SXHEcijEbak/UpW5RNWg74X24u81Hh0IICHuXypgacifWF9TSN9k59QC1eoNc/C7xVCI6BQ9Onh6JgNRIj9R2Y1Q4TzNKTOxGGBlnwRkbHPT0whCqwEAAQA= runner@unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196609
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAABc6KptZYrOqVJjBDWjL4n23GDRliUxqumAT0fpSvhobV6zVb1/p+6DS8eZf8VX+uRfdX2ruhOpFzESZbOiaE/eCA405sXRm5Ks46ovZ1JUrmR5E3eXt+yP28FxxbkYbV8xO5LKMD9z1knuizdmBopAZIyPrt4BM/0rJOcZgTxzfrcIljH+94XH2GP7YtBsqnoEyD8oKOvHrNa8NGj5PCHbPOIV8UbnHPlVbGH7HqAu0gk+Ln4A9dbHYlM4tnju9XqAMnPZm4qPnMb2KdD+m+pOKU3TPQ8B7q47t3N/W1qDOIsw1PZ1kitRG9iqIyPAmoufdP/W7oyImtRsuREnn49hx7Nq7agQEy+k179Pp+n66R4t/rlyI6mzvncKpSMyrdQvtwa6T5RyzCfdq5tfrBX6GV2hRO68x5jUFHn8v8Hsz/8pgy5UtUvyWcx0XfpgB3y6Z7VStToZEDEHQfY6OmNtNIszKT4lhQzIqrsY/hXcT1Sxl6rcd0ZXWeeCsvlU7S2sraYGzDtc3/iQFF9TVFEOCg/buOkieF08pMDwZOq84gLfv/FVMCb8LoJWd+U92SXHEcijEbak/UpW5RNWg74X24u81Hh0IICHuXypgacifWF9TSN9k59QC1eoNc/C7xVCI6BQ9Onh6JgNRIj9R2Y1Q4TzNKTOxGGBlnwRkbHPT0whCqwEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=phone
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=1080x2400
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=7466b5c28e6a3e1427b22ed2c317c6c7066294bde838d4d5243cce5d37992bd5
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6848
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7fa2a6401000 as it is in the protected range from 0x7fa1a6400000 to 0x7fa2a6600000
+pc_memory_init: above 4g size: 40000000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2636/jwks/d2f4d274-c3af-4a3d-98f6-ee03ecace475/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2636/jwks/d2f4d274-c3af-4a3d-98f6-ee03ecace475 for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2636.ini
+INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Activated packet streamer for uwb emulation
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1080x2400
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 38448 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+INFO         | Created VkInstance:0x55d7774e8000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x55d7774e8000 for application:'' engine:''.
+INFO         | Created VkInstance:0x55d77602f000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x55d77602f000 for application:'' engine:''.
+INFO         | Created VkInstance:0x55d76abb4000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x55d76abb4000 for application:'' engine:''.
+INFO         | Created VkInstance:0x55d783acc800 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x55d783acc800 for application:'' engine:''.
+INFO         | Created VkInstance:0x55d7742a1800 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x55d7742a1800 for application:'' engine:''.
+INFO         | Created VkInstance:0x55d77bf4e000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x55d77bf4e000 for application:'' engine:''.
+INFO         | Created VkInstance:0x55d777737000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x55d777737000 for application:'' engine:''.
+ERROR        | bad color buffer handle 689
